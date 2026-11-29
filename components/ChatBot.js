@@ -4,11 +4,21 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { useAuth } from "./AuthProvider";
 
 const SUGGESTIONS = [
-  { title: "Tổng quan kinh doanh", sub: "lũy kế năm nay đến đâu?", prompt: "Tổng quan kinh doanh" },
-  { title: "Tiến độ KPI", sub: "GMV, doanh thu, lợi nhuận", prompt: "Tiến độ KPI" },
-  { title: "Biểu phí dịch vụ", sub: "của Galaxy Pay", prompt: "Biểu phí dịch vụ" },
-  { title: "SoftPOS là gì?", sub: "và khác POS truyền thống ra sao", prompt: "SoftPOS là gì?" },
+  { title: "Tổng quan kinh doanh", sub: "Lũy kế năm nay đến đâu?", prompt: "Tổng quan kinh doanh", icon: ["M3 3v18h18", "M7 15l4-4 3 3 5-6"] },
+  { title: "Tiến độ KPI", sub: "GMV, doanh thu, lợi nhuận", prompt: "Tiến độ KPI", icon: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z", "M12 12h.01"] },
+  { title: "Biểu phí dịch vụ", sub: "Các dịch vụ của Galaxy Pay", prompt: "Biểu phí dịch vụ", icon: ["M6 3h12v18l-3-2-3 2-3-2-3 2V3Z", "M9 8h6M9 12h6"] },
+  { title: "SoftPOS là gì?", sub: "Khác POS truyền thống ra sao", prompt: "SoftPOS là gì?", icon: ["M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z", "M11 18h2"] },
 ];
+
+const AVATAR = "/chatbot-ai.jpg";
+
+function PathIcon({ paths, size = 17 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths.map((d) => <path key={d} d={d} />)}
+    </svg>
+  );
+}
 
 function renderMarkdown(text) {
   if (!text) return null;
@@ -122,9 +132,9 @@ function inlineFormat(text) {
   return parts;
 }
 
-function SparkleIcon({ size = 14 }) {
+function SparkleIcon({ size = 14, className }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2z" />
       <path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z" opacity="0.7" />
     </svg>
@@ -197,14 +207,8 @@ export default function ChatBot() {
     abortRef.current?.abort();
   }
 
-  async function handleSend(e, overrideText) {
-    e?.preventDefault();
-    const text = (overrideText || input).trim();
-    if (!text || loading) return;
-
-    const history = [...messages, { role: "user", content: text }];
+  async function send(history) {
     setMessages(history);
-    setInput("");
     setLoading(true);
 
     const controller = new AbortController();
@@ -285,6 +289,21 @@ export default function ChatBot() {
     }
   }
 
+  function handleSend(e, overrideText) {
+    e?.preventDefault();
+    const text = (overrideText || input).trim();
+    if (!text || loading) return;
+    setInput("");
+    send([...messages, { role: "user", content: text }]);
+  }
+
+  function regenerate() {
+    if (loading) return;
+    const lastUser = messages.map((m) => m.role).lastIndexOf("user");
+    if (lastUser < 0) return;
+    send(messages.slice(0, lastUser + 1));
+  }
+
   function onKeyDown(e) {
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
@@ -294,37 +313,42 @@ export default function ChatBot() {
 
   const waitingFirstToken = loading && messages[messages.length - 1]?.role !== "assistant";
 
+  const lastAssistant = messages.map((m) => m.role).lastIndexOf("assistant");
+
   return (
     <>
       {!open && (
-        <button className="chatbot-fab" onClick={() => setOpen(true)} aria-label="Mở Trợ lý AI">
-          <div className="chatbot-fab-inner">
-            <img src="/chatbot-ai.jpg" alt="AI" width="32" height="32" style={{ borderRadius: "50%", objectFit: "cover" }} />
-            <span className="chatbot-fab-sparkle chatbot-fab-sparkle-1">✦</span>
-            <span className="chatbot-fab-sparkle chatbot-fab-sparkle-2">✧</span>
-            <span className="chatbot-fab-sparkle chatbot-fab-sparkle-3">✦</span>
-          </div>
-          <span className="chatbot-fab-pulse" />
-          <span className="chatbot-fab-label">Trợ lý Khối Kinh doanh</span>
+        <button className="cb-launcher" onClick={() => setOpen(true)} aria-label="Mở Trợ lý AI">
+          <span className="cb-launcher__avatar">
+            <img src={AVATAR} alt="" width="40" height="40" />
+          </span>
+          <span className="cb-launcher__text">
+            <span className="cb-launcher__title">
+              Trợ lý AI <SparkleIcon size={12} className="cb-launcher__spark" />
+            </span>
+            <span className="cb-launcher__sub">Hỏi số liệu & kiến thức</span>
+          </span>
         </button>
       )}
 
       {open && (
-        <div className={`chatbot-panel${expanded ? " chatbot-panel--expanded" : ""}`} role="dialog" aria-label="Trợ lý Khối Kinh doanh">
-          <div className="chatbot-header">
-            <div className="cb-header-left">
-              <button type="button" className="cb-icon-btn" onClick={newChat} aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
-              </button>
-              <div className="cb-title">
-                <span className="cb-title-text">Trợ lý Khối Kinh doanh</span>
-                <span className="cb-model-pill">
-                  <span className="chatbot-status-dot" />
-                  Sẵn sàng
-                </span>
+        <div className={`cb-panel${expanded ? " cb-panel--expanded" : ""}`} role="dialog" aria-label="Trợ lý Khối Kinh doanh">
+          <div className="cb-header">
+            <span className="cb-avatar">
+              <img src={AVATAR} alt="" width="36" height="36" />
+            </span>
+            <div className="cb-header__text">
+              <div className="cb-header__title">Trợ lý Khối Kinh doanh</div>
+              <div className="cb-header__status">
+                <span className="live-dot" /> {loading ? "Đang trả lời…" : "Trực tuyến · AI"}
               </div>
             </div>
-            <div className="cb-header-right">
+            <div className="cb-header__actions">
+              <button type="button" className="cb-icon-btn" onClick={newChat} aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+              </button>
               <button
                 type="button"
                 className="cb-icon-btn cb-expand-btn"
@@ -333,38 +357,71 @@ export default function ChatBot() {
                 title={expanded ? "Thu nhỏ" : "Phóng to"}
               >
                 {expanded ? (
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" /></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" /></svg>
                 ) : (
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
                 )}
               </button>
-              <button type="button" className="cb-icon-btn" onClick={() => setOpen(false)} aria-label="Đóng">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              <button type="button" className="cb-icon-btn" onClick={() => setOpen(false)} aria-label="Đóng" title="Đóng">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </div>
           </div>
 
-          <div className="chatbot-messages">
+          <div className="cb-body">
             {isEmpty ? (
-              <div className="cb-greeting">
-                <div className="cb-greeting-title">Xin chào! 👋</div>
-                <div className="cb-greeting-sub">Mình có thể giúp gì cho bạn hôm nay?</div>
+              <div>
+                <div className="cb-hero">
+                  <span className="cb-hero__avatar">
+                    <img src={AVATAR} alt="" width="46" height="46" />
+                  </span>
+                  <div className="cb-hero__title">
+                    Xin chào anh/chị!<br />
+                    <span>Em có thể giúp gì hôm nay?</span>
+                  </div>
+                  <div className="cb-hero__sub">
+                    Hỏi em về số liệu kinh doanh, KPI, sản phẩm Galaxy Pay hay bất kỳ chủ đề nào anh/chị cần.
+                  </div>
+                </div>
+                {!restricted && (
+                  <div className="cb-suggestions">
+                    {SUGGESTIONS.map((s) => (
+                      <button key={s.title} type="button" className="cb-suggestion" onClick={() => handleSend(null, s.prompt)}>
+                        <span className="cb-suggestion__icon"><PathIcon paths={s.icon} /></span>
+                        <span className="cb-suggestion__text">
+                          <span className="cb-suggestion__title">{s.title}</span>
+                          <span className="cb-suggestion__sub">{s.sub}</span>
+                        </span>
+                        <svg className="cb-suggestion__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             ) : (
-              <div className="cb-thread">
+              <div className="cb-thread" aria-live="polite">
                 {messages.map((msg, i) =>
                   msg.role === "user" ? (
                     <div key={i} className="cb-row cb-row--user">
                       <div className="cb-user-bubble">{msg.content}</div>
                     </div>
                   ) : (
-                    <div key={i} className="cb-row cb-row--assistant">
-                      <div className="cb-avatar"><SparkleIcon /></div>
-                      <div className="cb-assistant-body">
-                        {msg.content ? renderMarkdown(msg.content) : <span className="chatbot-typing-text">Đang suy nghĩ...</span>}
+                    <div key={i} className="cb-row">
+                      <span className="cb-avatar cb-avatar--sm"><img src={AVATAR} alt="" width="28" height="28" /></span>
+                      <div className="cb-assistant">
+                        <div className="cb-assistant__name">Trợ lý AI</div>
+                        <div className="cb-assistant__body">
+                          {msg.content ? renderMarkdown(msg.content) : <TypingDots />}
+                        </div>
                         {msg.content && !(loading && i === messages.length - 1) && (
                           <div className="cb-actions">
                             <CopyButton text={msg.content} />
+                            {i === lastAssistant && (
+                              <button type="button" className="cb-action-btn" onClick={regenerate} aria-label="Trả lời lại">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4" /><path d="M21 3v6h-6" /></svg>
+                                <span>Trả lời lại</span>
+                              </button>
+                            )}
                           </div>
                         )}
                       </div>
@@ -372,10 +429,11 @@ export default function ChatBot() {
                   )
                 )}
                 {waitingFirstToken && (
-                  <div className="cb-row cb-row--assistant">
-                    <div className="cb-avatar"><SparkleIcon /></div>
-                    <div className="cb-assistant-body">
-                      <span className="chatbot-typing-text">Đang suy nghĩ...</span>
+                  <div className="cb-row">
+                    <span className="cb-avatar cb-avatar--sm"><img src={AVATAR} alt="" width="28" height="28" /></span>
+                    <div className="cb-assistant">
+                      <div className="cb-assistant__name">Trợ lý AI</div>
+                      <TypingDots />
                     </div>
                   </div>
                 )}
@@ -385,17 +443,6 @@ export default function ChatBot() {
           </div>
 
           <div className="cb-composer-wrap">
-            {isEmpty && !restricted && (
-              <div className="cb-suggestions">
-                {SUGGESTIONS.map((s) => (
-                  <button key={s.title} type="button" className="cb-suggestion" onClick={() => handleSend(null, s.prompt)}>
-                    <span className="cb-suggestion-title">{s.title}</span>
-                    <span className="cb-suggestion-sub">{s.sub}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-
             <form className="cb-composer" onSubmit={handleSend}>
               <textarea
                 ref={inputRef}
@@ -403,26 +450,32 @@ export default function ChatBot() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={onKeyDown}
-                placeholder="Gửi tin nhắn..."
+                placeholder="Hỏi trợ lý AI…"
                 className="cb-textarea"
                 aria-label="Nội dung tin nhắn"
               />
-              <div className="cb-composer-bar">
-                <span className="cb-hint">Enter để gửi · Shift + Enter xuống dòng</span>
-                {loading ? (
-                  <button type="button" className="cb-send-btn" onClick={stop} aria-label="Dừng trả lời">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2" /></svg>
-                  </button>
-                ) : (
-                  <button type="submit" className="cb-send-btn" disabled={!input.trim()} aria-label="Gửi">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
-                  </button>
-                )}
-              </div>
+              {loading ? (
+                <button type="button" className="cb-send-btn cb-send-btn--stop" onClick={stop} aria-label="Dừng trả lời" title="Dừng">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" /></svg>
+                </button>
+              ) : (
+                <button type="submit" className="cb-send-btn" disabled={!input.trim()} aria-label="Gửi" title="Gửi">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+                </button>
+              )}
             </form>
+            <div className="cb-disclaimer">AI có thể nhầm lẫn, hãy đối chiếu số liệu quan trọng trên báo cáo.</div>
           </div>
         </div>
       )}
     </>
+  );
+}
+
+function TypingDots() {
+  return (
+    <span className="cb-typing" role="status" aria-label="Đang trả lời">
+      <span /><span /><span />
+    </span>
   );
 }
