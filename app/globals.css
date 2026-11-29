@@ -61,51 +61,58 @@
   color-scheme: light;
 }
 
+/* Dark: graphite surfaces, flat cards with hairline borders, lifted violet accent. */
 [data-theme="dark"] {
-  --bg: #0a0b12;
-  --bg-body: radial-gradient(1200px 700px at 12% -8%, rgba(124, 108, 255, 0.14), transparent 55%),
-    radial-gradient(900px 600px at 100% 0%, rgba(157, 123, 255, 0.08), transparent 50%),
-    var(--bg);
-  --text: #ecedf5;
-  --text-dim: #8a8fa6;
-  --text-dimmer: #a7abbe;
-  --text-faint: #5b5f74;
-  --text-faintest: #4d5165;
-  --accent: #7c6cff;
-  --accent-2: #9d8bff;
-  --accent-light: #c3b9ff;
-  --border: rgba(255, 255, 255, 0.07);
-  --border-soft: rgba(255, 255, 255, 0.06);
-  --border-faint: rgba(255, 255, 255, 0.04);
-  --card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
-  --card-bg-soft: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+  --bg: #0b0d12;
+  --bg-body: radial-gradient(1100px 520px at 88% -12%, rgba(139, 125, 255, 0.10), transparent 62%),
+    radial-gradient(900px 480px at 0% 0%, rgba(56, 189, 248, 0.05), transparent 60%),
+    #0b0d12;
+  --text: #e8eaf1;
+  --text-strong: #f1f3f8;
+  --text-dim: #a3a9b8;
+  --text-dimmer: #c3c8d4;
+  --text-faint: #7f8597;
+  --text-faintest: #5c6274;
+
+  --accent: #8b7dff;
+  --accent-2: #a395ff;
+  --accent-light: #c4bbff;
+  --accent-soft: #a99dff;
+  --accent-soft-bg: rgba(139, 125, 255, 0.14);
+  --accent-grad: linear-gradient(135deg, #6d5efc 0%, #8b7dff 60%, #b4a8ff 120%);
+
+  --border: #242836;
+  --border-soft: #1d212b;
+  --border-faint: #171a22;
+
+  --card-bg: #12151c;
+  --card-bg-soft: #12151c;
+  --surface: #151922;
+  --surface-hover: rgba(255, 255, 255, 0.035);
+  --surface-soft: #171b24;
+  --surface-raised: #1b1f2a;
+  --sunken: #0e1117;
+  --sidebar-bg: #0e1016;
+  --topbar-bg: rgba(11, 13, 18, 0.8);
+  --badge-bg: #12151c;
+  --tooltip-bg: rgba(22, 25, 34, 0.98);
+  --glow-circle: rgba(255, 255, 255, 0.04);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+
   --green: #34d399;
-  --amber: #fbbf24;
-  --red: #fb7185;
-  --sidebar-bg: linear-gradient(180deg, rgba(15,16,28,0.98), rgba(10,11,18,0.99));
-  --badge-bg: rgba(20,22,36,0.85);
-  --scrollbar-thumb: rgba(255, 255, 255, 0.09);
-  --text-strong: #e5e7eb;
-  --surface: rgba(30,34,45,0.85);
-  --surface-hover: rgba(255,255,255,0.03);
-  --surface-soft: rgba(255,255,255,0.04);
-  --surface-raised: rgba(255,255,255,0.06);
-  --accent-soft: #a78bfa;
-  --accent-soft-bg: rgba(124,108,255,0.12);
-  --glow-circle: rgba(255,255,255,0.04);
-  color-scheme: dark;
-  --accent-grad: linear-gradient(135deg, #7c6cff 0%, #a78bfa 100%);
-  --topbar-bg: rgba(10, 11, 18, 0.78);
   --green-bg: rgba(52, 211, 153, 0.12);
+  --amber: #fbbf24;
   --amber-bg: rgba(251, 191, 36, 0.12);
+  --red: #fb7185;
   --red-bg: rgba(251, 113, 133, 0.12);
   --cyan: #38bdf8;
-  --tooltip-bg: rgba(13, 14, 23, 0.97);
-  --sunken: rgba(0, 0, 0, 0.25);
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
-  --ring: 0 0 0 3px rgba(124, 108, 255, 0.35);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -14px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+  --ring: 0 0 0 3px rgba(139, 125, 255, 0.35);
+
+  color-scheme: dark;
 }
 
 * {
@@ -207,14 +214,17 @@ h1, h2, h3 {
 }
 
 /* ===================== LIGHT THEME (default) ===================== */
-:root:not([data-theme="dark"]) .card,
-:root:not([data-theme="dark"]) .kpi-card {
+.card,
+.kpi-card {
   background: var(--card-bg);
   border-color: var(--border);
   box-shadow: var(--shadow-md);
 }
 :root:not([data-theme="dark"]) .kpi-card__glow {
   opacity: 0.18;
+}
+[data-theme="dark"] .kpi-card__glow {
+  opacity: 0.28;
 }
 :root:not([data-theme="dark"]) .sidebar-backdrop {
   background: rgba(15, 23, 42, 0.32) !important;
@@ -363,13 +373,13 @@ h1, h2, h3 {
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 0 0 1px var(--border);
 }
 [data-theme="dark"] .seg-tabs {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--card-bg);
   border-color: var(--border);
 }
 [data-theme="dark"] .seg-tab.active {
-  background: linear-gradient(90deg, #7c6cff, #a78bff);
-  color: var(--bg);
-  box-shadow: 0 4px 14px -4px rgba(124, 108, 255, 0.7);
+  background: var(--surface-raised);
+  color: var(--text-strong);
+  box-shadow: 0 0 0 1px var(--border), 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
 /* ===================== SIDEBAR ===================== */
@@ -698,8 +708,8 @@ h1, h2, h3 {
   overflow: hidden;
   animation: gpPop 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
 }
-[data-theme="dark"] .cmdk {
-  background: #121320;
+[data-theme="dark"] .cmdk-backdrop {
+  background: rgba(0, 0, 0, 0.55);
 }
 .cmdk__input-row {
   display: flex;
@@ -1081,7 +1091,7 @@ h1, h2, h3 {
 
 /* Chat panel — Vercel AI Chatbot style */
 .chatbot-panel {
-  --cb-bg: #0e0f17;
+  --cb-bg: #12151c;
   --cb-fg: #ecedf5;
   --cb-muted: #8a8fa6;
   --cb-border: rgba(255, 255, 255, 0.09);
@@ -1686,4 +1696,73 @@ h1, h2, h3 {
     width: 36px;
     height: 36px;
   }
+}
+
+/* ===================== THEME MENU ===================== */
+.theme-menu {
+  position: relative;
+}
+.theme-menu__pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 120;
+  width: 220px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-lg);
+  animation: gpPop 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.theme-menu__title {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-faintest);
+  padding: 8px 10px 6px;
+}
+.theme-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-dimmer);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+}
+.theme-menu__item:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+.theme-menu__item[aria-checked="true"] {
+  color: var(--accent);
+  font-weight: 650;
+}
+.theme-menu__swatch {
+  width: 26px;
+  height: 18px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.theme-menu__check {
+  margin-left: auto;
+}
+
+/* The logo's navy lettering needs a lift to read on graphite. */
+[data-theme="dark"] .sidebar__brand img,
+[data-theme="dark"] .topbar__logo,
+[data-theme="dark"] .login__form img {
+  filter: brightness(1.45) saturate(1.1);
 }

@@ -18,11 +18,15 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 1,
   interactiveWidget: "resizes-content",
-  themeColor: "#f4f6fb",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f6fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0d12" },
+  ],
 };
 
 // Apply the saved theme before first paint so the page never flashes the wrong palette.
-const THEME_BOOT = `try{var t=localStorage.getItem("gpTheme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}`;
+// Preference is "light" (default), "dark" or "system" (follow the device).
+const THEME_BOOT = `try{var t=localStorage.getItem("gpTheme");var d=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}`;
 
 export default function RootLayout({ children }) {
   return (

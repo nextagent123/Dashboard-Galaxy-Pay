@@ -10,20 +10,130 @@ import logo from "../public/galaxy-pay-logo.webp";
 
 const THEME_KEY = "gpTheme";
 
+const THEME_OPTIONS = [
+  { value: "light", label: "Sáng", swatch: ["#f4f6fb", "#ffffff"] },
+  { value: "dark", label: "Tối", swatch: ["#0b0d12", "#1b1f2a"] },
+  { value: "system", label: "Theo thiết bị", swatch: ["#f4f6fb", "#0b0d12"] },
+];
+
+const systemDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+function readPref() {
+  try {
+    const v = localStorage.getItem(THEME_KEY);
+    return v === "dark" || v === "system" ? v : "light";
+  } catch {
+    return "light";
+  }
+}
+
 function useTheme() {
   // The root layout already applied the saved theme before paint; mirror it here.
-  const [theme, setTheme] = useState(() =>
+  const [pref, setPref] = useState(() => (typeof window === "undefined" ? "light" : readPref()));
+  const [resolved, setResolved] = useState(() =>
     typeof document !== "undefined" && document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"
   );
-  const toggle = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
+
+  useEffect(() => {
+    if (pref !== "system") return;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => {
+      const next = mq.matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      setResolved(next);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [pref]);
+
+  const choose = (value) => {
+    const next = value === "system" ? (systemDark() ? "dark" : "light") : value;
     document.documentElement.setAttribute("data-theme", next);
+    setPref(value);
+    setResolved(next);
     try {
-      localStorage.setItem(THEME_KEY, next);
+      localStorage.setItem(THEME_KEY, value);
     } catch {}
   };
-  return { theme, toggle };
+  return { pref, resolved, choose };
+}
+
+const SunIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </svg>
+);
+const MoonIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+  </svg>
+);
+const DeviceIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" />
+  </svg>
+);
+
+function ThemeMenu() {
+  const { pref, resolved, choose } = useTheme();
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const label = THEME_OPTIONS.find((o) => o.value === pref)?.label || "Sáng";
+  return (
+    <div className="theme-menu" ref={ref}>
+      <button
+        className="icon-btn"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`Giao diện: ${label}`}
+        title={`Giao diện: ${label}`}
+      >
+        {pref === "system" ? <DeviceIcon /> : resolved === "dark" ? <MoonIcon /> : <SunIcon />}
+      </button>
+      {open && (
+        <div className="theme-menu__pop" role="menu" aria-label="Chọn giao diện">
+          <div className="theme-menu__title">Giao diện</div>
+          {THEME_OPTIONS.map((o) => (
+            <button
+              key={o.value}
+              className="theme-menu__item"
+              role="menuitemradio"
+              aria-checked={pref === o.value}
+              onClick={() => {
+                choose(o.value);
+                setOpen(false);
+              }}
+            >
+              <span className="theme-menu__swatch" aria-hidden="true">
+                <span style={{ background: o.swatch[0] }} />
+                <span style={{ background: o.swatch[1] }} />
+              </span>
+              {o.label}
+              {pref === o.value && (
+                <svg className="theme-menu__check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }
 
 const strip = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
@@ -115,7 +225,6 @@ function CommandPalette({ sections, onClose }) {
 export default function Topbar({ onMenu, sidebarHidden, onShowSidebar }) {
   const pathname = usePathname();
   const { user, isAdmin, openUserAdmin, logout } = useAuth();
-  const { theme, toggle } = useTheme();
   const sections = useVisibleNav();
   const [paletteOpen, setPaletteOpen] = useState(false);
 
@@ -187,22 +296,7 @@ export default function Topbar({ onMenu, sidebarHidden, onShowSidebar }) {
               </svg>
             </button>
           )}
-          <button
-            className="icon-btn"
-            onClick={toggle}
-            aria-label={theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
-            title={theme === "dark" ? "Giao diện sáng" : "Giao diện tối"}
-          >
-            {theme === "dark" ? (
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-              </svg>
-            ) : (
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-              </svg>
-            )}
-          </button>
+          <ThemeMenu />
 
           <div className="topbar__user">
             <div className="topbar__avatar" aria-hidden="true">{user.ini}</div>
