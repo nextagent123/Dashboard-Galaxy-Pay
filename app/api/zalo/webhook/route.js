@@ -1,6 +1,7 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getEnv, getKnowledge, fetchLiveContext, buildGeneralPrompt, generateAnswer } from "@/lib/assistant";
-import { zaloCall, sendText, toPlain, envList, safeEqual } from "@/lib/zalo";
+import { zaloCall, sendText, envList, safeEqual } from "@/lib/zalo";
+import { formatZaloAnswer } from "@/lib/zaloFormat";
 
 const AI_BUSY_REPLY = "Dạ, em đang gặp chút trục trặc khi xử lý câu hỏi, anh/chị hỏi lại giúp em sau ít phút nhé.";
 
@@ -8,7 +9,22 @@ const MEC_ANH_TAI = "Em sẽ méc Anh Tài nha 😅";
 
 const ZALO_STYLE = `
 
-KÊNH TRẢ LỜI: Bạn đang trả lời trong Zalo. Zalo KHÔNG hiển thị markdown: không dùng **, #, bảng — dùng xuống dòng và "•" để liệt kê. Câu trả lời dài sẽ tự được chia thành nhiều tin nhắn.
+KÊNH TRẢ LỜI — ZALO (ưu tiên cao hơn mọi hướng dẫn trình bày ở trên):
+Zalo chỉ hiển thị chữ thường: KHÔNG dùng markdown (không **, #, bảng, \`code\`).
+
+ĐỊNH DẠNG "THẺ TÓM TẮT" — dùng cho mọi câu trả lời có nội dung (hệ thống sẽ tự kẻ khung, in hoa tiêu đề và thêm icon, bạn KHÔNG tự kẻ khung):
+TIÊU ĐỀ: <2–6 từ, nêu đúng chủ đề câu hỏi>
+<1–2 câu trả lời thẳng vào trọng tâm, giọng nhẹ nhàng, mở đầu bằng "Dạ,">
+
+- <ý chính 1, ngắn gọn>
+- <ý chính 2>
+- <2–6 ý; nếu cần chia nhóm thì thêm 1 dòng tên nhóm ngắn kết thúc bằng dấu ":" trước các ý>
+
+TÓM LẠI: <1 câu chốt ý hoặc gợi ý hành động>
+
+Ngoại lệ: câu chào hỏi xã giao, cảm ơn, hoặc câu trả lời chỉ 1–2 câu thì trả lời tự nhiên, KHÔNG dùng định dạng thẻ.
+Độ dài: cả câu trả lời tối đa khoảng 1.500 ký tự. Câu hỏi lớn thì chọn những ý quan trọng nhất và mời người hỏi hỏi tiếp phần còn lại.
+Emoji: tối đa 1–2 cái trong thân bài.
 
 NGÔN TỪ KHÔNG PHÙ HỢP: Nếu tin nhắn có lời xúc phạm, chửi bới, thô tục, quấy rối, miệt thị cá nhân/nhóm người, hoặc cố tình khiêu khích, thì KHÔNG trả lời nội dung câu hỏi. Chỉ đáp 1–2 câu từ chối nhẹ nhàng, lịch sự, xưng "em", mời người hỏi dùng ngôn từ phù hợp, và kết thúc bằng đúng câu: "${MEC_ANH_TAI}"`;
 
@@ -111,7 +127,7 @@ async function answerQuestion(question, origin) {
     liveContext: live,
     claude: true,
   });
-  return ai ? toPlain(ai) : AI_BUSY_REPLY;
+  return ai ? formatZaloAnswer(ai) : AI_BUSY_REPLY;
 }
 
 async function handleUpdate(raw, token, origin) {
