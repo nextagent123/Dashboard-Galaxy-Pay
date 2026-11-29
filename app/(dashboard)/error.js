@@ -13,7 +13,7 @@ export default function DashboardError({ error, reset }) {
         fontSize: 24,
       }}>!</div>
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>Đã xảy ra lỗi</h2>
-      <p style={{ fontSize: 13, color: "#8a8fa6", margin: 0, textAlign: "center", maxWidth: 400 }}>
+      <p style={{ fontSize: 13, color: "var(--text-dim)", margin: 0, textAlign: "center", maxWidth: 400 }}>
         {error?.message || "Trang gặp sự cố. Vui lòng thử lại."}
       </p>
       <button

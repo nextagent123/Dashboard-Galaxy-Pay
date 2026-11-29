@@ -5,7 +5,7 @@ import { MERCHANT_STATUSES } from "@/lib/merchantSchema";
 
 const RISK_LEVELS = [
   { key: "low", label: "Thấp", color: "#22c55e" },
-  { key: "medium", label: "Trung bình", color: "#fbbf24" },
+  { key: "medium", label: "Trung bình", color: "var(--amber)" },
   { key: "high", label: "Cao", color: "#f97316" },
   { key: "critical", label: "Rất cao", color: "#ef4444" },
 ];
@@ -257,7 +257,7 @@ export default function RiskReviewView({ merchants, loading, onRefresh }) {
                 <button
                   onClick={() => saveReview(false)}
                   disabled={busy}
-                  style={{ ...actionBtn, background: "rgba(251,113,133,0.12)", color: "#fb7185", border: "1px solid rgba(251,113,133,0.3)" }}
+                  style={{ ...actionBtn, background: "rgba(251,113,133,0.12)", color: "var(--red)", border: "1px solid rgba(251,113,133,0.3)" }}
                 >
                   Từ chối
                 </button>

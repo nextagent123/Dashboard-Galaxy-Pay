@@ -53,7 +53,7 @@ export default function SimpleLineChart({ labels, values, color = "#fb7185" }) {
       </svg>
       {hover != null && (
         <ChartTooltip x={(x(hover) / cW) * 100} y={(y(values[hover]) / cH) * 100}>
-          <div style={{ fontWeight: 700, color: "#8a8fa6", fontSize: 10.5 }}>{labels[hover]}</div>
+          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{labels[hover]}</div>
           <div style={{ color, fontWeight: 800 }}>{vnInt(values[hover])}</div>
         </ChartTooltip>
       )}

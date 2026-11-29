@@ -52,7 +52,7 @@ export default function CtvReportPage() {
         }}
       >
         <div style={{ minWidth: 260 }}>
-          <div style={{ fontSize: 11, letterSpacing: 1.6, fontWeight: 800, color: "#b9a8ff", textTransform: "uppercase" }}>
+          <div style={{ fontSize: 11, letterSpacing: 1.6, fontWeight: 800, color: "var(--accent-light)", textTransform: "uppercase" }}>
             Doanh thu phát sinh từ cộng tác viên
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 10 }}>
@@ -84,7 +84,7 @@ export default function CtvReportPage() {
             <span style={{ color: "var(--text-faint)" }}>•</span>
             <span><b style={{ color: "var(--text-strong)" }}>{summary.totalCustomers}</b> lượt giới thiệu</span>
             <span style={{ color: "var(--text-faint)" }}>•</span>
-            <span>Hoa hồng <b style={{ color: "#fbbf24" }}>{summary.totalCommissionStr}</b></span>
+            <span>Hoa hồng <b style={{ color: "var(--amber)" }}>{summary.totalCommissionStr}</b></span>
           </div>
         </div>
         <div style={{ display: "flex", gap: 26 }}>
@@ -94,7 +94,7 @@ export default function CtvReportPage() {
           </div>
           <div style={{ textAlign: "right" }}>
             <div style={{ fontSize: 10.5, color: "var(--text-dim)", textTransform: "uppercase", letterSpacing: 0.6 }}>Lợi nhuận gộp</div>
-            <div className="mono" style={{ fontSize: 22, fontWeight: 800, color: "#34d399", marginTop: 4 }}>{summary.totalProfitStr}</div>
+            <div className="mono" style={{ fontSize: 22, fontWeight: 800, color: "var(--green)", marginTop: 4 }}>{summary.totalProfitStr}</div>
           </div>
         </div>
       </section>
@@ -165,7 +165,7 @@ export default function CtvReportPage() {
           { label: "Doanh thu phát sinh", val: summary.totalRevenueStr, sub: "Cộng dồn tất cả CTV", accent: "#34d399" },
           { label: "Hoa hồng chi trả", val: summary.totalCommissionStr, sub: "Cộng dồn tất cả CTV", accent: "#fbbf24" },
         ].map((s) => (
-          <div key={s.label} style={{ position: "relative", overflow: "hidden", background: "linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))", border: "1px solid var(--border)", borderRadius: 14, padding: "18px 20px" }}>
+          <div key={s.label} style={{ position: "relative", overflow: "hidden", background: "linear-gradient(160deg, var(--surface-soft), var(--surface-hover))", border: "1px solid var(--border)", borderRadius: 14, padding: "18px 20px" }}>
             <div style={{ position: "absolute", top: -40, right: -40, width: 100, height: 100, borderRadius: "50%", background: s.accent, opacity: 0.14, filter: "blur(22px)" }} />
             <div style={{ fontSize: 10.5, color: "var(--text-dim)", letterSpacing: 1.1, fontWeight: 700, textTransform: "uppercase", position: "relative" }}>{s.label}</div>
             <div className="mono" style={{ fontSize: 26, fontWeight: 800, color: "var(--text-strong)", marginTop: 6, letterSpacing: -0.5, position: "relative" }}>{s.val}</div>
@@ -230,7 +230,7 @@ export default function CtvReportPage() {
                 </div>
                 <div style={{ textAlign: "right" }}>
                   <div className="mono" style={{ fontSize: 13.5, fontWeight: 800, color: "var(--text-strong)" }}>{n.revenueStr}</div>
-                  <div style={{ fontSize: 10, color: "#fbbf24", marginTop: 2 }}>HH {n.commissionStr}</div>
+                  <div style={{ fontSize: 10, color: "var(--amber)", marginTop: 2 }}>HH {n.commissionStr}</div>
                 </div>
                 <div style={{ textAlign: "right" }}>
                   <span style={{ fontSize: 11.5, fontWeight: 700, color: ACCENT, background: `${ACCENT}1a`, border: `1px solid ${ACCENT}44`, borderRadius: 8, padding: "5px 10px" }}>
@@ -286,8 +286,8 @@ export default function CtvReportPage() {
                   <td style={tdStyle}>{r.thang}</td>
                   <td className="mono" style={{ ...tdStyle, textAlign: "right" }}>{r.soLuongStr}</td>
                   <td className="mono" style={{ ...tdStyle, textAlign: "right", fontWeight: 700 }}>{r.doanhThuStr}</td>
-                  <td className="mono" style={{ ...tdStyle, textAlign: "right", color: "#fbbf24" }}>{r.hoaHongStr}</td>
-                  <td className="mono" style={{ ...tdStyle, textAlign: "right", color: "#34d399" }}>{r.loiNhuanGopStr}</td>
+                  <td className="mono" style={{ ...tdStyle, textAlign: "right", color: "var(--amber)" }}>{r.hoaHongStr}</td>
+                  <td className="mono" style={{ ...tdStyle, textAlign: "right", color: "var(--green)" }}>{r.loiNhuanGopStr}</td>
                 </tr>
               ))}
             </tbody>

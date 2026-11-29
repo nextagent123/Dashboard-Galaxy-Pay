@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { AuthProvider, useAuth } from "@/components/AuthProvider";
 import LoginScreen from "@/components/LoginScreen";
 import Sidebar from "@/components/Sidebar";
-import UserBadge from "@/components/UserBadge";
+import Topbar from "@/components/Topbar";
 import UserAdminModal from "@/components/UserAdminModal";
 import ChatBot from "@/components/ChatBot";
 import { syncDashboardData } from "@/lib/syncData";
@@ -16,9 +16,9 @@ function LoadingSpinner() {
       display: "flex", alignItems: "center", justifyContent: "center",
       height: "100vh", background: "var(--bg)",
     }}>
-      <div style={{
-        width: 40, height: 40, border: "3px solid rgba(124,108,255,0.2)",
-        borderTopColor: "#7c6cff", borderRadius: "50%",
+      <div role="status" aria-label="Đang tải" style={{
+        width: 40, height: 40, border: "3px solid var(--accent-soft-bg)",
+        borderTopColor: "var(--accent)", borderRadius: "50%",
         animation: "spin 0.8s linear infinite",
       }} />
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
@@ -31,6 +31,7 @@ function Gate({ children }) {
   const [dataReady, setDataReady] = useState(false);
   const [syncError, setSyncError] = useState(false);
   const [sidebarHidden, setSidebarHidden] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -54,15 +55,24 @@ function Gate({ children }) {
   if (allowedRoutes && !allowedRoutes.includes(pathname)) return <LoadingSpinner />;
   return (
     <div className="app-shell">
-      <Sidebar desktopHidden={sidebarHidden} onDesktopToggle={() => setSidebarHidden((v) => !v)} />
-      <UserBadge />
+      <Sidebar
+        desktopHidden={sidebarHidden}
+        onDesktopToggle={() => setSidebarHidden((v) => !v)}
+        mobileOpen={mobileNavOpen}
+        onMobileClose={() => setMobileNavOpen(false)}
+      />
       <UserAdminModal />
-      <main className="main-content" style={sidebarHidden ? { marginLeft: 0, transition: "margin-left 0.3s cubic-bezier(0.4,0,0.2,1)" } : { transition: "margin-left 0.3s cubic-bezier(0.4,0,0.2,1)" }}>
+      <main className="main-content" style={sidebarHidden ? { marginLeft: 0 } : undefined}>
+        <Topbar
+          onMenu={() => setMobileNavOpen(true)}
+          sidebarHidden={sidebarHidden}
+          onShowSidebar={() => setSidebarHidden(false)}
+        />
         {syncError && (
           <div style={{
-            padding: "10px 16px", margin: "0 0 12px", borderRadius: 8,
-            background: "rgba(251,191,36,0.1)", border: "1px solid rgba(251,191,36,0.3)",
-            color: "#fbbf24", fontSize: 13,
+            padding: "10px 16px", borderRadius: 10,
+            background: "var(--amber-bg)", border: "1px solid color-mix(in srgb, var(--amber) 30%, transparent)",
+            color: "var(--amber)", fontSize: 13, fontWeight: 500,
           }}>
             Dữ liệu có thể chưa được cập nhật. Vui lòng tải lại trang nếu cần.
           </div>

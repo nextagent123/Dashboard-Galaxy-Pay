@@ -332,7 +332,7 @@ export default function DoiTacPage() {
       />
 
       {/* Legend */}
-      <div style={{ display: "flex", gap: 20, flexWrap: "wrap", padding: "14px 20px", background: "rgba(255,255,255,0.03)", border: "1px solid var(--border)", borderRadius: 10 }}>
+      <div style={{ display: "flex", gap: 20, flexWrap: "wrap", padding: "14px 20px", background: "var(--surface-hover)", border: "1px solid var(--border)", borderRadius: 10 }}>
         {[
           { color: DIRECT, label: "Kết nối trực tiếp" },
           { color: BANK, label: "Qua ngân hàng hợp tác" },
@@ -571,9 +571,9 @@ function TypeBadge({ type }) {
 
 function DeployBadge({ deploy }) {
   const styles = {
-    live: { bg: "rgba(5,150,105,0.15)", color: "#34d399", label: "Golive" },
-    pending: { bg: "rgba(217,119,6,0.15)", color: "#FBBF24", label: "Chưa golive" },
-    expired: { bg: "rgba(220,38,38,0.15)", color: "#F87171", label: "Đã thanh lý" },
+    live: { bg: "rgba(5,150,105,0.15)", color: "var(--green)", label: "Golive" },
+    pending: { bg: "rgba(217,119,6,0.15)", color: "var(--amber)", label: "Chưa golive" },
+    expired: { bg: "rgba(220,38,38,0.15)", color: "var(--red)", label: "Đã thanh lý" },
   }[deploy] || { bg: "transparent", color: "var(--text-dim)", label: deploy };
 
   return (

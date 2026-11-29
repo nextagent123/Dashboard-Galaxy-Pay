@@ -152,12 +152,12 @@ function PnlTable({ product }) {
   const labels = product.labels;
   const rows = [
     { label: "Doanh thu", data: m.revenue, bold: true, color: product.accent },
-    { label: "(-) COGS", data: m.cogs.map((v) => -v), color: "#fb7185" },
-    { label: "Lợi nhuận gộp", data: m.grossProfit, bold: true, color: "#fbbf24", border: true },
-    { label: "(-) OPEX", data: m.opex.map((v) => -v), color: "#fb7185" },
-    { label: "Lợi nhuận ròng", data: m.netProfit, bold: true, color: "#34d399", border: true },
-    { label: "Biên LN gộp (%)", data: product.monthlyGrossMargin, isPct: true, color: "#fbbf24" },
-    { label: "Biên LN ròng (%)", data: product.monthlyNetMargin, isPct: true, color: "#34d399" },
+    { label: "(-) COGS", data: m.cogs.map((v) => -v), color: "var(--red)" },
+    { label: "Lợi nhuận gộp", data: m.grossProfit, bold: true, color: "var(--amber)", border: true },
+    { label: "(-) OPEX", data: m.opex.map((v) => -v), color: "var(--red)" },
+    { label: "Lợi nhuận ròng", data: m.netProfit, bold: true, color: "var(--green)", border: true },
+    { label: "Biên LN gộp (%)", data: product.monthlyGrossMargin, isPct: true, color: "var(--amber)" },
+    { label: "Biên LN ròng (%)", data: product.monthlyNetMargin, isPct: true, color: "var(--green)" },
   ];
 
   return (
@@ -233,7 +233,7 @@ function SubItemDetail({ sub }) {
         </div>
         <div>
           <div style={{ fontSize: 9.5, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.5 }}>LN gộp</div>
-          <div style={{ fontSize: 16, fontWeight: 800, color: "#fbbf24", fontVariantNumeric: "tabular-nums" }}>{sub.totalGrossProfitStr} <span style={{ fontSize: 10, color: "var(--text-faint)" }}>tỷ</span></div>
+          <div style={{ fontSize: 16, fontWeight: 800, color: "var(--amber)", fontVariantNumeric: "tabular-nums" }}>{sub.totalGrossProfitStr} <span style={{ fontSize: 10, color: "var(--text-faint)" }}>tỷ</span></div>
         </div>
         <div>
           <div style={{ fontSize: 9.5, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.5 }}>LN ròng</div>
@@ -241,7 +241,7 @@ function SubItemDetail({ sub }) {
         </div>
         <div>
           <div style={{ fontSize: 9.5, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.5 }}>Biên LN gộp</div>
-          <div style={{ fontSize: 16, fontWeight: 800, color: "#fbbf24", fontVariantNumeric: "tabular-nums" }}>{sub.grossMarginStr}</div>
+          <div style={{ fontSize: 16, fontWeight: 800, color: "var(--amber)", fontVariantNumeric: "tabular-nums" }}>{sub.grossMarginStr}</div>
         </div>
         {sub.totalMerchants > 0 && (
           <div>
@@ -330,8 +330,8 @@ function ProductDetail({ product }) {
           Runrate doanh thu: <strong style={{ color: "var(--text)" }}>{pFmt(product.revRunrate)} tỷ/năm</strong>
           {product.targets.revenue > 0 && (
             <> · {product.revRunrate >= product.targets.revenue
-              ? <span style={{ color: "#34d399" }}>Vượt target</span>
-              : <span style={{ color: "#fb7185" }}>Thiếu {pFmt(product.targets.revenue - product.revRunrate)} tỷ</span>}
+              ? <span style={{ color: "var(--green)" }}>Vượt target</span>
+              : <span style={{ color: "var(--red)" }}>Thiếu {pFmt(product.targets.revenue - product.revRunrate)} tỷ</span>}
             </>
           )}
         </div>
@@ -613,14 +613,14 @@ function OverviewView({ data }) {
                 );
               })}
               <tr style={{ borderTop: "1px solid var(--border-soft)" }}>
-                <td style={{ ...TD, fontWeight: 600, color: "#fbbf24" }}>Biên LN gộp</td>
+                <td style={{ ...TD, fontWeight: 600, color: "var(--amber)" }}>Biên LN gộp</td>
                 {products.map((p) => (
-                  <td key={p.key} style={{ ...TD, textAlign: "right", color: "#fbbf24" }}>{p.grossMarginStr}</td>
+                  <td key={p.key} style={{ ...TD, textAlign: "right", color: "var(--amber)" }}>{p.grossMarginStr}</td>
                 ))}
-                <td style={{ ...TD, textAlign: "right", color: "#fbbf24", fontWeight: 700 }}>{data.consolidatedGrossMarginStr}</td>
+                <td style={{ ...TD, textAlign: "right", color: "var(--amber)", fontWeight: 700 }}>{data.consolidatedGrossMarginStr}</td>
               </tr>
               <tr style={{ borderTop: "1px solid var(--border-faint)" }}>
-                <td style={{ ...TD, fontWeight: 600, color: "#34d399" }}>Biên LN ròng</td>
+                <td style={{ ...TD, fontWeight: 600, color: "var(--green)" }}>Biên LN ròng</td>
                 {products.map((p) => (
                   <td key={p.key} style={{ ...TD, textAlign: "right", color: p.totalNetProfit >= 0 ? "#34d399" : "#fb7185" }}>{p.netMarginStr}</td>
                 ))}

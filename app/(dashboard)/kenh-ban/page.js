@@ -44,7 +44,7 @@ export default function ChannelReportPage() {
       >
         <div style={{ display: "flex", flexWrap: "wrap", gap: 28, alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ minWidth: 260 }}>
-            <div style={{ fontSize: 11, letterSpacing: 1.6, fontWeight: 800, color: "#b9a8ff", textTransform: "uppercase" }}>
+            <div style={{ fontSize: 11, letterSpacing: 1.6, fontWeight: 800, color: "var(--accent-light)", textTransform: "uppercase" }}>
               Tổng doanh thu kênh bán
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 10 }}>
@@ -76,7 +76,7 @@ export default function ChannelReportPage() {
               <span style={{ color: "var(--text-faint)" }}>•</span>
               <span>{totalQuantity.toLocaleString("vi-VN")} thiết bị</span>
               <span style={{ color: "var(--text-faint)" }}>•</span>
-              <span>Lợi nhuận <b style={{ color: "#34d399" }}>{totalProfitStr}</b> · biên {totalMarginStr}</span>
+              <span>Lợi nhuận <b style={{ color: "var(--green)" }}>{totalProfitStr}</b> · biên {totalMarginStr}</span>
             </div>
           </div>
 
@@ -244,7 +244,7 @@ export default function ChannelReportPage() {
                   <td className="mono" style={{ ...tdStyle, textAlign: "right" }}>{r.soLuongStr}</td>
                   <td className="mono" style={{ ...tdStyle, textAlign: "right", fontWeight: 700 }}>{r.doanhThuStr}</td>
                   <td className="mono" style={{ ...tdStyle, textAlign: "right", color: "var(--text-dim)" }}>{r.hoaHongStr}</td>
-                  <td className="mono" style={{ ...tdStyle, textAlign: "right", color: "#34d399" }}>{r.loiNhuanStr}</td>
+                  <td className="mono" style={{ ...tdStyle, textAlign: "right", color: "var(--green)" }}>{r.loiNhuanStr}</td>
                 </tr>
               ))}
             </tbody>

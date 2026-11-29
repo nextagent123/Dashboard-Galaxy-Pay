@@ -90,9 +90,9 @@ export default function ComboBarLineChart({ labels, gtgd, slgd, accent, header =
       </svg>
       {hover != null && (
         <ChartTooltip x={(lineX(hover) / cW) * 100} y={(Math.min(barY(gtgd[hover]), lineY(slgd[hover])) / cH) * 100}>
-          <div style={{ fontWeight: 700, color: "#8a8fa6", fontSize: 10.5 }}>{labels[hover]}</div>
+          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{labels[hover]}</div>
           <div style={{ color: accent, fontWeight: 800 }}>GTGD: {vnTy(gtgd[hover])} tỷ</div>
-          <div style={{ color: "#fbbf24", fontWeight: 800 }}>SLGD: {vnInt(slgd[hover])}</div>
+          <div style={{ color: "var(--amber)", fontWeight: 800 }}>SLGD: {vnInt(slgd[hover])}</div>
         </ChartTooltip>
       )}
     </div>

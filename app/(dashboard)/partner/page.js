@@ -128,7 +128,7 @@ function BlocksTab() {
   }, []);
   const totalBase = useMemo(() => SKY_PARTNER_PHASE1.reduce((s, r) => s + r.dtThangBase, 0), []);
 
-  const chipSty = { fontSize: 11, padding: "3px 10px", borderRadius: 14, background: "rgba(255,255,255,0.05)", color: "var(--text-dim)", whiteSpace: "nowrap" };
+  const chipSty = { fontSize: 11, padding: "3px 10px", borderRadius: 14, background: "var(--surface-soft)", color: "var(--text-dim)", whiteSpace: "nowrap" };
   const sovPartners = ["Vietjet Air", "HDBank", "Vikki", "HD Insurance", "Galaxy Telecom", "Phú Long"];
   const extPartners = ["iMedia", "Vexere", "Got It", "Urbox", "EVN", "VETC", "C06", "Starlink", "eSIM Go", "Petrolimex", "PV Oil"];
 
@@ -496,12 +496,12 @@ function Phase1Tab() {
   ];
 
   const CATEGORY_COLORS = {
-    Telco: { bg: "rgba(124,108,255,0.08)", color: "#a78bfa" },
+    Telco: { bg: "rgba(124,108,255,0.08)", color: "var(--accent-soft)" },
     "Công ích": { bg: "rgba(56,138,221,0.08)", color: "#378ADD" },
     "Tài chính": { bg: "rgba(216,90,48,0.08)", color: "#D85A30" },
     "Bảo hiểm": { bg: "rgba(239,68,68,0.08)", color: "#ef4444" },
     "Vé & DL": { bg: "rgba(14,165,233,0.08)", color: "#0ea5e9" },
-    "Giải trí": { bg: "rgba(251,191,36,0.08)", color: "#fbbf24" },
+    "Giải trí": { bg: "rgba(251,191,36,0.08)", color: "var(--amber)" },
   };
 
   function CompareTag({ gp, vnpay }) {
@@ -801,13 +801,13 @@ function FinanceTab() {
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#38bdf8" }} />
-              <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#38bdf8" }}>GMV / Tháng</span>
+              <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--cyan)" }}>GMV / Tháng</span>
             </div>
             <div style={{ fontSize: 28, fontWeight: 800, color: "var(--text)", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em" }}>{fmt(totals.gmv)}</div>
             <div style={{ fontSize: 11, color: "var(--text-dim)", marginTop: 4 }}>Tổng GTGD dự kiến · {fmtFull(totals.gdMonth)} GD</div>
             <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid rgba(56,189,248,0.10)" }}>
               <span style={{ fontSize: 10, color: "var(--text-faint)" }}>Year 1: </span>
-              <span style={{ fontSize: 13, fontWeight: 700, color: "#38bdf8" }}>{fmt(totals.gmvY)}</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: "var(--cyan)" }}>{fmt(totals.gmvY)}</span>
             </div>
           </div>
           {/* Revenue */}
@@ -817,13 +817,13 @@ function FinanceTab() {
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#34d399" }} />
-              <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#34d399" }}>Doanh thu / Tháng</span>
+              <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--green)" }}>Doanh thu / Tháng</span>
             </div>
             <div style={{ fontSize: 28, fontWeight: 800, color: "var(--text)", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em" }}>{fmt(totals.dtB)}</div>
             <div style={{ fontSize: 11, color: "var(--text-dim)", marginTop: 4 }}>Phí & hoa hồng · Kịch bản cơ sở</div>
             <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid rgba(52,211,153,0.10)" }}>
               <span style={{ fontSize: 10, color: "var(--text-faint)" }}>Year 1: </span>
-              <span style={{ fontSize: 13, fontWeight: 700, color: "#34d399" }}>{fmt(totals.dtY)}</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: "var(--green)" }}>{fmt(totals.dtY)}</span>
             </div>
           </div>
           {/* Take Rate */}
@@ -833,13 +833,13 @@ function FinanceTab() {
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#a78bfa" }} />
-              <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#a78bfa" }}>Take Rate bình quân</span>
+              <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--accent-soft)" }}>Take Rate bình quân</span>
             </div>
             <div style={{ fontSize: 28, fontWeight: 800, color: "var(--text)", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em" }}>{totals.takeRate.toFixed(2)}%</div>
             <div style={{ fontSize: 11, color: "var(--text-dim)", marginTop: 4 }}>Revenue / GMV · Weighted avg</div>
             <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid rgba(167,139,250,0.10)" }}>
               <span style={{ fontSize: 10, color: "var(--text-faint)" }}>DT 2T GĐ1: </span>
-              <span style={{ fontSize: 13, fontWeight: 700, color: "#a78bfa" }}>{fmt(totals.dt2)}</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: "var(--accent-soft)" }}>{fmt(totals.dt2)}</span>
             </div>
           </div>
         </div>
@@ -852,8 +852,8 @@ function FinanceTab() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr 1fr", gap: 12 }}>
         {[
           { label: "Thận trọng", factor: "×0.7", val: totals.dtC, y1: totals.dtC * 17.3, color: "#64748B", rgb: "100,116,139", icon: "🛡️" },
-          { label: "Cơ sở", factor: "×1.0", val: totals.dtB, y1: totals.dtY, color: "#a78bfa", rgb: "167,139,250", icon: "📊", hero: true },
-          { label: "Lạc quan", factor: "×1.4", val: totals.dtO, y1: totals.dtO * 17.3, color: "#34d399", rgb: "52,211,153", icon: "🚀" },
+          { label: "Cơ sở", factor: "×1.0", val: totals.dtB, y1: totals.dtY, color: "var(--accent-soft)", rgb: "167,139,250", icon: "📊", hero: true },
+          { label: "Lạc quan", factor: "×1.4", val: totals.dtO, y1: totals.dtO * 17.3, color: "var(--green)", rgb: "52,211,153", icon: "🚀" },
         ].map((s, i) => (
           <div key={i} style={{
             padding: s.hero ? "22px 24px" : "18px 20px", borderRadius: 14, textAlign: "center",
@@ -902,13 +902,13 @@ function FinanceTab() {
                     </span>
                   </td>
                   <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{fmtFull(b.gd)}</td>
-                  <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "#38bdf8", fontVariantNumeric: "tabular-nums" }}>{fmt(b.gmv)}</td>
+                  <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(b.gmv)}</td>
                   <td style={{ padding: "10px 14px", width: 120 }}>
                     <div style={{ height: 6, borderRadius: 3, background: "var(--border-faint)", overflow: "hidden" }}>
                       <div style={{ height: "100%", width: maxBlockGmv > 0 ? `${(b.gmv / maxBlockGmv) * 100}%` : "0%", borderRadius: 3, background: `linear-gradient(90deg, ${b.color}88, ${b.color})` }} />
                     </div>
                   </td>
-                  <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "#34d399", fontVariantNumeric: "tabular-nums" }}>{b.rev > 0 ? fmt(b.rev) : "—"}</td>
+                  <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{b.rev > 0 ? fmt(b.rev) : "—"}</td>
                   <td style={{ padding: "10px 14px", width: 120 }}>
                     <div style={{ height: 6, borderRadius: 3, background: "var(--border-faint)", overflow: "hidden" }}>
                       <div style={{ height: "100%", width: maxBlockRev > 0 ? `${(b.rev / maxBlockRev) * 100}%` : "0%", borderRadius: 3, background: "linear-gradient(90deg, rgba(52,211,153,0.5), #34d399)" }} />
@@ -924,9 +924,9 @@ function FinanceTab() {
               <tr style={{ background: "rgba(124,108,255,0.05)" }}>
                 <td style={{ padding: "10px 14px", fontWeight: 700, color: "var(--accent-2)" }}>Tổng cộng</td>
                 <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmtFull(totals.gdMonth)}</td>
-                <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "#38bdf8", fontVariantNumeric: "tabular-nums" }}>{fmt(totals.gmv)}</td>
+                <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(totals.gmv)}</td>
                 <td />
-                <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "#34d399", fontVariantNumeric: "tabular-nums" }}>{fmt(totals.dtB)}</td>
+                <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{fmt(totals.dtB)}</td>
                 <td />
                 <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--accent-2)", fontVariantNumeric: "tabular-nums" }}>{totals.takeRate.toFixed(2)}%</td>
                 <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{fmt(totals.dtY)}</td>
@@ -961,7 +961,7 @@ function FinanceTab() {
             {fmt(feeSplit.fixed.rev)}<span style={{ fontSize: 12, fontWeight: 500, color: "var(--text-dim)" }}>/tháng</span>
           </div>
           <div style={{ display: "flex", gap: 16, marginTop: 10, fontSize: 11, color: "var(--text-dim)" }}>
-            <span>GMV: <strong style={{ color: "#38bdf8" }}>{fmt(feeSplit.fixed.gmv)}</strong></span>
+            <span>GMV: <strong style={{ color: "var(--cyan)" }}>{fmt(feeSplit.fixed.gmv)}</strong></span>
             <span>Year 1: <strong style={{ color: "var(--text)" }}>{fmt(feeSplit.fixed.revY)}</strong></span>
           </div>
         </div>
@@ -985,7 +985,7 @@ function FinanceTab() {
             {fmt(feeSplit.pct.rev)}<span style={{ fontSize: 12, fontWeight: 500, color: "var(--text-dim)" }}>/tháng</span>
           </div>
           <div style={{ display: "flex", gap: 16, marginTop: 10, fontSize: 11, color: "var(--text-dim)" }}>
-            <span>GMV: <strong style={{ color: "#38bdf8" }}>{fmt(feeSplit.pct.gmv)}</strong></span>
+            <span>GMV: <strong style={{ color: "var(--cyan)" }}>{fmt(feeSplit.pct.gmv)}</strong></span>
             <span>Year 1: <strong style={{ color: "var(--text)" }}>{fmt(feeSplit.pct.revY)}</strong></span>
           </div>
         </div>
@@ -1035,8 +1035,8 @@ function FinanceTab() {
                   </div>
                 </div>
                 <div style={{ display: "flex", gap: 14, marginTop: 4, fontSize: 10.5, color: "var(--text-faint)" }}>
-                  <span>GMV: <strong style={{ color: "#38bdf8" }}>{fmt(gmv)}</strong>/tháng</span>
-                  <span>DT: <strong style={{ color: "#34d399" }}>{fmt(p.dtThangBase)}</strong>/tháng</span>
+                  <span>GMV: <strong style={{ color: "var(--cyan)" }}>{fmt(gmv)}</strong>/tháng</span>
+                  <span>DT: <strong style={{ color: "var(--green)" }}>{fmt(p.dtThangBase)}</strong>/tháng</span>
                   <span>{fmtFull(p.gdMonth)} GD · {p.fee}</span>
                 </div>
               </div>
@@ -1080,7 +1080,7 @@ function FinanceTab() {
                     </td>
                     <td style={{ padding: "8px 12px", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{fmtFull(r.gdMonth)}</td>
                     <td style={{ padding: "8px 12px", textAlign: "right", color: "var(--text-dim)", fontVariantNumeric: "tabular-nums" }}>{fmtFull(r.avgValue)}</td>
-                    <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 600, color: "#38bdf8", fontVariantNumeric: "tabular-nums" }}>{fmt(gmv)}</td>
+                    <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 600, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(gmv)}</td>
                     <td style={{ padding: "8px 12px", textAlign: "right" }}>
                       <span style={{ fontSize: 10, fontWeight: 600, padding: "2px 7px", borderRadius: 8, background: r.feeType === "fixed" ? "rgba(124,108,255,0.10)" : "rgba(52,211,153,0.10)", color: r.feeType === "fixed" ? "var(--accent-2)" : "var(--green)" }}>{r.fee}</span>
                     </td>
@@ -1096,7 +1096,7 @@ function FinanceTab() {
                 <td colSpan={2} style={{ padding: "10px 12px", fontWeight: 700, color: "var(--accent-2)", position: "sticky", left: 0, background: "rgba(124,108,255,0.05)", zIndex: 1 }}>TỔNG CỘNG</td>
                 <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmtFull(totals.gdMonth)}</td>
                 <td />
-                <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 700, color: "#38bdf8", fontVariantNumeric: "tabular-nums" }}>{fmt(totals.gmv)}</td>
+                <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 700, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(totals.gmv)}</td>
                 <td />
                 <td />
                 <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmtFull(totals.dtC)}</td>
@@ -1152,7 +1152,7 @@ function FinanceTab() {
                           <td style={{ padding: "10px 14px", textAlign: "right" }}>
                             <span style={{ fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8, background: "rgba(52,211,153,0.10)", color: "var(--green)" }}>{c.ck}%</span>
                           </td>
-                          <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: "#38bdf8", fontWeight: 600 }}>{fmt(gmv)}</td>
+                          <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: "var(--cyan)", fontWeight: 600 }}>{fmt(gmv)}</td>
                           <td style={{ padding: "10px 14px", textAlign: "right" }}>
                             <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10 }}>
                               <div style={{ width: 80, height: 6, borderRadius: 3, background: "var(--border-faint)", overflow: "hidden" }}>
@@ -1172,7 +1172,7 @@ function FinanceTab() {
                       <td style={{ padding: "10px 14px", textAlign: "right" }}>
                         <span style={{ fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8, background: "rgba(251,191,36,0.10)", color: "var(--amber)" }}>~4.07%</span>
                       </td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "#38bdf8", fontVariantNumeric: "tabular-nums" }}>{fmt(topupRow.gdMonth * topupRow.avgValue)}</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(topupRow.gdMonth * topupRow.avgValue)}</td>
                       <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmt(topupRow.dtThangBase)}</td>
                       <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--accent-2)" }}>100%</td>
                     </tr>
@@ -1232,7 +1232,7 @@ function FinanceTab() {
                           <td style={{ padding: "10px 14px", textAlign: "right" }}>
                             <span style={{ fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8, background: c.ck >= 14 ? "rgba(52,211,153,0.15)" : "rgba(52,211,153,0.10)", color: "var(--green)" }}>{c.ck}%</span>
                           </td>
-                          <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: "#38bdf8", fontWeight: 600 }}>{fmt(gmv)}</td>
+                          <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: "var(--cyan)", fontWeight: 600 }}>{fmt(gmv)}</td>
                           <td style={{ padding: "10px 14px", textAlign: "right" }}>
                             <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10 }}>
                               <div style={{ width: 80, height: 6, borderRadius: 3, background: "var(--border-faint)", overflow: "hidden" }}>
@@ -1252,7 +1252,7 @@ function FinanceTab() {
                       <td style={{ padding: "10px 14px", textAlign: "right" }}>
                         <span style={{ fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8, background: "rgba(251,191,36,0.10)", color: "var(--amber)" }}>~12%</span>
                       </td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "#38bdf8", fontVariantNumeric: "tabular-nums" }}>{fmt(dcRow.gdMonth * dcRow.avgValue)}</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(dcRow.gdMonth * dcRow.avgValue)}</td>
                       <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmt(dcRow.dtThangBase)}</td>
                       <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--accent-2)" }}>100%</td>
                     </tr>
@@ -1312,7 +1312,7 @@ function FinanceTab() {
                           <td style={{ padding: "10px 14px", textAlign: "right" }}>
                             <span style={{ fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8, background: "rgba(52,211,153,0.10)", color: "var(--green)" }}>{c.ck}%</span>
                           </td>
-                          <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: "#38bdf8", fontWeight: 600 }}>{fmt(gmv)}</td>
+                          <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: "var(--cyan)", fontWeight: 600 }}>{fmt(gmv)}</td>
                           <td style={{ padding: "10px 14px", textAlign: "right" }}>
                             <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10 }}>
                               <div style={{ width: 80, height: 6, borderRadius: 3, background: "var(--border-faint)", overflow: "hidden" }}>
@@ -1332,7 +1332,7 @@ function FinanceTab() {
                       <td style={{ padding: "10px 14px", textAlign: "right" }}>
                         <span style={{ fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8, background: "rgba(251,191,36,0.10)", color: "var(--amber)" }}>~0.45%</span>
                       </td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "#38bdf8", fontVariantNumeric: "tabular-nums" }}>{fmt(ppRow.gdMonth * ppRow.avgValue)}</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(ppRow.gdMonth * ppRow.avgValue)}</td>
                       <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmt(ppRow.dtThangBase)}</td>
                       <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--accent-2)" }}>100%</td>
                     </tr>

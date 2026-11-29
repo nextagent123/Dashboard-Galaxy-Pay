@@ -51,7 +51,7 @@ export default function DualSeriesBarChart({ data, seriesA, seriesB, colorA, col
           const color = isA ? colorA : colorB;
           return (
             <ChartTooltip x={((bx + barW / 2) / cW) * 100} y={(y(val) / cH) * 100}>
-              <div style={{ fontWeight: 700, color: "#8a8fa6", fontSize: 10.5 }}>{d.label}</div>
+              <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{d.label}</div>
               <div style={{ color, fontWeight: 800 }}>{fmt(val)}</div>
             </ChartTooltip>
           );

@@ -256,7 +256,7 @@ export default function QuanTriPage() {
       </div>
 
       {success && (
-        <div style={{ fontSize: 12.5, color: "#34d399", background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.22)", borderRadius: 8, padding: "9px 12px", marginBottom: 16 }}>
+        <div style={{ fontSize: 12.5, color: "var(--green)", background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.22)", borderRadius: 8, padding: "9px 12px", marginBottom: 16 }}>
           {success}
         </div>
       )}
@@ -320,7 +320,7 @@ export default function QuanTriPage() {
                         <span style={{
                           display: "inline-block", padding: "3px 8px", borderRadius: 6,
                           fontSize: 11, fontWeight: 600,
-                          background: "rgba(251,191,36,0.12)", color: "#fbbf24",
+                          background: "rgba(251,191,36,0.12)", color: "var(--amber)",
                           border: "1px solid rgba(251,191,36,0.25)",
                         }}>Admin</span>
                       ) : (
@@ -427,7 +427,7 @@ export default function QuanTriPage() {
             </div>
             <input type="password" value={resetPw} onChange={(e) => setResetPw(e.target.value)} placeholder="Mật khẩu mới (min 6 ký tự)" style={{ ...INPUT, letterSpacing: 2 }} autoFocus />
             <input type="password" value={resetPw2} onChange={(e) => setResetPw2(e.target.value)} placeholder="Nhập lại mật khẩu mới" style={{ ...INPUT, letterSpacing: 2 }} />
-            {resetErr && <div style={{ fontSize: 12, color: "#fb7185" }}>{resetErr}</div>}
+            {resetErr && <div style={{ fontSize: 12, color: "var(--red)" }}>{resetErr}</div>}
             <div style={{ display: "flex", gap: 8 }}>
               <button type="submit" style={{
                 padding: "8px 16px", border: "none", borderRadius: 8,
@@ -491,7 +491,7 @@ export default function QuanTriPage() {
           </div>
 
           {error && (
-            <div style={{ fontSize: 12.5, color: "#fb7185", background: "rgba(251,113,133,0.09)", border: "1px solid rgba(251,113,133,0.2)", borderRadius: 8, padding: "9px 12px" }}>
+            <div style={{ fontSize: 12.5, color: "var(--red)", background: "rgba(251,113,133,0.09)", border: "1px solid rgba(251,113,133,0.2)", borderRadius: 8, padding: "9px 12px" }}>
               {error}
             </div>
           )}
@@ -545,7 +545,7 @@ export default function QuanTriPage() {
         </div>
         <div style={{
           padding: "4px 10px", borderRadius: 6, fontSize: 10, fontWeight: 600,
-          background: "rgba(52,211,153,0.1)", color: "#34d399",
+          background: "rgba(52,211,153,0.1)", color: "var(--green)",
           border: "1px solid rgba(52,211,153,0.2)", whiteSpace: "nowrap",
         }}>
           Stable
@@ -582,7 +582,7 @@ const BTN_SETTING = {
   padding: "5px 10px",
   border: "1px solid rgba(251,191,36,0.3)",
   background: "rgba(251,191,36,0.08)",
-  color: "#fbbf24",
+  color: "var(--amber)",
   borderRadius: 7,
   fontSize: 11,
   fontWeight: 600,
@@ -593,7 +593,7 @@ const BTN_DEL = {
   padding: "5px 10px",
   border: "1px solid rgba(251,113,133,0.3)",
   background: "rgba(251,113,133,0.08)",
-  color: "#fb7185",
+  color: "var(--red)",
   borderRadius: 7,
   fontSize: 11,
   fontWeight: 600,

@@ -79,7 +79,7 @@ export default function KhoiPage() {
         </div>
         <div className="grid-2">
           {runrate.map((r) => (
-            <div key={r.key} style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01))", border: "1px solid var(--border)", borderRadius: 16, padding: 20 }}>
+            <div key={r.key} style={{ background: "linear-gradient(180deg, var(--surface-soft), var(--surface-hover))", border: "1px solid var(--border)", borderRadius: 16, padding: 20 }}>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-strong)" }}>{r.name}</div>
                 <span style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11.5, fontWeight: 700, padding: "3px 9px", borderRadius: 7, color: r.paceColor, background: r.paceBg, whiteSpace: "nowrap" }}>

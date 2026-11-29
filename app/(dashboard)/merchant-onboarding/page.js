@@ -324,7 +324,7 @@ function PipelineView({ merchants, loading }) {
       {/* Rejected */}
       {rejected.length > 0 && (
         <div style={{ marginTop: 20 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: "#fb7185", marginBottom: 10, display: "flex", alignItems: "center", gap: 6 }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: "var(--red)", marginBottom: 10, display: "flex", alignItems: "center", gap: 6 }}>
             <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#fb7185" }} />
             Từ chối ({rejected.length})
           </div>
@@ -402,7 +402,7 @@ function CreateLeadModal({ user, onClose, onCreated }) {
           </div>
           <Field label="Email" type="email" value={form.contact_email} onChange={(v) => update("contact_email", v)} />
           <Field label="Ghi chú" value={form.notes} onChange={(v) => update("notes", v)} multiline />
-          {error && <div style={{ fontSize: 12.5, color: "#fb7185", background: "rgba(251,113,133,0.09)", borderRadius: 8, padding: "8px 12px" }}>⚠ {error}</div>}
+          {error && <div style={{ fontSize: 12.5, color: "var(--red)", background: "rgba(251,113,133,0.09)", borderRadius: 8, padding: "8px 12px" }}>⚠ {error}</div>}
           <button type="submit" disabled={busy} style={submitBtnStyle}>
             {busy ? "Đang tạo..." : "Tạo Lead"}
           </button>

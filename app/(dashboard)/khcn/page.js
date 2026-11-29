@@ -28,7 +28,7 @@ export default function KhcnPage() {
         style={{
           position: "relative", overflow: "hidden", borderRadius: 20,
           border: "1px solid rgba(124,108,255,0.28)",
-          background: "radial-gradient(600px 280px at 80% -10%, rgba(124,108,255,0.22), transparent 60%), linear-gradient(160deg, rgba(124,108,255,0.14), rgba(255,255,255,0.012))",
+          background: "radial-gradient(600px 280px at 80% -10%, rgba(124,108,255,0.22), transparent 60%), linear-gradient(160deg, rgba(124,108,255,0.14), var(--surface-hover))",
           padding: "28px 30px",
         }}
       >

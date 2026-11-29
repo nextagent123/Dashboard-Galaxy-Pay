@@ -24,124 +24,74 @@ export default function LoginScreen() {
   }
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        width: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: 24,
-      }}
-    >
-      <form
-        onSubmit={handleSubmit}
-        style={{
-          width: "100%",
-          maxWidth: 420,
-          background: "var(--card-bg)",
-          border: "1px solid var(--border)",
-          borderRadius: 20,
-          padding: "36px 32px",
-          boxShadow: "0 30px 80px rgba(0,0,0,0.5)",
-        }}
-      >
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, marginBottom: 26 }}>
-          <Image src={logo} alt="Galaxy Pay" width={170} height={42} style={{ width: 170, height: "auto", display: "block" }} priority />
-          <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 1.6, color: "var(--accent)", textAlign: "center" }}>
-            GALAXY PAY · BUSINESS INTELLIGENCE
+    <div className="login">
+      <aside className="login__brand" aria-hidden="true">
+        <div className="login__brand-inner">
+          <div className="login__eyebrow">Galaxy Pay · Business Intelligence</div>
+          <h1 className="login__headline">Toàn cảnh kinh doanh, rõ ràng trong một màn hình.</h1>
+          <ul className="login__points">
+            <li><span>01</span>GMV, doanh thu, lợi nhuận theo tháng, quý, năm</li>
+            <li><span>02</span>KPI khối, KPI cá nhân và Sale Pipeline</li>
+            <li><span>03</span>Trợ lý AI hỏi đáp số liệu ngay trên dashboard</li>
+          </ul>
+        </div>
+        <div className="login__orb login__orb--a" />
+        <div className="login__orb login__orb--b" />
+      </aside>
+
+      <main className="login__main">
+        <form onSubmit={handleSubmit} className="login__form">
+          <Image src={logo} alt="Galaxy Pay" width={156} height={39} style={{ width: 156, height: "auto", display: "block" }} priority />
+          <div>
+            <h2 style={{ fontSize: 24, fontWeight: 750, letterSpacing: -0.5, color: "var(--text)" }}>Đăng nhập</h2>
+            <p style={{ fontSize: 14, color: "var(--text-faint)", marginTop: 6 }}>Xem báo cáo Khối Kinh doanh Galaxy Pay</p>
           </div>
-          <div style={{ fontSize: 13, color: "var(--text-dim)", marginTop: 2 }}>Đăng nhập để xem báo cáo Khối Kinh doanh</div>
-        </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.8, color: "var(--text-dim)", textTransform: "uppercase" }}>Tài khoản</span>
-            <input
-              type="text"
-              value={u}
-              onChange={(e) => { setU(e.target.value); setError(""); }}
-              autoFocus
-              placeholder="vd: taicv"
-              style={inputStyle}
-            />
-          </label>
-          <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.8, color: "var(--text-dim)", textTransform: "uppercase" }}>Mật khẩu</span>
-            <input
-              type="password"
-              value={p}
-              onChange={(e) => { setP(e.target.value); setError(""); }}
-              placeholder="••••••••"
-              style={{ ...inputStyle, letterSpacing: 2 }}
-            />
-          </label>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <label className="field">
+              <span className="field__label">Tài khoản</span>
+              <input
+                className="field__input"
+                type="text"
+                value={u}
+                onChange={(e) => { setU(e.target.value); setError(""); }}
+                autoFocus
+                autoComplete="username"
+                placeholder="vd: taicv"
+              />
+            </label>
+            <label className="field">
+              <span className="field__label">Mật khẩu</span>
+              <input
+                className="field__input"
+                type="password"
+                value={p}
+                onChange={(e) => { setP(e.target.value); setError(""); }}
+                autoComplete="current-password"
+                placeholder="Nhập mật khẩu"
+              />
+            </label>
 
-          {error && (
-            <div
-              style={{
-                fontSize: 12.5,
-                color: "#fb7185",
-                background: "rgba(251,113,133,0.09)",
-                border: "1px solid rgba(251,113,133,0.2)",
-                borderRadius: 8,
-                padding: "9px 12px",
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-              }}
-            >
-              <span style={{ fontSize: 14 }}>⚠</span> {error}
-            </div>
-          )}
+            {error && (
+              <div role="alert" className="login__error">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16h.01" />
+                </svg>
+                {error}
+              </div>
+            )}
 
-          <button
-            type="submit"
-            disabled={busy}
-            style={{
-              marginTop: 6,
-              padding: "13px 16px",
-              border: "none",
-              borderRadius: 10,
-              background: "linear-gradient(135deg,#7c6cff,#9d8bff)",
-              color: "#fff",
-              fontSize: 14,
-              fontWeight: 700,
-              letterSpacing: 0.3,
-              boxShadow: "0 8px 24px rgba(124,108,255,0.35)",
-              opacity: busy ? 0.7 : 1,
-            }}
-          >
-            Đăng nhập →
-          </button>
-        </div>
+            <button type="submit" disabled={busy} className="btn-primary">
+              {busy ? "Đang đăng nhập…" : "Đăng nhập"}
+            </button>
+          </div>
 
-        <div
-          style={{
-            marginTop: 22,
-            paddingTop: 18,
-            borderTop: "1px solid var(--border-soft)",
-            fontSize: 11,
-            color: "var(--text-faint)",
-            textAlign: "center",
-            lineHeight: 1.6,
-          }}
-        >
-          Nội bộ Galaxy Pay · Không chia sẻ tài khoản
-          <br />
-          Liên hệ admin (Khối Kinh doanh) nếu cần cấp tài khoản
-        </div>
-      </form>
+          <p className="login__foot">
+            Nội bộ Galaxy Pay · Không chia sẻ tài khoản.<br />
+            Cần cấp tài khoản? Liên hệ admin Khối Kinh doanh.
+          </p>
+        </form>
+      </main>
     </div>
   );
 }
-
-const inputStyle = {
-  background: "var(--surface-soft)",
-  border: "1px solid var(--border)",
-  borderRadius: 10,
-  padding: "12px 14px",
-  fontSize: 14,
-  color: "var(--text)",
-  outline: "none",
-};

@@ -6,8 +6,8 @@ export default function TicketStatCard({ icon, iconBg, iconColor, label, val, su
     <div
       style={{
         position: "relative",
-        background: "linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))",
-        border: "1px solid rgba(255,255,255,0.09)",
+        background: "linear-gradient(160deg, var(--surface-soft), var(--surface-hover))",
+        border: "1px solid var(--border)",
         borderRadius: 14,
         padding: "18px 20px",
         overflow: "hidden",

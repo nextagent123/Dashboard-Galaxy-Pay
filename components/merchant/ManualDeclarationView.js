@@ -478,7 +478,7 @@ export default function ManualDeclarationView({ merchants, loading, onRefresh })
                     color: "var(--text)",
                   }}>
                     <span style={{ fontWeight: 600 }}>{f.label}</span>
-                    <span style={{ color: "#7c6cff", fontWeight: 700, marginLeft: 6 }}>
+                    <span style={{ color: "var(--accent)", fontWeight: 700, marginLeft: 6 }}>
                       {f.rate}{f.unit === "%/giao dịch" ? "%" : " VND"}
                     </span>
                   </div>
