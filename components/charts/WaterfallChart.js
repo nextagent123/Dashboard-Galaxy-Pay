@@ -126,11 +126,11 @@ export default function WaterfallChart({ runrate, target, projects, unit, barCol
       </svg>
       {hover != null && (
         <ChartTooltip x={((xWf(hover) + wfBarW / 2) / wfW) * 100} y={(barTops[hover] / wfH) * 100}>
-          <div style={{ fontWeight: 700, color: "#8a8fa6", fontSize: 10.5 }}>{steps[hover].label}</div>
-          <div style={{ color: "#ecedf5", fontWeight: 800 }}>
+          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{steps[hover].label}</div>
+          <div style={{ color: "var(--text)", fontWeight: 800 }}>
             {steps[hover].type === "step" ? `+${vnTy(steps[hover].value)}` : vnTy(steps[hover].value)} {unit}
           </div>
-          {steps[hover].type === "step" && <div style={{ color: "#8a8fa6" }}>Lũy kế: {vnTy(steps[hover].running)} {unit}</div>}
+          {steps[hover].type === "step" && <div style={{ color: "var(--text-dim)" }}>Lũy kế: {vnTy(steps[hover].running)} {unit}</div>}
         </ChartTooltip>
       )}
     </div>

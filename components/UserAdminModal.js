@@ -183,7 +183,7 @@ export default function UserAdminModal() {
                         title="Xóa tài khoản"
                         style={{
                           flexShrink: 0, padding: "6px 10px", border: "1px solid rgba(251,113,133,0.3)",
-                          background: "rgba(251,113,133,0.08)", color: "#fb7185", borderRadius: 8,
+                          background: "rgba(251,113,133,0.08)", color: "var(--red)", borderRadius: 8,
                           fontSize: 11.5, fontWeight: 600,
                         }}
                       >
@@ -207,7 +207,7 @@ export default function UserAdminModal() {
               </div>
               <input type="password" value={resetPw} onChange={(e) => setResetPw(e.target.value)} placeholder="Mật khẩu mới (≥6 ký tự)" style={{ ...modalInputStyle, letterSpacing: 2 }} autoFocus />
               <input type="password" value={resetPw2} onChange={(e) => setResetPw2(e.target.value)} placeholder="Nhập lại mật khẩu mới" style={{ ...modalInputStyle, letterSpacing: 2 }} />
-              {resetErr && <div style={{ fontSize: 12, color: "#fb7185" }}>{resetErr}</div>}
+              {resetErr && <div style={{ fontSize: 12, color: "var(--red)" }}>{resetErr}</div>}
               <div style={{ display: "flex", gap: 8 }}>
                 <button type="submit" style={{
                   padding: "8px 16px", border: "none", borderRadius: 8,
@@ -238,12 +238,12 @@ export default function UserAdminModal() {
             </div>
 
             {error && (
-              <div style={{ fontSize: 12.5, color: "#fb7185", background: "rgba(251,113,133,0.09)", border: "1px solid rgba(251,113,133,0.2)", borderRadius: 8, padding: "9px 12px" }}>
+              <div style={{ fontSize: 12.5, color: "var(--red)", background: "rgba(251,113,133,0.09)", border: "1px solid rgba(251,113,133,0.2)", borderRadius: 8, padding: "9px 12px" }}>
                 ⚠ {error}
               </div>
             )}
             {success && (
-              <div style={{ fontSize: 12.5, color: "#34d399", background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.22)", borderRadius: 8, padding: "9px 12px" }}>
+              <div style={{ fontSize: 12.5, color: "var(--green)", background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.22)", borderRadius: 8, padding: "9px 12px" }}>
                 ✓ {success}
               </div>
             )}

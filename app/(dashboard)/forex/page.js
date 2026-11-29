@@ -125,7 +125,7 @@ export default function ForexPage() {
       {error && (
         <section style={{
           background: "rgba(225,29,72,0.1)", border: "1px solid rgba(225,29,72,0.3)",
-          borderRadius: 14, padding: "16px 22px", color: "#fb7185", fontSize: 13,
+          borderRadius: 14, padding: "16px 22px", color: "var(--red)", fontSize: 13,
           display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap",
         }}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fb7185" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
@@ -134,7 +134,7 @@ export default function ForexPage() {
             onClick={loadRates}
             style={{
               padding: "6px 14px", borderRadius: 8, border: "1px solid #fb7185",
-              background: "transparent", color: "#fb7185", cursor: "pointer", fontSize: 12, fontWeight: 700,
+              background: "transparent", color: "var(--red)", cursor: "pointer", fontSize: 12, fontWeight: 700,
             }}
           >
             Thử lại
@@ -147,7 +147,7 @@ export default function ForexPage() {
         style={{
           position: "relative", overflow: "hidden", borderRadius: 20,
           border: "1px solid rgba(124,108,255,0.28)",
-          background: "radial-gradient(680px 300px at 88% -10%, rgba(52,211,153,0.18), transparent 60%), radial-gradient(620px 320px at 6% 120%, rgba(124,108,255,0.22), transparent 55%), linear-gradient(160deg, rgba(124,108,255,0.14), rgba(255,255,255,0.012))",
+          background: "radial-gradient(680px 300px at 88% -10%, rgba(52,211,153,0.18), transparent 60%), radial-gradient(620px 320px at 6% 120%, rgba(124,108,255,0.22), transparent 55%), linear-gradient(160deg, rgba(124,108,255,0.14), var(--surface-hover))",
           padding: "28px 30px",
         }}
       >
@@ -173,9 +173,9 @@ export default function ForexPage() {
 
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
             {[
-              { code: "EUR", color: "#7c6cff" },
-              { code: "GBP", color: "#34d399" },
-              { code: "JPY", color: "#fbbf24" },
+              { code: "EUR", color: "var(--accent)" },
+              { code: "GBP", color: "var(--green)" },
+              { code: "JPY", color: "var(--amber)" },
               { code: "CNY", color: "#f87171" },
             ].map(({ code, color }) => {
               const row = rows.find((r) => r.code === code);

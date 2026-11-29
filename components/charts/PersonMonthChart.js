@@ -70,7 +70,7 @@ export default function PersonMonthChart({ months, kpi, actual, color, fmt }) {
         const pct = kv ? Math.round((av / kv) * 100) : null;
         return (
           <ChartTooltip x={((hover * step + step / 2) / cW) * 100} y={(topY / cH) * 100}>
-            <div style={{ fontWeight: 700, color: "#8a8fa6", fontSize: 10.5 }}>{months[hover]}</div>
+            <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{months[hover]}</div>
             <div style={{ color, opacity: 0.75 }}>Kế hoạch: <b>{kv != null ? format(kv) : "—"}</b></div>
             <div style={{ color }}>Thực tế: <b>{av != null ? format(av) : "—"}</b></div>
             {pct != null && <div style={{ color: pct >= 100 ? "#34d399" : "#fbbf24", fontWeight: 700 }}>{pct}% kế hoạch</div>}

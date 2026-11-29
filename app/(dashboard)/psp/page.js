@@ -8,8 +8,8 @@ const GP2 = "#0B6FA4";
 
 const PARTNERS = [
   { name: "Galaxy Pay", color: `linear-gradient(135deg, ${GP1}, ${ACCENT})` },
-  { name: "HDBank", color: "#34d399" },
-  { name: "VietinBank", color: "#7c6cff" },
+  { name: "HDBank", color: "var(--green)" },
+  { name: "VietinBank", color: "var(--accent)" },
   { name: "Vietcombank", color: "#0F766E" },
 ];
 
@@ -60,7 +60,7 @@ const PROVIDERS = [
         </div>
         <GroupLabel>Đổi SkyPoint</GroupLabel>
         <div style={{ display: "flex", justifyContent: "center" }}>
-          <Chip style={{ borderColor: "#B45309", color: "#FBBF24" }}>💰 SkyPoint</Chip>
+          <Chip style={{ borderColor: "#B45309", color: "var(--amber)" }}>💰 SkyPoint</Chip>
         </div>
         <GroupLabel>Ví điện tử khác</GroupLabel>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
@@ -215,7 +215,7 @@ function CurrencyDot({ children }) {
 
 const badgeStyles = {
   direct: { background: "rgba(13,148,136,0.2)", color: "#2DD4BF" },
-  new: { background: "rgba(8,145,178,0.2)", color: "#22D3EE" },
+  new: { background: "rgba(8,145,178,0.2)", color: "var(--cyan)" },
 };
 
 export default function PspPage() {
@@ -274,7 +274,7 @@ export default function PspPage() {
 
         {/* Axis */}
         <div style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", margin: "12px 0 20px", height: 32 }}>
-          <span style={{ fontSize: 16, fontWeight: 800, color: "#F87171", position: "relative", zIndex: 1 }}>Việt Nam</span>
+          <span style={{ fontSize: 16, fontWeight: 800, color: "var(--red)", position: "relative", zIndex: 1 }}>Việt Nam</span>
           <div style={{ position: "absolute", left: 70, right: 70, top: "50%", height: 0, borderTop: "2px dashed var(--border)" }} />
           <span style={{ fontSize: 16, fontWeight: 800, color: "#A78BFA", position: "relative", zIndex: 1 }}>Quốc tế</span>
         </div>
@@ -319,7 +319,7 @@ export default function PspPage() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, flexWrap: "wrap", gap: 12 }}>
           <h2 style={{ fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
             Phạm vi toàn cầu
-            <span style={{ fontSize: 10, fontWeight: 600, padding: "3px 9px", borderRadius: 999, background: "rgba(52,211,153,0.15)", color: "#34d399" }}>Tương lai</span>
+            <span style={{ fontSize: 10, fontWeight: 600, padding: "3px 9px", borderRadius: 999, background: "rgba(52,211,153,0.15)", color: "var(--green)" }}>Tương lai</span>
           </h2>
           <div style={{ display: "flex", gap: 12 }}>
             <LegendItem color="#34d399" label="Đang chạy" />
@@ -344,7 +344,7 @@ export default function PspPage() {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span style={{ fontSize: 13, fontWeight: 700 }}>{m.flag} {m.name}</span>
                 {m.live && (
-                  <span style={{ fontSize: 9, fontWeight: 600, padding: "2px 7px", borderRadius: 999, background: "rgba(52,211,153,0.15)", color: "#34d399" }}>
+                  <span style={{ fontSize: 9, fontWeight: 600, padding: "2px 7px", borderRadius: 999, background: "rgba(52,211,153,0.15)", color: "var(--green)" }}>
                     Đang chạy
                   </span>
                 )}

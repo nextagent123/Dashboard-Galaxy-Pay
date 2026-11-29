@@ -72,7 +72,7 @@ export default function ProductPage() {
       </section>
 
       {matchCount === 0 && (
-        <div style={{ textAlign: "center", padding: "48px 24px", background: "rgba(255,255,255,0.02)", border: "1px dashed var(--border)", borderRadius: 14, color: "var(--text-dim)", fontSize: 13.5 }}>
+        <div style={{ textAlign: "center", padding: "48px 24px", background: "var(--surface-hover)", border: "1px dashed var(--border)", borderRadius: 14, color: "var(--text-dim)", fontSize: 13.5 }}>
           Không tìm thấy sản phẩm nào khớp — thử xóa bộ lọc.
         </div>
       )}
@@ -97,11 +97,11 @@ export default function ProductPage() {
             ))}
           </div>
 
-          <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid var(--border-soft)", borderRadius: 12, padding: "18px 20px" }}>
+          <div style={{ background: "var(--surface-hover)", border: "1px solid var(--border-soft)", borderRadius: 12, padding: "18px 20px" }}>
             <ComboBarLineChart labels={p.labels} gtgd={p.gtgd} slgd={p.slgd} accent={p.accent} header />
           </div>
 
-          <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid var(--border-soft)", borderRadius: 12, padding: "18px 20px" }}>
+          <div style={{ background: "var(--surface-hover)", border: "1px solid var(--border-soft)", borderRadius: 12, padding: "18px 20px" }}>
             <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 6, flexWrap: "wrap", gap: 8 }}>
               <div>
                 <div style={{ fontSize: 14, fontWeight: 800, color: "var(--text-strong)" }}>Xu hướng theo tháng · 2026</div>

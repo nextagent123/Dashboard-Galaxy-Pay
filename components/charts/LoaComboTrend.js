@@ -59,9 +59,9 @@ export default function LoaComboTrend({ months, customers }) {
       </svg>
       {hover != null && (
         <ChartTooltip x={(lineX(hover) / tW) * 100} y={(Math.min(tPT + tIH - (monthTotalsGT[hover] / monthMaxGT) * tIH, lineY(monthTotalsC[hover])) / tH) * 100}>
-          <div style={{ fontWeight: 700, color: "#8a8fa6", fontSize: 10.5 }}>{months[hover]}</div>
-          <div style={{ color: "#ecedf5", fontWeight: 800 }}>GTGD: {monthTotalsGT[hover].toFixed(1)} tỷ</div>
-          <div style={{ color: "#fbbf24", fontWeight: 800 }}>Số KH: {vnInt(monthTotalsC[hover])}</div>
+          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{months[hover]}</div>
+          <div style={{ color: "var(--text)", fontWeight: 800 }}>GTGD: {monthTotalsGT[hover].toFixed(1)} tỷ</div>
+          <div style={{ color: "var(--amber)", fontWeight: 800 }}>Số KH: {vnInt(monthTotalsC[hover])}</div>
           {customers.map((c) => (
             <div key={c.name} style={{ color: c.color, fontSize: 10.5 }}>{c.name}: {c.gtgd[hover].toFixed(1)} tỷ</div>
           ))}

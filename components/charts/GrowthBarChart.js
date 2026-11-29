@@ -149,9 +149,9 @@ export default function GrowthBarChart({ title, unit, years, h1, fullYear, forec
 
       {hover != null && (
         <ChartTooltip x={((hover + 0.5) / years.length) * 100} y={0}>
-          <div style={{ fontWeight: 700, color: "#8a8fa6", fontSize: 10.5 }}>{years[hover]}</div>
+          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{years[hover]}</div>
           <div style={{ color: "#b09de0" }}>H1: <b>{fmt(h1[hover])} {suffix}</b></div>
-          <div style={{ color: "#c3b9ff" }}>Full Year: <b>{fmt(fullYear[hover])} {suffix}</b>{years[hover] === forecastYear ? " (F)" : ""}</div>
+          <div style={{ color: "var(--accent-light)" }}>Full Year: <b>{fmt(fullYear[hover])} {suffix}</b>{years[hover] === forecastYear ? " (F)" : ""}</div>
         </ChartTooltip>
       )}
     </div>

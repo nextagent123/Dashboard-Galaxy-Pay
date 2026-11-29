@@ -167,7 +167,7 @@ function IndexCard({ idx }) {
       </div>
       <div style={{ display: "flex", gap: 16, fontSize: 12, color: "var(--text-dim)" }}>
         <span>Mở: <b style={{ color: "var(--text-strong)" }}>{fmtNum(idx.open)}</b></span>
-        <span>Cao: <b style={{ color: "#34d399" }}>{fmtNum(idx.high)}</b></span>
+        <span>Cao: <b style={{ color: "var(--green)" }}>{fmtNum(idx.high)}</b></span>
         <span>Thấp: <b style={{ color: "#ef4444" }}>{fmtNum(idx.low)}</b></span>
         <span>KL: <b style={{ color: "var(--text-strong)" }}>{fmtVol(idx.volume)}</b></span>
       </div>
@@ -184,7 +184,7 @@ function BreadthBar({ breadth }) {
   return (
     <div style={{ ...CARD, padding: "16px 24px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10, fontSize: 13, fontWeight: 600 }}>
-        <span style={{ color: "#34d399" }}>{"▲"} Tăng: {advances}</span>
+        <span style={{ color: "var(--green)" }}>{"▲"} Tăng: {advances}</span>
         <span style={{ color: "var(--text-dim)" }}>{"—"} Đứng: {unchanged}</span>
         <span style={{ color: "#ef4444" }}>{"▼"} Giảm: {declines}</span>
       </div>
@@ -632,7 +632,7 @@ function StockDetailPanel({ detail, onClose, loading: detLoading, error }) {
 
         <div style={{ display: "flex", gap: 16, marginBottom: 20, fontSize: 13, color: "var(--text-dim)", flexWrap: "wrap" }}>
           <span>Mở: <b style={{ color: "var(--text-strong)" }}>{fmtNum(detail.open)}</b></span>
-          <span>Cao: <b style={{ color: "#34d399" }}>{fmtNum(detail.high)}</b></span>
+          <span>Cao: <b style={{ color: "var(--green)" }}>{fmtNum(detail.high)}</b></span>
           <span>Thấp: <b style={{ color: "#ef4444" }}>{fmtNum(detail.low)}</b></span>
           <span>KL: <b style={{ color: "var(--text-strong)" }}>{fmtVol(detail.volume)}</b></span>
         </div>
@@ -843,7 +843,7 @@ export default function StockPage() {
                 Cập nhật: {new Date(data.updated).toLocaleString("vi-VN")}
                 {data.source && <span style={{ marginLeft: 4 }}>| Nguồn: {data.source}</span>}
                 {data._refreshLog && (
-                  <span style={{ marginLeft: 4, padding: "1px 8px", borderRadius: 6, fontSize: 10, background: "rgba(52,211,153,0.12)", color: "#34d399", fontWeight: 600 }}>
+                  <span style={{ marginLeft: 4, padding: "1px 8px", borderRadius: 6, fontSize: 10, background: "rgba(52,211,153,0.12)", color: "var(--green)", fontWeight: 600 }}>
                     Live
                   </span>
                 )}

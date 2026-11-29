@@ -36,7 +36,7 @@ export default function BarTrendChart({ data, heightPx = 220, gap = "10px", maxB
       </div>
       {hover != null && (
         <ChartTooltip x={((hover + 0.5) / data.length) * 100} y={0}>
-          <div style={{ fontWeight: 700, color: "#8a8fa6", fontSize: 10.5 }}>{labelPrefix}{data[hover].label}</div>
+          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{labelPrefix}{data[hover].label}</div>
           <div style={{ color: data[hover].valColor, fontWeight: 800 }}>{data[hover].value}</div>
         </ChartTooltip>
       )}

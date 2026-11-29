@@ -21,7 +21,7 @@ const PAYMENT_METHODS = [
 
 export default function MerchantFormPage() {
   return (
-    <Suspense fallback={<div style={pageStyle}><div style={{ textAlign: "center", padding: 40 }}><div style={spinnerStyle} /><div style={{ marginTop: 16, color: "#94a3b8", fontSize: 14 }}>Đang tải...</div></div></div>}>
+    <Suspense fallback={<div style={pageStyle}><div style={{ textAlign: "center", padding: 40 }}><div style={spinnerStyle} /><div style={{ marginTop: 16, color: "var(--text-faint)", fontSize: 14 }}>Đang tải...</div></div></div>}>
       <MerchantFormContent />
     </Suspense>
   );
@@ -122,7 +122,7 @@ function MerchantFormContent() {
       <div style={pageStyle}>
         <div style={{ textAlign: "center", padding: 40 }}>
           <div style={spinnerStyle} />
-          <div style={{ marginTop: 16, color: "#94a3b8", fontSize: 14 }}>Đang tải...</div>
+          <div style={{ marginTop: 16, color: "var(--text-faint)", fontSize: 14 }}>Đang tải...</div>
         </div>
       </div>
     );
@@ -134,8 +134,8 @@ function MerchantFormContent() {
         <div style={formContainerStyle}>
           <div style={{ textAlign: "center", padding: 40 }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>⚠</div>
-            <div style={{ fontSize: 15, color: "#fb7185", fontWeight: 600 }}>{error}</div>
-            <div style={{ fontSize: 13, color: "#94a3b8", marginTop: 8 }}>
+            <div style={{ fontSize: 15, color: "var(--red)", fontWeight: 600 }}>{error}</div>
+            <div style={{ fontSize: 13, color: "var(--text-faint)", marginTop: 8 }}>
               Vui lòng liên hệ Galaxy Pay để nhận link khai báo mới.
             </div>
           </div>
@@ -153,7 +153,7 @@ function MerchantFormContent() {
             <h2 style={{ fontSize: 18, fontWeight: 700, color: "#f1f5f9", margin: "0 0 8px" }}>
               Đã gửi thông tin thành công!
             </h2>
-            <p style={{ fontSize: 13, color: "#94a3b8", lineHeight: 1.6 }}>
+            <p style={{ fontSize: 13, color: "var(--text-faint)", lineHeight: 1.6 }}>
               Cảm ơn quý doanh nghiệp <strong style={{ color: "#e2e8f0" }}>{merchant?.company_name}</strong> đã hoàn tất khai báo.
               <br />Galaxy Pay sẽ liên hệ trong thời gian sớm nhất.
             </p>
@@ -168,13 +168,13 @@ function MerchantFormContent() {
       <div style={formContainerStyle}>
         {/* Header */}
         <div style={{ textAlign: "center", marginBottom: 28, paddingBottom: 20, borderBottom: "1px solid #1e293b" }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.6, color: "#7c6cff", marginBottom: 8 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.6, color: "var(--accent)", marginBottom: 8 }}>
             GALAXY PAY · MERCHANT ONBOARDING
           </div>
           <h1 style={{ fontSize: 20, fontWeight: 700, color: "#f1f5f9", margin: "0 0 6px" }}>
             Khai báo thông tin Merchant
           </h1>
-          <p style={{ fontSize: 13, color: "#94a3b8", margin: 0 }}>
+          <p style={{ fontSize: 13, color: "var(--text-faint)", margin: 0 }}>
             Vui lòng điền đầy đủ thông tin bên dưới để Galaxy Pay xử lý hồ sơ
           </p>
         </div>
@@ -295,7 +295,7 @@ function MerchantFormContent() {
 function Section({ title, children }) {
   return (
     <div>
-      <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.8, color: "#7c6cff", textTransform: "uppercase", marginBottom: 12 }}>
+      <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.8, color: "var(--accent)", textTransform: "uppercase", marginBottom: 12 }}>
         {title}
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -308,7 +308,7 @@ function Section({ title, children }) {
 function FormField({ label, children }) {
   return (
     <label style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-      <span style={{ fontSize: 12, fontWeight: 500, color: "#94a3b8" }}>{label}</span>
+      <span style={{ fontSize: 12, fontWeight: 500, color: "var(--text-faint)" }}>{label}</span>
       {children}
     </label>
   );

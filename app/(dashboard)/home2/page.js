@@ -19,7 +19,7 @@ function sum(arr) { return arr.reduce((a, b) => a + b, 0); }
 function Card({ title, children, style: s, right, subtitle }) {
   return (
     <div style={{
-      background: "linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01))",
+      background: "linear-gradient(180deg, var(--surface-soft), var(--surface-hover))",
       border: "1px solid rgba(124,108,255,0.12)",
       borderRadius: 16, padding: "16px 18px",
       display: "flex", flexDirection: "column", gap: 10,
@@ -201,8 +201,8 @@ export default function Home2Page() {
   }, []);
 
   const distSegs = [
-    { pct: 55, color: "#7c6cff", label: "GMV", val: fv(d.gmvA, 0) + " tỷ" },
-    { pct: 30, color: "#34d399", label: "Doanh thu", val: fv(d.dtA, 1) + " tỷ" },
+    { pct: 55, color: "var(--accent)", label: "GMV", val: fv(d.gmvA, 0) + " tỷ" },
+    { pct: 30, color: "var(--green)", label: "Doanh thu", val: fv(d.dtA, 1) + " tỷ" },
     { pct: 15, color: "#f59e0b", label: "Lợi nhuận", val: fv(d.lnA, 1) + " tỷ" },
   ];
 
@@ -252,13 +252,13 @@ export default function Home2Page() {
           <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 2 }}>
             <span className="mono" style={{ fontSize: 26, fontWeight: 800, color: "var(--text-strong)" }}>{fv(d.gmvA, 0)}</span>
             <span style={{ fontSize: 11, color: "var(--text-dim)" }}>tỷ · Thực đạt</span>
-            <span style={{ fontSize: 10, fontWeight: 700, color: "#34d399", background: "rgba(52,211,153,0.12)", padding: "2px 8px", borderRadius: 6 }}>
+            <span style={{ fontSize: 10, fontWeight: 700, color: "var(--green)", background: "rgba(52,211,153,0.12)", padding: "2px 8px", borderRadius: 6 }}>
               {fv((d.gmvA / d.gmvH1) * 100, 0)}% H1 ↑
             </span>
             <span className="mono" style={{ fontSize: 18, fontWeight: 800, color: "var(--text-dim)", marginLeft: "auto" }}>{fv(sum(d.TGT.gmv.slice(0, d.N)), 0)}</span>
             <span style={{ fontSize: 11, color: "var(--text-faint)" }}>tỷ · KH</span>
           </div>
-          <div style={{ borderRadius: 10, overflow: "hidden", background: "rgba(255,255,255,0.015)", border: "1px solid rgba(255,255,255,0.04)", padding: "8px 4px 0" }}>
+          <div style={{ borderRadius: 10, overflow: "hidden", background: "var(--surface-hover)", border: "1px solid var(--border)", padding: "8px 4px 0" }}>
             <AreaChart dataA={d.ACT.gmv} dataB={d.TGT.gmv.slice(0, d.N)} labels={MONTHS.slice(0, d.N)} height={130} />
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", padding: "0 6px", fontSize: 10, color: "var(--text-faint)" }}>
@@ -304,7 +304,7 @@ export default function Home2Page() {
 
         {/* Monthly DT Bar Chart */}
         <Card title="Doanh thu theo tháng" subtitle="Đơn vị: tỷ VND" right={
-          <span className="mono" style={{ fontSize: 13, fontWeight: 700, color: "#34d399" }}>{fv(d.dtA, 1)} tỷ</span>
+          <span className="mono" style={{ fontSize: 13, fontWeight: 700, color: "var(--green)" }}>{fv(d.dtA, 1)} tỷ</span>
         }>
           <MiniBarChart data={d.monthlyDT} color="#34d399" height={110} />
         </Card>
@@ -315,7 +315,7 @@ export default function Home2Page() {
             {d.topBDM.map((b, i) => (
               <div key={b.name} style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <span style={{ width: 28, fontSize: 11, fontWeight: 600, color: "var(--text-dim)", flexShrink: 0 }}>{b.short}</span>
-                <div style={{ flex: 1, height: 8, borderRadius: 4, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
+                <div style={{ flex: 1, height: 8, borderRadius: 4, background: "var(--surface-soft)", overflow: "hidden" }}>
                   <div style={{ width: `${(b.gmv / d.maxBDM) * 100}%`, height: "100%", borderRadius: 4, background: `linear-gradient(90deg, ${b.accent}, ${b.accent}88)` }} />
                 </div>
                 <span className="mono" style={{ fontSize: 11, fontWeight: 700, color: "var(--text-strong)", width: 50, textAlign: "right", flexShrink: 0 }}>{fv(b.gmv, 0)} tỷ</span>
@@ -351,7 +351,7 @@ export default function Home2Page() {
                   <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-strong)" }}>{p.label}</span>
                   <span className="mono" style={{ fontSize: 11, fontWeight: 700, color: p.color }}>{p.pct}%</span>
                 </div>
-                <div style={{ height: 10, borderRadius: 5, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
+                <div style={{ height: 10, borderRadius: 5, background: "var(--surface-soft)", overflow: "hidden" }}>
                   <div style={{ width: `${Math.min(p.pct, 100)}%`, height: "100%", borderRadius: 5, background: `linear-gradient(90deg, ${p.color}, ${p.color}88)` }} />
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9.5, color: "var(--text-faint)", marginTop: 3 }}>
@@ -367,8 +367,8 @@ export default function Home2Page() {
         <Card title="Thực đạt vs Mục tiêu năm" subtitle="Tỷ lệ hoàn thành 2026">
           <div style={{ display: "flex", flexDirection: "column", gap: 14, padding: "4px 0" }}>
             {[
-              { label: "GMV", act: d.gmvA, tgt: d.gmvT, color: "#7c6cff" },
-              { label: "Doanh thu", act: d.dtA, tgt: d.dtT, color: "#34d399" },
+              { label: "GMV", act: d.gmvA, tgt: d.gmvT, color: "var(--accent)" },
+              { label: "Doanh thu", act: d.dtA, tgt: d.dtT, color: "var(--green)" },
               { label: "Lợi nhuận", act: d.lnA, tgt: d.lnT, color: "#f59e0b" },
             ].map(item => {
               const pct = (item.act / item.tgt) * 100;
@@ -378,7 +378,7 @@ export default function Home2Page() {
                     <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-strong)" }}>{item.label}</span>
                     <span className="mono" style={{ fontSize: 11, fontWeight: 700, color: item.color }}>{fv(pct, 1)}%</span>
                   </div>
-                  <div style={{ height: 10, borderRadius: 5, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
+                  <div style={{ height: 10, borderRadius: 5, background: "var(--surface-soft)", overflow: "hidden" }}>
                     <div style={{ width: `${Math.min(pct, 100)}%`, height: "100%", borderRadius: 5, background: `linear-gradient(90deg, ${item.color}, ${item.color}88)` }} />
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9.5, color: "var(--text-faint)", marginTop: 3 }}>

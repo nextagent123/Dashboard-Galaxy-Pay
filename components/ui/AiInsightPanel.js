@@ -38,7 +38,7 @@ export default function AiInsightPanel({ insights }) {
         position: "relative",
         overflow: "hidden",
         border: "1px solid rgba(124,108,255,0.32)",
-        background: "linear-gradient(160deg, rgba(124,108,255,0.16), rgba(255,255,255,0.015))",
+        background: "linear-gradient(160deg, rgba(124,108,255,0.16), var(--surface-hover))",
       }}
     >
       <div className="ai-shimmer" />
@@ -50,7 +50,7 @@ export default function AiInsightPanel({ insights }) {
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             <span style={{ fontSize: 13, fontWeight: 800, letterSpacing: 0.4 }}>BUSINESS INSIGHT</span>
             <span className="ai-live-dot" />
-            <span style={{ fontSize: 10.5, fontWeight: 700, color: "#34d399", letterSpacing: 0.3 }}>
+            <span style={{ fontSize: 10.5, fontWeight: 700, color: "var(--green)", letterSpacing: 0.3 }}>
               ĐANG PHÂN TÍCH REAL-TIME
             </span>
           </div>

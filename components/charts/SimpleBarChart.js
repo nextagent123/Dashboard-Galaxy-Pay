@@ -50,7 +50,7 @@ export default function SimpleBarChart({ labels, values, color = "#fb7185", form
       </svg>
       {hover != null && (
         <ChartTooltip x={((pL + step * hover + step / 2) / cW) * 100} y={(y(values[hover]) / cH) * 100}>
-          <div style={{ fontWeight: 700, color: "#8a8fa6", fontSize: 10.5 }}>{labels[hover]}</div>
+          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{labels[hover]}</div>
           <div style={{ color, fontWeight: 800 }}>{fmt(values[hover])}</div>
         </ChartTooltip>
       )}

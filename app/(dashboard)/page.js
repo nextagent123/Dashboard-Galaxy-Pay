@@ -131,7 +131,7 @@ export default function HomePage() {
               {data.paceAvg}
             </span>
           </div>
-          <div style={{ display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: 5, fontSize: 12, fontWeight: 700, padding: "4px 10px", borderRadius: 8, color: data.paceAhead ? "#34d399" : "#fbbf24", background: data.paceAhead ? "rgba(52,211,153,0.12)" : "rgba(251,191,36,0.12)" }}>
+          <div style={{ display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: 5, fontSize: 12, fontWeight: 700, padding: "4px 10px", borderRadius: 8, color: data.paceAhead ? "var(--green)" : "var(--amber)", background: data.paceAhead ? "var(--green-bg)" : "var(--amber-bg)" }}>
             {data.paceAhead ? "↑ Đúng/vượt tiến độ" : "↓ Chậm hơn tiến độ"} (đã qua {data.monthsN}/12 tháng)
           </div>
 
@@ -140,7 +140,7 @@ export default function HomePage() {
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <span style={{ fontSize: 12.5, color: "var(--text-dim)" }}>Chỉ số đạt KH cùng kỳ</span>
-              <span className="mono" style={{ fontWeight: 700, color: "#fbbf24" }}>{data.paceOnTrack}</span>
+              <span className="mono" style={{ fontWeight: 700, color: "var(--amber)" }}>{data.paceOnTrack}</span>
             </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <span style={{ fontSize: 12.5, color: "var(--text-dim)" }}>GMV lũy kế T1–T{data.monthsN}</span>
@@ -152,7 +152,7 @@ export default function HomePage() {
             </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <span style={{ fontSize: 12.5, color: "var(--text-dim)" }}>Cần chú ý</span>
-              <span style={{ fontSize: 12.5, fontWeight: 700, color: "#fb7185" }}>{data.attentionLabel}</span>
+              <span style={{ fontSize: 12.5, fontWeight: 700, color: "var(--red)" }}>{data.attentionLabel}</span>
             </div>
           </div>
 
@@ -161,7 +161,7 @@ export default function HomePage() {
             style={{
               marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
               padding: 12, borderRadius: 12, textDecoration: "none", fontSize: 13, fontWeight: 700,
-              color: "#0a0b12", background: "linear-gradient(90deg,#8a7dff,#c3b9ff)",
+              color: "#fff", background: "var(--accent-grad)",
             }}
           >
             Xem báo cáo chi tiết →
@@ -258,7 +258,7 @@ export default function HomePage() {
                   <Icon paths={f.icon} />
                 </span>
                 {f.href === "/" && (
-                  <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.5, color: "#9d8bff", padding: "3px 8px", borderRadius: 6, background: "rgba(124,108,255,0.14)" }}>
+                  <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.5, color: "var(--accent-soft)", padding: "3px 8px", borderRadius: 6, background: "rgba(124,108,255,0.14)" }}>
                     ĐANG XEM
                   </span>
                 )}

@@ -48,7 +48,7 @@ export default function LoaGroupedBar({ customers }) {
         const yBase = pT + hover * rowH;
         return (
           <ChartTooltip x={((pL + iW * 0.3) / cW) * 100} y={(yBase / cH) * 100}>
-            <div style={{ fontWeight: 700, color: "#8a8fa6", fontSize: 10.5 }}>{c.name}</div>
+            <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{c.name}</div>
             <div style={{ color: "#c8ccd9" }}>Khách hàng: <b>{c.lastCustStr}</b></div>
             <div style={{ color: c.color }}>Số loa: <b>{c.lastLoasStr}</b></div>
             <div style={{ color: c.color, opacity: 0.85 }}>TB: {c.avgLoaStr} loa/KH</div>

@@ -78,7 +78,7 @@ export default function GroupedCompareChart({ people }) {
         const by = yBar(m.pct == null ? 0 : m.pct);
         return (
           <ChartTooltip x={((bx + barW / 2) / cW) * 100} y={(by / cH) * 100}>
-            <div style={{ fontWeight: 700, color: "#8a8fa6", fontSize: 10.5 }}>{person.name} · {m.label}</div>
+            <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{person.name} · {m.label}</div>
             <div style={{ color: m.color, fontWeight: 800 }}>{m.pctStr} hoàn thành KPI</div>
           </ChartTooltip>
         );

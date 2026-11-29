@@ -74,11 +74,11 @@ export default function PipelinePage() {
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "stretch", gap: 10, flexShrink: 0, flexWrap: "wrap" }}>
-              <div style={{ background: "rgba(0,0,0,0.35)", border: "1px solid var(--border-soft)", borderRadius: 10, padding: "10px 14px", minWidth: 112 }}>
+              <div style={{ background: "var(--sunken)", border: "1px solid var(--border-soft)", borderRadius: 10, padding: "10px 14px", minWidth: 112 }}>
                 <div style={{ fontSize: 10, color: "var(--text-dim)", letterSpacing: 0.8, textTransform: "uppercase" }}>Thực đạt YTD</div>
                 <div className="mono" style={{ fontSize: 18, fontWeight: 800, color: "var(--text-strong)", marginTop: 2 }}>{g.actYTDStr} <span style={{ fontSize: 11, color: "var(--text-dim)" }}>{g.unit}</span></div>
               </div>
-              <div style={{ background: "rgba(0,0,0,0.35)", border: "1px solid var(--border-soft)", borderRadius: 10, padding: "10px 14px", minWidth: 112 }}>
+              <div style={{ background: "var(--sunken)", border: "1px solid var(--border-soft)", borderRadius: 10, padding: "10px 14px", minWidth: 112 }}>
                 <div style={{ fontSize: 10, color: "var(--text-dim)", letterSpacing: 0.8, textTransform: "uppercase" }}>Runrate FY</div>
                 <div className="mono" style={{ fontSize: 18, fontWeight: 800, color: g.color, marginTop: 2 }}>{g.runrateStr} <span style={{ fontSize: 11, color: "var(--text-dim)" }}>{g.unit}</span></div>
               </div>

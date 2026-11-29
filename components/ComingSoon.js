@@ -15,7 +15,7 @@ export default function ComingSoon({ eyebrow, title, subtitle, icon }) {
           justifyContent: "center",
           gap: 18,
           textAlign: "center",
-          background: "rgba(255,255,255,0.02)",
+          background: "var(--surface-hover)",
           border: "1px dashed rgba(255,255,255,0.12)",
           borderRadius: 18,
           padding: 48,

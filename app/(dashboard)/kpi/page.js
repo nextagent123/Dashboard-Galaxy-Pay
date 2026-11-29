@@ -67,11 +67,11 @@ export default function PersonalKpiPage() {
         </div>
         <div style={{ borderLeft: "1px solid var(--border)", paddingLeft: 18 }}>
           <div style={{ fontSize: 11, color: "var(--text-dim)" }}>GMV</div>
-          <div className="mono" style={{ fontSize: 22, fontWeight: 800, color: "#7c6cff" }}>{khoiTotals.gmv}</div>
+          <div className="mono" style={{ fontSize: 22, fontWeight: 800, color: "var(--accent)" }}>{khoiTotals.gmv}</div>
         </div>
         <div style={{ borderLeft: "1px solid var(--border)", paddingLeft: 18 }}>
           <div style={{ fontSize: 11, color: "var(--text-dim)" }}>Revenue</div>
-          <div className="mono" style={{ fontSize: 22, fontWeight: 800, color: "#34d399" }}>{khoiTotals.dt}</div>
+          <div className="mono" style={{ fontSize: 22, fontWeight: 800, color: "var(--green)" }}>{khoiTotals.dt}</div>
         </div>
         <div style={{ borderLeft: "1px solid var(--border)", paddingLeft: 18 }}>
           <div style={{ fontSize: 11, color: "var(--text-dim)" }}>Gross Profit</div>
@@ -96,7 +96,7 @@ export default function PersonalKpiPage() {
 
       {people.map((person) => (
         <ErrorBoundary key={person.name}>
-        <section style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01))", border: "1px solid var(--border)", borderRadius: 18, overflow: "hidden", position: "relative" }}>
+        <section style={{ background: "linear-gradient(180deg, var(--surface-soft), var(--surface-hover))", border: "1px solid var(--border)", borderRadius: 18, overflow: "hidden", position: "relative" }}>
           <div style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: 0, borderBottom: "1px solid var(--border-soft)" }} className="player-identity">
             <div style={{ padding: "26px 28px", display: "flex", flexDirection: "column", gap: 16, position: "relative", overflow: "hidden" }}>
               <div style={{ position: "absolute", top: -40, right: -40, width: 220, height: 220, borderRadius: "50%", background: person.accent || "#7c6cff", filter: "blur(80px)", opacity: 0.16, pointerEvents: "none" }} />
@@ -124,7 +124,7 @@ export default function PersonalKpiPage() {
               </div>
             </div>
 
-            <div style={{ padding: "20px 28px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.15)", borderLeft: "1px solid var(--border-soft)" }}>
+            <div style={{ padding: "20px 28px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "var(--sunken)", borderLeft: "1px solid var(--border-soft)" }}>
               <div style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1.4, color: "var(--text-dim)", marginBottom: 6 }}>CHỈ SỐ TỔNG QUAN · 6 TIÊU CHÍ</div>
               <div style={{ width: 220, maxWidth: "100%" }}>
                 <RadarHexagon axes={person.axes || []} accent={person.accent || "#7c6cff"} />

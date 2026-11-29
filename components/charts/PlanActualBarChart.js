@@ -51,8 +51,8 @@ export default function PlanActualBarChart({ data, heightPx = 280 }) {
       </div>
       {hover != null && (
         <ChartTooltip x={((hover + 0.5) / data.length) * 100} y={0}>
-          <div style={{ fontWeight: 700, color: "#8a8fa6", fontSize: 10.5 }}>Tháng {data[hover].label}</div>
-          <div style={{ color: "#c3b9ff" }}>Kế hoạch: <b>{data[hover].planVStr ?? "—"}</b></div>
+          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>Tháng {data[hover].label}</div>
+          <div style={{ color: "var(--accent-light)" }}>Kế hoạch: <b>{data[hover].planVStr ?? "—"}</b></div>
           <div style={{ color: data[hover].actColor }}>Thực tế: <b>{data[hover].actV}</b></div>
           <div style={{ color: data[hover].pctColor, fontWeight: 700 }}>{data[hover].pct}</div>
         </ChartTooltip>

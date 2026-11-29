@@ -69,7 +69,7 @@ export default function PipelineLineChart({ monthlyTargets, prevYear, runrate, t
       </svg>
       {hover != null && (
         <ChartTooltip x={(xScale(hover) / chartW) * 100} y={(yScale(monthly[hover].v) / 200) * 100}>
-          <div style={{ fontWeight: 700, color: "#8a8fa6", fontSize: 10.5 }}>{monthly[hover].label}</div>
+          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{monthly[hover].label}</div>
           <div style={{ color, fontWeight: 800 }}>{vnTy(monthly[hover].v)} {unit}</div>
         </ChartTooltip>
       )}

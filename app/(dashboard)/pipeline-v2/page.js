@@ -155,11 +155,11 @@ export default function PipelineV2Page() {
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "stretch", gap: 10, flexShrink: 0, flexWrap: "wrap", width: "100%" }}>
-              <div style={{ background: "rgba(0,0,0,0.35)", border: "1px solid var(--border-soft)", borderRadius: 10, padding: "10px 14px", flex: "1 1 100px", minWidth: 0 }}>
+              <div style={{ background: "var(--sunken)", border: "1px solid var(--border-soft)", borderRadius: 10, padding: "10px 14px", flex: "1 1 100px", minWidth: 0 }}>
                 <div style={{ fontSize: 10, color: "var(--text-dim)", letterSpacing: 0.8, textTransform: "uppercase" }}>Thực đạt YTD</div>
                 <div className="mono" style={{ fontSize: 18, fontWeight: 800, color: "var(--text-strong)", marginTop: 2 }}>{g.actYTDStr} <span style={{ fontSize: 11, color: "var(--text-dim)" }}>{g.unit}</span></div>
               </div>
-              <div style={{ background: "rgba(0,0,0,0.35)", border: "1px solid var(--border-soft)", borderRadius: 10, padding: "10px 14px", flex: "1 1 100px", minWidth: 0 }}>
+              <div style={{ background: "var(--sunken)", border: "1px solid var(--border-soft)", borderRadius: 10, padding: "10px 14px", flex: "1 1 100px", minWidth: 0 }}>
                 <div style={{ fontSize: 10, color: "var(--text-dim)", letterSpacing: 0.8, textTransform: "uppercase" }}>Runrate FY</div>
                 <div className="mono" style={{ fontSize: 18, fontWeight: 800, color: g.color, marginTop: 2 }}>{g.runrateStr} <span style={{ fontSize: 11, color: "var(--text-dim)" }}>{g.unit}</span></div>
               </div>
@@ -206,7 +206,7 @@ export default function PipelineV2Page() {
                     </div>
                   </div>
                   <div style={{ fontSize: 11, color: isNew ? "#38bdf8" : "var(--text-dim)", textAlign: "center", lineHeight: 1.4, padding: "0 2px", textWrap: "balance", fontWeight: isNew ? 600 : 400 }}>
-                    {isNew && <span style={{ display: "inline-block", fontSize: 9, background: "rgba(56,189,248,0.15)", border: "1px solid rgba(56,189,248,0.3)", color: "#38bdf8", padding: "1px 6px", borderRadius: 4, marginBottom: 3, fontWeight: 700, letterSpacing: 0.5 }}>MỚI</span>}
+                    {isNew && <span style={{ display: "inline-block", fontSize: 9, background: "rgba(56,189,248,0.15)", border: "1px solid rgba(56,189,248,0.3)", color: "var(--cyan)", padding: "1px 6px", borderRadius: 4, marginBottom: 3, fontWeight: 700, letterSpacing: 0.5 }}>MỚI</span>}
                     {isNew && <br />}
                     {f.title}
                     {f.sub && <><br /><span style={{ fontSize: 10, color: f.priority === "high" ? "#e11d48" : "#fbbf24", fontWeight: 600, fontStyle: "italic" }}>({f.sub})</span></>}

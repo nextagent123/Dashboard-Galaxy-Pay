@@ -106,7 +106,7 @@ export default function PlanningPage() {
       <section style={{
         position: "relative", overflow: "hidden", borderRadius: 20,
         border: "1px solid rgba(57,135,229,0.28)",
-        background: "radial-gradient(700px 300px at 80% -20%, rgba(57,135,229,0.22), transparent 60%), linear-gradient(160deg, rgba(57,135,229,0.10), rgba(255,255,255,0.012))",
+        background: "radial-gradient(700px 300px at 80% -20%, rgba(57,135,229,0.22), transparent 60%), linear-gradient(160deg, rgba(57,135,229,0.10), var(--surface-hover))",
         padding: "28px 30px",
       }}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 28, alignItems: "center" }}>

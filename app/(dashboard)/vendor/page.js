@@ -127,10 +127,10 @@ function DomainBars({ data }) {
         );
       })}
       <div style={{ display: "flex", gap: 20, marginTop: 4 }}>
-        <span style={{ fontSize: 11, color: "#7c6cff", display: "flex", alignItems: "center", gap: 4 }}>
+        <span style={{ fontSize: 11, color: "var(--accent)", display: "flex", alignItems: "center", gap: 4 }}>
           <Dot color="#7c6cff" size={6} />HDBank
         </span>
-        <span style={{ fontSize: 11, color: "#22D3EE", display: "flex", alignItems: "center", gap: 4 }}>
+        <span style={{ fontSize: 11, color: "var(--cyan)", display: "flex", alignItems: "center", gap: 4 }}>
           <Dot color="#22D3EE" size={6} />Vikki Bank
         </span>
       </div>
@@ -363,8 +363,8 @@ function OverviewTab({ onSelectVendor }) {
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 24, flexWrap: "wrap" }}>
             <DonutChart data={[
-              { value: 40, color: "#7c6cff" },
-              { value: 5, color: "#22D3EE" },
+              { value: 40, color: "var(--accent)" },
+              { value: 5, color: "var(--cyan)" },
               { value: 15, color: "rgba(255,255,255,0.12)" },
             ]} size={160} thickness={22} />
             <div style={{ flex: 1, minWidth: 160 }}>
