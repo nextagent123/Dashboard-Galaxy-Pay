@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import { friendlyDbError, supabaseWriter } from "@/lib/supabaseAdmin";
 import { USERS, ADMIN_USERS, RESTRICTED_USERS } from "@/lib/auth";
 
 const USERS_KEY = "users_dynamic";
@@ -20,10 +21,10 @@ async function getDynamic() {
 
 async function saveDynamic(users) {
   if (!supabase) throw new Error("Supabase chưa được cấu hình");
-  const { error } = await supabase
+  const { error } = await supabaseWriter()
     .from("dashboard_data")
     .upsert({ key: USERS_KEY, data: users });
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(friendlyDbError(error.message));
 }
 
 async function getOverrides() {
@@ -42,10 +43,10 @@ async function getOverrides() {
 
 async function saveOverrides(ov) {
   if (!supabase) throw new Error("Supabase chưa được cấu hình");
-  const { error } = await supabase
+  const { error } = await supabaseWriter()
     .from("dashboard_data")
     .upsert({ key: OVERRIDES_KEY, data: ov });
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(friendlyDbError(error.message));
 }
 
 function buildAllUsers(dynamic, overrides) {

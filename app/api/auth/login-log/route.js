@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import { friendlyDbError, supabaseWriter } from "@/lib/supabaseAdmin";
 
 // Login logs are stored per-month in dashboard_data: key = "login_logs_YYYY_MM"
 // Each entry: { user, name, role, ts, ua }
@@ -28,10 +29,10 @@ async function appendLog(key, entry) {
   if (!supabase) throw new Error("Supabase chưa cấu hình");
   const logs = await getLogs(key);
   logs.push(entry);
-  const { error } = await supabase
+  const { error } = await supabaseWriter()
     .from("dashboard_data")
     .upsert({ key, data: logs });
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(friendlyDbError(error.message));
 }
 
 // POST — record a login event
