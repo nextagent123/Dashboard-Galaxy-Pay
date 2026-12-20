@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useKh2027 } from "@/lib/kh2027/useKh2027";
 import { f, fg, goLive, groupSummaries, hasRevenue, margin, monthLabel, planVersions, planYear, runningText, getProjects } from "@/lib/kh2027/calc";
 import { STAGES } from "@/lib/kh2027/model";
-import { Card, Donut, Head, Kh27Nav, KbToggle, Kpi, Loading, MarginBars, MarginPill, Pill } from "@/components/kh2027/ui";
+import { Card, Donut, Head, Kh27Nav, KbToggle, Kpi, Loading, MarginBars, MarginPill, Pill, Seg } from "@/components/kh2027/ui";
 import GoLiveModal from "@/components/kh2027/GoLiveModal";
 
 // LN gộp kế hoạch: dự án có doanh thu nhưng LN = 0 coi là "chờ số" (ví dụ 1.6 Payment Hub quốc tế).
@@ -20,15 +20,17 @@ export default function PipelineGoLive2027() {
   const [open, setOpen] = useState(null);
   const [drag, setDrag] = useState(null); // { ma, over }
   const [moveMsg, setMoveMsg] = useState(null);
+  const [scope, setScope] = useState("moi"); // "moi" = 11 dự án mới · "tat_ca" = toàn bộ dự án theo KB
 
   if (!k.state) return <div className="k7"><Kh27Nav /><Loading error={k.error} /></div>;
 
   const projects = getProjects(k.state);
   const groups = groupSummaries(projects, kb);
   const pipe = groups.flatMap((g) => g.pipe);
-  const gl = Object.fromEntries(pipe.map((p) => [p.ma, goLive(p, k.state, k.today)]));
   const tot = (list, key) => list.reduce((a, p) => a + planYear(p, key), 0);
   const all = groups.flatMap((g) => g.all);
+  const gl = Object.fromEntries(all.map((p) => [p.ma, { ...goLive(p, k.state, k.today), inPipe: !!p.pipeline }]));
+  const cards = scope === "moi" ? pipe : all;
   const T = { dt: tot(all, "DT"), ln: tot(all, "LN"), gmv: tot(all, "GMV") };
   const P = { dt: tot(pipe, "DT"), ln: tot(pipe, "LN") };
   const loss1 = pipe.reduce((a, p) => a + gl[p.ma].loss1, 0);
@@ -42,13 +44,13 @@ export default function PipelineGoLive2027() {
   // Kéo thả thẻ dự án sang giai đoạn khác (người có quyền Tech Hub / Admin).
   async function moveTo(ma, stage) {
     setDrag(null);
-    const p = pipe.find((x) => x.ma === ma);
+    const p = cards.find((x) => x.ma === ma);
     if (!p || gl[ma].stage === stage) return;
-    if (stage === "co_doanh_thu") {
+    if (stage === "co_doanh_thu" && p.pipeline) {
       setMoveMsg({ tone: "info", text: `“Có doanh thu” tự chuyển khi ${p.short} có số doanh thu thực hiện > 0 ở trang Nhập số liệu.` });
       return;
     }
-    if (hasRevenue(k.state, ma)) {
+    if (hasRevenue(k.state, ma) && stage !== "co_doanh_thu") {
       setMoveMsg({ tone: "info", text: `${p.short} đã có doanh thu thực hiện nên luôn nằm ở “Có doanh thu”.` });
       return;
     }
@@ -64,7 +66,7 @@ export default function PipelineGoLive2027() {
   }
 
   const stageCounts = Object.fromEntries(STAGES.map((s) => [s.key, []]));
-  pipe.forEach((p) => stageCounts[gl[p.ma].stage]?.push(p));
+  cards.forEach((p) => stageCounts[gl[p.ma].stage]?.push(p));
 
   return (
     <div className="k7">
@@ -127,6 +129,10 @@ export default function PipelineGoLive2027() {
       </Card>
 
       <Card title="Các bước của pipeline" cap={pipe.some((p) => k.can("golive.tech", p.ma)) ? "Kéo thả thẻ dự án sang cột khác để đổi giai đoạn · bấm vào thẻ để cập nhật mốc go-live" : "Bấm vào thẻ dự án để xem và cập nhật mốc go-live"} right={<span className="k7-note">Kinh doanh giữ đóng góp và mục tiêu · Tech Hub giữ cam kết và tiến độ</span>}>
+        <div className="k7-scope">
+          <Seg label="Dự án hiển thị" value={scope} onChange={setScope} options={[["moi", `Dự án mới (${pipe.length})`], ["tat_ca", `Tất cả dự án ${kb} (${all.length})`]]} />
+          {scope === "tat_ca" && <span className="k7-note">Dự án đang vận hành nằm ở “Có doanh thu”. Chọn KB1/KB2 ở đầu trang để đổi danh sách.</span>}
+        </div>
         {moveMsg && <div className={`k7-alert ${moveMsg.tone}`} style={{ marginBottom: 10 }}>{moveMsg.text}</div>}
         <div className="k7-kanban">
           {STAGES.map((s) => {
@@ -182,13 +188,19 @@ export default function PipelineGoLive2027() {
                           <span className="ma" style={{ color: "var(--text-faint)", fontWeight: 500 }}>{p.ma}</span> {p.short}
                         </span>
                         <span className="m">
-                          <span>DT {f(planYear(p, "DT"))}</span>
-                          <span>MT {monthLabel(g.target)}</span>
+                          <span>{planYear(p, "DT") > 0 ? `DT ${f(planYear(p, "DT"))}` : `GMV ${fg(planYear(p, "GMV"))}`}</span>
+                          {p.pipeline ? <span>MT {monthLabel(g.target)}</span> : <span>Nhóm {p.group}{p.level === "TN" ? " · KB2" : ""}</span>}
                         </span>
-                        <span className="m">
-                          <span>Cam kết</span>
-                          <b style={{ color: g.commit ? "var(--text)" : "var(--amber)" }}>{g.commit ? monthLabel(g.commit) : "chưa có"}</b>
-                        </span>
+                        {p.pipeline ? (
+                          <span className="m">
+                            <span>Cam kết</span>
+                            <b style={{ color: g.commit ? "var(--text)" : "var(--amber)" }}>{g.commit ? monthLabel(g.commit) : "chưa có"}</b>
+                          </span>
+                        ) : (
+                          <span className="m">
+                            <span>Đang vận hành</span>
+                          </span>
+                        )}
                         {g.flags.length > 0 && (
                           <span className="k7-flags">
                             {g.flags.map((x) => (
@@ -216,6 +228,7 @@ export default function PipelineGoLive2027() {
                 <h3>{g.name}</h3>
                 <div className="k7-cap">{runningText(g, projects)}</div>
               </div>
+              <Link href={`/kh2027/nhom/${g.no}`} className="k7-btn sm" style={{ whiteSpace: "nowrap" }}>Chi tiết nhóm →</Link>
               {g.pipe.length > 0 ? (
                 <div className="k7-group-stats">
                   <Stat l="DT pipeline" v={f(g.pipeDT)} />
@@ -270,7 +283,7 @@ function Stat({ l, v, amber }) {
 
 function PipeTable({ rows, gl, onOpen }) {
   const sorted = [...rows].sort((a, b) => planYear(b, "DT") - planYear(a, "DT"));
-  const maxLoss = Math.max(0.01, ...Object.values(gl).map((g) => g.loss1));
+  const maxLoss = Math.max(0.01, ...Object.entries(gl).filter(([, g]) => g.inPipe).map(([, g]) => g.loss1));
   return (
     <div className="k7-tablewrap">
       <table className="k7-table">
