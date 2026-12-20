@@ -237,7 +237,20 @@ function PipeTable({ rows, gl, onOpen }) {
   const maxLoss = Math.max(0.01, ...Object.entries(gl).filter(([, g]) => g.inPipe).map(([, g]) => g.loss1));
   return (
     <div className="k7-tablewrap">
-      <table className="k7-table">
+      <table className="k7-table k7-ptable">
+        <colgroup>
+          <col style={{ width: "21%" }} />
+          <col style={{ width: "7%" }} />
+          <col style={{ width: "6%" }} />
+          <col style={{ width: "7%" }} />
+          <col style={{ width: "6%" }} />
+          <col style={{ width: "8%" }} />
+          <col style={{ width: "10%" }} />
+          <col style={{ width: "6%" }} />
+          <col style={{ width: "7%" }} />
+          <col style={{ width: "13%" }} />
+          <col style={{ width: "9%" }} />
+        </colgroup>
         <thead>
           <tr>
             <th>Dự án</th>
@@ -246,10 +259,10 @@ function PipeTable({ rows, gl, onOpen }) {
             <th className="c">Biên LN</th>
             <th className="r">GMV</th>
             <th>Mục tiêu KD</th>
-            <th>Cam kết Tech Hub</th>
+            <th>Cam kết TH</th>
             <th className="c">Lệch mốc</th>
-            <th className="r">DT bị ảnh hưởng</th>
-            <th style={{ minWidth: 150 }}>DT mất nếu trễ 1 tháng</th>
+            <th className="r">DT ảnh hưởng</th>
+            <th>Mất nếu trễ 1 tháng</th>
             <th></th>
           </tr>
         </thead>
