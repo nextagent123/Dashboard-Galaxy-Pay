@@ -6,13 +6,13 @@ import { f, fpct, marginText, marginTone } from "@/lib/kh2027/calc";
 import { MONTHS } from "@/lib/kh2027/model";
 
 export const KH27_TABS = [
-  { href: "/kh2027", label: "Pipeline go-live" },
-  { href: "/kh2027/tong-quan", label: "Tổng quan" },
+  { href: "/kh2027", label: "Tổng quan", sec: "Theo dõi" },
   { href: "/kh2027/nhom", label: "Theo nhóm" },
+  { href: "/kh2027/pipeline", label: "Pipeline go-live" },
   { href: "/kh2027/du-an", label: "Danh sách dự án" },
-  { href: "/kh2027/nhap-so", label: "Nhập số liệu" },
+  { href: "/kh2027/nhap-so", label: "Nhập số liệu", sec: "Cập nhật" },
   { href: "/kh2027/bao-cao", label: "Báo cáo 1 trang" },
-  { href: "/kh2027/phan-quyen", label: "Phân quyền & kế hoạch" },
+  { href: "/kh2027/phan-quyen", label: "Phân quyền & kế hoạch", sec: "Quản trị" },
 ];
 
 export function Kh27Nav() {
@@ -22,9 +22,12 @@ export function Kh27Nav() {
       {KH27_TABS.map((t) => {
         const on = t.href === "/kh2027" ? path === t.href : path.startsWith(t.href);
         return (
-          <Link key={t.href} href={t.href} className={on ? "on" : ""} aria-current={on ? "page" : undefined}>
-            {t.label}
-          </Link>
+          <span key={t.href} className="k7-navitem">
+            {t.sec && <span className="k7-navsec">{t.sec}</span>}
+            <Link href={t.href} className={on ? "on" : ""} aria-current={on ? "page" : undefined}>
+              {t.label}
+            </Link>
+          </span>
         );
       })}
     </nav>
