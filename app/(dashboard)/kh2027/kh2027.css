@@ -161,3 +161,20 @@
   .k7-card, .k7-kpi { box-shadow: none !important; break-inside: avoid; }
   .k7-print { font-size: 11px; }
 }
+
+/* Trang theo nhóm */
+.k7-groupcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 14px; margin-bottom: 16px; }
+.k7-gcard { display: flex; flex-direction: column; border-radius: 16px; padding: 16px 18px; border: 1px solid var(--border); background: var(--card-bg); box-shadow: var(--shadow-md); color: var(--text); text-decoration: none; transition: border-color .15s, transform .15s; min-width: 0; }
+.k7-gcard:hover { border-color: var(--accent); transform: translateY(-1px); }
+.k7-gcard h3 { margin: 0; font-size: 15px; }
+.k7-gstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; margin-bottom: 12px; }
+.k7-gstats > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.k7-gstats span { font-size: 11px; color: var(--text-faint); }
+.k7-gstats b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.k7-gstats .k7-pill { align-self: flex-start; }
+.k7-glink { margin-top: auto; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+.k7-table .k7-subrow td { background: var(--sunken); }
+.k7-table .k7-dimrow td { color: var(--text-faint); }
+.k7-table .k7-dim { color: var(--text-dim); }
+.k7-months td, .k7-months th { padding-left: 8px; padding-right: 8px; }
+.k7-scope { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }

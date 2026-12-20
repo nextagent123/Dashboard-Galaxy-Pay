@@ -8,6 +8,7 @@ import { MONTHS } from "@/lib/kh2027/model";
 export const KH27_TABS = [
   { href: "/kh2027", label: "Pipeline go-live" },
   { href: "/kh2027/tong-quan", label: "Tổng quan" },
+  { href: "/kh2027/nhom", label: "Theo nhóm" },
   { href: "/kh2027/du-an", label: "Danh sách dự án" },
   { href: "/kh2027/nhap-so", label: "Nhập số liệu" },
   { href: "/kh2027/bao-cao", label: "Báo cáo 1 trang" },
