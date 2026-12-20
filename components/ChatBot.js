@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
+import { canListen, canSpeak, primeSpeech, recognitionClass, recognitionErrorText, speak, stopSpeaking } from "@/lib/voice";
 import { useAuth } from "./AuthProvider";
 
 const SUGGESTIONS = [
@@ -174,6 +175,42 @@ export default function ChatBot() {
   const inputRef = useRef(null);
   const abortRef = useRef(null);
 
+  // ---- giọng nói ----
+  const [listening, setListening] = useState(false);
+  const [voiceNote, setVoiceNote] = useState("");
+  const [speakingIdx, setSpeakingIdx] = useState(null);
+  const [autoSpeak, setAutoSpeak] = useState(() => {
+    try {
+      return localStorage.getItem("gpChatAutoSpeak") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const recRef = useRef(null);
+  const voiceTurnRef = useRef(false);
+  const autoSpeakRef = useRef(autoSpeak);
+  useEffect(() => {
+    autoSpeakRef.current = autoSpeak;
+  }, [autoSpeak]);
+
+  const speakMsg = useCallback((idx, text) => {
+    setSpeakingIdx(idx);
+    const ok = speak(text, { onEnd: () => setSpeakingIdx((cur) => (cur === idx ? null : cur)) });
+    if (!ok) setSpeakingIdx(null);
+  }, []);
+
+  const stopVoice = useCallback(() => {
+    try {
+      recRef.current?.abort();
+    } catch {}
+    recRef.current = null;
+    setListening(false);
+    stopSpeaking();
+    setSpeakingIdx(null);
+  }, []);
+
+  useEffect(() => () => stopVoice(), [stopVoice]);
+
   const scrollToBottom = useCallback(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, []);
@@ -196,6 +233,8 @@ export default function ChatBot() {
   const isEmpty = messages.length === 0;
 
   function newChat() {
+    stopVoice();
+    setVoiceNote("");
     abortRef.current?.abort();
     setMessages([]);
     setInput("");
@@ -272,6 +311,7 @@ export default function ChatBot() {
       }
       if (rafId) cancelAnimationFrame(rafId);
       flushUpdate();
+      if (assistantText && (voiceTurnRef.current || autoSpeakRef.current)) speakMsg(history.length, assistantText);
     } catch (err) {
       if (err.name === "AbortError") {
         if (!assistantText) {
@@ -285,14 +325,19 @@ export default function ChatBot() {
       }
     } finally {
       abortRef.current = null;
+      voiceTurnRef.current = false;
       setLoading(false);
     }
   }
 
-  function handleSend(e, overrideText) {
+  function handleSend(e, overrideText, viaVoice = false) {
     e?.preventDefault();
     const text = (overrideText || input).trim();
     if (!text || loading) return;
+    stopSpeaking();
+    setSpeakingIdx(null);
+    if (!viaVoice) voiceTurnRef.current = false;
+    if (autoSpeak) primeSpeech();
     setInput("");
     send([...messages, { role: "user", content: text }]);
   }
@@ -302,6 +347,72 @@ export default function ChatBot() {
     const lastUser = messages.map((m) => m.role).lastIndexOf("user");
     if (lastUser < 0) return;
     send(messages.slice(0, lastUser + 1));
+  }
+
+  // Bấm micro: nói tiếng Việt, chữ hiện dần trong ô nhập, nói xong tự gửi và đọc câu trả lời.
+  function toggleListen() {
+    if (listening) {
+      try {
+        recRef.current?.stop();
+      } catch {}
+      return;
+    }
+    const Rec = recognitionClass();
+    if (!Rec || loading) return;
+    stopSpeaking();
+    setSpeakingIdx(null);
+    primeSpeech();
+    setVoiceNote("");
+    const base = input.trim();
+    const rec = new Rec();
+    rec.lang = "vi-VN";
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    let finalText = "";
+    rec.onresult = (ev) => {
+      let interim = "";
+      finalText = "";
+      for (let i = 0; i < ev.results.length; i++) {
+        const t = ev.results[i][0].transcript;
+        if (ev.results[i].isFinal) finalText += t;
+        else interim += t;
+      }
+      setInput([base, (finalText + interim).trim()].filter(Boolean).join(" "));
+    };
+    rec.onerror = (ev) => {
+      if (ev.error !== "aborted") setVoiceNote(recognitionErrorText(ev.error));
+    };
+    rec.onend = () => {
+      recRef.current = null;
+      setListening(false);
+      const text = [base, finalText.trim()].filter(Boolean).join(" ");
+      if (finalText.trim()) {
+        voiceTurnRef.current = true;
+        handleSend(null, text, true);
+      }
+    };
+    recRef.current = rec;
+    try {
+      rec.start();
+      setListening(true);
+    } catch {
+      recRef.current = null;
+      setVoiceNote("Không bật được micro, anh/chị thử lại nhé.");
+    }
+  }
+
+  function toggleAutoSpeak() {
+    const next = !autoSpeak;
+    setAutoSpeak(next);
+    try {
+      localStorage.setItem("gpChatAutoSpeak", next ? "1" : "0");
+    } catch {}
+    if (next) primeSpeech();
+    else {
+      stopSpeaking();
+      setSpeakingIdx(null);
+    }
   }
 
   function onKeyDown(e) {
@@ -344,6 +455,22 @@ export default function ChatBot() {
               </div>
             </div>
             <div className="cb-header__actions">
+              {canSpeak() && (
+                <button
+                  type="button"
+                  className={`cb-icon-btn${autoSpeak ? " cb-icon-btn--on" : ""}`}
+                  onClick={toggleAutoSpeak}
+                  aria-pressed={autoSpeak}
+                  aria-label={autoSpeak ? "Tắt tự đọc câu trả lời" : "Bật tự đọc câu trả lời"}
+                  title={autoSpeak ? "Đang tự đọc câu trả lời · bấm để tắt" : "Tự đọc câu trả lời"}
+                >
+                  {autoSpeak ? (
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /></svg>
+                  ) : (
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M22 9l-6 6M16 9l6 6" /></svg>
+                  )}
+                </button>
+              )}
               <button type="button" className="cb-icon-btn" onClick={newChat} aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
@@ -362,7 +489,7 @@ export default function ChatBot() {
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
                 )}
               </button>
-              <button type="button" className="cb-icon-btn" onClick={() => setOpen(false)} aria-label="Đóng" title="Đóng">
+              <button type="button" className="cb-icon-btn" onClick={() => { stopVoice(); setOpen(false); }} aria-label="Đóng" title="Đóng">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </div>
@@ -416,6 +543,26 @@ export default function ChatBot() {
                         {msg.content && !(loading && i === messages.length - 1) && (
                           <div className="cb-actions">
                             <CopyButton text={msg.content} />
+                            {canSpeak() && (
+                              <button
+                                type="button"
+                                className={`cb-action-btn${speakingIdx === i ? " cb-action-btn--on" : ""}`}
+                                onClick={() => {
+                                  if (speakingIdx === i) {
+                                    stopSpeaking();
+                                    setSpeakingIdx(null);
+                                  } else speakMsg(i, msg.content);
+                                }}
+                                aria-label={speakingIdx === i ? "Dừng đọc" : "Nghe câu trả lời"}
+                              >
+                                {speakingIdx === i ? (
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
+                                ) : (
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /></svg>
+                                )}
+                                <span>{speakingIdx === i ? "Dừng đọc" : "Nghe"}</span>
+                              </button>
+                            )}
                             {i === lastAssistant && (
                               <button type="button" className="cb-action-btn" onClick={regenerate} aria-label="Trả lời lại">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4" /><path d="M21 3v6h-6" /></svg>
@@ -450,10 +597,22 @@ export default function ChatBot() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={onKeyDown}
-                placeholder="Hỏi trợ lý AI…"
+                placeholder={listening ? "Em đang nghe, anh/chị nói đi ạ…" : "Hỏi trợ lý AI…"}
                 className="cb-textarea"
                 aria-label="Nội dung tin nhắn"
               />
+              {canListen() && !loading && (
+                <button
+                  type="button"
+                  className={`cb-mic-btn${listening ? " cb-mic-btn--on" : ""}`}
+                  onClick={toggleListen}
+                  aria-pressed={listening}
+                  aria-label={listening ? "Dừng nghe" : "Nói bằng giọng nói"}
+                  title={listening ? "Dừng nghe" : "Nói bằng giọng nói"}
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8" /></svg>
+                </button>
+              )}
               {loading ? (
                 <button type="button" className="cb-send-btn cb-send-btn--stop" onClick={stop} aria-label="Dừng trả lời" title="Dừng">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" /></svg>
@@ -464,6 +623,18 @@ export default function ChatBot() {
                 </button>
               )}
             </form>
+            {(listening || voiceNote) && (
+              <div className={`cb-voice-note${voiceNote ? " cb-voice-note--err" : ""}`} role="status">
+                {listening ? (
+                  <>
+                    <span className="cb-voice-wave" aria-hidden="true"><span /><span /><span /><span /></span>
+                    Đang nghe… nói xong em tự gửi câu hỏi
+                  </>
+                ) : (
+                  voiceNote
+                )}
+              </div>
+            )}
             <div className="cb-disclaimer">AI có thể nhầm lẫn, hãy đối chiếu số liệu quan trọng trên báo cáo.</div>
           </div>
         </div>
