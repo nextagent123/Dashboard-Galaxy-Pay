@@ -1,0 +1,973 @@
+﻿ma_du_an,ten_du_an,muc_do,chi_tieu,thang,gia_tri_ty_dong
+1.1,Cổng thanh toán B2C,DTK,GMV,1,1100.0
+1.1,Cổng thanh toán B2C,DTK,GMV,2,1150.0
+1.1,Cổng thanh toán B2C,DTK,GMV,3,1100.0
+1.1,Cổng thanh toán B2C,DTK,GMV,4,1000.0
+1.1,Cổng thanh toán B2C,DTK,GMV,5,1000.0
+1.1,Cổng thanh toán B2C,DTK,GMV,6,1150.0
+1.1,Cổng thanh toán B2C,DTK,GMV,7,1100.0
+1.1,Cổng thanh toán B2C,DTK,GMV,8,950.0
+1.1,Cổng thanh toán B2C,DTK,GMV,9,1000.0
+1.1,Cổng thanh toán B2C,DTK,GMV,10,1100.0
+1.1,Cổng thanh toán B2C,DTK,GMV,11,1150.0
+1.1,Cổng thanh toán B2C,DTK,GMV,12,1200.0
+1.1,Cổng thanh toán B2C,DTK,DT,1,18.21648
+1.1,Cổng thanh toán B2C,DTK,DT,2,19.694961
+1.1,Cổng thanh toán B2C,DTK,DT,3,19.175242
+1.1,Cổng thanh toán B2C,DTK,DT,4,19.486762
+1.1,Cổng thanh toán B2C,DTK,DT,5,19.694961
+1.1,Cổng thanh toán B2C,DTK,DT,6,20.471816
+1.1,Cổng thanh toán B2C,DTK,DT,7,19.694961
+1.1,Cổng thanh toán B2C,DTK,DT,8,18.21648
+1.1,Cổng thanh toán B2C,DTK,DT,9,19.486762
+1.1,Cổng thanh toán B2C,DTK,DT,10,19.486762
+1.1,Cổng thanh toán B2C,DTK,DT,11,19.694961
+1.1,Cổng thanh toán B2C,DTK,DT,12,19.175242
+1.1,Cổng thanh toán B2C,DTK,LN,1,4.383325
+1.1,Cổng thanh toán B2C,DTK,LN,2,4.383325
+1.1,Cổng thanh toán B2C,DTK,LN,3,4.804243
+1.1,Cổng thanh toán B2C,DTK,LN,4,4.383325
+1.1,Cổng thanh toán B2C,DTK,LN,5,4.518104
+1.1,Cổng thanh toán B2C,DTK,LN,6,4.734515
+1.1,Cổng thanh toán B2C,DTK,LN,7,4.643736
+1.1,Cổng thanh toán B2C,DTK,LN,8,4.325144
+1.1,Cổng thanh toán B2C,DTK,LN,9,3.954441
+1.1,Cổng thanh toán B2C,DTK,LN,10,4.041738
+1.1,Cổng thanh toán B2C,DTK,LN,11,4.501935
+1.1,Cổng thanh toán B2C,DTK,LN,12,4.501935
+1.2.1,Cổng VJ B2B,DTK,GMV,1,1.0
+1.2.1,Cổng VJ B2B,DTK,GMV,2,1.0
+1.2.1,Cổng VJ B2B,DTK,GMV,3,1.0
+1.2.1,Cổng VJ B2B,DTK,GMV,4,1.0
+1.2.1,Cổng VJ B2B,DTK,GMV,5,1.0
+1.2.1,Cổng VJ B2B,DTK,GMV,6,1.0
+1.2.1,Cổng VJ B2B,DTK,GMV,7,1.0
+1.2.1,Cổng VJ B2B,DTK,GMV,8,1.0
+1.2.1,Cổng VJ B2B,DTK,GMV,9,1.0
+1.2.1,Cổng VJ B2B,DTK,GMV,10,1.0
+1.2.1,Cổng VJ B2B,DTK,GMV,11,1.0
+1.2.1,Cổng VJ B2B,DTK,GMV,12,1.0
+1.2.1,Cổng VJ B2B,DTK,DT,1,0.008
+1.2.1,Cổng VJ B2B,DTK,DT,2,0.008
+1.2.1,Cổng VJ B2B,DTK,DT,3,0.008
+1.2.1,Cổng VJ B2B,DTK,DT,4,0.008
+1.2.1,Cổng VJ B2B,DTK,DT,5,0.008
+1.2.1,Cổng VJ B2B,DTK,DT,6,0.008
+1.2.1,Cổng VJ B2B,DTK,DT,7,0.008
+1.2.1,Cổng VJ B2B,DTK,DT,8,0.008
+1.2.1,Cổng VJ B2B,DTK,DT,9,0.008
+1.2.1,Cổng VJ B2B,DTK,DT,10,0.008
+1.2.1,Cổng VJ B2B,DTK,DT,11,0.008
+1.2.1,Cổng VJ B2B,DTK,DT,12,0.008
+1.2.1,Cổng VJ B2B,DTK,LN,1,0.004
+1.2.1,Cổng VJ B2B,DTK,LN,2,0.004
+1.2.1,Cổng VJ B2B,DTK,LN,3,0.004
+1.2.1,Cổng VJ B2B,DTK,LN,4,0.004
+1.2.1,Cổng VJ B2B,DTK,LN,5,0.004
+1.2.1,Cổng VJ B2B,DTK,LN,6,0.004
+1.2.1,Cổng VJ B2B,DTK,LN,7,0.004
+1.2.1,Cổng VJ B2B,DTK,LN,8,0.004
+1.2.1,Cổng VJ B2B,DTK,LN,9,0.004
+1.2.1,Cổng VJ B2B,DTK,LN,10,0.004
+1.2.1,Cổng VJ B2B,DTK,LN,11,0.004
+1.2.1,Cổng VJ B2B,DTK,LN,12,0.004
+1.2.2,MBNT B2C,DTK,GMV,1,20.0
+1.2.2,MBNT B2C,DTK,GMV,2,20.0
+1.2.2,MBNT B2C,DTK,GMV,3,20.0
+1.2.2,MBNT B2C,DTK,GMV,4,20.0
+1.2.2,MBNT B2C,DTK,GMV,5,20.0
+1.2.2,MBNT B2C,DTK,GMV,6,20.0
+1.2.2,MBNT B2C,DTK,GMV,7,20.0
+1.2.2,MBNT B2C,DTK,GMV,8,20.0
+1.2.2,MBNT B2C,DTK,GMV,9,20.0
+1.2.2,MBNT B2C,DTK,GMV,10,20.0
+1.2.2,MBNT B2C,DTK,GMV,11,20.0
+1.2.2,MBNT B2C,DTK,GMV,12,20.0
+1.2.2,MBNT B2C,DTK,DT,1,0.0
+1.2.2,MBNT B2C,DTK,DT,2,0.0
+1.2.2,MBNT B2C,DTK,DT,3,0.0
+1.2.2,MBNT B2C,DTK,DT,4,0.0
+1.2.2,MBNT B2C,DTK,DT,5,0.0
+1.2.2,MBNT B2C,DTK,DT,6,0.0
+1.2.2,MBNT B2C,DTK,DT,7,0.0
+1.2.2,MBNT B2C,DTK,DT,8,0.0
+1.2.2,MBNT B2C,DTK,DT,9,0.0
+1.2.2,MBNT B2C,DTK,DT,10,0.0
+1.2.2,MBNT B2C,DTK,DT,11,0.0
+1.2.2,MBNT B2C,DTK,DT,12,0.0
+1.2.2,MBNT B2C,DTK,LN,1,0.0
+1.2.2,MBNT B2C,DTK,LN,2,0.0
+1.2.2,MBNT B2C,DTK,LN,3,0.0
+1.2.2,MBNT B2C,DTK,LN,4,0.0
+1.2.2,MBNT B2C,DTK,LN,5,0.0
+1.2.2,MBNT B2C,DTK,LN,6,0.0
+1.2.2,MBNT B2C,DTK,LN,7,0.0
+1.2.2,MBNT B2C,DTK,LN,8,0.0
+1.2.2,MBNT B2C,DTK,LN,9,0.0
+1.2.2,MBNT B2C,DTK,LN,10,0.0
+1.2.2,MBNT B2C,DTK,LN,11,0.0
+1.2.2,MBNT B2C,DTK,LN,12,0.0
+1.2.3,iACV check-in online,DTK,GMV,1,0.0
+1.2.3,iACV check-in online,DTK,GMV,2,0.0
+1.2.3,iACV check-in online,DTK,GMV,3,0.0
+1.2.3,iACV check-in online,DTK,GMV,4,0.0
+1.2.3,iACV check-in online,DTK,GMV,5,0.0
+1.2.3,iACV check-in online,DTK,GMV,6,0.0
+1.2.3,iACV check-in online,DTK,GMV,7,0.0
+1.2.3,iACV check-in online,DTK,GMV,8,0.0
+1.2.3,iACV check-in online,DTK,GMV,9,0.0
+1.2.3,iACV check-in online,DTK,GMV,10,0.0
+1.2.3,iACV check-in online,DTK,GMV,11,0.0
+1.2.3,iACV check-in online,DTK,GMV,12,0.0
+1.2.3,iACV check-in online,DTK,DT,1,0.12
+1.2.3,iACV check-in online,DTK,DT,2,0.12
+1.2.3,iACV check-in online,DTK,DT,3,0.12
+1.2.3,iACV check-in online,DTK,DT,4,0.12
+1.2.3,iACV check-in online,DTK,DT,5,0.12
+1.2.3,iACV check-in online,DTK,DT,6,0.12
+1.2.3,iACV check-in online,DTK,DT,7,0.12
+1.2.3,iACV check-in online,DTK,DT,8,0.12
+1.2.3,iACV check-in online,DTK,DT,9,0.12
+1.2.3,iACV check-in online,DTK,DT,10,0.12
+1.2.3,iACV check-in online,DTK,DT,11,0.12
+1.2.3,iACV check-in online,DTK,DT,12,0.12
+1.2.3,iACV check-in online,DTK,LN,1,0.078
+1.2.3,iACV check-in online,DTK,LN,2,0.078
+1.2.3,iACV check-in online,DTK,LN,3,0.078
+1.2.3,iACV check-in online,DTK,LN,4,0.078
+1.2.3,iACV check-in online,DTK,LN,5,0.078
+1.2.3,iACV check-in online,DTK,LN,6,0.078
+1.2.3,iACV check-in online,DTK,LN,7,0.078
+1.2.3,iACV check-in online,DTK,LN,8,0.078
+1.2.3,iACV check-in online,DTK,LN,9,0.078
+1.2.3,iACV check-in online,DTK,LN,10,0.078
+1.2.3,iACV check-in online,DTK,LN,11,0.078
+1.2.3,iACV check-in online,DTK,LN,12,0.078
+1.2.4,VJ SkyPOS,DTK,GMV,1,12.0
+1.2.4,VJ SkyPOS,DTK,GMV,2,12.0
+1.2.4,VJ SkyPOS,DTK,GMV,3,12.0
+1.2.4,VJ SkyPOS,DTK,GMV,4,12.0
+1.2.4,VJ SkyPOS,DTK,GMV,5,12.0
+1.2.4,VJ SkyPOS,DTK,GMV,6,12.0
+1.2.4,VJ SkyPOS,DTK,GMV,7,12.0
+1.2.4,VJ SkyPOS,DTK,GMV,8,12.0
+1.2.4,VJ SkyPOS,DTK,GMV,9,12.0
+1.2.4,VJ SkyPOS,DTK,GMV,10,12.0
+1.2.4,VJ SkyPOS,DTK,GMV,11,12.0
+1.2.4,VJ SkyPOS,DTK,GMV,12,12.0
+1.2.4,VJ SkyPOS,DTK,DT,1,0.12
+1.2.4,VJ SkyPOS,DTK,DT,2,0.12
+1.2.4,VJ SkyPOS,DTK,DT,3,0.12
+1.2.4,VJ SkyPOS,DTK,DT,4,0.12
+1.2.4,VJ SkyPOS,DTK,DT,5,0.12
+1.2.4,VJ SkyPOS,DTK,DT,6,0.12
+1.2.4,VJ SkyPOS,DTK,DT,7,0.12
+1.2.4,VJ SkyPOS,DTK,DT,8,0.12
+1.2.4,VJ SkyPOS,DTK,DT,9,0.12
+1.2.4,VJ SkyPOS,DTK,DT,10,0.12
+1.2.4,VJ SkyPOS,DTK,DT,11,0.12
+1.2.4,VJ SkyPOS,DTK,DT,12,0.12
+1.2.4,VJ SkyPOS,DTK,LN,1,0.12
+1.2.4,VJ SkyPOS,DTK,LN,2,0.12
+1.2.4,VJ SkyPOS,DTK,LN,3,0.12
+1.2.4,VJ SkyPOS,DTK,LN,4,0.12
+1.2.4,VJ SkyPOS,DTK,LN,5,0.12
+1.2.4,VJ SkyPOS,DTK,LN,6,0.12
+1.2.4,VJ SkyPOS,DTK,LN,7,0.12
+1.2.4,VJ SkyPOS,DTK,LN,8,0.12
+1.2.4,VJ SkyPOS,DTK,LN,9,0.12
+1.2.4,VJ SkyPOS,DTK,LN,10,0.12
+1.2.4,VJ SkyPOS,DTK,LN,11,0.12
+1.2.4,VJ SkyPOS,DTK,LN,12,0.12
+1.2.5,Kiosk VJ,DTK,GMV,1,1.0
+1.2.5,Kiosk VJ,DTK,GMV,2,1.0
+1.2.5,Kiosk VJ,DTK,GMV,3,1.0
+1.2.5,Kiosk VJ,DTK,GMV,4,1.0
+1.2.5,Kiosk VJ,DTK,GMV,5,1.0
+1.2.5,Kiosk VJ,DTK,GMV,6,1.0
+1.2.5,Kiosk VJ,DTK,GMV,7,1.0
+1.2.5,Kiosk VJ,DTK,GMV,8,1.0
+1.2.5,Kiosk VJ,DTK,GMV,9,1.0
+1.2.5,Kiosk VJ,DTK,GMV,10,1.0
+1.2.5,Kiosk VJ,DTK,GMV,11,1.0
+1.2.5,Kiosk VJ,DTK,GMV,12,1.0
+1.2.5,Kiosk VJ,DTK,DT,1,0.008
+1.2.5,Kiosk VJ,DTK,DT,2,0.008
+1.2.5,Kiosk VJ,DTK,DT,3,0.008
+1.2.5,Kiosk VJ,DTK,DT,4,0.008
+1.2.5,Kiosk VJ,DTK,DT,5,0.008
+1.2.5,Kiosk VJ,DTK,DT,6,0.008
+1.2.5,Kiosk VJ,DTK,DT,7,0.008
+1.2.5,Kiosk VJ,DTK,DT,8,0.008
+1.2.5,Kiosk VJ,DTK,DT,9,0.008
+1.2.5,Kiosk VJ,DTK,DT,10,0.008
+1.2.5,Kiosk VJ,DTK,DT,11,0.008
+1.2.5,Kiosk VJ,DTK,DT,12,0.008
+1.2.5,Kiosk VJ,DTK,LN,1,0.008
+1.2.5,Kiosk VJ,DTK,LN,2,0.008
+1.2.5,Kiosk VJ,DTK,LN,3,0.008
+1.2.5,Kiosk VJ,DTK,LN,4,0.008
+1.2.5,Kiosk VJ,DTK,LN,5,0.008
+1.2.5,Kiosk VJ,DTK,LN,6,0.008
+1.2.5,Kiosk VJ,DTK,LN,7,0.008
+1.2.5,Kiosk VJ,DTK,LN,8,0.008
+1.2.5,Kiosk VJ,DTK,LN,9,0.008
+1.2.5,Kiosk VJ,DTK,LN,10,0.008
+1.2.5,Kiosk VJ,DTK,LN,11,0.008
+1.2.5,Kiosk VJ,DTK,LN,12,0.008
+1.2.6,QR Top-up,DTK,GMV,1,35.0
+1.2.6,QR Top-up,DTK,GMV,2,35.0
+1.2.6,QR Top-up,DTK,GMV,3,35.0
+1.2.6,QR Top-up,DTK,GMV,4,35.0
+1.2.6,QR Top-up,DTK,GMV,5,35.0
+1.2.6,QR Top-up,DTK,GMV,6,35.0
+1.2.6,QR Top-up,DTK,GMV,7,35.0
+1.2.6,QR Top-up,DTK,GMV,8,35.0
+1.2.6,QR Top-up,DTK,GMV,9,35.0
+1.2.6,QR Top-up,DTK,GMV,10,35.0
+1.2.6,QR Top-up,DTK,GMV,11,35.0
+1.2.6,QR Top-up,DTK,GMV,12,35.0
+1.2.6,QR Top-up,DTK,DT,1,0.0075
+1.2.6,QR Top-up,DTK,DT,2,0.0075
+1.2.6,QR Top-up,DTK,DT,3,0.0075
+1.2.6,QR Top-up,DTK,DT,4,0.0075
+1.2.6,QR Top-up,DTK,DT,5,0.0075
+1.2.6,QR Top-up,DTK,DT,6,0.0075
+1.2.6,QR Top-up,DTK,DT,7,0.0075
+1.2.6,QR Top-up,DTK,DT,8,0.0075
+1.2.6,QR Top-up,DTK,DT,9,0.0075
+1.2.6,QR Top-up,DTK,DT,10,0.0075
+1.2.6,QR Top-up,DTK,DT,11,0.0075
+1.2.6,QR Top-up,DTK,DT,12,0.0075
+1.2.6,QR Top-up,DTK,LN,1,0.0075
+1.2.6,QR Top-up,DTK,LN,2,0.0075
+1.2.6,QR Top-up,DTK,LN,3,0.0075
+1.2.6,QR Top-up,DTK,LN,4,0.0075
+1.2.6,QR Top-up,DTK,LN,5,0.0075
+1.2.6,QR Top-up,DTK,LN,6,0.0075
+1.2.6,QR Top-up,DTK,LN,7,0.0075
+1.2.6,QR Top-up,DTK,LN,8,0.0075
+1.2.6,QR Top-up,DTK,LN,9,0.0075
+1.2.6,QR Top-up,DTK,LN,10,0.0075
+1.2.6,QR Top-up,DTK,LN,11,0.0075
+1.2.6,QR Top-up,DTK,LN,12,0.0075
+1.3.1,Topup đại lý – HDBank,DTK,GMV,1,419.166667
+1.3.1,Topup đại lý – HDBank,DTK,GMV,2,419.166667
+1.3.1,Topup đại lý – HDBank,DTK,GMV,3,419.166667
+1.3.1,Topup đại lý – HDBank,DTK,GMV,4,419.166667
+1.3.1,Topup đại lý – HDBank,DTK,GMV,5,419.166667
+1.3.1,Topup đại lý – HDBank,DTK,GMV,6,419.166667
+1.3.1,Topup đại lý – HDBank,DTK,GMV,7,419.166667
+1.3.1,Topup đại lý – HDBank,DTK,GMV,8,419.166667
+1.3.1,Topup đại lý – HDBank,DTK,GMV,9,419.166667
+1.3.1,Topup đại lý – HDBank,DTK,GMV,10,419.166667
+1.3.1,Topup đại lý – HDBank,DTK,GMV,11,419.166667
+1.3.1,Topup đại lý – HDBank,DTK,GMV,12,419.166667
+1.3.1,Topup đại lý – HDBank,DTK,DT,1,0.0
+1.3.1,Topup đại lý – HDBank,DTK,DT,2,0.0
+1.3.1,Topup đại lý – HDBank,DTK,DT,3,0.0
+1.3.1,Topup đại lý – HDBank,DTK,DT,4,0.0
+1.3.1,Topup đại lý – HDBank,DTK,DT,5,0.0
+1.3.1,Topup đại lý – HDBank,DTK,DT,6,0.0
+1.3.1,Topup đại lý – HDBank,DTK,DT,7,0.0
+1.3.1,Topup đại lý – HDBank,DTK,DT,8,0.0
+1.3.1,Topup đại lý – HDBank,DTK,DT,9,0.0
+1.3.1,Topup đại lý – HDBank,DTK,DT,10,0.0
+1.3.1,Topup đại lý – HDBank,DTK,DT,11,0.0
+1.3.1,Topup đại lý – HDBank,DTK,DT,12,0.0
+1.3.1,Topup đại lý – HDBank,DTK,LN,1,0.0
+1.3.1,Topup đại lý – HDBank,DTK,LN,2,0.0
+1.3.1,Topup đại lý – HDBank,DTK,LN,3,0.0
+1.3.1,Topup đại lý – HDBank,DTK,LN,4,0.0
+1.3.1,Topup đại lý – HDBank,DTK,LN,5,0.0
+1.3.1,Topup đại lý – HDBank,DTK,LN,6,0.0
+1.3.1,Topup đại lý – HDBank,DTK,LN,7,0.0
+1.3.1,Topup đại lý – HDBank,DTK,LN,8,0.0
+1.3.1,Topup đại lý – HDBank,DTK,LN,9,0.0
+1.3.1,Topup đại lý – HDBank,DTK,LN,10,0.0
+1.3.1,Topup đại lý – HDBank,DTK,LN,11,0.0
+1.3.1,Topup đại lý – HDBank,DTK,LN,12,0.0
+1.3.2,Topup đại lý – Vietcombank,DTK,GMV,1,450.0
+1.3.2,Topup đại lý – Vietcombank,DTK,GMV,2,450.0
+1.3.2,Topup đại lý – Vietcombank,DTK,GMV,3,450.0
+1.3.2,Topup đại lý – Vietcombank,DTK,GMV,4,450.0
+1.3.2,Topup đại lý – Vietcombank,DTK,GMV,5,450.0
+1.3.2,Topup đại lý – Vietcombank,DTK,GMV,6,450.0
+1.3.2,Topup đại lý – Vietcombank,DTK,GMV,7,450.0
+1.3.2,Topup đại lý – Vietcombank,DTK,GMV,8,450.0
+1.3.2,Topup đại lý – Vietcombank,DTK,GMV,9,450.0
+1.3.2,Topup đại lý – Vietcombank,DTK,GMV,10,450.0
+1.3.2,Topup đại lý – Vietcombank,DTK,GMV,11,450.0
+1.3.2,Topup đại lý – Vietcombank,DTK,GMV,12,450.0
+1.3.2,Topup đại lý – Vietcombank,DTK,DT,1,0.025
+1.3.2,Topup đại lý – Vietcombank,DTK,DT,2,0.025
+1.3.2,Topup đại lý – Vietcombank,DTK,DT,3,0.025
+1.3.2,Topup đại lý – Vietcombank,DTK,DT,4,0.025
+1.3.2,Topup đại lý – Vietcombank,DTK,DT,5,0.025
+1.3.2,Topup đại lý – Vietcombank,DTK,DT,6,0.025
+1.3.2,Topup đại lý – Vietcombank,DTK,DT,7,0.025
+1.3.2,Topup đại lý – Vietcombank,DTK,DT,8,0.025
+1.3.2,Topup đại lý – Vietcombank,DTK,DT,9,0.025
+1.3.2,Topup đại lý – Vietcombank,DTK,DT,10,0.025
+1.3.2,Topup đại lý – Vietcombank,DTK,DT,11,0.025
+1.3.2,Topup đại lý – Vietcombank,DTK,DT,12,0.025
+1.3.2,Topup đại lý – Vietcombank,DTK,LN,1,0.00825
+1.3.2,Topup đại lý – Vietcombank,DTK,LN,2,0.00825
+1.3.2,Topup đại lý – Vietcombank,DTK,LN,3,0.00825
+1.3.2,Topup đại lý – Vietcombank,DTK,LN,4,0.00825
+1.3.2,Topup đại lý – Vietcombank,DTK,LN,5,0.00825
+1.3.2,Topup đại lý – Vietcombank,DTK,LN,6,0.00825
+1.3.2,Topup đại lý – Vietcombank,DTK,LN,7,0.00825
+1.3.2,Topup đại lý – Vietcombank,DTK,LN,8,0.00825
+1.3.2,Topup đại lý – Vietcombank,DTK,LN,9,0.00825
+1.3.2,Topup đại lý – Vietcombank,DTK,LN,10,0.00825
+1.3.2,Topup đại lý – Vietcombank,DTK,LN,11,0.00825
+1.3.2,Topup đại lý – Vietcombank,DTK,LN,12,0.00825
+1.3.3,Topup đại lý – MB Bank,DTK,GMV,1,0.0
+1.3.3,Topup đại lý – MB Bank,DTK,GMV,2,0.0
+1.3.3,Topup đại lý – MB Bank,DTK,GMV,3,0.0
+1.3.3,Topup đại lý – MB Bank,DTK,GMV,4,586.666667
+1.3.3,Topup đại lý – MB Bank,DTK,GMV,5,586.666667
+1.3.3,Topup đại lý – MB Bank,DTK,GMV,6,586.666667
+1.3.3,Topup đại lý – MB Bank,DTK,GMV,7,586.666667
+1.3.3,Topup đại lý – MB Bank,DTK,GMV,8,586.666667
+1.3.3,Topup đại lý – MB Bank,DTK,GMV,9,586.666667
+1.3.3,Topup đại lý – MB Bank,DTK,GMV,10,586.666667
+1.3.3,Topup đại lý – MB Bank,DTK,GMV,11,586.666667
+1.3.3,Topup đại lý – MB Bank,DTK,GMV,12,586.666667
+1.3.3,Topup đại lý – MB Bank,DTK,DT,1,0.0
+1.3.3,Topup đại lý – MB Bank,DTK,DT,2,0.0
+1.3.3,Topup đại lý – MB Bank,DTK,DT,3,0.0
+1.3.3,Topup đại lý – MB Bank,DTK,DT,4,0.021333
+1.3.3,Topup đại lý – MB Bank,DTK,DT,5,0.021333
+1.3.3,Topup đại lý – MB Bank,DTK,DT,6,0.021333
+1.3.3,Topup đại lý – MB Bank,DTK,DT,7,0.021333
+1.3.3,Topup đại lý – MB Bank,DTK,DT,8,0.021333
+1.3.3,Topup đại lý – MB Bank,DTK,DT,9,0.021333
+1.3.3,Topup đại lý – MB Bank,DTK,DT,10,0.021333
+1.3.3,Topup đại lý – MB Bank,DTK,DT,11,0.021333
+1.3.3,Topup đại lý – MB Bank,DTK,DT,12,0.021333
+1.3.3,Topup đại lý – MB Bank,DTK,LN,1,0.0
+1.3.3,Topup đại lý – MB Bank,DTK,LN,2,0.0
+1.3.3,Topup đại lý – MB Bank,DTK,LN,3,0.0
+1.3.3,Topup đại lý – MB Bank,DTK,LN,4,0.004267
+1.3.3,Topup đại lý – MB Bank,DTK,LN,5,0.004267
+1.3.3,Topup đại lý – MB Bank,DTK,LN,6,0.004267
+1.3.3,Topup đại lý – MB Bank,DTK,LN,7,0.004267
+1.3.3,Topup đại lý – MB Bank,DTK,LN,8,0.004267
+1.3.3,Topup đại lý – MB Bank,DTK,LN,9,0.004267
+1.3.3,Topup đại lý – MB Bank,DTK,LN,10,0.004267
+1.3.3,Topup đại lý – MB Bank,DTK,LN,11,0.004267
+1.3.3,Topup đại lý – MB Bank,DTK,LN,12,0.004267
+1.3.4,Topup đại lý – BIDV,DTK,GMV,1,0.0
+1.3.4,Topup đại lý – BIDV,DTK,GMV,2,0.0
+1.3.4,Topup đại lý – BIDV,DTK,GMV,3,0.0
+1.3.4,Topup đại lý – BIDV,DTK,GMV,4,173.333333
+1.3.4,Topup đại lý – BIDV,DTK,GMV,5,173.333333
+1.3.4,Topup đại lý – BIDV,DTK,GMV,6,173.333333
+1.3.4,Topup đại lý – BIDV,DTK,GMV,7,173.333333
+1.3.4,Topup đại lý – BIDV,DTK,GMV,8,173.333333
+1.3.4,Topup đại lý – BIDV,DTK,GMV,9,173.333333
+1.3.4,Topup đại lý – BIDV,DTK,GMV,10,173.333333
+1.3.4,Topup đại lý – BIDV,DTK,GMV,11,173.333333
+1.3.4,Topup đại lý – BIDV,DTK,GMV,12,173.333333
+1.3.4,Topup đại lý – BIDV,DTK,DT,1,0.0
+1.3.4,Topup đại lý – BIDV,DTK,DT,2,0.0
+1.3.4,Topup đại lý – BIDV,DTK,DT,3,0.0
+1.3.4,Topup đại lý – BIDV,DTK,DT,4,0.069333
+1.3.4,Topup đại lý – BIDV,DTK,DT,5,0.069333
+1.3.4,Topup đại lý – BIDV,DTK,DT,6,0.069333
+1.3.4,Topup đại lý – BIDV,DTK,DT,7,0.069333
+1.3.4,Topup đại lý – BIDV,DTK,DT,8,0.069333
+1.3.4,Topup đại lý – BIDV,DTK,DT,9,0.069333
+1.3.4,Topup đại lý – BIDV,DTK,DT,10,0.069333
+1.3.4,Topup đại lý – BIDV,DTK,DT,11,0.069333
+1.3.4,Topup đại lý – BIDV,DTK,DT,12,0.069333
+1.3.4,Topup đại lý – BIDV,DTK,LN,1,0.0
+1.3.4,Topup đại lý – BIDV,DTK,LN,2,0.0
+1.3.4,Topup đại lý – BIDV,DTK,LN,3,0.0
+1.3.4,Topup đại lý – BIDV,DTK,LN,4,0.017333
+1.3.4,Topup đại lý – BIDV,DTK,LN,5,0.017333
+1.3.4,Topup đại lý – BIDV,DTK,LN,6,0.017333
+1.3.4,Topup đại lý – BIDV,DTK,LN,7,0.017333
+1.3.4,Topup đại lý – BIDV,DTK,LN,8,0.017333
+1.3.4,Topup đại lý – BIDV,DTK,LN,9,0.017333
+1.3.4,Topup đại lý – BIDV,DTK,LN,10,0.017333
+1.3.4,Topup đại lý – BIDV,DTK,LN,11,0.017333
+1.3.4,Topup đại lý – BIDV,DTK,LN,12,0.017333
+1.4,Cổng CYBS_VCB,DTK,GMV,1,0.0
+1.4,Cổng CYBS_VCB,DTK,GMV,2,0.0
+1.4,Cổng CYBS_VCB,DTK,GMV,3,0.0
+1.4,Cổng CYBS_VCB,DTK,GMV,4,0.0
+1.4,Cổng CYBS_VCB,DTK,GMV,5,0.0
+1.4,Cổng CYBS_VCB,DTK,GMV,6,0.0
+1.4,Cổng CYBS_VCB,DTK,GMV,7,0.0
+1.4,Cổng CYBS_VCB,DTK,GMV,8,0.0
+1.4,Cổng CYBS_VCB,DTK,GMV,9,0.0
+1.4,Cổng CYBS_VCB,DTK,GMV,10,0.0
+1.4,Cổng CYBS_VCB,DTK,GMV,11,0.0
+1.4,Cổng CYBS_VCB,DTK,GMV,12,0.0
+1.4,Cổng CYBS_VCB,DTK,DT,1,0.0
+1.4,Cổng CYBS_VCB,DTK,DT,2,0.0
+1.4,Cổng CYBS_VCB,DTK,DT,3,0.0
+1.4,Cổng CYBS_VCB,DTK,DT,4,1.333333
+1.4,Cổng CYBS_VCB,DTK,DT,5,1.333333
+1.4,Cổng CYBS_VCB,DTK,DT,6,1.333333
+1.4,Cổng CYBS_VCB,DTK,DT,7,1.333333
+1.4,Cổng CYBS_VCB,DTK,DT,8,1.333333
+1.4,Cổng CYBS_VCB,DTK,DT,9,1.333333
+1.4,Cổng CYBS_VCB,DTK,DT,10,1.333333
+1.4,Cổng CYBS_VCB,DTK,DT,11,1.333333
+1.4,Cổng CYBS_VCB,DTK,DT,12,1.333333
+1.4,Cổng CYBS_VCB,DTK,LN,1,0.0
+1.4,Cổng CYBS_VCB,DTK,LN,2,0.0
+1.4,Cổng CYBS_VCB,DTK,LN,3,0.0
+1.4,Cổng CYBS_VCB,DTK,LN,4,0.026667
+1.4,Cổng CYBS_VCB,DTK,LN,5,0.026667
+1.4,Cổng CYBS_VCB,DTK,LN,6,0.026667
+1.4,Cổng CYBS_VCB,DTK,LN,7,0.026667
+1.4,Cổng CYBS_VCB,DTK,LN,8,0.026667
+1.4,Cổng CYBS_VCB,DTK,LN,9,0.026667
+1.4,Cổng CYBS_VCB,DTK,LN,10,0.026667
+1.4,Cổng CYBS_VCB,DTK,LN,11,0.026667
+1.4,Cổng CYBS_VCB,DTK,LN,12,0.026667
+1.5,Internet tàu bay,DTK,GMV,1,0
+1.5,Internet tàu bay,DTK,GMV,2,0
+1.5,Internet tàu bay,DTK,GMV,3,0
+1.5,Internet tàu bay,DTK,GMV,4,0
+1.5,Internet tàu bay,DTK,GMV,5,0
+1.5,Internet tàu bay,DTK,GMV,6,0
+1.5,Internet tàu bay,DTK,GMV,7,0
+1.5,Internet tàu bay,DTK,GMV,8,0
+1.5,Internet tàu bay,DTK,GMV,9,0
+1.5,Internet tàu bay,DTK,GMV,10,0
+1.5,Internet tàu bay,DTK,GMV,11,0
+1.5,Internet tàu bay,DTK,GMV,12,0
+1.5,Internet tàu bay,DTK,DT,1,0.0
+1.5,Internet tàu bay,DTK,DT,2,0.0
+1.5,Internet tàu bay,DTK,DT,3,0.0
+1.5,Internet tàu bay,DTK,DT,4,1.209557
+1.5,Internet tàu bay,DTK,DT,5,1.319115
+1.5,Internet tàu bay,DTK,DT,6,1.428672
+1.5,Internet tàu bay,DTK,DT,7,2.195573
+1.5,Internet tàu bay,DTK,DT,8,3.291146
+1.5,Internet tàu bay,DTK,DT,9,4.386719
+1.5,Internet tàu bay,DTK,DT,10,6.482293
+1.5,Internet tàu bay,DTK,DT,11,7.030079
+1.5,Internet tàu bay,DTK,DT,12,7.687423
+1.5,Internet tàu bay,DTK,LN,1,0.0
+1.5,Internet tàu bay,DTK,LN,2,0.0
+1.5,Internet tàu bay,DTK,LN,3,0.0
+1.5,Internet tàu bay,DTK,LN,4,1.12195
+1.5,Internet tàu bay,DTK,LN,5,1.143302
+1.5,Internet tàu bay,DTK,LN,6,1.164037
+1.5,Internet tàu bay,DTK,LN,7,1.304989
+1.5,Internet tàu bay,DTK,LN,8,1.500171
+1.5,Internet tàu bay,DTK,LN,9,1.689172
+1.5,Internet tàu bay,DTK,LN,10,2.872192
+1.5,Internet tàu bay,DTK,LN,11,2.960612
+1.5,Internet tàu bay,DTK,LN,12,3.063128
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,GMV,1,0.0
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,GMV,2,0.0
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,GMV,3,0.0
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,GMV,4,35.666667
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,GMV,5,35.666667
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,GMV,6,35.666667
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,GMV,7,35.666667
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,GMV,8,35.666667
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,GMV,9,35.666667
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,GMV,10,35.666667
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,GMV,11,35.666667
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,GMV,12,35.666667
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,DT,1,0.0
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,DT,2,0.0
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,DT,3,0.0
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,DT,4,0.4815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,DT,5,0.4815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,DT,6,0.4815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,DT,7,0.4815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,DT,8,0.4815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,DT,9,0.4815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,DT,10,0.4815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,DT,11,0.4815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,DT,12,0.4815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,LN,1,0.0
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,LN,2,0.0
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,LN,3,0.0
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,LN,4,0.04815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,LN,5,0.04815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,LN,6,0.04815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,LN,7,0.04815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,LN,8,0.04815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,LN,9,0.04815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,LN,10,0.04815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,LN,11,0.04815
+2.1,Bán chéo giải pháp thanh toán – KH HDBank,DTK,LN,12,0.04815
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,GMV,1,56.583333
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,GMV,2,56.583333
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,GMV,3,56.583333
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,GMV,4,56.583333
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,GMV,5,56.583333
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,GMV,6,56.583333
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,GMV,7,56.583333
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,GMV,8,56.583333
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,GMV,9,56.583333
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,GMV,10,56.583333
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,GMV,11,56.583333
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,GMV,12,56.583333
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,DT,1,0.763875
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,DT,2,0.763875
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,DT,3,0.763875
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,DT,4,0.763875
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,DT,5,0.763875
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,DT,6,0.763875
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,DT,7,0.763875
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,DT,8,0.763875
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,DT,9,0.763875
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,DT,10,0.763875
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,DT,11,0.763875
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,DT,12,0.763875
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,LN,1,0.076387
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,LN,2,0.076387
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,LN,3,0.076387
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,LN,4,0.076387
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,LN,5,0.076387
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,LN,6,0.076387
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,LN,7,0.076387
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,LN,8,0.076387
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,LN,9,0.076387
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,LN,10,0.076387
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,LN,11,0.076387
+2.2,Bán chéo giải pháp thanh toán – KH Vikki Bank,DTK,LN,12,0.076387
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,GMV,1,71.583333
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,GMV,2,71.583333
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,GMV,3,71.583333
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,GMV,4,71.583333
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,GMV,5,71.583333
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,GMV,6,71.583333
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,GMV,7,71.583333
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,GMV,8,71.583333
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,GMV,9,71.583333
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,GMV,10,71.583333
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,GMV,11,71.583333
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,GMV,12,71.583333
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,DT,1,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,DT,2,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,DT,3,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,DT,4,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,DT,5,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,DT,6,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,DT,7,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,DT,8,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,DT,9,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,DT,10,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,DT,11,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,DT,12,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,LN,1,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,LN,2,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,LN,3,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,LN,4,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,LN,5,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,LN,6,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,LN,7,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,LN,8,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,LN,9,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,LN,10,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,LN,11,0.125
+2.3,Hạ tầng chấp nhận thanh toán kiều hối,TN,LN,12,0.125
+3.1,Hub Giao thông,DTK,GMV,1,8.333333
+3.1,Hub Giao thông,DTK,GMV,2,8.333333
+3.1,Hub Giao thông,DTK,GMV,3,8.333333
+3.1,Hub Giao thông,DTK,GMV,4,8.333333
+3.1,Hub Giao thông,DTK,GMV,5,8.333333
+3.1,Hub Giao thông,DTK,GMV,6,8.333333
+3.1,Hub Giao thông,DTK,GMV,7,8.333333
+3.1,Hub Giao thông,DTK,GMV,8,8.333333
+3.1,Hub Giao thông,DTK,GMV,9,8.333333
+3.1,Hub Giao thông,DTK,GMV,10,8.333333
+3.1,Hub Giao thông,DTK,GMV,11,8.333333
+3.1,Hub Giao thông,DTK,GMV,12,8.333333
+3.1,Hub Giao thông,DTK,DT,1,0.083333
+3.1,Hub Giao thông,DTK,DT,2,0.083333
+3.1,Hub Giao thông,DTK,DT,3,0.083333
+3.1,Hub Giao thông,DTK,DT,4,0.083333
+3.1,Hub Giao thông,DTK,DT,5,0.083333
+3.1,Hub Giao thông,DTK,DT,6,0.083333
+3.1,Hub Giao thông,DTK,DT,7,0.083333
+3.1,Hub Giao thông,DTK,DT,8,0.083333
+3.1,Hub Giao thông,DTK,DT,9,0.083333
+3.1,Hub Giao thông,DTK,DT,10,0.083333
+3.1,Hub Giao thông,DTK,DT,11,0.083333
+3.1,Hub Giao thông,DTK,DT,12,0.083333
+3.1,Hub Giao thông,DTK,LN,1,0.016667
+3.1,Hub Giao thông,DTK,LN,2,0.016667
+3.1,Hub Giao thông,DTK,LN,3,0.016667
+3.1,Hub Giao thông,DTK,LN,4,0.016667
+3.1,Hub Giao thông,DTK,LN,5,0.016667
+3.1,Hub Giao thông,DTK,LN,6,0.016667
+3.1,Hub Giao thông,DTK,LN,7,0.016667
+3.1,Hub Giao thông,DTK,LN,8,0.016667
+3.1,Hub Giao thông,DTK,LN,9,0.016667
+3.1,Hub Giao thông,DTK,LN,10,0.016667
+3.1,Hub Giao thông,DTK,LN,11,0.016667
+3.1,Hub Giao thông,DTK,LN,12,0.016667
+3.2,Truy vết dòng tiền (Bộ Công an),TN,GMV,1,0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,GMV,2,0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,GMV,3,0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,GMV,4,0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,GMV,5,0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,GMV,6,0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,GMV,7,0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,GMV,8,0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,GMV,9,0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,GMV,10,0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,GMV,11,0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,GMV,12,0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,DT,1,0.0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,DT,2,0.0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,DT,3,0.0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,DT,4,0.0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,DT,5,0.0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,DT,6,0.0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,DT,7,1.666667
+3.2,Truy vết dòng tiền (Bộ Công an),TN,DT,8,1.666667
+3.2,Truy vết dòng tiền (Bộ Công an),TN,DT,9,1.666667
+3.2,Truy vết dòng tiền (Bộ Công an),TN,DT,10,1.666667
+3.2,Truy vết dòng tiền (Bộ Công an),TN,DT,11,1.666667
+3.2,Truy vết dòng tiền (Bộ Công an),TN,DT,12,1.666667
+3.2,Truy vết dòng tiền (Bộ Công an),TN,LN,1,0.0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,LN,2,0.0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,LN,3,0.0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,LN,4,0.0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,LN,5,0.0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,LN,6,0.0
+3.2,Truy vết dòng tiền (Bộ Công an),TN,LN,7,0.5
+3.2,Truy vết dòng tiền (Bộ Công an),TN,LN,8,0.5
+3.2,Truy vết dòng tiền (Bộ Công an),TN,LN,9,0.5
+3.2,Truy vết dòng tiền (Bộ Công an),TN,LN,10,0.5
+3.2,Truy vết dòng tiền (Bộ Công an),TN,LN,11,0.5
+3.2,Truy vết dòng tiền (Bộ Công an),TN,LN,12,0.5
+3.3,Nền tảng Hello Vietnam,DTK,GMV,1,83.333333
+3.3,Nền tảng Hello Vietnam,DTK,GMV,2,83.333333
+3.3,Nền tảng Hello Vietnam,DTK,GMV,3,83.333333
+3.3,Nền tảng Hello Vietnam,DTK,GMV,4,83.333333
+3.3,Nền tảng Hello Vietnam,DTK,GMV,5,83.333333
+3.3,Nền tảng Hello Vietnam,DTK,GMV,6,83.333333
+3.3,Nền tảng Hello Vietnam,DTK,GMV,7,83.333333
+3.3,Nền tảng Hello Vietnam,DTK,GMV,8,83.333333
+3.3,Nền tảng Hello Vietnam,DTK,GMV,9,83.333333
+3.3,Nền tảng Hello Vietnam,DTK,GMV,10,83.333333
+3.3,Nền tảng Hello Vietnam,DTK,GMV,11,83.333333
+3.3,Nền tảng Hello Vietnam,DTK,GMV,12,83.333333
+3.3,Nền tảng Hello Vietnam,DTK,DT,1,0.416667
+3.3,Nền tảng Hello Vietnam,DTK,DT,2,0.416667
+3.3,Nền tảng Hello Vietnam,DTK,DT,3,0.416667
+3.3,Nền tảng Hello Vietnam,DTK,DT,4,5.416667
+3.3,Nền tảng Hello Vietnam,DTK,DT,5,0.416667
+3.3,Nền tảng Hello Vietnam,DTK,DT,6,0.416667
+3.3,Nền tảng Hello Vietnam,DTK,DT,7,0.416667
+3.3,Nền tảng Hello Vietnam,DTK,DT,8,0.416667
+3.3,Nền tảng Hello Vietnam,DTK,DT,9,0.416667
+3.3,Nền tảng Hello Vietnam,DTK,DT,10,0.416667
+3.3,Nền tảng Hello Vietnam,DTK,DT,11,0.416667
+3.3,Nền tảng Hello Vietnam,DTK,DT,12,0.416667
+3.3,Nền tảng Hello Vietnam,DTK,LN,1,0.083333
+3.3,Nền tảng Hello Vietnam,DTK,LN,2,0.083333
+3.3,Nền tảng Hello Vietnam,DTK,LN,3,0.083333
+3.3,Nền tảng Hello Vietnam,DTK,LN,4,1.083333
+3.3,Nền tảng Hello Vietnam,DTK,LN,5,0.083333
+3.3,Nền tảng Hello Vietnam,DTK,LN,6,0.083333
+3.3,Nền tảng Hello Vietnam,DTK,LN,7,0.083333
+3.3,Nền tảng Hello Vietnam,DTK,LN,8,0.083333
+3.3,Nền tảng Hello Vietnam,DTK,LN,9,0.083333
+3.3,Nền tảng Hello Vietnam,DTK,LN,10,0.083333
+3.3,Nền tảng Hello Vietnam,DTK,LN,11,0.083333
+3.3,Nền tảng Hello Vietnam,DTK,LN,12,0.083333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,GMV,1,0.0
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,GMV,2,0.0
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,GMV,3,0.0
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,GMV,4,34.666667
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,GMV,5,34.666667
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,GMV,6,34.666667
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,GMV,7,69.333333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,GMV,8,69.333333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,GMV,9,69.333333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,GMV,10,69.333333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,GMV,11,69.333333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,GMV,12,69.333333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,DT,1,0.0
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,DT,2,0.0
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,DT,3,0.0
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,DT,4,0.346667
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,DT,5,0.346667
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,DT,6,0.346667
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,DT,7,0.693333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,DT,8,0.693333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,DT,9,0.693333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,DT,10,0.693333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,DT,11,0.693333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,DT,12,0.693333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,LN,1,0.0
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,LN,2,0.0
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,LN,3,0.0
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,LN,4,0.069333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,LN,5,0.069333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,LN,6,0.069333
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,LN,7,0.138667
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,LN,8,0.138667
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,LN,9,0.138667
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,LN,10,0.138667
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,LN,11,0.138667
+4.1,"SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",DTK,LN,12,0.138667
+4.2,Vikki Shop,TN,GMV,1,0.0
+4.2,Vikki Shop,TN,GMV,2,0.0
+4.2,Vikki Shop,TN,GMV,3,0.0
+4.2,Vikki Shop,TN,GMV,4,0.0
+4.2,Vikki Shop,TN,GMV,5,0.0
+4.2,Vikki Shop,TN,GMV,6,0.0
+4.2,Vikki Shop,TN,GMV,7,50.0
+4.2,Vikki Shop,TN,GMV,8,50.0
+4.2,Vikki Shop,TN,GMV,9,50.0
+4.2,Vikki Shop,TN,GMV,10,50.0
+4.2,Vikki Shop,TN,GMV,11,50.0
+4.2,Vikki Shop,TN,GMV,12,50.0
+4.2,Vikki Shop,TN,DT,1,0.0
+4.2,Vikki Shop,TN,DT,2,0.0
+4.2,Vikki Shop,TN,DT,3,0.0
+4.2,Vikki Shop,TN,DT,4,0.0
+4.2,Vikki Shop,TN,DT,5,0.0
+4.2,Vikki Shop,TN,DT,6,0.0
+4.2,Vikki Shop,TN,DT,7,1.0
+4.2,Vikki Shop,TN,DT,8,1.0
+4.2,Vikki Shop,TN,DT,9,1.0
+4.2,Vikki Shop,TN,DT,10,1.0
+4.2,Vikki Shop,TN,DT,11,1.0
+4.2,Vikki Shop,TN,DT,12,1.0
+4.2,Vikki Shop,TN,LN,1,0.0
+4.2,Vikki Shop,TN,LN,2,0.0
+4.2,Vikki Shop,TN,LN,3,0.0
+4.2,Vikki Shop,TN,LN,4,0.0
+4.2,Vikki Shop,TN,LN,5,0.0
+4.2,Vikki Shop,TN,LN,6,0.0
+4.2,Vikki Shop,TN,LN,7,0.2
+4.2,Vikki Shop,TN,LN,8,0.2
+4.2,Vikki Shop,TN,LN,9,0.2
+4.2,Vikki Shop,TN,LN,10,0.2
+4.2,Vikki Shop,TN,LN,11,0.2
+4.2,Vikki Shop,TN,LN,12,0.2
+5.1,Thiết bị thanh toán,DTK,GMV,1,0
+5.1,Thiết bị thanh toán,DTK,GMV,2,0
+5.1,Thiết bị thanh toán,DTK,GMV,3,0
+5.1,Thiết bị thanh toán,DTK,GMV,4,0
+5.1,Thiết bị thanh toán,DTK,GMV,5,0
+5.1,Thiết bị thanh toán,DTK,GMV,6,0
+5.1,Thiết bị thanh toán,DTK,GMV,7,0
+5.1,Thiết bị thanh toán,DTK,GMV,8,0
+5.1,Thiết bị thanh toán,DTK,GMV,9,0
+5.1,Thiết bị thanh toán,DTK,GMV,10,0
+5.1,Thiết bị thanh toán,DTK,GMV,11,0
+5.1,Thiết bị thanh toán,DTK,GMV,12,0
+5.1,Thiết bị thanh toán,DTK,DT,1,0.25025
+5.1,Thiết bị thanh toán,DTK,DT,2,0.25025
+5.1,Thiết bị thanh toán,DTK,DT,3,0.25025
+5.1,Thiết bị thanh toán,DTK,DT,4,0.25025
+5.1,Thiết bị thanh toán,DTK,DT,5,0.25025
+5.1,Thiết bị thanh toán,DTK,DT,6,0.25025
+5.1,Thiết bị thanh toán,DTK,DT,7,0.25025
+5.1,Thiết bị thanh toán,DTK,DT,8,0.25025
+5.1,Thiết bị thanh toán,DTK,DT,9,0.25025
+5.1,Thiết bị thanh toán,DTK,DT,10,0.25025
+5.1,Thiết bị thanh toán,DTK,DT,11,0.25025
+5.1,Thiết bị thanh toán,DTK,DT,12,0.25025
+5.1,Thiết bị thanh toán,DTK,LN,1,0.025583
+5.1,Thiết bị thanh toán,DTK,LN,2,0.025583
+5.1,Thiết bị thanh toán,DTK,LN,3,0.025583
+5.1,Thiết bị thanh toán,DTK,LN,4,0.025583
+5.1,Thiết bị thanh toán,DTK,LN,5,0.025583
+5.1,Thiết bị thanh toán,DTK,LN,6,0.025583
+5.1,Thiết bị thanh toán,DTK,LN,7,0.025583
+5.1,Thiết bị thanh toán,DTK,LN,8,0.025583
+5.1,Thiết bị thanh toán,DTK,LN,9,0.025583
+5.1,Thiết bị thanh toán,DTK,LN,10,0.025583
+5.1,Thiết bị thanh toán,DTK,LN,11,0.025583
+5.1,Thiết bị thanh toán,DTK,LN,12,0.025583
+6.1,ID Check (RAR) – dừng triển khai,DTK,GMV,1,0
+6.1,ID Check (RAR) – dừng triển khai,DTK,GMV,2,0
+6.1,ID Check (RAR) – dừng triển khai,DTK,GMV,3,0
+6.1,ID Check (RAR) – dừng triển khai,DTK,GMV,4,0
+6.1,ID Check (RAR) – dừng triển khai,DTK,GMV,5,0
+6.1,ID Check (RAR) – dừng triển khai,DTK,GMV,6,0
+6.1,ID Check (RAR) – dừng triển khai,DTK,GMV,7,0
+6.1,ID Check (RAR) – dừng triển khai,DTK,GMV,8,0
+6.1,ID Check (RAR) – dừng triển khai,DTK,GMV,9,0
+6.1,ID Check (RAR) – dừng triển khai,DTK,GMV,10,0
+6.1,ID Check (RAR) – dừng triển khai,DTK,GMV,11,0
+6.1,ID Check (RAR) – dừng triển khai,DTK,GMV,12,0
+6.1,ID Check (RAR) – dừng triển khai,DTK,DT,1,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,DT,2,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,DT,3,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,DT,4,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,DT,5,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,DT,6,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,DT,7,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,DT,8,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,DT,9,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,DT,10,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,DT,11,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,DT,12,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,LN,1,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,LN,2,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,LN,3,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,LN,4,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,LN,5,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,LN,6,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,LN,7,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,LN,8,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,LN,9,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,LN,10,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,LN,11,0.0
+6.1,ID Check (RAR) – dừng triển khai,DTK,LN,12,0.0
+6.2,OTA – vé máy bay,DTK,GMV,1,5.1
+6.2,OTA – vé máy bay,DTK,GMV,2,5.1
+6.2,OTA – vé máy bay,DTK,GMV,3,5.1
+6.2,OTA – vé máy bay,DTK,GMV,4,5.1
+6.2,OTA – vé máy bay,DTK,GMV,5,5.1
+6.2,OTA – vé máy bay,DTK,GMV,6,5.1
+6.2,OTA – vé máy bay,DTK,GMV,7,5.1
+6.2,OTA – vé máy bay,DTK,GMV,8,5.1
+6.2,OTA – vé máy bay,DTK,GMV,9,5.1
+6.2,OTA – vé máy bay,DTK,GMV,10,5.1
+6.2,OTA – vé máy bay,DTK,GMV,11,5.1
+6.2,OTA – vé máy bay,DTK,GMV,12,5.1
+6.2,OTA – vé máy bay,DTK,DT,1,0.014833
+6.2,OTA – vé máy bay,DTK,DT,2,0.014833
+6.2,OTA – vé máy bay,DTK,DT,3,0.014833
+6.2,OTA – vé máy bay,DTK,DT,4,0.014833
+6.2,OTA – vé máy bay,DTK,DT,5,0.014833
+6.2,OTA – vé máy bay,DTK,DT,6,0.014833
+6.2,OTA – vé máy bay,DTK,DT,7,0.014833
+6.2,OTA – vé máy bay,DTK,DT,8,0.014833
+6.2,OTA – vé máy bay,DTK,DT,9,0.014833
+6.2,OTA – vé máy bay,DTK,DT,10,0.014833
+6.2,OTA – vé máy bay,DTK,DT,11,0.014833
+6.2,OTA – vé máy bay,DTK,DT,12,0.014833
+6.2,OTA – vé máy bay,DTK,LN,1,0.004333
+6.2,OTA – vé máy bay,DTK,LN,2,0.004333
+6.2,OTA – vé máy bay,DTK,LN,3,0.004333
+6.2,OTA – vé máy bay,DTK,LN,4,0.004333
+6.2,OTA – vé máy bay,DTK,LN,5,0.004333
+6.2,OTA – vé máy bay,DTK,LN,6,0.004333
+6.2,OTA – vé máy bay,DTK,LN,7,0.004333
+6.2,OTA – vé máy bay,DTK,LN,8,0.004333
+6.2,OTA – vé máy bay,DTK,LN,9,0.004333
+6.2,OTA – vé máy bay,DTK,LN,10,0.004333
+6.2,OTA – vé máy bay,DTK,LN,11,0.004333
+6.2,OTA – vé máy bay,DTK,LN,12,0.004333
+6.3,BHXH – thu hộ,DTK,GMV,1,0.882
+6.3,BHXH – thu hộ,DTK,GMV,2,1.176
+6.3,BHXH – thu hộ,DTK,GMV,3,1.47
+6.3,BHXH – thu hộ,DTK,GMV,4,2.352
+6.3,BHXH – thu hộ,DTK,GMV,5,2.646
+6.3,BHXH – thu hộ,DTK,GMV,6,2.94
+6.3,BHXH – thu hộ,DTK,GMV,7,2.94
+6.3,BHXH – thu hộ,DTK,GMV,8,2.94
+6.3,BHXH – thu hộ,DTK,GMV,9,2.94
+6.3,BHXH – thu hộ,DTK,GMV,10,2.94
+6.3,BHXH – thu hộ,DTK,GMV,11,3.234
+6.3,BHXH – thu hộ,DTK,GMV,12,2.94
+6.3,BHXH – thu hộ,DTK,DT,1,0.125644
+6.3,BHXH – thu hộ,DTK,DT,2,0.167525
+6.3,BHXH – thu hộ,DTK,DT,3,0.209406
+6.3,BHXH – thu hộ,DTK,DT,4,0.33505
+6.3,BHXH – thu hộ,DTK,DT,5,0.376931
+6.3,BHXH – thu hộ,DTK,DT,6,0.418812
+6.3,BHXH – thu hộ,DTK,DT,7,0.418812
+6.3,BHXH – thu hộ,DTK,DT,8,0.418812
+6.3,BHXH – thu hộ,DTK,DT,9,0.418812
+6.3,BHXH – thu hộ,DTK,DT,10,0.418812
+6.3,BHXH – thu hộ,DTK,DT,11,0.460693
+6.3,BHXH – thu hộ,DTK,DT,12,0.418812
+6.3,BHXH – thu hộ,DTK,LN,1,0.01077
+6.3,BHXH – thu hộ,DTK,LN,2,0.01436
+6.3,BHXH – thu hộ,DTK,LN,3,0.01795
+6.3,BHXH – thu hộ,DTK,LN,4,0.02872
+6.3,BHXH – thu hộ,DTK,LN,5,0.03231
+6.3,BHXH – thu hộ,DTK,LN,6,0.0359
+6.3,BHXH – thu hộ,DTK,LN,7,0.0359
+6.3,BHXH – thu hộ,DTK,LN,8,0.0359
+6.3,BHXH – thu hộ,DTK,LN,9,0.0359
+6.3,BHXH – thu hộ,DTK,LN,10,0.0359
+6.3,BHXH – thu hộ,DTK,LN,11,0.03949
+6.3,BHXH – thu hộ,DTK,LN,12,0.0359
+3.4,Sandbox VIFC – Ví Sky Travel,TN,GMV,1,21.45
+3.4,Sandbox VIFC – Ví Sky Travel,TN,GMV,2,21.45
+3.4,Sandbox VIFC – Ví Sky Travel,TN,GMV,3,21.45
+3.4,Sandbox VIFC – Ví Sky Travel,TN,GMV,4,21.45
+3.4,Sandbox VIFC – Ví Sky Travel,TN,GMV,5,21.45
+3.4,Sandbox VIFC – Ví Sky Travel,TN,GMV,6,21.45
+3.4,Sandbox VIFC – Ví Sky Travel,TN,GMV,7,21.45
+3.4,Sandbox VIFC – Ví Sky Travel,TN,GMV,8,21.45
+3.4,Sandbox VIFC – Ví Sky Travel,TN,GMV,9,21.45
+3.4,Sandbox VIFC – Ví Sky Travel,TN,GMV,10,21.45
+3.4,Sandbox VIFC – Ví Sky Travel,TN,GMV,11,21.45
+3.4,Sandbox VIFC – Ví Sky Travel,TN,GMV,12,21.45
+3.4,Sandbox VIFC – Ví Sky Travel,TN,DT,1,1.063875
+3.4,Sandbox VIFC – Ví Sky Travel,TN,DT,2,1.063875
+3.4,Sandbox VIFC – Ví Sky Travel,TN,DT,3,1.063875
+3.4,Sandbox VIFC – Ví Sky Travel,TN,DT,4,1.063875
+3.4,Sandbox VIFC – Ví Sky Travel,TN,DT,5,1.063875
+3.4,Sandbox VIFC – Ví Sky Travel,TN,DT,6,1.063875
+3.4,Sandbox VIFC – Ví Sky Travel,TN,DT,7,1.063875
+3.4,Sandbox VIFC – Ví Sky Travel,TN,DT,8,1.063875
+3.4,Sandbox VIFC – Ví Sky Travel,TN,DT,9,1.063875
+3.4,Sandbox VIFC – Ví Sky Travel,TN,DT,10,1.063875
+3.4,Sandbox VIFC – Ví Sky Travel,TN,DT,11,1.063875
+3.4,Sandbox VIFC – Ví Sky Travel,TN,DT,12,1.063875
+3.4,Sandbox VIFC – Ví Sky Travel,TN,LN,1,0.136703
+3.4,Sandbox VIFC – Ví Sky Travel,TN,LN,2,0.136703
+3.4,Sandbox VIFC – Ví Sky Travel,TN,LN,3,0.136703
+3.4,Sandbox VIFC – Ví Sky Travel,TN,LN,4,0.136703
+3.4,Sandbox VIFC – Ví Sky Travel,TN,LN,5,0.136703
+3.4,Sandbox VIFC – Ví Sky Travel,TN,LN,6,0.136703
+3.4,Sandbox VIFC – Ví Sky Travel,TN,LN,7,0.136703
+3.4,Sandbox VIFC – Ví Sky Travel,TN,LN,8,0.136703
+3.4,Sandbox VIFC – Ví Sky Travel,TN,LN,9,0.136703
+3.4,Sandbox VIFC – Ví Sky Travel,TN,LN,10,0.136703
+3.4,Sandbox VIFC – Ví Sky Travel,TN,LN,11,0.136703
+3.4,Sandbox VIFC – Ví Sky Travel,TN,LN,12,0.136703
+1.6,Payment Hub quốc tế,TN,GMV,1,0.0
+1.6,Payment Hub quốc tế,TN,GMV,2,0.0
+1.6,Payment Hub quốc tế,TN,GMV,3,0.0
+1.6,Payment Hub quốc tế,TN,GMV,4,0.0
+1.6,Payment Hub quốc tế,TN,GMV,5,0.0
+1.6,Payment Hub quốc tế,TN,GMV,6,0.0
+1.6,Payment Hub quốc tế,TN,GMV,7,0.0
+1.6,Payment Hub quốc tế,TN,GMV,8,0.0
+1.6,Payment Hub quốc tế,TN,GMV,9,0.0
+1.6,Payment Hub quốc tế,TN,GMV,10,0.0
+1.6,Payment Hub quốc tế,TN,GMV,11,0.0
+1.6,Payment Hub quốc tế,TN,GMV,12,0.0
+1.6,Payment Hub quốc tế,TN,DT,1,0.0
+1.6,Payment Hub quốc tế,TN,DT,2,0.0
+1.6,Payment Hub quốc tế,TN,DT,3,0.0
+1.6,Payment Hub quốc tế,TN,DT,4,1.353333
+1.6,Payment Hub quốc tế,TN,DT,5,1.353333
+1.6,Payment Hub quốc tế,TN,DT,6,1.453333
+1.6,Payment Hub quốc tế,TN,DT,7,1.453333
+1.6,Payment Hub quốc tế,TN,DT,8,1.453333
+1.6,Payment Hub quốc tế,TN,DT,9,1.453333
+1.6,Payment Hub quốc tế,TN,DT,10,1.453333
+1.6,Payment Hub quốc tế,TN,DT,11,1.453333
+1.6,Payment Hub quốc tế,TN,DT,12,1.453333
+1.6,Payment Hub quốc tế,TN,LN,1,0.0
+1.6,Payment Hub quốc tế,TN,LN,2,0.0
+1.6,Payment Hub quốc tế,TN,LN,3,0.0
+1.6,Payment Hub quốc tế,TN,LN,4,0.0
+1.6,Payment Hub quốc tế,TN,LN,5,0.0
+1.6,Payment Hub quốc tế,TN,LN,6,0.0
+1.6,Payment Hub quốc tế,TN,LN,7,0.0
+1.6,Payment Hub quốc tế,TN,LN,8,0.0
+1.6,Payment Hub quốc tế,TN,LN,9,0.0
+1.6,Payment Hub quốc tế,TN,LN,10,0.0
+1.6,Payment Hub quốc tế,TN,LN,11,0.0
+1.6,Payment Hub quốc tế,TN,LN,12,0.0
