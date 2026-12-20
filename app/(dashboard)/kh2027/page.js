@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useKh2027 } from "@/lib/kh2027/useKh2027";
-import { f, fg, goLive, groupSummaries, margin, monthLabel, planVersions, planYear, runningText, getProjects } from "@/lib/kh2027/calc";
+import { f, fg, goLive, groupSummaries, hasRevenue, margin, monthLabel, planVersions, planYear, runningText, getProjects } from "@/lib/kh2027/calc";
 import { STAGES } from "@/lib/kh2027/model";
 import { Card, Donut, Head, Kh27Nav, KbToggle, Kpi, Loading, MarginBars, MarginPill, Pill } from "@/components/kh2027/ui";
 import GoLiveModal from "@/components/kh2027/GoLiveModal";
@@ -18,6 +18,8 @@ export default function PipelineGoLive2027() {
   const k = useKh2027();
   const [kb, setKb] = useState("KB2");
   const [open, setOpen] = useState(null);
+  const [drag, setDrag] = useState(null); // { ma, over }
+  const [moveMsg, setMoveMsg] = useState(null);
 
   if (!k.state) return <div className="k7"><Kh27Nav /><Loading error={k.error} /></div>;
 
@@ -36,6 +38,30 @@ export default function PipelineGoLive2027() {
   const avg = margin(T.ln, T.dt);
   const version = planVersions(k.state).find((v) => v.id === (k.state.plans?.active || planVersions(k.state)[0].id)) || planVersions(k.state)[0];
   const runCount = all.filter((p) => !p.pipeline).length;
+
+  // Kéo thả thẻ dự án sang giai đoạn khác (người có quyền Tech Hub / Admin).
+  async function moveTo(ma, stage) {
+    setDrag(null);
+    const p = pipe.find((x) => x.ma === ma);
+    if (!p || gl[ma].stage === stage) return;
+    if (stage === "co_doanh_thu") {
+      setMoveMsg({ tone: "info", text: `“Có doanh thu” tự chuyển khi ${p.short} có số doanh thu thực hiện > 0 ở trang Nhập số liệu.` });
+      return;
+    }
+    if (hasRevenue(k.state, ma)) {
+      setMoveMsg({ tone: "info", text: `${p.short} đã có doanh thu thực hiện nên luôn nằm ở “Có doanh thu”.` });
+      return;
+    }
+    const label = STAGES.find((x) => x.key === stage)?.label;
+    setMoveMsg({ tone: "info", text: `Đang chuyển ${p.short} sang “${label}”…` });
+    try {
+      await k.act("golive.update", { ma, fields: { stage } });
+      const after = gl[ma].actual && ["cho_cam_ket", "phat_trien", "uat"].includes(stage);
+      setMoveMsg({ tone: "good", text: after ? `${p.short} đã có ngày go-live thực tế nên vẫn hiện ở “Go-live”. Xóa ngày go-live thực tế trong “Cập nhật” nếu cần.` : `Đã chuyển ${p.short} sang “${label}”.` });
+    } catch (e) {
+      setMoveMsg({ tone: "bad", text: e.message });
+    }
+  }
 
   const stageCounts = Object.fromEntries(STAGES.map((s) => [s.key, []]));
   pipe.forEach((p) => stageCounts[gl[p.ma].stage]?.push(p));
@@ -100,12 +126,30 @@ export default function PipelineGoLive2027() {
         <div className="k7-note" style={{ marginTop: 10 }}>Vạch đen trên mỗi thanh là biên bình quân toàn kế hoạch.</div>
       </Card>
 
-      <Card title="Các bước của pipeline" cap="Bấm vào thẻ dự án để cập nhật mốc go-live" right={<span className="k7-note">Kinh doanh giữ đóng góp và mục tiêu · Tech Hub giữ cam kết và tiến độ</span>}>
+      <Card title="Các bước của pipeline" cap={pipe.some((p) => k.can("golive.tech", p.ma)) ? "Kéo thả thẻ dự án sang cột khác để đổi giai đoạn · bấm vào thẻ để cập nhật mốc go-live" : "Bấm vào thẻ dự án để xem và cập nhật mốc go-live"} right={<span className="k7-note">Kinh doanh giữ đóng góp và mục tiêu · Tech Hub giữ cam kết và tiến độ</span>}>
+        {moveMsg && <div className={`k7-alert ${moveMsg.tone}`} style={{ marginBottom: 10 }}>{moveMsg.text}</div>}
         <div className="k7-kanban">
           {STAGES.map((s) => {
             const list = stageCounts[s.key];
             return (
-              <div key={s.key} className={`k7-col ${s.key === "cho_cam_ket" && list.length ? "hot" : ""}`}>
+              <div
+                key={s.key}
+                className={`k7-col ${s.key === "cho_cam_ket" && list.length ? "hot" : ""} ${drag?.over === s.key ? "drop" : ""}`}
+                onDragOver={(e) => {
+                  if (!drag) return;
+                  e.preventDefault();
+                  e.dataTransfer.dropEffect = "move";
+                  if (drag.over !== s.key) setDrag({ ...drag, over: s.key });
+                }}
+                onDragLeave={(e) => {
+                  if (drag && !e.currentTarget.contains(e.relatedTarget)) setDrag({ ...drag, over: null });
+                }}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const ma = e.dataTransfer.getData("text/plain") || drag?.ma;
+                  if (ma) moveTo(ma, s.key);
+                }}
+              >
                 <div className="k7-col-head">
                   <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                     <span className={`k7-owner ${s.owner === "Kinh doanh" ? "kd" : "th"}`} style={{ alignSelf: "flex-start" }}>
@@ -120,7 +164,20 @@ export default function PipelineGoLive2027() {
                   .map((p) => {
                     const g = gl[p.ma];
                     return (
-                      <button type="button" key={p.ma} className="k7-kcard" onClick={() => setOpen(p)}>
+                      <button
+                        type="button"
+                        key={p.ma}
+                        className={`k7-kcard ${drag?.ma === p.ma ? "dragging" : ""}`}
+                        draggable={k.can("golive.tech", p.ma)}
+                        onDragStart={(e) => {
+                          e.dataTransfer.setData("text/plain", p.ma);
+                          e.dataTransfer.effectAllowed = "move";
+                          setDrag({ ma: p.ma, over: null });
+                        }}
+                        onDragEnd={() => setDrag(null)}
+                        onClick={() => setOpen(p)}
+                        title={k.can("golive.tech", p.ma) ? "Kéo sang cột khác để đổi giai đoạn" : undefined}
+                      >
                         <span className="t">
                           <span className="ma" style={{ color: "var(--text-faint)", fontWeight: 500 }}>{p.ma}</span> {p.short}
                         </span>
