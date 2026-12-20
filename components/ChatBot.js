@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { canListen, canSpeak, primeSpeech, recognitionClass, recognitionErrorText, speak, stopSpeaking } from "@/lib/voice";
+import { canListen, canSpeak, hasVietnameseVoice, missingVoiceHelp, primeSpeech, recognitionClass, recognitionErrorText, speak, stopSpeaking } from "@/lib/voice";
 import { useAuth } from "./AuthProvider";
 
 const SUGGESTIONS = [
@@ -193,8 +193,15 @@ export default function ChatBot() {
     autoSpeakRef.current = autoSpeak;
   }, [autoSpeak]);
 
+  const voiceWarnedRef = useRef(false);
   const speakMsg = useCallback((idx, text) => {
     setSpeakingIdx(idx);
+    if (!voiceWarnedRef.current) {
+      voiceWarnedRef.current = true;
+      hasVietnameseVoice().then((ok) => {
+        if (!ok) setVoiceNote(missingVoiceHelp());
+      });
+    }
     const ok = speak(text, { onEnd: () => setSpeakingIdx((cur) => (cur === idx ? null : cur)) });
     if (!ok) setSpeakingIdx(null);
   }, []);
