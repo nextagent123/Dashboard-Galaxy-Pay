@@ -178,3 +178,50 @@
 .k7-table .k7-dim { color: var(--text-dim); }
 .k7-months td, .k7-months th { padding-left: 8px; padding-right: 8px; }
 .k7-scope { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+
+/* Thanh mục Kế hoạch 2027 có nhóm Theo dõi · Cập nhật · Quản trị */
+.k7-nav { align-items: center; }
+.k7-navitem { display: inline-flex; align-items: center; gap: 4px; }
+.k7-navsep { width: 1px; height: 20px; background: var(--border); margin: 0 6px; }
+
+/* Bảng tiến độ go-live */
+.k7-board { list-style: none; margin: 0; padding: 0 0 4px; display: grid; grid-template-columns: repeat(5, minmax(176px, 1fr)); gap: 10px; overflow-x: auto; align-items: start; }
+.k7-lane { background: var(--sunken); border: 1px solid var(--border-soft, var(--border)); border-radius: 14px; display: flex; flex-direction: column; min-width: 0; transition: border-color .15s, background .15s; }
+.k7-lane.hot { background: var(--amber-bg); border-color: color-mix(in srgb, var(--amber) 30%, transparent); }
+.k7-lane.drop { border: 2px dashed var(--accent); background: var(--accent-soft-bg); }
+.k7-lane-head { display: flex; align-items: center; gap: 10px; padding: 12px 12px 10px; border-bottom: 1px solid var(--border); position: relative; }
+.k7-step { width: 24px; height: 24px; border-radius: 999px; background: var(--card-bg); border: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--text-dim); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.k7-lane.hot .k7-step { background: var(--amber); border-color: var(--amber); color: #fff; }
+.k7-lane-title { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.k7-lane-title b { font-size: 13px; color: var(--text); }
+.k7-lane-title > span { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.k7-lane-title em { font-style: normal; font-size: 11px; color: var(--text-faint); }
+.k7-lane-n { font-size: 20px; font-weight: 750; color: var(--text-dim); }
+.k7-lane.hot .k7-lane-n { color: var(--amber); }
+.k7-lane-body { display: flex; flex-direction: column; gap: 8px; padding: 10px; max-height: 600px; overflow-y: auto; }
+.k7-lane-empty { border: 1.5px dashed var(--border); border-radius: 11px; padding: 18px 10px; text-align: center; font-size: 12px; color: var(--text-faint); }
+.k7-board .k7-kcard { border-left: 3px solid var(--gc, var(--accent)); gap: 5px; }
+.k7-kc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: var(--text-faint); }
+.k7-kc-commit { display: flex; gap: 4px; flex-wrap: wrap; }
+
+/* Dự án mới theo nhóm */
+.k7-pgroups { display: flex; flex-direction: column; gap: 22px; }
+.k7-pgroup-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.k7-pgroup-head h3 { margin: 0; font-size: 14.5px; color: var(--text); }
+.k7-num.sm { width: 26px; height: 26px; border-radius: 8px; font-size: 13px; }
+.k7-pgroup-stats { display: flex; gap: 14px; flex-wrap: wrap; margin-left: auto; font-size: 12px; color: var(--text-faint); }
+.k7-pgroup-stats b { color: var(--text); margin-left: 3px; }
+.k7-pgroup-stats .amber, .k7-pgroup-stats .amber b { color: var(--amber); }
+.k7-howto { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+
+/* Thông báo nổi */
+.k7-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; align-items: center; gap: 12px; max-width: min(560px, calc(100vw - 32px)); padding: 11px 14px; border-radius: 12px; font-size: 13.5px; box-shadow: var(--shadow-lg, 0 10px 30px rgba(0,0,0,.18)); border: 1px solid var(--border); background: var(--card-bg); color: var(--text); animation: k7-toast-in .2s ease-out; }
+.k7-toast.good { border-color: color-mix(in srgb, var(--green) 40%, transparent); background: var(--green-bg); color: var(--green); }
+.k7-toast.bad { border-color: color-mix(in srgb, var(--red) 40%, transparent); background: var(--red-bg); color: var(--red); }
+.k7-toast button { border: 0; background: none; color: inherit; font-size: 18px; line-height: 1; cursor: pointer; padding: 0 2px; opacity: .7; }
+@keyframes k7-toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .k7-toast { animation: none; } }
+
+
+.k7-ptable { table-layout: fixed; min-width: 980px; }
+.k7-ptable th { white-space: normal; }

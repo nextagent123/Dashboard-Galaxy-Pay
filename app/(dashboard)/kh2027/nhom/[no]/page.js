@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useKh2027 } from "@/lib/kh2027/useKh2027";
-import { aggregate, defaultMonth, f, fg, fpct, getProjects, goLive, margin, monthLabel, projectResult } from "@/lib/kh2027/calc";
+import { aggregate, defaultMonth, f, fg, fgrowth, fpct, getProjects, goLive, margin, monthLabel, projectResult } from "@/lib/kh2027/calc";
 import { GROUPS, GROUP_BY_NO } from "@/lib/kh2027/model";
 import { BASIS, GROUP_INTRO, GROUP_KH2026, GROUP_TABLES } from "@/lib/kh2027/groupInfo";
 import { groupRows, quarterOf, yearOf } from "@/lib/kh2027/groups";
@@ -60,9 +60,9 @@ export default function GroupDetail2027() {
       <p className="k7-note" style={{ margin: "-4px 0 14px", maxWidth: 900 }}>{GROUP_INTRO[no]}</p>
 
       <div className="k7-grid4">
-        <Kpi variant="dark" label={`Doanh thu ${kb}`} value={f(T.DT)} sub={before.DT ? `KH 2026: ${f(before.DT)} · tăng trưởng ${fpct(T.DT / before.DT - 1)}` : "Nhóm mới năm 2027"} />
-        <Kpi label="GMV" value={fgz(T.GMV)} sub={before.GMV ? `KH 2026: ${fg(before.GMV)} · tăng trưởng ${fpct(T.GMV / before.GMV - 1)}` : `Take rate ${fpct(share(T.DT, T.GMV), 2)}`} />
-        <Kpi variant="violet" label="LN gộp" value={f(T.LN)} sub={`Biên ${fpct(margin(T.LN, T.DT))}${before.LN ? ` · KH 2026: ${f(before.LN)} (${fpct(T.LN / before.LN - 1)})` : ""}`} />
+        <Kpi variant="dark" label={`Doanh thu ${kb}`} value={f(T.DT)} sub={before.DT ? `${fgrowth(T.DT / before.DT - 1)} so KH 2026 (${f(before.DT)})` : "Nhóm mới năm 2027"} />
+        <Kpi label="GMV" value={fgz(T.GMV)} sub={before.GMV ? `KH 2026: ${fg(before.GMV)} · ${fgrowth(T.GMV / before.GMV - 1)}` : `Take rate ${fpct(share(T.DT, T.GMV), 2)}`} />
+        <Kpi variant="violet" label="LN gộp" value={f(T.LN)} sub={`Biên ${fpct(margin(T.LN, T.DT))}${before.LN ? ` · KH 2026: ${f(before.LN)} (${fgrowth(T.LN / before.LN - 1)})` : ""}`} />
         <Kpi variant="amber" label={`DT thực hiện lũy kế T${m}`} value={f(agg.DT.thCum)} sub={agg.DT.hasAct ? `${fpct(agg.DT.pctCum)} KH lũy kế ${f(agg.DT.khCum)}` : `Chưa nhập số · KH lũy kế ${f(agg.DT.khCum)}`} />
       </div>
 
@@ -145,11 +145,11 @@ export default function GroupDetail2027() {
                   <tr>
                     <td></td>
                     <td>Tăng trưởng so KH 2026</td>
-                    <td className="r">{before.GMV ? fpct(T.GMV / before.GMV - 1) : "–"}</td>
+                    <td className="r">{before.GMV ? fgrowth(T.GMV / before.GMV - 1) : "–"}</td>
                     <td></td>
-                    <td className="r">{fpct(T.DT / before.DT - 1)}</td>
+                    <td className="r">{fgrowth(T.DT / before.DT - 1)}</td>
                     <td></td>
-                    <td className="r">{fpct(T.LN / before.LN - 1)}</td>
+                    <td className="r">{fgrowth(T.LN / before.LN - 1)}</td>
                     <td colSpan={4}></td>
                   </tr>
                 </>

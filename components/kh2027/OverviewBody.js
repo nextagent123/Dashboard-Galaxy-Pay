@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { aggregate, f, fg, fpct, getProjects, inKb, projectResult, userName } from "@/lib/kh2027/calc";
+import { aggregate, f, fg, fgrowth, fpct, getProjects, inKb, margin, projectResult, userName } from "@/lib/kh2027/calc";
+import { COMPANY_2026 } from "@/lib/kh2027/groupInfo";
 import { GROUPS, STATUSES, ISSUE_TIERS } from "@/lib/kh2027/model";
 import { assignOf } from "@/lib/kh2027/perm";
 import { Card, Head, Kh27Nav, KbToggle, Kpi, MonthSelect, PctPill, PlanActualChart, StatusPill } from "./ui";
@@ -36,9 +37,22 @@ export default function OverviewBody({ k, kb, setKb, m, setM, printable = false 
         {setM && <MonthSelect m={m} setM={setM} />}
       </Head>
 
-      {!anyActual && !printable && <div className="k7-alert info">Chưa có số thực hiện năm 2027. PIC nhập số ở trang “Nhập số liệu” từ ngày 1–3 hằng tháng; dự báo đang bằng kế hoạch.</div>}
+      {!anyActual && !printable && <div className="k7-alert info">Chưa có số thực hiện năm 2027: trang đang hiển thị kế hoạch. PIC nhập số ở trang “Nhập số liệu” từ ngày 1–3 hằng tháng, số tháng khóa sau ngày 5 tháng kế tiếp.</div>}
 
-      <div className="k7-grid3">
+      {!anyActual && (
+        <div className="k7-grid4">
+          <Kpi variant="dark" label={`Kế hoạch doanh thu 2027 · ${kb}`} value={f(T.DT.khYear)} sub={`${fgrowth(T.DT.khYear / COMPANY_2026.actual.DT - 1)} so thực đạt 2026 (${f(COMPANY_2026.actual.DT, 0)}) · ${fgrowth(T.DT.khYear / COMPANY_2026.plan.DT - 1)} so KH 2026`} />
+          <Kpi label="Kế hoạch GMV 2027" value={fg(T.GMV.khYear)} sub={`${fgrowth(T.GMV.khYear / COMPANY_2026.actual.GMV - 1)} so thực đạt 2026 (${fg(COMPANY_2026.actual.GMV)})`} />
+          <Kpi variant="violet" label="Kế hoạch LN gộp 2027" value={f(T.LN.khYear)} sub={`Biên ${fpct(margin(T.LN.khYear, T.DT.khYear))} · ${fgrowth(T.LN.khYear / COMPANY_2026.actual.LN - 1)} so thực đạt 2026 (${f(COMPANY_2026.actual.LN, 0)})`} />
+          <Kpi
+            label="Danh mục dự án"
+            value={o.projects.filter((p) => !p.stopped).length}
+            sub={`${o.projects.filter((p) => !p.stopped && p.level === "DTK").length} đang triển khai · ${o.projects.filter((p) => p.level === "TN").length} tiềm năng · ${o.projects.filter((p) => p.pipeline).length} dự án mới cần go-live`}
+          />
+        </div>
+      )}
+
+      {anyActual && <div className="k7-grid3">
         {[["GMV", "GMV"], ["DT", "Doanh thu"], ["LN", "LN gộp"]].map(([key, label]) => {
           const b = T[key];
           return (
@@ -51,9 +65,9 @@ export default function OverviewBody({ k, kb, setKb, m, setM, printable = false 
             />
           );
         })}
-      </div>
+      </div>}
 
-      <div className={printable ? "k7-grid2" : "k7-grid2"}>
+      <div className="k7-grid2">
         <Card title="Doanh thu cộng dồn: kế hoạch vs thực hiện" cap={`Kịch bản ${kb}`}>
           <PlanActualChart plan={T.plan.DT} act={T.act.DT} cumulative height={printable ? 170 : 220} />
         </Card>

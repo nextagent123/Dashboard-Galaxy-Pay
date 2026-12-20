@@ -1,15 +1,6 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import { useState } from "react";
-import { useKh2027 } from "@/lib/kh2027/useKh2027";
-import { defaultMonth } from "@/lib/kh2027/calc";
-import { Kh27Nav, Loading } from "@/components/kh2027/ui";
-import OverviewBody from "@/components/kh2027/OverviewBody";
-
-export default function Overview2027() {
-  const k = useKh2027();
-  const [kb, setKb] = useState("KB2");
-  const [m, setM] = useState(() => defaultMonth());
-  if (!k.state) return <div className="k7"><Kh27Nav /><Loading error={k.error} /></div>;
-  return <OverviewBody k={k} kb={kb} setKb={setKb} m={m} setM={setM} />;
+// Đường dẫn cũ: Tổng quan nay là trang đầu /kh2027.
+export default function OldOverview() {
+  redirect("/kh2027");
 }

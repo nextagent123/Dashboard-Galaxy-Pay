@@ -3,11 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useKh2027 } from "@/lib/kh2027/useKh2027";
-import { aggregate, defaultMonth, f, fg, fpct, getProjects, inKb, margin } from "@/lib/kh2027/calc";
+import { aggregate, defaultMonth, f, fg, fgrowth, fpct, getProjects, inKb, margin } from "@/lib/kh2027/calc";
 import { GROUPS } from "@/lib/kh2027/model";
 import { COMPANY_2026, GROUP_INTRO, GROUP_KH2026, SALES_COST } from "@/lib/kh2027/groupInfo";
 import { groupTotals } from "@/lib/kh2027/groups";
-import { Card, Donut, Head, Kh27Nav, KbToggle, Kpi, Loading, MarginPill, MonthSelect, PctPill, Pill } from "@/components/kh2027/ui";
+import { Card, Donut, Head, Kh27Nav, KbToggle, Kpi, Loading, MarginBars, MarginPill, MonthSelect, PctPill, Pill } from "@/components/kh2027/ui";
 
 const growth = (now, before) => (before > 0 ? now / before - 1 : null);
 
@@ -41,9 +41,9 @@ export default function Groups2027() {
       </Head>
 
       <div className="k7-grid4">
-        <Kpi variant="dark" label={`Doanh thu ${kb}`} value={f(T.DT)} sub={`So thực đạt 2026 (${f(COMPANY_2026.actual.DT, 0)}): ${fpct(growth(T.DT, COMPANY_2026.actual.DT))} · so KH 2026: ${fpct(growth(T.DT, COMPANY_2026.plan.DT))}`} />
-        <Kpi label={`GMV ${kb}`} value={fg(T.GMV)} sub={`So thực đạt 2026 (${fg(COMPANY_2026.actual.GMV)}): ${fpct(growth(T.GMV, COMPANY_2026.actual.GMV))}`} />
-        <Kpi variant="violet" label={`LN gộp ${kb}`} value={f(T.LN)} sub={`Biên ${fpct(margin(T.LN, T.DT))} · so thực đạt 2026: ${fpct(growth(T.LN, COMPANY_2026.actual.LN))}`} />
+        <Kpi variant="dark" label={`Doanh thu ${kb}`} value={f(T.DT)} sub={`${fgrowth(growth(T.DT, COMPANY_2026.actual.DT))} so thực đạt 2026 (${f(COMPANY_2026.actual.DT, 0)}) · ${fgrowth(growth(T.DT, COMPANY_2026.plan.DT))} so KH 2026`} />
+        <Kpi label={`GMV ${kb}`} value={fg(T.GMV)} sub={`${fgrowth(growth(T.GMV, COMPANY_2026.actual.GMV))} so thực đạt 2026 (${fg(COMPANY_2026.actual.GMV)}) · ${fgrowth(growth(T.GMV, COMPANY_2026.plan.GMV))} so KH 2026`} />
+        <Kpi variant="violet" label={`LN gộp ${kb}`} value={f(T.LN)} sub={`Biên ${fpct(margin(T.LN, T.DT))} · ${fgrowth(growth(T.LN, COMPANY_2026.actual.LN))} so thực đạt 2026 (${f(COMPANY_2026.actual.LN, 0)})`} />
         <Kpi variant="amber" label="Chi phí bán hàng 2027" value={f(costTotal)} sub="Hoa hồng đối tác, tiếp khách, quà tặng" />
       </div>
 
@@ -81,7 +81,7 @@ export default function Groups2027() {
                     <td className="r"><b>{f(g.t2.DT)}</b></td>
                     <td className="r">{f(g.t2.LN)}</td>
                     <td className="r">{before ? f(before) : "–"}</td>
-                    <td className="c">{before ? <Pill tone={g.t.DT >= before ? "good" : "bad"}>{fpct(growth(g.t.DT, before))}</Pill> : <Pill>Mới</Pill>}</td>
+                    <td className="c">{before ? <Pill tone={g.t.DT >= before ? "good" : GROUP_KH2026[g.no]?.note ? "warn" : "bad"} title={GROUP_KH2026[g.no]?.note}>{fgrowth(growth(g.t.DT, before))}{GROUP_KH2026[g.no]?.note ? " *" : ""}</Pill> : <Pill>Mới</Pill>}</td>
                   </tr>
                 );
               })}
@@ -96,10 +96,13 @@ export default function Groups2027() {
                 <td className="r">{f(T2.DT)}</td>
                 <td className="r">{f(T2.LN)}</td>
                 <td className="r">{f(COMPANY_2026.plan.DT)}</td>
-                <td className="c">{fpct(growth(T.DT, COMPANY_2026.plan.DT))}</td>
+                <td className="c">{fgrowth(growth(T.DT, COMPANY_2026.plan.DT))}</td>
               </tr>
             </tfoot>
           </table>
+        </div>
+        <div className="k7-note" style={{ marginTop: 10 }}>
+          * Nhóm 6: KH 2026 gồm ID Check (RAR) 10,99 tỷ, dự án này đã dừng năm 2027. Không tính RAR, KH 2026 của nhóm là 4,19 tỷ nên KH 2027 (4,37 tỷ) tăng {fgrowth(4.366 / 4.188 - 1)}. Nhóm 2–5 là nhóm mới năm 2027.
         </div>
       </Card>
 
@@ -107,15 +110,40 @@ export default function Groups2027() {
         <Card title="Cơ cấu doanh thu theo nhóm" cap={`Kế hoạch ${kb}`}>
           <Donut label="Cơ cấu doanh thu theo nhóm" items={G.map((g) => ({ name: g.name, value: g.t.DT, color: g.color }))} />
         </Card>
-        <Card title="Doanh thu theo quý" cap={`Kế hoạch ${kb} · tỷ đồng`}>
+        <Card
+          title="Biên lợi nhuận gộp theo nhóm"
+          cap={`LN gộp ÷ doanh thu · vạch đen là bình quân ${kb}`}
+          right={
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+              <Pill tone="good">≥ 20%</Pill>
+              <Pill tone="warn">10–20%</Pill>
+              <Pill tone="bad">&lt; 10%</Pill>
+            </div>
+          }
+        >
+          <MarginBars
+            avg={margin(T.LN, T.DT)}
+            rows={G.filter((g) => g.t.DT > 0)
+              .map((g) => ({ name: g.name, color: g.color, ln: g.t.LN, dt: g.t.DT, m: margin(g.t.LN, g.t.DT) }))
+              .sort((a, b) => (b.m || 0) - (a.m || 0))}
+          />
+        </Card>
+      </div>
+
+      <Card title="Doanh thu và LN gộp theo quý" cap={`Kế hoạch ${kb} · tỷ đồng`}>
           <div className="k7-tablewrap">
             <table className="k7-table">
               <thead>
                 <tr>
                   <th>Nhóm</th>
                   {["Q1", "Q2", "Q3", "Q4"].map((q) => (
-                    <th key={q} className="r">{q}</th>
+                    <th key={q} className="r">DT {q}</th>
                   ))}
+                  <th className="r">DT năm</th>
+                  {["Q1", "Q2", "Q3", "Q4"].map((q) => (
+                    <th key={"l" + q} className="r">LN {q}</th>
+                  ))}
+                  <th className="r">LN năm</th>
                 </tr>
               </thead>
               <tbody>
@@ -125,6 +153,11 @@ export default function Groups2027() {
                     {g.t.quarters.map((q, i) => (
                       <td key={i} className="r">{f(q.DT)}</td>
                     ))}
+                    <td className="r"><b>{f(g.t.DT)}</b></td>
+                    {g.t.quarters.map((q, i) => (
+                      <td key={"l" + i} className="r">{f(q.LN)}</td>
+                    ))}
+                    <td className="r"><b>{f(g.t.LN)}</b></td>
                   </tr>
                 ))}
               </tbody>
@@ -134,12 +167,16 @@ export default function Groups2027() {
                   {[0, 1, 2, 3].map((i) => (
                     <td key={i} className="r">{f(G.reduce((a, g) => a + g.t.quarters[i].DT, 0))}</td>
                   ))}
+                  <td className="r">{f(T.DT)}</td>
+                  {[0, 1, 2, 3].map((i) => (
+                    <td key={"l" + i} className="r">{f(G.reduce((a, g) => a + g.t.quarters[i].LN, 0))}</td>
+                  ))}
+                  <td className="r">{f(T.LN)}</td>
                 </tr>
               </tfoot>
             </table>
           </div>
         </Card>
-      </div>
 
       <div className="k7-groupcards">
         {G.map((g) => {
