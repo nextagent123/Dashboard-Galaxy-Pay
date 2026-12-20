@@ -1,0 +1,515 @@
+[
+ {
+  "ma": "1.1",
+  "du_an": "Cổng thanh toán B2C",
+  "nhom_ma": "1",
+  "nhom": "Airline (dịch vụ cho Vietjet)",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 13,
+   "DT": 14,
+   "LN": 15
+  },
+  "kh_nam": {
+   "GMV": 13000.0,
+   "DT": 232.4954,
+   "LN": 53.1758
+  }
+ },
+ {
+  "ma": "1.2.1",
+  "du_an": "Cổng VJ B2B",
+  "nhom_ma": "1",
+  "nhom": "Airline (dịch vụ cho Vietjet)",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 17,
+   "DT": 18,
+   "LN": 19
+  },
+  "kh_nam": {
+   "GMV": 12.0,
+   "DT": 0.096,
+   "LN": 0.048
+  }
+ },
+ {
+  "ma": "1.2.2",
+  "du_an": "MBNT B2C",
+  "nhom_ma": "1",
+  "nhom": "Airline (dịch vụ cho Vietjet)",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 21,
+   "DT": 22,
+   "LN": 23
+  },
+  "kh_nam": {
+   "GMV": 240.0,
+   "DT": 0.0,
+   "LN": 0.0
+  }
+ },
+ {
+  "ma": "1.2.3",
+  "du_an": "iACV check-in online",
+  "nhom_ma": "1",
+  "nhom": "Airline (dịch vụ cho Vietjet)",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 25,
+   "DT": 26,
+   "LN": 27
+  },
+  "kh_nam": {
+   "GMV": 0.0,
+   "DT": 1.44,
+   "LN": 0.936
+  }
+ },
+ {
+  "ma": "1.2.4",
+  "du_an": "VJ SkyPOS",
+  "nhom_ma": "1",
+  "nhom": "Airline (dịch vụ cho Vietjet)",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 29,
+   "DT": 30,
+   "LN": 31
+  },
+  "kh_nam": {
+   "GMV": 144.0,
+   "DT": 1.44,
+   "LN": 1.44
+  }
+ },
+ {
+  "ma": "1.2.5",
+  "du_an": "Kiosk VJ",
+  "nhom_ma": "1",
+  "nhom": "Airline (dịch vụ cho Vietjet)",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 33,
+   "DT": 34,
+   "LN": 35
+  },
+  "kh_nam": {
+   "GMV": 12.0,
+   "DT": 0.096,
+   "LN": 0.096
+  }
+ },
+ {
+  "ma": "1.2.6",
+  "du_an": "QR Top-up",
+  "nhom_ma": "1",
+  "nhom": "Airline (dịch vụ cho Vietjet)",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 37,
+   "DT": 38,
+   "LN": 39
+  },
+  "kh_nam": {
+   "GMV": 420.0,
+   "DT": 0.09,
+   "LN": 0.09
+  }
+ },
+ {
+  "ma": "1.3.1",
+  "du_an": "Topup đại lý – HDBank",
+  "nhom_ma": "1",
+  "nhom": "Airline (dịch vụ cho Vietjet)",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 41,
+   "DT": 42,
+   "LN": 43
+  },
+  "kh_nam": {
+   "GMV": 5030.0,
+   "DT": 0.0,
+   "LN": 0.0
+  }
+ },
+ {
+  "ma": "1.3.2",
+  "du_an": "Topup đại lý – Vietcombank",
+  "nhom_ma": "1",
+  "nhom": "Airline (dịch vụ cho Vietjet)",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 45,
+   "DT": 46,
+   "LN": 47
+  },
+  "kh_nam": {
+   "GMV": 5400.0,
+   "DT": 0.3,
+   "LN": 0.099
+  }
+ },
+ {
+  "ma": "1.3.3",
+  "du_an": "Topup đại lý – MB Bank",
+  "nhom_ma": "1",
+  "nhom": "Airline (dịch vụ cho Vietjet)",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 4,
+  "dong_excel_KB2": {
+   "GMV": 49,
+   "DT": 50,
+   "LN": 51
+  },
+  "kh_nam": {
+   "GMV": 5280.0,
+   "DT": 0.192,
+   "LN": 0.0384
+  }
+ },
+ {
+  "ma": "1.3.4",
+  "du_an": "Topup đại lý – BIDV",
+  "nhom_ma": "1",
+  "nhom": "Airline (dịch vụ cho Vietjet)",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 4,
+  "dong_excel_KB2": {
+   "GMV": 53,
+   "DT": 54,
+   "LN": 55
+  },
+  "kh_nam": {
+   "GMV": 1560.0,
+   "DT": 0.624,
+   "LN": 0.156
+  }
+ },
+ {
+  "ma": "1.4",
+  "du_an": "Cổng CYBS_VCB",
+  "nhom_ma": "1",
+  "nhom": "Airline (dịch vụ cho Vietjet)",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 4,
+  "dong_excel_KB2": {
+   "GMV": 57,
+   "DT": 58,
+   "LN": 59
+  },
+  "kh_nam": {
+   "GMV": 0.0,
+   "DT": 12.0,
+   "LN": 0.24
+  }
+ },
+ {
+  "ma": "1.5",
+  "du_an": "Internet tàu bay",
+  "nhom_ma": "1",
+  "nhom": "Airline (dịch vụ cho Vietjet)",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 4,
+  "dong_excel_KB2": {
+   "GMV": null,
+   "DT": 61,
+   "LN": 62
+  },
+  "kh_nam": {
+   "GMV": 0,
+   "DT": 35.0306,
+   "LN": 16.8196
+  }
+ },
+ {
+  "ma": "2.1",
+  "du_an": "Bán chéo giải pháp thanh toán – KH HDBank",
+  "nhom_ma": "2",
+  "nhom": "Giải pháp thanh toán số HDFG",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 4,
+  "dong_excel_KB2": {
+   "GMV": 68,
+   "DT": 69,
+   "LN": 70
+  },
+  "kh_nam": {
+   "GMV": 321.0,
+   "DT": 4.3335,
+   "LN": 0.4334
+  }
+ },
+ {
+  "ma": "2.2",
+  "du_an": "Bán chéo giải pháp thanh toán – KH Vikki Bank",
+  "nhom_ma": "2",
+  "nhom": "Giải pháp thanh toán số HDFG",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 72,
+   "DT": 73,
+   "LN": 74
+  },
+  "kh_nam": {
+   "GMV": 679.0,
+   "DT": 9.1665,
+   "LN": 0.9166
+  }
+ },
+ {
+  "ma": "2.3",
+  "du_an": "Hạ tầng chấp nhận thanh toán kiều hối",
+  "nhom_ma": "2",
+  "nhom": "Giải pháp thanh toán số HDFG",
+  "muc_do": "TN",
+  "kich_ban": "Chỉ KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 76,
+   "DT": 77,
+   "LN": 78
+  },
+  "kh_nam": {
+   "GMV": 859.0,
+   "DT": 1.5,
+   "LN": 1.5
+  }
+ },
+ {
+  "ma": "3.1",
+  "du_an": "Hub Giao thông",
+  "nhom_ma": "3",
+  "nhom": "Hạ tầng thanh toán số quốc gia",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 84,
+   "DT": 85,
+   "LN": 86
+  },
+  "kh_nam": {
+   "GMV": 100.0,
+   "DT": 1.0,
+   "LN": 0.2
+  }
+ },
+ {
+  "ma": "3.2",
+  "du_an": "Truy vết dòng tiền (Bộ Công an)",
+  "nhom_ma": "3",
+  "nhom": "Hạ tầng thanh toán số quốc gia",
+  "muc_do": "TN",
+  "kich_ban": "Chỉ KB2",
+  "thang_bat_dau_doanh_thu": 7,
+  "dong_excel_KB2": {
+   "GMV": null,
+   "DT": 88,
+   "LN": 89
+  },
+  "kh_nam": {
+   "GMV": 0,
+   "DT": 10.0,
+   "LN": 3.0
+  }
+ },
+ {
+  "ma": "3.3",
+  "du_an": "Nền tảng Hello Vietnam",
+  "nhom_ma": "3",
+  "nhom": "Hạ tầng thanh toán số quốc gia",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 91,
+   "DT": 92,
+   "LN": 93
+  },
+  "kh_nam": {
+   "GMV": 1000.0,
+   "DT": 10.0,
+   "LN": 2.0
+  }
+ },
+ {
+  "ma": "4.1",
+  "du_an": "SkyPartner giai đoạn 1 (app Vikki Bank, HDBank)",
+  "nhom_ma": "4",
+  "nhom": "SkyPartner Platform",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 4,
+  "dong_excel_KB2": {
+   "GMV": 99,
+   "DT": 100,
+   "LN": 101
+  },
+  "kh_nam": {
+   "GMV": 520.0,
+   "DT": 5.2,
+   "LN": 1.04
+  }
+ },
+ {
+  "ma": "4.2",
+  "du_an": "Vikki Shop",
+  "nhom_ma": "4",
+  "nhom": "SkyPartner Platform",
+  "muc_do": "TN",
+  "kich_ban": "Chỉ KB2",
+  "thang_bat_dau_doanh_thu": 7,
+  "dong_excel_KB2": {
+   "GMV": 103,
+   "DT": 104,
+   "LN": 105
+  },
+  "kh_nam": {
+   "GMV": 300.0,
+   "DT": 6.0,
+   "LN": 1.2
+  }
+ },
+ {
+  "ma": "5.1",
+  "du_an": "Thiết bị thanh toán",
+  "nhom_ma": "5",
+  "nhom": "Thầu & tổng thầu",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": null,
+   "DT": 110,
+   "LN": 111
+  },
+  "kh_nam": {
+   "GMV": 0,
+   "DT": 3.003,
+   "LN": 0.307
+  }
+ },
+ {
+  "ma": "6.1",
+  "du_an": "ID Check (RAR) – dừng triển khai",
+  "nhom_ma": "6",
+  "nhom": "Dịch vụ duy trì",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": null,
+  "dong_excel_KB2": {
+   "GMV": null,
+   "DT": 117,
+   "LN": 118
+  },
+  "kh_nam": {
+   "GMV": 0,
+   "DT": 0.0,
+   "LN": 0.0
+  }
+ },
+ {
+  "ma": "6.2",
+  "du_an": "OTA – vé máy bay",
+  "nhom_ma": "6",
+  "nhom": "Dịch vụ duy trì",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 120,
+   "DT": 121,
+   "LN": 122
+  },
+  "kh_nam": {
+   "GMV": 61.2,
+   "DT": 0.178,
+   "LN": 0.052
+  }
+ },
+ {
+  "ma": "6.3",
+  "du_an": "BHXH – thu hộ",
+  "nhom_ma": "6",
+  "nhom": "Dịch vụ duy trì",
+  "muc_do": "DTK",
+  "kich_ban": "KB1+KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 124,
+   "DT": 125,
+   "LN": 126
+  },
+  "kh_nam": {
+   "GMV": 29.4,
+   "DT": 4.1881,
+   "LN": 0.359
+  }
+ },
+ {
+  "ma": "3.4",
+  "du_an": "Sandbox VIFC – Ví Sky Travel",
+  "nhom_ma": "3",
+  "nhom": "Hạ tầng thanh toán số quốc gia",
+  "muc_do": "TN",
+  "kich_ban": "Chỉ KB2",
+  "thang_bat_dau_doanh_thu": 1,
+  "dong_excel_KB2": {
+   "GMV": 128,
+   "DT": 129,
+   "LN": 130
+  },
+  "kh_nam": {
+   "GMV": 257.4,
+   "DT": 12.7665,
+   "LN": 1.6404
+  }
+ },
+ {
+  "ma": "1.6",
+  "du_an": "Payment Hub quốc tế",
+  "nhom_ma": "1",
+  "nhom": "Airline (dịch vụ cho Vietjet)",
+  "muc_do": "TN",
+  "kich_ban": "Chỉ KB2",
+  "thang_bat_dau_doanh_thu": 4,
+  "dong_excel_KB2": {
+   "GMV": 132,
+   "DT": 133,
+   "LN": 138
+  },
+  "kh_nam": {
+   "GMV": 0.0,
+   "DT": 12.88,
+   "LN": 0.0
+  }
+ }
+]

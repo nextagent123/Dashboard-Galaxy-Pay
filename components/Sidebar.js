@@ -63,7 +63,7 @@ export default function Sidebar({ desktopHidden, onDesktopToggle, mobileOpen, on
         <nav className="sidebar__nav">
           {sections.map((section) => {
             const isCollapsed = !!collapsed[section.header];
-            const hasActive = section.items.some((item) => pathname === item.href);
+            const hasActive = section.items.some((item) => isOn(pathname, item.href));
             return (
               <div key={section.header} className="nav-section">
                 <button
@@ -77,7 +77,7 @@ export default function Sidebar({ desktopHidden, onDesktopToggle, mobileOpen, on
                 {!isCollapsed && (
                   <div className="nav-section__items">
                     {section.items.map((item) => {
-                      const active = pathname === item.href;
+                      const active = isOn(pathname, item.href);
                       return (
                         <Link
                           key={item.href}
@@ -112,4 +112,8 @@ export default function Sidebar({ desktopHidden, onDesktopToggle, mobileOpen, on
       </aside>
     </>
   );
+}
+
+function isOn(pathname, href) {
+  return pathname === href || (href.startsWith("/kh2027/") && pathname.startsWith(href + "/"));
 }

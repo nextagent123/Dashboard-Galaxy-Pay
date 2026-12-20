@@ -45,14 +45,14 @@ function Gate({ children }) {
   }, []);
 
   useEffect(() => {
-    if (ready && user && allowedRoutes && !allowedRoutes.includes(pathname)) {
+    if (ready && user && allowedRoutes && !allowedRoutes.some((r) => pathname === r || (r !== "/" && pathname.startsWith(r + "/")))) {
       router.replace(allowedRoutes[0]);
     }
   }, [ready, user, allowedRoutes, pathname, router]);
 
   if (!ready || !dataReady) return <LoadingSpinner />;
   if (!user) return <LoginScreen />;
-  if (allowedRoutes && !allowedRoutes.includes(pathname)) return <LoadingSpinner />;
+  if (allowedRoutes && !allowedRoutes.some((r) => pathname === r || (r !== "/" && pathname.startsWith(r + "/")))) return <LoadingSpinner />;
   return (
     <div className="app-shell">
       <Sidebar
