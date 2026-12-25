@@ -24,7 +24,7 @@ export default function ProjectDetail2027() {
       <div className="k7">
         <Kh27Nav />
         <div className="k7-empty">
-          Không tìm thấy dự án {ma}. <Link href="/kh2027/du-an">Về danh sách</Link>
+          Không tìm thấy dự án {ma}. <Link href="/kh2027/nhom">Về kế hoạch theo nhóm</Link>
         </div>
       </div>
     );
