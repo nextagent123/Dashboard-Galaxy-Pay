@@ -66,8 +66,8 @@ export default function UserAdminModal() {
           maxWidth: 1080,
           margin: "0 auto",
           background: "var(--card-bg-soft)",
-          border: "1px solid rgba(124,108,255,0.2)",
-          borderRadius: 18,
+          border: "none",
+          borderRadius: 20,
           boxShadow: "0 30px 80px rgba(0,0,0,0.4)",
           overflow: "hidden",
         }}
@@ -92,7 +92,7 @@ export default function UserAdminModal() {
                 height: 38,
                 border: "1px solid var(--border)",
                 background: "var(--surface-hover)",
-                borderRadius: 10,
+                borderRadius: 14,
                 color: "var(--text-dimmer)",
                 display: "flex",
                 alignItems: "center",
@@ -105,8 +105,8 @@ export default function UserAdminModal() {
               </svg>
             </button>
             <div>
-              <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 1.6, color: "var(--accent)" }}>ADMIN · GALAXY PAY</div>
-              <h2 style={{ margin: "4px 0 0", fontSize: 22, fontWeight: 800, letterSpacing: -0.3 }}>Quản lý tài khoản</h2>
+              <div style={{ fontSize: 12, fontWeight: 600, color: "var(--accent)" }}>Dành cho quản trị viên</div>
+              <h2 style={{ margin: "4px 0 0", fontSize: 22, fontWeight: 600, letterSpacing: -0.3 }}>Quản lý tài khoản</h2>
               <div style={{ fontSize: 12.5, color: "var(--text-dim)", marginTop: 3 }}>Danh sách người dùng · Tạo mới · Đổi mật khẩu · Xóa</div>
             </div>
           </div>
@@ -116,20 +116,20 @@ export default function UserAdminModal() {
               alignItems: "center",
               gap: 8,
               padding: "8px 12px",
-              background: "rgba(124,108,255,0.08)",
-              border: "1px solid rgba(124,108,255,0.25)",
-              borderRadius: 10,
+              background: "color-mix(in srgb, var(--accent) 8%, transparent)",
+              border: "none",
+              borderRadius: 14,
               fontSize: 12,
             }}
           >
-            <span className="mono" style={{ fontWeight: 700, color: "var(--accent-light)" }}>{allUsers.length}</span>
+            <span className="mono" style={{ fontWeight: 600, color: "var(--accent-light)" }}>{allUsers.length}</span>
             <span style={{ color: "var(--text-dim)" }}>tài khoản</span>
           </div>
         </div>
 
         <div style={{ padding: "20px 24px 24px", display: "flex", flexDirection: "column", gap: 22 }}>
           <div>
-            <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 1, color: "var(--text-dim)", textTransform: "uppercase", marginBottom: 10 }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-dim)", marginBottom: 10 }}>
               Tài khoản hiện có
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 220, overflowY: "auto" }}>
@@ -143,26 +143,26 @@ export default function UserAdminModal() {
                       alignItems: "center",
                       gap: 12,
                       padding: "10px 12px",
-                      borderRadius: 10,
+                      borderRadius: 14,
                       background: "var(--surface-hover)",
                       border: "1px solid var(--border-soft)",
                     }}
                   >
                     <div
                       style={{
-                        width: 32, height: 32, flexShrink: 0, borderRadius: 9,
-                        background: "linear-gradient(140deg,#4a4470,#6d5efc)",
+                        width: 32, height: 32, flexShrink: 0, borderRadius: 12,
+                        background: "var(--text-faint)",
                         display: "flex", alignItems: "center", justifyContent: "center",
-                        fontWeight: 700, fontSize: 12, color: "#fff",
+                        fontWeight: 600, fontSize: 12, color: "#fff",
                       }}
                     >
                       {u.ini}
                     </div>
                     <div style={{ minWidth: 0, flex: 1 }}>
-                      <div style={{ fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      <div style={{ fontSize: 13, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                         {u.name} <span style={{ color: "var(--text-dim)", fontWeight: 500 }}>· @{u.u}</span>
                       </div>
-                      <div style={{ fontSize: 11, color: "var(--text-dim)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      <div style={{ fontSize: 12, color: "var(--text-dim)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                         {u.role} · {isDefault ? "Có sẵn trong hệ thống" : "Thêm mới"}
                       </div>
                     </div>
@@ -170,9 +170,9 @@ export default function UserAdminModal() {
                       onClick={() => { setResetTarget(u.u); setResetPw(""); setResetPw2(""); setResetErr(""); }}
                       title="Đổi mật khẩu"
                       style={{
-                        flexShrink: 0, padding: "6px 10px", border: "1px solid rgba(124,108,255,0.3)",
-                        background: "rgba(124,108,255,0.1)", color: "var(--accent-light)", borderRadius: 8,
-                        fontSize: 11.5, fontWeight: 600,
+                        flexShrink: 0, padding: "6px 10px", border: "none",
+                        background: "color-mix(in srgb, var(--accent) 10%, transparent)", color: "var(--accent-light)", borderRadius: 12,
+                        fontSize: 12, fontWeight: 500,
                       }}
                     >
                       Đổi MK
@@ -182,9 +182,9 @@ export default function UserAdminModal() {
                         onClick={() => handleDelete(u.u)}
                         title="Xóa tài khoản"
                         style={{
-                          flexShrink: 0, padding: "6px 10px", border: "1px solid rgba(251,113,133,0.3)",
-                          background: "rgba(251,113,133,0.08)", color: "var(--red)", borderRadius: 8,
-                          fontSize: 11.5, fontWeight: 600,
+                          flexShrink: 0, padding: "6px 10px", border: "none",
+                          background: "color-mix(in srgb, var(--red) 8%, transparent)", color: "var(--red)", borderRadius: 12,
+                          fontSize: 12, fontWeight: 500,
                         }}
                       >
                         Xóa
@@ -199,32 +199,32 @@ export default function UserAdminModal() {
           {resetTarget && (
             <form onSubmit={handleResetSubmit} style={{
               display: "flex", flexDirection: "column", gap: 10,
-              padding: "16px", borderRadius: 10,
-              background: "rgba(124,108,255,0.06)", border: "1px solid rgba(124,108,255,0.2)",
+              padding: "16px", borderRadius: 14,
+              background: "color-mix(in srgb, var(--accent) 6%, transparent)", border: "none",
             }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: "var(--accent-light)" }}>
+              <div style={{ fontSize: 13, fontWeight: 600, color: "var(--accent-light)" }}>
                 Đổi mật khẩu cho @{resetTarget}
               </div>
-              <input type="password" value={resetPw} onChange={(e) => setResetPw(e.target.value)} placeholder="Mật khẩu mới (≥6 ký tự)" style={{ ...modalInputStyle, letterSpacing: 2 }} autoFocus />
-              <input type="password" value={resetPw2} onChange={(e) => setResetPw2(e.target.value)} placeholder="Nhập lại mật khẩu mới" style={{ ...modalInputStyle, letterSpacing: 2 }} />
+              <input type="password" value={resetPw} onChange={(e) => setResetPw(e.target.value)} placeholder="Mật khẩu mới (≥6 ký tự)" style={{ ...modalInputStyle, }} autoFocus />
+              <input type="password" value={resetPw2} onChange={(e) => setResetPw2(e.target.value)} placeholder="Nhập lại mật khẩu mới" style={{ ...modalInputStyle, }} />
               {resetErr && <div style={{ fontSize: 12, color: "var(--red)" }}>{resetErr}</div>}
               <div style={{ display: "flex", gap: 8 }}>
                 <button type="submit" style={{
-                  padding: "8px 16px", border: "none", borderRadius: 8,
-                  background: "linear-gradient(135deg,#7c6cff,#9d8bff)", color: "#fff",
-                  fontSize: 12.5, fontWeight: 700,
+                  padding: "8px 16px", border: "none", borderRadius: 12,
+                  background: "var(--accent-solid)", color: "#fff",
+                  fontSize: 12.5, fontWeight: 600,
                 }}>Xác nhận</button>
                 <button type="button" onClick={() => setResetTarget(null)} style={{
                   padding: "8px 16px", border: "1px solid var(--border)",
-                  background: "transparent", color: "var(--text-dim)", borderRadius: 8,
-                  fontSize: 12.5, fontWeight: 600,
+                  background: "transparent", color: "var(--text-dim)", borderRadius: 12,
+                  fontSize: 12.5, fontWeight: 500,
                 }}>Hủy</button>
               </div>
             </form>
           )}
 
           <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 11, paddingTop: 20, borderTop: "1px solid var(--border-soft)" }}>
-            <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 1, color: "var(--text-dim)", textTransform: "uppercase", marginBottom: 2 }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-dim)", marginBottom: 2 }}>
               Tạo tài khoản mới
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
@@ -233,17 +233,17 @@ export default function UserAdminModal() {
             </div>
             <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Tên đăng nhập (chữ thường, không dấu)" style={modalInputStyle} />
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Mật khẩu (≥6 ký tự)" style={{ ...modalInputStyle, letterSpacing: 2 }} />
-              <input type="password" value={password2} onChange={(e) => setPassword2(e.target.value)} placeholder="Nhập lại mật khẩu" style={{ ...modalInputStyle, letterSpacing: 2 }} />
+              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Mật khẩu (≥6 ký tự)" style={{ ...modalInputStyle, }} />
+              <input type="password" value={password2} onChange={(e) => setPassword2(e.target.value)} placeholder="Nhập lại mật khẩu" style={{ ...modalInputStyle, }} />
             </div>
 
             {error && (
-              <div style={{ fontSize: 12.5, color: "var(--red)", background: "rgba(251,113,133,0.09)", border: "1px solid rgba(251,113,133,0.2)", borderRadius: 8, padding: "9px 12px" }}>
+              <div style={{ fontSize: 12.5, color: "var(--red)", background: "color-mix(in srgb, var(--red) 9%, transparent)", border: "none", borderRadius: 12, padding: "9px 12px" }}>
                 ⚠ {error}
               </div>
             )}
             {success && (
-              <div style={{ fontSize: 12.5, color: "var(--green)", background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.22)", borderRadius: 8, padding: "9px 12px" }}>
+              <div style={{ fontSize: 12.5, color: "var(--green)", background: "color-mix(in srgb, var(--green) 8%, transparent)", border: "none", borderRadius: 12, padding: "9px 12px" }}>
                 ✓ {success}
               </div>
             )}
@@ -251,16 +251,16 @@ export default function UserAdminModal() {
             <button
               type="submit"
               style={{
-                marginTop: 4, padding: "11px 16px", border: "none", borderRadius: 10,
-                background: "linear-gradient(135deg,#7c6cff,#9d8bff)", color: "#fff",
-                fontSize: 13.5, fontWeight: 700, boxShadow: "0 6px 20px rgba(124,108,255,0.3)",
+                marginTop: 4, padding: "11px 16px", border: "none", borderRadius: 14,
+                background: "var(--accent-solid)", color: "#fff",
+                fontSize: 13.5, fontWeight: 600, boxShadow: "0 6px 20px color-mix(in srgb, var(--accent) 30%, transparent)",
               }}
             >
               + Tạo tài khoản
             </button>
           </form>
 
-          <div style={{ fontSize: 11, color: "var(--text-faint)", textAlign: "center", paddingTop: 4 }}>
+          <div style={{ fontSize: 12, color: "var(--text-faint)", textAlign: "center", paddingTop: 4 }}>
             Tài khoản được lưu trên Supabase và đồng bộ trên mọi thiết bị.
           </div>
         </div>
@@ -272,7 +272,7 @@ export default function UserAdminModal() {
 const modalInputStyle = {
   background: "var(--surface-soft)",
   border: "1px solid var(--border)",
-  borderRadius: 9,
+  borderRadius: 12,
   padding: "10px 12px",
   fontSize: 13.5,
   color: "var(--text)",

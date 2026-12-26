@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { f, fpct, marginText, marginTone } from "@/lib/kh2027/calc";
@@ -17,8 +18,18 @@ export const KH27_TABS = [
 
 export function Kh27Nav() {
   const path = usePathname();
+  const ref = useRef(null);
+  // Trên điện thoại thanh tab cuộn ngang: đưa tab đang mở vào giữa.
+  useEffect(() => {
+    const nav = ref.current;
+    const on = nav?.querySelector("a.on");
+    if (!on) return;
+    const n = nav.getBoundingClientRect();
+    const a = on.getBoundingClientRect();
+    nav.scrollLeft += a.left - n.left - (n.width - a.width) / 2;
+  }, [path]);
   return (
-    <nav className="k7-nav" aria-label="Kế hoạch 2027">
+    <nav ref={ref} className="k7-nav" aria-label="Kế hoạch 2027">
       {KH27_TABS.map((t) => {
         const on = t.href === "/kh2027" || t.href === "/kh2027/dau-vao" ? path === t.href : path.startsWith(t.href);
         return (
@@ -34,11 +45,11 @@ export function Kh27Nav() {
   );
 }
 
-export function Head({ eyebrow = "Galaxy Pay · Khối Kinh doanh", title, sub, children }) {
+export function Head({ eyebrow, title, sub, children }) {
   return (
     <div className="k7-head">
       <div>
-        <div className="k7-eyebrow">{eyebrow}</div>
+        {eyebrow && <div className="k7-eyebrow">{eyebrow}</div>}
         <h1>{title}</h1>
         {sub && <div className="k7-sub">{sub}</div>}
       </div>
@@ -206,7 +217,7 @@ export function Modal({ title, sub, onClose, children }) {
       <div className="k7-modal" role="dialog" aria-modal="true" aria-label={title}>
         <div className="k7-modal-head">
           <div>
-            <h3 style={{ margin: 0, fontSize: 17, fontWeight: 700, color: "var(--text)" }}>{title}</h3>
+            <h3 style={{ margin: 0, fontSize: 17, fontWeight: 600, color: "var(--text)" }}>{title}</h3>
             {sub && <div className="k7-sub">{sub}</div>}
           </div>
           <button type="button" className="k7-btn sm" onClick={onClose} aria-label="Đóng">

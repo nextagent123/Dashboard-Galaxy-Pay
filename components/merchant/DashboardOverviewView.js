@@ -32,11 +32,11 @@ export default function DashboardOverviewView({ merchants, loading }) {
 
       {/* KPI Cards */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 10, marginBottom: 24 }}>
-        <KPICard label="Tổng merchant" value={total} color="#7c6cff" />
-        <KPICard label="Đang hoạt động" value={activeCount} color="#22c55e" />
-        <KPICard label="Chờ duyệt" value={pendingReview} color="#fbbf24" />
-        <KPICard label="Chờ hợp đồng" value={contractPending} color="#a78bfa" />
-        <KPICard label="Từ chối" value={rejected} color="#ef4444" />
+        <KPICard label="Tổng merchant" value={total} color="var(--accent)" />
+        <KPICard label="Đang hoạt động" value={activeCount} color="var(--green)" />
+        <KPICard label="Chờ duyệt" value={pendingReview} color="var(--amber)" />
+        <KPICard label="Chờ hợp đồng" value={contractPending} color="var(--accent)" />
+        <KPICard label="Từ chối" value={rejected} color="var(--red)" />
       </div>
 
       {/* Status breakdown + Sales leaderboard */}
@@ -55,7 +55,7 @@ export default function DashboardOverviewView({ merchants, loading }) {
                   <div style={{ width: 120, height: 6, background: "var(--surface-soft)", borderRadius: 3, overflow: "hidden" }}>
                     <div style={{ width: `${pct}%`, height: "100%", background: s.color, borderRadius: 3, transition: "width 0.3s" }} />
                   </div>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: "var(--text)", minWidth: 28, textAlign: "right" }}>{count}</span>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text)", minWidth: 28, textAlign: "right" }}>{count}</span>
                 </div>
               );
             })}
@@ -75,18 +75,18 @@ export default function DashboardOverviewView({ merchants, loading }) {
                 return (
                   <div key={name} style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <span style={{
-                      width: 20, height: 20, borderRadius: "50%", fontSize: 10, fontWeight: 700,
+                      width: 20, height: 20, borderRadius: "50%", fontSize: 11.5, fontWeight: 600,
                       display: "flex", alignItems: "center", justifyContent: "center",
-                      background: i < 3 ? "linear-gradient(135deg,#7c6cff,#9d8bff)" : "var(--surface-soft)",
+                      background: i < 3 ? "var(--accent)" : "var(--surface-soft)",
                       color: i < 3 ? "#fff" : "var(--text-dim)",
                     }}>
                       {i + 1}
                     </span>
                     <span style={{ fontSize: 12, color: "var(--text)", flex: 1 }}>{name}</span>
                     <div style={{ width: 100, height: 6, background: "var(--surface-soft)", borderRadius: 3, overflow: "hidden" }}>
-                      <div style={{ width: `${pct}%`, height: "100%", background: "linear-gradient(135deg,#7c6cff,#a78bfa)", borderRadius: 3 }} />
+                      <div style={{ width: `${pct}%`, height: "100%", background: "var(--accent)", borderRadius: 3 }} />
                     </div>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: "var(--text)", minWidth: 24, textAlign: "right" }}>{count}</span>
+                    <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text)", minWidth: 24, textAlign: "right" }}>{count}</span>
                   </div>
                 );
               })}
@@ -105,12 +105,12 @@ export default function DashboardOverviewView({ merchants, loading }) {
             const h = Math.max((count / maxVal) * 100, 4);
             return (
               <div key={s.key} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-                <span style={{ fontSize: 11, fontWeight: 700, color: "var(--text)" }}>{count}</span>
+                <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text)" }}>{count}</span>
                 <div style={{
                   width: "100%", maxWidth: 60, height: h, borderRadius: "6px 6px 0 0",
-                  background: `linear-gradient(180deg, ${s.color}, ${s.color}88)`,
+                  background: `${s.color}`,
                 }} />
-                <span style={{ fontSize: 9, color: "var(--text-dim)", textAlign: "center", lineHeight: 1.2 }}>
+                <span style={{ fontSize: 11, color: "var(--text-dim)", textAlign: "center", lineHeight: 1.2 }}>
                   {s.label}
                 </span>
               </div>
@@ -132,23 +132,23 @@ export default function DashboardOverviewView({ merchants, loading }) {
               return (
                 <div key={m.id} style={{
                   display: "flex", justifyContent: "space-between", alignItems: "center",
-                  padding: "8px 12px", borderRadius: 8,
+                  padding: "8px 12px", borderRadius: 12,
                   background: "var(--surface-soft)",
                 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <span style={{ width: 6, height: 6, borderRadius: "50%", background: st?.color }} />
-                    <span style={{ fontSize: 12, color: "var(--text)", fontWeight: 600 }}>{m.company_name}</span>
+                    <span style={{ fontSize: 12, color: "var(--text)", fontWeight: 500 }}>{m.company_name}</span>
                     <span style={{
-                      padding: "2px 8px", borderRadius: 5, fontSize: 10, fontWeight: 600,
-                      background: `${st?.color}15`, color: st?.color,
+                      padding: "2px 8px", borderRadius: 8, fontSize: 11.5, fontWeight: 500,
+                      background: `color-mix(in srgb, ${st?.color} 8%, transparent)`, color: st?.color,
                     }}>
                       {st?.label}
                     </span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <span style={{ fontSize: 11, color: "var(--text-dim)" }}>{m.sales_owner || "—"}</span>
+                    <span style={{ fontSize: 12, color: "var(--text-dim)" }}>{m.sales_owner || "—"}</span>
                     {date && (
-                      <span style={{ fontSize: 10, color: "var(--text-faint)" }}>
+                      <span style={{ fontSize: 11.5, color: "var(--text-faint)" }}>
                         {new Date(date).toLocaleDateString("vi-VN")}
                       </span>
                     )}
@@ -166,20 +166,19 @@ export default function DashboardOverviewView({ merchants, loading }) {
 function KPICard({ label, value, color }) {
   return (
     <div style={{
-      background: "var(--card-bg)", border: "1px solid var(--border)",
-      borderRadius: 12, padding: "16px 18px", borderTop: `3px solid ${color}`,
+      background: "var(--card-bg)", border: "none",
+      borderRadius: 24, padding: "16px 18px",
     }}>
-      <div style={{ fontSize: 28, fontWeight: 800, color, lineHeight: 1 }}>{value}</div>
-      <div style={{ fontSize: 11.5, color: "var(--text-dim)", marginTop: 6, fontWeight: 500 }}>{label}</div>
+      <div style={{ fontSize: 28, fontWeight: 600, color, lineHeight: 1 }}>{value}</div>
+      <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 6, fontWeight: 500 }}>{label}</div>
     </div>
   );
 }
 
 const cardStyle = {
-  background: "var(--card-bg)", border: "1px solid var(--border)",
-  borderRadius: 12, padding: "16px 18px",
+  background: "var(--card-bg)", border: "none",
+  borderRadius: 24, padding: "16px 18px",
 };
 const sectionTitle = {
-  fontSize: 11, fontWeight: 700, color: "var(--text-faint)",
-  textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 12,
+  fontSize: 12, fontWeight: 600, color: "var(--text-faint)", marginBottom: 12,
 };

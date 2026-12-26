@@ -139,8 +139,8 @@ export default function ProjectDetail2027() {
 function Info({ l, v }) {
   return (
     <div>
-      <div style={{ fontSize: 11.5, color: "var(--text-faint)" }}>{l}</div>
-      <div style={{ fontSize: 14, fontWeight: 650, color: "var(--text)", marginTop: 2 }}>{v}</div>
+      <div style={{ fontSize: 12, color: "var(--text-faint)" }}>{l}</div>
+      <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text)", marginTop: 2 }}>{v}</div>
     </div>
   );
 }
@@ -169,7 +169,7 @@ function MetricsCard({ p, k, m }) {
     const list = defs.filter((d) => d.tier === tier);
     return (
       <div>
-        <div style={{ fontSize: 12.5, fontWeight: 700, color: "var(--text-dim)", margin: "6px 0" }}>{title}</div>
+        <div style={{ fontSize: 12.5, fontWeight: 600, color: "var(--text-dim)", margin: "6px 0" }}>{title}</div>
         {list.length === 0 ? (
           <div className="k7-note">Chưa có chỉ số.</div>
         ) : (

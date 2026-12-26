@@ -1,5 +1,6 @@
 "use client";
-import { useState, useEffect, useMemo, useCallback, useRef } from "react";
+
+import { fromPoints } from "@/components/charts/smoothPath";import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 
 const STOCK_META = {
   MBB: { name: "MB Bank", sector: "Ngân hàng" },
@@ -70,9 +71,9 @@ const INDEX_LABELS = {
   UPCOM: "UPCOM-Index",
 };
 const INDEX_COLORS = {
-  VNINDEX: "#7c6cff",
-  HNX: "#34d399",
-  UPCOM: "#f59e0b",
+  VNINDEX: "var(--accent)",
+  HNX: "var(--green)",
+  UPCOM: "var(--amber)",
 };
 
 const fmtNum = (v, d = 2) =>
@@ -87,25 +88,25 @@ const fmtVol = (v) => {
   return String(v);
 };
 const chgColor = (v) => {
-  if (v > 6) return "#a78bfa";
-  if (v > 0) return "#34d399";
-  if (v < -6) return "#67e8f9";
-  if (v < 0) return "#ef4444";
-  return "#f59e0b";
+  if (v > 6) return "var(--accent)";
+  if (v > 0) return "var(--green)";
+  if (v < -6) return "var(--cyan)";
+  if (v < 0) return "var(--red)";
+  return "var(--amber)";
 };
 const chgSign = (v) => (v > 0 ? "+" : "");
 const chgBg = (v) => {
-  if (v > 6) return "rgba(167,139,250,0.25)";
-  if (v > 0) return "rgba(34,197,94,0.2)";
+  if (v > 6) return "color-mix(in srgb, var(--accent) 25%, transparent)";
+  if (v > 0) return "color-mix(in srgb, var(--green) 20%, transparent)";
   if (v < -6) return "rgba(103,232,249,0.2)";
-  if (v < 0) return "rgba(239,68,68,0.2)";
-  return "rgba(245,158,11,0.2)";
+  if (v < 0) return "color-mix(in srgb, var(--red) 20%, transparent)";
+  return "color-mix(in srgb, var(--amber) 20%, transparent)";
 };
 const chgArrow = (v) => (v > 0 ? "▲" : v < 0 ? "▼" : "—");
 
 const CARD = {
   background: "var(--surface)",
-  borderRadius: 16,
+  borderRadius: 20,
   border: "1px solid var(--border)",
   padding: "20px 24px",
   backdropFilter: "blur(12px)",
@@ -113,10 +114,8 @@ const CARD = {
 const TABLE_HEADER = {
   padding: "10px 12px",
   fontSize: 12,
-  fontWeight: 600,
+  fontWeight: 500,
   color: "var(--text-dim)",
-  textTransform: "uppercase",
-  letterSpacing: 0.5,
   borderBottom: "1px solid var(--border-soft)",
   textAlign: "left",
 };
@@ -142,7 +141,7 @@ function Skeleton({ h = 20, w = "100%", r = 8 }) {
 }
 
 function IndexCard({ idx }) {
-  const color = INDEX_COLORS[idx.code] || "#7c6cff";
+  const color = INDEX_COLORS[idx.code] || "var(--accent)";
   const cc = chgColor(idx.change);
   return (
     <div
@@ -150,25 +149,23 @@ function IndexCard({ idx }) {
         ...CARD,
         flex: "1 1 280px",
         minWidth: 260,
-        borderLeft: `4px solid ${color}`,
         position: "relative",
         overflow: "hidden",
       }}
     >
-      <div style={{ position: "absolute", top: -30, right: -30, width: 120, height: 120, borderRadius: "50%", background: `${color}11` }} />
-      <div style={{ fontSize: 13, color: "var(--text-dim)", fontWeight: 600, marginBottom: 4 }}>
+      <div style={{ fontSize: 13, color: "var(--text-dim)", fontWeight: 500, marginBottom: 4 }}>
         {INDEX_LABELS[idx.code] || idx.code}
       </div>
       <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 8 }}>
-        <span style={{ fontSize: 32, fontWeight: 700, color: "var(--text)" }}>{fmtNum(idx.value)}</span>
-        <span style={{ fontSize: 16, fontWeight: 600, color: cc }}>
+        <span style={{ fontSize: 32, fontWeight: 600, color: "var(--text)" }}>{fmtNum(idx.value)}</span>
+        <span style={{ fontSize: 16, fontWeight: 500, color: cc }}>
           {chgArrow(idx.change)} {chgSign(idx.change)}{fmtNum(idx.change)} ({chgSign(idx.changePercent)}{fmtNum(idx.changePercent)}%)
         </span>
       </div>
       <div style={{ display: "flex", gap: 16, fontSize: 12, color: "var(--text-dim)" }}>
         <span>Mở: <b style={{ color: "var(--text-strong)" }}>{fmtNum(idx.open)}</b></span>
         <span>Cao: <b style={{ color: "var(--green)" }}>{fmtNum(idx.high)}</b></span>
-        <span>Thấp: <b style={{ color: "#ef4444" }}>{fmtNum(idx.low)}</b></span>
+        <span>Thấp: <b style={{ color: "var(--red)" }}>{fmtNum(idx.low)}</b></span>
         <span>KL: <b style={{ color: "var(--text-strong)" }}>{fmtVol(idx.volume)}</b></span>
       </div>
     </div>
@@ -183,15 +180,15 @@ function BreadthBar({ breadth }) {
   const uP = (unchanged / total) * 100;
   return (
     <div style={{ ...CARD, padding: "16px 24px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10, fontSize: 13, fontWeight: 600 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10, fontSize: 13, fontWeight: 500 }}>
         <span style={{ color: "var(--green)" }}>{"▲"} Tăng: {advances}</span>
         <span style={{ color: "var(--text-dim)" }}>{"—"} Đứng: {unchanged}</span>
-        <span style={{ color: "#ef4444" }}>{"▼"} Giảm: {declines}</span>
+        <span style={{ color: "var(--red)" }}>{"▼"} Giảm: {declines}</span>
       </div>
-      <div style={{ display: "flex", height: 12, borderRadius: 6, overflow: "hidden", background: "var(--surface-soft)" }}>
-        <div style={{ width: `${aP}%`, background: "linear-gradient(90deg, #22c55e, #34d399)", transition: "width 0.5s" }} />
+      <div style={{ display: "flex", height: 12, borderRadius: 8, overflow: "hidden", background: "var(--surface-soft)" }}>
+        <div style={{ width: `${aP}%`, background: "var(--green)", transition: "width 0.5s" }} />
         <div style={{ width: `${uP}%`, background: "var(--text-faint)", transition: "width 0.5s" }} />
-        <div style={{ width: `${dP}%`, background: "linear-gradient(90deg, #ef4444, #dc2626)", transition: "width 0.5s" }} />
+        <div style={{ width: `${dP}%`, background: "var(--red)", transition: "width 0.5s" }} />
       </div>
       <div style={{ textAlign: "center", marginTop: 6, fontSize: 12, color: "var(--text-faint)" }}>
         Tổng {total} mã trên sàn HOSE
@@ -207,15 +204,14 @@ function StockTable({ title, icon, stocks, accentColor, onTickerClick }) {
       <div
         style={{
           padding: "16px 20px",
-          background: `linear-gradient(135deg, ${accentColor}18, transparent)`,
+          background: "var(--card-bg)",
           borderBottom: "1px solid var(--border-soft)",
           display: "flex",
           alignItems: "center",
           gap: 8,
         }}
       >
-        <span style={{ fontSize: 18 }}>{icon}</span>
-        <span style={{ fontSize: 15, fontWeight: 700, color: "var(--text)" }}>{title}</span>
+        <span style={{ fontSize: 15, fontWeight: 600, color: "var(--text)" }}>{title}</span>
       </div>
       <div style={{ overflowX: "auto" }}>
         <table style={{ width: "100%", borderCollapse: "collapse" }}>
@@ -239,16 +235,16 @@ function StockTable({ title, icon, stocks, accentColor, onTickerClick }) {
                   <td style={TABLE_CELL}>
                     <div
                       onClick={() => onTickerClick?.(s.ticker)}
-                      style={{ fontWeight: 700, color: onTickerClick ? "var(--accent-soft)" : "var(--text)", fontSize: 14, cursor: onTickerClick ? "pointer" : "default" }}
+                      style={{ fontWeight: 600, color: onTickerClick ? "var(--accent-soft)" : "var(--text)", fontSize: 14, cursor: onTickerClick ? "pointer" : "default" }}
                     >
                       {s.ticker}
                     </div>
-                    {meta && <div style={{ fontSize: 11, color: "var(--text-faint)", marginTop: 1 }}>{meta.name}</div>}
+                    {meta && <div style={{ fontSize: 12, color: "var(--text-faint)", marginTop: 1 }}>{meta.name}</div>}
                   </td>
-                  <td style={{ ...TABLE_CELL, textAlign: "right", fontWeight: 600, color: "var(--text-strong)", fontVariantNumeric: "tabular-nums" }}>
+                  <td style={{ ...TABLE_CELL, textAlign: "right", fontWeight: 500, color: "var(--text-strong)", fontVariantNumeric: "tabular-nums" }}>
                     {fmtNum(s.price)}
                   </td>
-                  <td style={{ ...TABLE_CELL, textAlign: "right", color: cc, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>
+                  <td style={{ ...TABLE_CELL, textAlign: "right", color: cc, fontWeight: 500, fontVariantNumeric: "tabular-nums" }}>
                     {chgSign(s.change)}{fmtNum(s.change)}
                   </td>
                   <td style={{ ...TABLE_CELL, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
@@ -256,9 +252,9 @@ function StockTable({ title, icon, stocks, accentColor, onTickerClick }) {
                       style={{
                         display: "inline-block",
                         padding: "2px 8px",
-                        borderRadius: 6,
+                        borderRadius: 8,
                         fontSize: 12,
-                        fontWeight: 700,
+                        fontWeight: 600,
                         color: "var(--text)",
                         background: chgBg(s.changePercent),
                       }}
@@ -295,7 +291,7 @@ function SortArrows({ colKey, sortKey, sortDir, onSort }) {
       <span
         onClick={(e) => { e.stopPropagation(); onSort(colKey, 1); }}
         style={{
-          fontSize: 8,
+          fontSize: 10.5,
           lineHeight: "9px",
           color: isActive && sortDir > 0 ? "var(--accent-soft)" : "var(--text-faintest)",
           transition: "color 0.15s",
@@ -306,7 +302,7 @@ function SortArrows({ colKey, sortKey, sortDir, onSort }) {
       <span
         onClick={(e) => { e.stopPropagation(); onSort(colKey, -1); }}
         style={{
-          fontSize: 8,
+          fontSize: 10.5,
           lineHeight: "9px",
           color: isActive && sortDir < 0 ? "var(--accent-soft)" : "var(--text-faintest)",
           transition: "color 0.15s",
@@ -319,11 +315,11 @@ function SortArrows({ colKey, sortKey, sortDir, onSort }) {
 }
 
 const SORT_PRESETS = [
-  { key: "changePercent", dir: -1, label: "% Tăng", icon: "📈" },
-  { key: "changePercent", dir: 1, label: "% Giảm", icon: "📉" },
-  { key: "volume", dir: -1, label: "KL cao", icon: "🔥" },
-  { key: "price", dir: -1, label: "Giá cao", icon: "💰" },
-  { key: "ticker", dir: 1, label: "A → Z", icon: "🔤" },
+  { key: "changePercent", dir: -1, label: "% Tăng" },
+  { key: "changePercent", dir: 1, label: "% Giảm" },
+  { key: "volume", dir: -1, label: "KL cao" },
+  { key: "price", dir: -1, label: "Giá cao" },
+  { key: "ticker", dir: 1, label: "A → Z" },
 ];
 
 function BlueChipSection({ stocks, onTickerClick }) {
@@ -373,7 +369,7 @@ function BlueChipSection({ stocks, onTickerClick }) {
       <div
         style={{
           padding: "16px 20px",
-          background: "linear-gradient(135deg, rgba(124,108,255,0.1), transparent)",
+          background: "var(--card-bg)",
           borderBottom: "1px solid var(--border-soft)",
           display: "flex",
           alignItems: "center",
@@ -383,8 +379,7 @@ function BlueChipSection({ stocks, onTickerClick }) {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ fontSize: 18 }}>{"\u{1F4BC}"}</span>
-          <span style={{ fontSize: 15, fontWeight: 700, color: "var(--text)" }}>Danh mục của Hải Bùi</span>
+          <span style={{ fontSize: 15, fontWeight: 600, color: "var(--text)" }}>Danh mục của Hải Bùi</span>
           <span style={{ fontSize: 12, color: "var(--text-faint)", fontWeight: 500 }}>({filtered.length} mã)</span>
         </div>
         <input
@@ -395,7 +390,7 @@ function BlueChipSection({ stocks, onTickerClick }) {
           style={{
             background: "var(--surface-raised)",
             border: "1px solid var(--border)",
-            borderRadius: 8,
+            borderRadius: 12,
             padding: "6px 12px",
             fontSize: 13,
             color: "var(--text-strong)",
@@ -416,7 +411,7 @@ function BlueChipSection({ stocks, onTickerClick }) {
           background: "var(--surface-hover)",
         }}
       >
-        <span style={{ fontSize: 11, color: "var(--text-faint)", fontWeight: 600, marginRight: 4 }}>Sắp xếp:</span>
+        <span style={{ fontSize: 12, color: "var(--text-faint)", fontWeight: 500, marginRight: 4 }}>Sắp xếp:</span>
         {SORT_PRESETS.map((p) => {
           const active = sortKey === p.key && sortDir === p.dir;
           return (
@@ -428,17 +423,16 @@ function BlueChipSection({ stocks, onTickerClick }) {
                 alignItems: "center",
                 gap: 4,
                 padding: "4px 10px",
-                borderRadius: 6,
-                border: active ? "1px solid rgba(124,108,255,0.5)" : "1px solid var(--border)",
-                background: active ? "rgba(124,108,255,0.15)" : "var(--surface-soft)",
+                borderRadius: 8,
+                border: active ? "1px solid color-mix(in srgb, var(--accent) 50%, transparent)" : "1px solid var(--border)",
+                background: active ? "color-mix(in srgb, var(--accent) 15%, transparent)" : "var(--surface-soft)",
                 color: active ? "var(--accent-soft)" : "var(--text-dim)",
-                fontSize: 11,
-                fontWeight: 600,
+                fontSize: 12,
+                fontWeight: 500,
                 cursor: "pointer",
                 transition: "all 0.15s",
               }}
             >
-              <span style={{ fontSize: 12 }}>{p.icon}</span>
               {p.label}
             </button>
           );
@@ -475,17 +469,17 @@ function BlueChipSection({ stocks, onTickerClick }) {
               const meta = STOCK_META[s.ticker];
               return (
                 <tr key={s.ticker} style={{ transition: "background 0.2s" }} onMouseEnter={(e) => (e.currentTarget.style.background = "var(--surface-hover)")} onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}>
-                  <td style={{ ...TABLE_CELL, fontWeight: 700, color: onTickerClick ? "var(--accent-soft)" : "var(--text)", cursor: onTickerClick ? "pointer" : "default" }} onClick={() => onTickerClick?.(s.ticker)}>{s.ticker}</td>
+                  <td style={{ ...TABLE_CELL, fontWeight: 600, color: onTickerClick ? "var(--accent-soft)" : "var(--text)", cursor: onTickerClick ? "pointer" : "default" }} onClick={() => onTickerClick?.(s.ticker)}>{s.ticker}</td>
                   <td style={{ ...TABLE_CELL, color: "var(--text-strong)" }}>{meta?.name || s.ticker}</td>
                   <td style={TABLE_CELL}>
-                    <span style={{ fontSize: 11, padding: "2px 8px", borderRadius: 6, background: "var(--accent-soft-bg)", color: "var(--accent-soft)", fontWeight: 600 }}>
+                    <span style={{ fontSize: 12, padding: "2px 8px", borderRadius: 8, background: "var(--accent-soft-bg)", color: "var(--accent-soft)", fontWeight: 500 }}>
                       {meta?.sector || "—"}
                     </span>
                   </td>
-                  <td style={{ ...TABLE_CELL, textAlign: "right", fontWeight: 600, color: "var(--text-strong)", fontVariantNumeric: "tabular-nums" }}>
+                  <td style={{ ...TABLE_CELL, textAlign: "right", fontWeight: 500, color: "var(--text-strong)", fontVariantNumeric: "tabular-nums" }}>
                     {fmtNum(s.price)}
                   </td>
-                  <td style={{ ...TABLE_CELL, textAlign: "right", color: cc, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>
+                  <td style={{ ...TABLE_CELL, textAlign: "right", color: cc, fontWeight: 500, fontVariantNumeric: "tabular-nums" }}>
                     {chgSign(s.change)}{fmtNum(s.change)}
                   </td>
                   <td style={{ ...TABLE_CELL, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
@@ -493,9 +487,9 @@ function BlueChipSection({ stocks, onTickerClick }) {
                       style={{
                         display: "inline-block",
                         padding: "2px 8px",
-                        borderRadius: 6,
+                        borderRadius: 8,
                         fontSize: 12,
-                        fontWeight: 700,
+                        fontWeight: 600,
                         color: "var(--text)",
                         background: chgBg(s.changePercent),
                       }}
@@ -535,12 +529,11 @@ function MiniChart({ history, width = 480, height = 160 }) {
     })
     .join(" ");
 
-  const areaPoints = `${padX},${height} ${points} ${padX + chartW},${height}`;
   const last = prices[prices.length - 1];
   const first = prices[0];
   const trending = last >= first;
-  const stroke = trending ? "#34d399" : "#ef4444";
-  const fill = trending ? "rgba(52,211,153,0.12)" : "rgba(239,68,68,0.12)";
+  const stroke = trending ? "var(--green)" : "var(--red)";
+  const fill = trending ? "color-mix(in srgb, var(--green) 12%, transparent)" : "color-mix(in srgb, var(--red) 12%, transparent)";
 
   return (
     <svg viewBox={`0 0 ${width} ${height}`} style={{ width: "100%", maxWidth: width, height: "auto" }}>
@@ -550,8 +543,8 @@ function MiniChart({ history, width = 480, height = 160 }) {
           <stop offset="100%" stopColor={stroke} stopOpacity="0.02" />
         </linearGradient>
       </defs>
-      <polygon points={areaPoints} fill="url(#chartGrad)" />
-      <polyline points={points} fill="none" stroke={stroke} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+      <path d={`${fromPoints(points)}L${padX + chartW},${height}L${padX},${height}Z`} fill="url(#chartGrad)" />
+      <path d={fromPoints(points)} fill="none" stroke={stroke} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
       {prices.length > 0 && (() => {
         const lx = padX + ((prices.length - 1) / (prices.length - 1)) * chartW;
         const ly = padY + chartH - ((last - min) / range) * chartH;
@@ -582,7 +575,7 @@ function StockDetailPanel({ detail, onClose, loading: detLoading, error }) {
     return (
       <div style={{ ...CARD, marginBottom: 24, position: "relative" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ color: "#ef4444", fontWeight: 600 }}>{error}</span>
+          <span style={{ color: "var(--red)", fontWeight: 500 }}>{error}</span>
           <button onClick={onClose} style={{ background: "none", border: "none", color: "var(--text-dim)", cursor: "pointer", fontSize: 20 }}>{"✕"}</button>
         </div>
       </div>
@@ -606,26 +599,26 @@ function StockDetailPanel({ detail, onClose, loading: detLoading, error }) {
   ];
 
   return (
-    <section style={{ ...CARD, marginBottom: 24, position: "relative", overflow: "hidden", borderLeft: `4px solid ${cc}` }}>
-      <div style={{ position: "absolute", top: -40, right: -40, width: 160, height: 160, borderRadius: "50%", background: `${cc}11` }} />
+    <section style={{ ...CARD, marginBottom: 24, position: "relative", overflow: "hidden" }}>
+      <div style={{ position: "absolute", top: -40, right: -40, width: 160, height: 160, borderRadius: "50%", background: `color-mix(in srgb, ${cc} 7%, transparent)` }} />
       <div style={{ position: "relative" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16, flexWrap: "wrap", gap: 12 }}>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
-              <span style={{ fontSize: 24, fontWeight: 800, color: "var(--text)" }}>{detail.ticker}</span>
-              <span style={{ fontSize: 13, padding: "3px 10px", borderRadius: 8, background: "rgba(124,108,255,0.15)", color: "var(--accent-soft)", fontWeight: 600 }}>
+              <span style={{ fontSize: 24, fontWeight: 600, color: "var(--text)" }}>{detail.ticker}</span>
+              <span style={{ fontSize: 13, padding: "3px 10px", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 15%, transparent)", color: "var(--accent-soft)", fontWeight: 500 }}>
                 {detail.exchange}
               </span>
             </div>
             <div style={{ fontSize: 15, color: "var(--text-strong)", fontWeight: 500 }}>{detail.companyName}</div>
             {detail.industry && <div style={{ fontSize: 12, color: "var(--text-faint)", marginTop: 2 }}>{detail.industry}</div>}
           </div>
-          <button onClick={onClose} style={{ background: "var(--surface-raised)", border: "1px solid var(--border)", borderRadius: 8, color: "var(--text-dim)", cursor: "pointer", fontSize: 18, width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center" }}>{"✕"}</button>
+          <button onClick={onClose} style={{ background: "var(--surface-raised)", border: "1px solid var(--border)", borderRadius: 12, color: "var(--text-dim)", cursor: "pointer", fontSize: 18, width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center" }}>{"✕"}</button>
         </div>
 
         <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 20 }}>
-          <span style={{ fontSize: 36, fontWeight: 800, color: "var(--text)" }}>{fmtNum(detail.price)}</span>
-          <span style={{ fontSize: 18, fontWeight: 700, color: cc }}>
+          <span style={{ fontSize: 36, fontWeight: 600, color: "var(--text)" }}>{fmtNum(detail.price)}</span>
+          <span style={{ fontSize: 18, fontWeight: 600, color: cc }}>
             {chgArrow(detail.change)} {chgSign(detail.change)}{fmtNum(detail.change)} ({chgSign(detail.changePercent)}{fmtNum(detail.changePercent)}%)
           </span>
         </div>
@@ -633,34 +626,34 @@ function StockDetailPanel({ detail, onClose, loading: detLoading, error }) {
         <div style={{ display: "flex", gap: 16, marginBottom: 20, fontSize: 13, color: "var(--text-dim)", flexWrap: "wrap" }}>
           <span>Mở: <b style={{ color: "var(--text-strong)" }}>{fmtNum(detail.open)}</b></span>
           <span>Cao: <b style={{ color: "var(--green)" }}>{fmtNum(detail.high)}</b></span>
-          <span>Thấp: <b style={{ color: "#ef4444" }}>{fmtNum(detail.low)}</b></span>
+          <span>Thấp: <b style={{ color: "var(--red)" }}>{fmtNum(detail.low)}</b></span>
           <span>KL: <b style={{ color: "var(--text-strong)" }}>{fmtVol(detail.volume)}</b></span>
         </div>
 
         <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
           <div style={{ flex: "1 1 320px", minWidth: 280 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: "var(--accent-soft)", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.5 }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "var(--accent-soft)", marginBottom: 10, }}>
               Biểu đồ 30 ngày
             </div>
-            <div style={{ background: "var(--surface-hover)", borderRadius: 12, padding: 12, border: "1px solid var(--border-faint)" }}>
+            <div style={{ background: "var(--surface-hover)", borderRadius: 20, padding: 12, border: "1px solid var(--border-faint)" }}>
               <MiniChart history={detail.history} />
             </div>
             {detail.history?.length > 0 && (
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--text-faint)", marginTop: 6, padding: "0 4px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "var(--text-faint)", marginTop: 6, padding: "0 4px" }}>
                 <span>{detail.history[0].date?.slice(0, 10)}</span>
                 <span>{detail.history[detail.history.length - 1].date?.slice(0, 10)}</span>
               </div>
             )}
           </div>
           <div style={{ flex: "1 1 280px", minWidth: 240 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: "var(--accent-soft)", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.5 }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "var(--accent-soft)", marginBottom: 10, }}>
               Chỉ số tài chính
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1px", background: "var(--surface-soft)", borderRadius: 12, overflow: "hidden", border: "1px solid var(--border-faint)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1px", background: "var(--surface-soft)", borderRadius: 20, overflow: "hidden", border: "1px solid var(--border-faint)" }}>
               {stats.map((s) => (
                 <div key={s.label} style={{ padding: "10px 14px", background: "var(--surface)" }}>
-                  <div style={{ fontSize: 11, color: "var(--text-faint)", marginBottom: 2 }}>{s.label}</div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-strong)", fontVariantNumeric: "tabular-nums" }}>{s.value}</div>
+                  <div style={{ fontSize: 12, color: "var(--text-faint)", marginBottom: 2 }}>{s.label}</div>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text-strong)", fontVariantNumeric: "tabular-nums" }}>{s.value}</div>
                 </div>
               ))}
             </div>
@@ -668,7 +661,7 @@ function StockDetailPanel({ detail, onClose, loading: detLoading, error }) {
         </div>
 
         {detail.source && (
-          <div style={{ marginTop: 16, fontSize: 11, color: "var(--text-faint)", textAlign: "right" }}>
+          <div style={{ marginTop: 16, fontSize: 12, color: "var(--text-faint)", textAlign: "right" }}>
             Nguồn: {detail.source} | {new Date(detail.updated).toLocaleString("vi-VN")}
           </div>
         )}
@@ -800,34 +793,22 @@ export default function StockPage() {
       {/* Hero Header */}
       <section
         style={{
-          background: "linear-gradient(135deg, var(--surface) 0%, rgba(124,108,255,0.08) 100%)",
+          background: "var(--card-bg)",
           borderRadius: 20,
           padding: "28px 32px",
           marginBottom: 24,
-          border: "1px solid rgba(124,108,255,0.15)",
+          border: "none",
           position: "relative",
           overflow: "hidden",
         }}
       >
         <div style={{
           position: "absolute", top: 0, right: 0, width: "50%", height: "100%",
-          background: "radial-gradient(ellipse at 80% 30%, rgba(124,108,255,0.1), transparent 70%)",
+          background: "var(--card-bg)",
         }}/>
         <div style={{ position: "relative" }}>
-          <div style={{
-            fontSize: 11, fontWeight: 700, letterSpacing: 2, color: "var(--accent-soft)",
-            textTransform: "uppercase", marginBottom: 8,
-            display: "flex", alignItems: "center", gap: 8,
-          }}>
-            <span style={{
-              width: 16, height: 2, borderRadius: 1,
-              background: "linear-gradient(90deg, #7c6cff, #a78bfa)",
-              display: "inline-block",
-            }}/>
-            THỊ TRƯỜNG CHỨNG KHOÁN
-          </div>
           <h1 style={{
-            fontSize: 28, fontWeight: 800, margin: 0, lineHeight: 1.2,
+            fontSize: 26, fontWeight: 600, margin: 0, lineHeight: 1.25,
             color: "var(--text)",
           }}>
             Báo cáo Thị trường Chứng khoán Việt Nam
@@ -838,12 +819,12 @@ export default function StockPage() {
           </p>
           <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
             {data?.updated && (
-              <div style={{ fontSize: 11.5, color: "var(--text-faintest)", display: "flex", alignItems: "center", gap: 6 }}>
-                <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#34d399", boxShadow: "0 0 6px rgba(52,211,153,0.5)", display: "inline-block" }}/>
+              <div style={{ fontSize: 12, color: "var(--text-faintest)", display: "flex", alignItems: "center", gap: 6 }}>
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--green)", boxShadow: "none", display: "inline-block" }}/>
                 Cập nhật: {new Date(data.updated).toLocaleString("vi-VN")}
                 {data.source && <span style={{ marginLeft: 4 }}>| Nguồn: {data.source}</span>}
                 {data._refreshLog && (
-                  <span style={{ marginLeft: 4, padding: "1px 8px", borderRadius: 6, fontSize: 10, background: "rgba(52,211,153,0.12)", color: "var(--green)", fontWeight: 600 }}>
+                  <span style={{ marginLeft: 4, padding: "1px 8px", borderRadius: 8, fontSize: 11.5, background: "color-mix(in srgb, var(--green) 12%, transparent)", color: "var(--green)", fontWeight: 500 }}>
                     Live
                   </span>
                 )}
@@ -854,16 +835,16 @@ export default function StockPage() {
               disabled={refreshing}
               style={{
                 display: "inline-flex", alignItems: "center", gap: 6,
-                padding: "6px 16px", fontSize: 12, fontWeight: 600,
-                borderRadius: 10, cursor: refreshing ? "not-allowed" : "pointer",
-                border: "1px solid rgba(124,108,255,0.3)",
-                background: refreshing ? "rgba(124,108,255,0.08)" : "rgba(124,108,255,0.12)",
+                padding: "6px 16px", fontSize: 12, fontWeight: 500,
+                borderRadius: 14, cursor: refreshing ? "not-allowed" : "pointer",
+                border: "none",
+                background: refreshing ? "color-mix(in srgb, var(--accent) 8%, transparent)" : "color-mix(in srgb, var(--accent) 12%, transparent)",
                 color: "var(--accent-2)",
                 transition: "all 0.2s",
                 opacity: refreshing ? 0.7 : 1,
               }}
-              onMouseEnter={(e) => { if (!refreshing) e.currentTarget.style.background = "rgba(124,108,255,0.22)"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = refreshing ? "rgba(124,108,255,0.08)" : "rgba(124,108,255,0.12)"; }}
+              onMouseEnter={(e) => { if (!refreshing) e.currentTarget.style.background = "color-mix(in srgb, var(--accent) 22%, transparent)"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = refreshing ? "color-mix(in srgb, var(--accent) 8%, transparent)" : "color-mix(in srgb, var(--accent) 12%, transparent)"; }}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
                 style={{ animation: refreshing ? "spin 1s linear infinite" : "none" }}>
@@ -890,8 +871,8 @@ export default function StockPage() {
                 style={{
                   width: "100%",
                   background: "var(--surface)",
-                  border: "1px solid rgba(124,108,255,0.3)",
-                  borderRadius: 12,
+                  border: "none",
+                  borderRadius: 20,
                   padding: "12px 16px 12px 42px",
                   fontSize: 15,
                   color: "var(--text-strong)",
@@ -907,13 +888,13 @@ export default function StockPage() {
             <button
               type="submit"
               style={{
-                background: "linear-gradient(135deg, #7c6cff, #a78bfa)",
+                background: "var(--accent-solid)",
                 border: "none",
-                borderRadius: 12,
+                borderRadius: 20,
                 padding: "0 24px",
                 fontSize: 14,
-                fontWeight: 700,
-                color: "var(--text)",
+                fontWeight: 600,
+                color: "#fff",
                 cursor: "pointer",
                 whiteSpace: "nowrap",
               }}
@@ -929,8 +910,8 @@ export default function StockPage() {
               right: 72,
               marginTop: 4,
               background: "var(--surface)",
-              border: "1px solid rgba(124,108,255,0.25)",
-              borderRadius: 12,
+              border: "none",
+              borderRadius: 20,
               overflow: "hidden",
               zIndex: 50,
               backdropFilter: "blur(16px)",
@@ -952,16 +933,16 @@ export default function StockPage() {
                       borderBottom: "1px solid var(--border-faint)",
                       transition: "background 0.15s",
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(124,108,255,0.1)")}
+                    onMouseEnter={(e) => (e.currentTarget.style.background = "color-mix(in srgb, var(--accent) 10%, transparent)")}
                     onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                      <span style={{ fontWeight: 700, color: "var(--text)", fontSize: 14, minWidth: 44 }}>{s.ticker}</span>
+                      <span style={{ fontWeight: 600, color: "var(--text)", fontSize: 14, minWidth: 44 }}>{s.ticker}</span>
                       {meta && <span style={{ fontSize: 13, color: "var(--text-dim)" }}>{meta.name}</span>}
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                      <span style={{ fontWeight: 600, color: "var(--text-strong)", fontSize: 13, fontVariantNumeric: "tabular-nums" }}>{fmtNum(s.price)}</span>
-                      <span style={{ fontSize: 12, fontWeight: 600, color: cc, fontVariantNumeric: "tabular-nums" }}>
+                      <span style={{ fontWeight: 500, color: "var(--text-strong)", fontSize: 13, fontVariantNumeric: "tabular-nums" }}>{fmtNum(s.price)}</span>
+                      <span style={{ fontSize: 12, fontWeight: 500, color: cc, fontVariantNumeric: "tabular-nums" }}>
                         {chgSign(s.changePercent)}{fmtNum(s.changePercent)}%
                       </span>
                     </div>
@@ -998,9 +979,9 @@ export default function StockPage() {
 
       {/* Error */}
       {err && !loading && (
-        <section style={{ ...CARD, borderColor: "rgba(239,68,68,0.3)", marginBottom: 24, textAlign: "center", padding: 32 }}>
-          <div style={{ fontSize: 36, marginBottom: 12 }}>{"⚠️"}</div>
-          <div style={{ fontSize: 16, fontWeight: 600, color: "#ef4444", marginBottom: 8 }}>{err}</div>
+        <section style={{ ...CARD, borderColor: "color-mix(in srgb, var(--red) 30%, transparent)", marginBottom: 24, textAlign: "center", padding: 32 }}>
+          <div style={{ fontSize: 36, marginBottom: 12 }}></div>
+          <div style={{ fontSize: 16, fontWeight: 500, color: "var(--red)", marginBottom: 8 }}>{err}</div>
           <div style={{ fontSize: 13, color: "var(--text-faint)" }}>
             Vui lòng thử lại sau hoặc kiểm tra kết nối mạng.
           </div>
@@ -1031,14 +1012,14 @@ export default function StockPage() {
               title="Top Tăng giá"
               icon={"\u{1F4C8}"}
               stocks={data.topGainers}
-              accentColor="#34d399"
+              accentColor="var(--green)"
               onTickerClick={loadDetail}
             />
             <StockTable
               title="Top Giảm giá"
               icon={"\u{1F4C9}"}
               stocks={data.topLosers}
-              accentColor="#ef4444"
+              accentColor="var(--red)"
               onTickerClick={loadDetail}
             />
           </section>
@@ -1073,7 +1054,7 @@ export default function StockPage() {
                   width: 8,
                   height: 8,
                   borderRadius: "50%",
-                  background: "#34d399",
+                  background: "var(--green)",
                   display: "inline-block",
                   animation: "shimmer 2s infinite",
                 }}

@@ -1,11 +1,15 @@
 "use client";
 
+import { fillOf } from "@/components/charts/chartColors";
+
 import { useState } from "react";
 import ChartTooltip from "./ChartTooltip";
+import useChartWidth from "./useChartWidth";
 
 // Grouped bar chart comparing 2 series per month (e.g. KHCN vs KHDN revenue).
 export default function DualSeriesBarChart({ data, seriesA, seriesB, colorA, colorB, formatValue }) {
-  const cW = 760, cH = 280, pL = 44, pR = 20, pT = 30, pB = 40;
+  const [ref, cW] = useChartWidth(760, 440);
+  const cH = 280, pL = 44, pR = 20, pT = 30, pB = 40;
   const iW = cW - pL - pR, iH = cH - pT - pB;
   const n = data.length;
   const groupW = iW / Math.max(n, 1);
@@ -17,9 +21,9 @@ export default function DualSeriesBarChart({ data, seriesA, seriesB, colorA, col
   const [hover, setHover] = useState(null);
 
   return (
-    <div style={{ position: "relative" }}>
+    <div ref={ref} style={{ position: "relative" }}>
       <svg viewBox={`0 0 ${cW} ${cH}`} width="100%" style={{ display: "block" }}>
-        <line x1={pL} x2={cW - pR} y1={pT + iH} y2={pT + iH} stroke="#3a3f52" strokeWidth={1} />
+        <line x1={pL} x2={cW - pR} y1={pT + iH} y2={pT + iH} stroke="var(--border)" strokeWidth={1} />
         {data.map((d, i) => {
           const gx = pL + i * groupW + (groupW - (barW * 2 + barGap)) / 2;
           const ay = y(d[seriesA]);
@@ -28,11 +32,11 @@ export default function DualSeriesBarChart({ data, seriesA, seriesB, colorA, col
           const keyB = `${i}-b`;
           return (
             <g key={i}>
-              <rect x={gx} y={ay} width={barW} height={Math.max(pT + iH - ay, 1)} fill={colorA} rx={3} opacity={hover === keyA ? 1 : 0.9} style={{ transition: "opacity 0.15s" }} />
-              <rect x={gx + barW + barGap} y={by} width={barW} height={Math.max(pT + iH - by, 1)} fill={colorB} rx={3} opacity={hover === keyB ? 1 : 0.9} style={{ transition: "opacity 0.15s" }} />
+              <rect x={gx} y={ay} width={barW} height={Math.max(pT + iH - ay, 1)} fill={fillOf(colorA)} rx={8} opacity={hover === keyA ? 0.8 : 1} style={{ transition: "opacity 0.15s" }} />
+              <rect x={gx + barW + barGap} y={by} width={barW} height={Math.max(pT + iH - by, 1)} fill={fillOf(colorB)} rx={8} opacity={hover === keyB ? 0.8 : 1} style={{ transition: "opacity 0.15s" }} />
               <rect x={gx - 2} y={pT} width={barW + 4} height={iH} fill="transparent" onMouseEnter={() => setHover(keyA)} onMouseLeave={() => setHover(null)} style={{ cursor: "pointer" }} />
               <rect x={gx + barW + barGap - 2} y={pT} width={barW + 4} height={iH} fill="transparent" onMouseEnter={() => setHover(keyB)} onMouseLeave={() => setHover(null)} style={{ cursor: "pointer" }} />
-              <text x={pL + i * groupW + groupW / 2} y={cH - 14} fontSize={11.5} fill="var(--text-dim)" textAnchor="middle" fontWeight={600}>
+              <text x={pL + i * groupW + groupW / 2} y={cH - 14} fontSize={11.5} fill="var(--text-dim)" textAnchor="middle" fontWeight={500}>
                 {d.label}
               </text>
             </g>
@@ -51,8 +55,8 @@ export default function DualSeriesBarChart({ data, seriesA, seriesB, colorA, col
           const color = isA ? colorA : colorB;
           return (
             <ChartTooltip x={((bx + barW / 2) / cW) * 100} y={(y(val) / cH) * 100}>
-              <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{d.label}</div>
-              <div style={{ color, fontWeight: 800 }}>{fmt(val)}</div>
+              <div style={{ fontWeight: 600, color: "var(--text-dim)", fontSize: 12 }}>{d.label}</div>
+              <div style={{ color, fontWeight: 600 }}>{fmt(val)}</div>
             </ChartTooltip>
           );
         })()}

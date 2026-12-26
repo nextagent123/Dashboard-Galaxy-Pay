@@ -26,24 +26,28 @@ export default function LoginScreen() {
   return (
     <div className="login">
       <aside className="login__brand" aria-hidden="true">
+        {/* Các nét chồng của chữ GALAXY trong logo, phóng lớn */}
+        <svg className="login__strokes" viewBox="0 0 700 860" preserveAspectRatio="xMaxYMin slice" fill="none" strokeLinecap="round" strokeWidth="104">
+          <path d="M250 330 370 40" stroke="#00bf96" />
+          <path d="M370 40 490 330" stroke="#3a62d0" />
+          <path d="M690 400 560 90" stroke="#00a0e9" />
+          <path d="M490 330 600 60" stroke="#ff7a00" />
+        </svg>
         <div className="login__brand-inner">
-          <div className="login__eyebrow">Galaxy Pay · Business Intelligence</div>
           <h1 className="login__headline">Toàn cảnh kinh doanh, rõ ràng trong một màn hình.</h1>
           <ul className="login__points">
-            <li><span>01</span>GMV, doanh thu, lợi nhuận theo tháng, quý, năm</li>
-            <li><span>02</span>KPI khối, KPI cá nhân và Sale Pipeline</li>
-            <li><span>03</span>Trợ lý AI hỏi đáp số liệu ngay trên dashboard</li>
+            <li>GMV, doanh thu, lợi nhuận theo tháng, quý, năm</li>
+            <li>KPI khối, KPI cá nhân và Sale Pipeline</li>
+            <li>Trợ lý AI hỏi đáp số liệu ngay trên dashboard</li>
           </ul>
         </div>
-        <div className="login__orb login__orb--a" />
-        <div className="login__orb login__orb--b" />
       </aside>
 
       <main className="login__main">
         <form onSubmit={handleSubmit} className="login__form">
           <Image src={logo} alt="Galaxy Pay" width={156} height={39} style={{ width: 156, height: "auto", display: "block" }} priority />
           <div>
-            <h2 style={{ fontSize: 24, fontWeight: 750, letterSpacing: -0.5, color: "var(--text)" }}>Đăng nhập</h2>
+            <h2 style={{ fontSize: 24, fontWeight: 600, letterSpacing: -0.5, color: "var(--text)" }}>Đăng nhập</h2>
             <p style={{ fontSize: 14, color: "var(--text-faint)", marginTop: 6 }}>Xem báo cáo Khối Kinh doanh Galaxy Pay</p>
           </div>
 

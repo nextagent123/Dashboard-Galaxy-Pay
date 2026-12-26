@@ -11,9 +11,9 @@ import logo from "../public/galaxy-pay-logo.webp";
 const THEME_KEY = "gpTheme";
 
 const THEME_OPTIONS = [
-  { value: "light", label: "Sáng", swatch: ["#f4f6fb", "#ffffff"] },
-  { value: "dark", label: "Tối", swatch: ["#0b0d12", "#1b1f2a"] },
-  { value: "system", label: "Theo thiết bị", swatch: ["#f4f6fb", "#0b0d12"] },
+  { value: "light", label: "Sáng", swatch: ["#eaf1fa", "#ffffff"] },
+  { value: "dark", label: "Tối", swatch: ["#0c1433", "#1f2c5c"] },
+  { value: "system", label: "Theo thiết bị", swatch: ["#eaf1fa", "#0c1433"] },
 ];
 
 const systemDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -249,7 +249,7 @@ export default function Topbar({ onMenu, sidebarHidden, onShowSidebar }) {
   }
 
   if (!user) return null;
-  const sectionLabel = current ? current.section.charAt(0) + current.section.slice(1).toLowerCase() : "Galaxy Pay";
+  const sectionLabel = current ? current.section : "Galaxy Pay";
 
   return (
     <>

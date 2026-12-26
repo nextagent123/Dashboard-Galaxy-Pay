@@ -144,12 +144,12 @@ export default function OverviewBody({ k, kb, setKb, m, setM, printable = false 
             {o.worst.map((r) => {
               const issue = (k.state.projects?.[r.p.ma]?.issues || []).find((x) => x.state === "mo");
               return (
-                <div key={r.p.ma} style={{ borderLeft: "3px solid var(--red)", paddingLeft: 12 }}>
+                <div key={r.p.ma} style={{  }}>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-                    <Link href={`/kh2027/du-an/${r.p.ma}`} style={{ fontWeight: 700, color: "var(--text)", textDecoration: "none" }}>
+                    <Link href={`/kh2027/du-an/${r.p.ma}`} style={{ fontWeight: 600, color: "var(--text)", textDecoration: "none" }}>
                       {r.p.ma} · {r.p.short}
                     </Link>
-                    <span style={{ color: "var(--red)", fontWeight: 700 }}>{f(r.DT.diff)} tỷ · {fpct(r.DT.pctCum)}</span>
+                    <span style={{ color: "var(--red)", fontWeight: 600 }}>{f(r.DT.diff)} tỷ · {fpct(r.DT.pctCum)}</span>
                   </div>
                   <div className="k7-note">
                     PIC {userName(k.allUsers, assignOf(k.state, r.p.ma).pic) || "chưa giao"} ·{" "}

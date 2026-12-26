@@ -1,10 +1,11 @@
-import { Be_Vietnam_Pro } from "next/font/google";
+import { Google_Sans_Flex } from "next/font/google";
 import "./globals.css";
 
-const beVietnam = Be_Vietnam_Pro({
-  variable: "--font-be-vietnam",
+const sansFlex = Google_Sans_Flex({
+  variable: "--font-ui",
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700", "800"],
+  axes: ["ROND"],
+  fallback: ["system-ui", "Segoe UI", "sans-serif"],
   display: "swap",
 });
 
@@ -19,8 +20,8 @@ export const viewport = {
   maximumScale: 1,
   interactiveWidget: "resizes-content",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f6fb" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0d12" },
+    { media: "(prefers-color-scheme: light)", color: "#eaf1fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c1433" },
   ],
 };
 
@@ -30,7 +31,7 @@ const THEME_BOOT = `try{var t=localStorage.getItem("gpTheme");var d=t==="dark"||
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="vi" className={beVietnam.variable} data-theme="light" suppressHydrationWarning>
+    <html lang="vi" className={sansFlex.variable} data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
       </head>
