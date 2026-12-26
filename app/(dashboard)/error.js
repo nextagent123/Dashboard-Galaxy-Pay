@@ -7,8 +7,8 @@ export default function DashboardError({ error, reset }) {
       justifyContent: "center", minHeight: "60vh", gap: 16, padding: 32,
     }}>
       <div style={{
-        width: 56, height: 56, borderRadius: 14,
-        background: "rgba(251,113,133,0.1)", border: "1px solid rgba(251,113,133,0.2)",
+        width: 56, height: 56, borderRadius: 12,
+        background: "color-mix(in srgb, var(--red) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--red) 20%, transparent)",
         display: "flex", alignItems: "center", justifyContent: "center",
         fontSize: 24,
       }}>!</div>
@@ -20,7 +20,7 @@ export default function DashboardError({ error, reset }) {
         onClick={reset}
         style={{
           marginTop: 8, padding: "10px 20px", border: "none", borderRadius: 10,
-          background: "linear-gradient(135deg,#7c6cff,#9d8bff)", color: "#fff",
+          background: "var(--accent-solid)", color: "#fff",
           fontSize: 13, fontWeight: 700, cursor: "pointer",
         }}
       >

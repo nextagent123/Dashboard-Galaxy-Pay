@@ -24,7 +24,6 @@ export default function ChannelReportPage() {
   return (
     <>
       <ReportHeader
-        eyebrow="GALAXY PAY · BÁO CÁO QUẢN LÝ KÊNH BÁN"
         title="Đóng góp theo kênh bán hàng"
         subtitle={`Kênh Khách hàng cá nhân (KHCN) & Khách hàng doanh nghiệp (KHDN) · ${periodLabel}`}
         right={<DateBadge>{totalUniqueCustomers} khách hàng</DateBadge>}
@@ -35,25 +34,24 @@ export default function ChannelReportPage() {
         style={{
           position: "relative",
           overflow: "hidden",
-          borderRadius: 20,
-          border: "1px solid rgba(124,108,255,0.28)",
+          borderRadius: 12,
+          border: "1px solid color-mix(in srgb, var(--accent) 28%, transparent)",
           background:
-            "radial-gradient(680px 300px at 88% -10%, rgba(52,211,153,0.18), transparent 60%), radial-gradient(620px 320px at 6% 120%, rgba(124,108,255,0.22), transparent 55%), linear-gradient(160deg, rgba(124,108,255,0.14), rgba(255,255,255,0.012))",
+            "var(--card-bg)",
           padding: "28px 30px",
         }}
       >
         <div style={{ display: "flex", flexWrap: "wrap", gap: 28, alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ minWidth: 260 }}>
-            <div style={{ fontSize: 11, letterSpacing: 1.6, fontWeight: 800, color: "var(--accent-light)", textTransform: "uppercase" }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: "var(--accent-light)", }}>
               Tổng doanh thu kênh bán
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 10 }}>
               <span
                 className="mono"
                 style={{
-                  fontSize: 46, fontWeight: 800, letterSpacing: -1.5, lineHeight: 1,
-                  background: "linear-gradient(120deg,#fff,#c3b9ff)", WebkitBackgroundClip: "text",
-                  backgroundClip: "text", WebkitTextFillColor: "transparent",
+                  fontSize: 46, fontWeight: 700, letterSpacing: -1.5, lineHeight: 1,
+                  color: "var(--text)",
                 }}
               >
                 {totalRevenueStr}
@@ -61,10 +59,10 @@ export default function ChannelReportPage() {
               {momentumStr && (
                 <span
                   style={{
-                    display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12.5, fontWeight: 800,
+                    display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12.5, fontWeight: 700,
                     padding: "5px 11px", borderRadius: 9,
-                    color: momentum >= 0 ? "#34d399" : "#fb7185",
-                    background: momentum >= 0 ? "rgba(52,211,153,0.14)" : "rgba(251,113,133,0.14)",
+                    color: momentum >= 0 ? "var(--green)" : "var(--red)",
+                    background: momentum >= 0 ? "color-mix(in srgb, var(--green) 14%, transparent)" : "color-mix(in srgb, var(--red) 14%, transparent)",
                   }}
                 >
                   {momentum >= 0 ? "▲" : "▼"} {momentumStr} kỳ gần nhất
@@ -82,7 +80,7 @@ export default function ChannelReportPage() {
 
           {/* Thanh phân bổ đóng góp KHCN / KHDN */}
           <div style={{ flex: 1, minWidth: 280, maxWidth: 460 }}>
-            <div style={{ fontSize: 11, color: "var(--text-dim)", fontWeight: 700, letterSpacing: 0.6, marginBottom: 10, textTransform: "uppercase" }}>
+            <div style={{ fontSize: 12, color: "var(--text-dim)", fontWeight: 700, marginBottom: 10, }}>
               Tỷ trọng đóng góp doanh thu
             </div>
             <div style={{ display: "flex", height: 34, borderRadius: 10, overflow: "hidden", border: "1px solid var(--border)" }}>
@@ -92,9 +90,9 @@ export default function ChannelReportPage() {
                   title={`${c.label}: ${c.shareStr}`}
                   style={{
                     width: `${c.sharePct}%`,
-                    background: `linear-gradient(180deg, ${c.color}, ${c.color}bb)`,
+                    background: `${c.color}`,
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    fontSize: 12, fontWeight: 800, color: "#0a0b12", minWidth: 42,
+                    fontSize: 12, fontWeight: 700, color: "var(--card-bg)", minWidth: 42,
                   }}
                 >
                   {c.sharePct >= 8 ? c.shareStr : ""}
@@ -105,7 +103,7 @@ export default function ChannelReportPage() {
               {channels.map((c) => (
                 <div key={c.key} style={{ display: "flex", alignItems: "center", gap: 7 }}>
                   <span style={{ width: 10, height: 10, borderRadius: 3, background: c.color }} />
-                  <span style={{ fontSize: 11.5, color: "var(--text-dim)" }}>{c.key} · <b style={{ color: "var(--text-strong)" }}>{c.revenueStr}</b></span>
+                  <span style={{ fontSize: 12, color: "var(--text-dim)" }}>{c.key} · <b style={{ color: "var(--text-strong)" }}>{c.revenueStr}</b></span>
                 </div>
               ))}
             </div>
@@ -125,28 +123,27 @@ export default function ChannelReportPage() {
                 position: "relative",
                 overflow: "hidden",
                 cursor: "pointer",
-                borderRadius: 18,
+                borderRadius: 12,
                 padding: "24px 26px",
-                border: `1px solid ${isSelected ? c.color + "88" : "var(--border)"}`,
-                background: `linear-gradient(165deg, ${c.color}1c, rgba(255,255,255,0.012))`,
+                border: `1px solid ${isSelected ? c.color : "var(--border)"}`,
+                background: "var(--card-bg)",
                 transition: "border-color 0.18s, transform 0.18s",
               }}
             >
-              <div style={{ position: "absolute", top: -50, right: -30, width: 150, height: 150, borderRadius: "50%", background: c.color, opacity: 0.14, filter: "blur(34px)", pointerEvents: "none" }} />
 
               <div style={{ display: "flex", gap: 22, alignItems: "center", position: "relative" }}>
                 <ContributionRing pct={c.sharePct} color={c.color} size={116} sub="doanh thu" big />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-                    <span style={{ width: 34, height: 34, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", background: `linear-gradient(135deg, ${c.color}, ${c.color}66)`, flexShrink: 0 }}>
-                      <Icon paths={CHANNEL_ICONS[c.key]} size={18} stroke="#0a0b12" strokeWidth={2.2} />
+                    <span style={{ width: 34, height: 34, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", background: `${c.color}`, flexShrink: 0 }}>
+                      <Icon paths={CHANNEL_ICONS[c.key]} size={18} stroke="var(--card-bg)" strokeWidth={2.2} />
                     </span>
-                    <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: 1, color: c.color }}>{c.key}</span>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: c.color }}>{c.key}</span>
                   </div>
                   <div style={{ fontSize: 14.5, fontWeight: 700, color: "var(--text-strong)", lineHeight: 1.35 }}>{c.label}</div>
                   <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginTop: 8 }}>
-                    <span className="mono" style={{ fontSize: 26, fontWeight: 800, color: "var(--text-strong)", letterSpacing: -0.5 }}>{c.revenueStr}</span>
-                    <span style={{ fontSize: 11.5, color: "var(--text-dim)" }}>doanh thu</span>
+                    <span className="mono" style={{ fontSize: 26, fontWeight: 700, color: "var(--text-strong)", letterSpacing: -0.5 }}>{c.revenueStr}</span>
+                    <span style={{ fontSize: 12, color: "var(--text-dim)" }}>doanh thu</span>
                   </div>
                 </div>
               </div>
@@ -155,17 +152,17 @@ export default function ChannelReportPage() {
                 {[
                   { k: "Khách hàng", v: c.uniqueCustomers },
                   { k: "Thiết bị", v: c.quantity.toLocaleString("vi-VN") },
-                  { k: "Lợi nhuận", v: c.profitStr, accent: "#34d399" },
+                  { k: "Lợi nhuận", v: c.profitStr, accent: "var(--green)" },
                   { k: "Biên LN", v: c.marginStr, accent: c.color },
                 ].map((s) => (
                   <div key={s.k} style={{ background: "var(--surface-hover)", border: "1px solid var(--border-soft)", borderRadius: 11, padding: "10px 12px" }}>
-                    <div style={{ fontSize: 10, color: "var(--text-dim)", textTransform: "uppercase", letterSpacing: 0.4 }}>{s.k}</div>
-                    <div className="mono" style={{ fontSize: 15, fontWeight: 800, color: s.accent || "var(--text-strong)", marginTop: 4 }}>{s.v}</div>
+                    <div style={{ fontSize: 11.5, color: "var(--text-dim)", }}>{s.k}</div>
+                    <div className="mono" style={{ fontSize: 15, fontWeight: 700, color: s.accent || "var(--text-strong)", marginTop: 4 }}>{s.v}</div>
                   </div>
                 ))}
               </div>
 
-              <div style={{ fontSize: 11, color: "var(--text-dim)", marginTop: 14, position: "relative", display: "flex", alignItems: "center", gap: 6 }}>
+              <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 14, position: "relative", display: "flex", alignItems: "center", gap: 6 }}>
                 <span style={{ width: 5, height: 5, borderRadius: "50%", background: c.color }} />
                 Phát sinh {c.activeMonths} tháng ({c.firstMonthLabel} → {c.lastMonthLabel}) · nhấn để lọc chi tiết
               </div>
@@ -179,12 +176,12 @@ export default function ChannelReportPage() {
         title="Xu hướng doanh thu theo tháng"
         subtitle={`Đỉnh cao rơi vào ${peakMonthLabel} · dẫn dắt bởi ${leadChannelLabel} (${leadChannelShareStr})`}
         right={
-          <div style={{ display: "flex", gap: 14, fontSize: 11.5, color: "var(--text-dim)" }}>
+          <div style={{ display: "flex", gap: 14, fontSize: 12, color: "var(--text-dim)" }}>
             <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <span style={{ width: 10, height: 10, borderRadius: 3, background: "#7c6cff" }} />KHCN
+              <span style={{ width: 10, height: 10, borderRadius: 3, background: "var(--accent)" }} />KHCN
             </span>
             <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <span style={{ width: 10, height: 10, borderRadius: 3, background: "#34d399" }} />KHDN
+              <span style={{ width: 10, height: 10, borderRadius: 3, background: "var(--green)" }} />KHDN
             </span>
           </div>
         }
@@ -193,8 +190,8 @@ export default function ChannelReportPage() {
           data={monthlyTrend}
           seriesA="khcn"
           seriesB="khdn"
-          colorA="#7c6cff"
-          colorB="#34d399"
+          colorA="var(--accent)"
+          colorB="var(--green)"
           formatValue={(v) => (v >= 1e6 ? (v / 1e6).toLocaleString("vi-VN", { maximumFractionDigits: 1 }) + "tr" : v.toLocaleString("vi-VN"))}
         />
       </SectionCard>
@@ -223,7 +220,7 @@ export default function ChannelReportPage() {
         <div className="table-wrap" style={{ marginTop: 14, border: "1px solid var(--border-soft)", borderRadius: 12 }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5, minWidth: 720 }}>
             <thead>
-              <tr style={{ textAlign: "left", color: "var(--text-dim)", fontSize: 10.5, textTransform: "uppercase", letterSpacing: 0.4, background: "var(--surface-hover)" }}>
+              <tr style={{ textAlign: "left", color: "var(--text-dim)", fontSize: 12, background: "var(--surface-hover)" }}>
                 <th style={thStyle}>Khách hàng</th>
                 <th style={thStyle}>Kênh</th>
                 <th style={thStyle}>Tháng</th>
@@ -238,7 +235,7 @@ export default function ChannelReportPage() {
                 <tr key={i} style={{ borderTop: "1px solid var(--border-soft)" }}>
                   <td style={{ ...tdStyle, fontWeight: 600, color: "var(--text-strong)" }}>{r.khachHang}</td>
                   <td style={tdStyle}>
-                    <span style={{ fontSize: 10.5, fontWeight: 700, padding: "2px 8px", borderRadius: 6, color: r.kenhColor, background: `${r.kenhColor}1f` }}>{r.kenh}</span>
+                    <span style={{ fontSize: 12, fontWeight: 700, padding: "2px 8px", borderRadius: 6, color: r.kenhColor, background: `color-mix(in srgb, ${r.kenhColor} 12%, transparent)` }}>{r.kenh}</span>
                   </td>
                   <td style={tdStyle}>{r.thang}</td>
                   <td className="mono" style={{ ...tdStyle, textAlign: "right" }}>{r.soLuongStr}</td>

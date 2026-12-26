@@ -29,9 +29,9 @@ function toFullStr(ts) {
 
 /* colour per user (stable hash) */
 const USER_PALETTE = [
-  "#7c6cff", "#34d399", "#f59e0b", "#ec4899", "#06b6d4",
-  "#8b5cf6", "#ef4444", "#22c55e", "#f97316", "#14b8a6",
-  "#6366f1", "#e11d48",
+  "var(--accent)", "var(--green)", "var(--amber)", "var(--pink)", "var(--cyan)",
+  "var(--accent)", "var(--red)", "var(--green)", "var(--amber)", "var(--cyan)",
+  "var(--accent)", "var(--red)",
 ];
 function userColor(name, idx) {
   return USER_PALETTE[idx % USER_PALETTE.length];
@@ -144,7 +144,7 @@ export default function LoginReportPage() {
   const maxDaily = Math.max(...dailyData.map((d) => d[1]), 1);
 
   const cellSt = { padding: "10px 14px", fontSize: 12, borderBottom: "1px solid var(--border-faint)" };
-  const thSt = { padding: "10px 14px", fontSize: 10, fontWeight: 600, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.5, borderBottom: "2px solid var(--border)", textAlign: "left" };
+  const thSt = { padding: "10px 14px", fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)", borderBottom: "2px solid var(--border)", textAlign: "left" };
 
   return (
     <>
@@ -154,8 +154,7 @@ export default function LoginReportPage() {
         display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 16,
       }}>
         <div>
-          <div style={{ fontSize: 11, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>QUẢN TRỊ</div>
-          <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--text)", margin: 0 }}>Báo cáo đăng nhập</h1>
+          <h1 style={{ fontSize: 26, fontWeight: 700, color: "var(--text)", margin: 0 }}>Báo cáo đăng nhập</h1>
           <p style={{ fontSize: 13, color: "var(--text-dim)", margin: "6px 0 0" }}>
             Tần suất đăng nhập của các user — {months.map(monthLabel).join(" & ")}
           </p>
@@ -171,10 +170,10 @@ export default function LoginReportPage() {
               key={opt.label}
               onClick={() => { setMonths(opt.value); setFilterUser("all"); }}
               style={{
-                padding: "6px 14px", fontSize: 11, fontWeight: 600, borderRadius: 8, cursor: "pointer",
+                padding: "6px 14px", fontSize: 12, fontWeight: 600, borderRadius: 8, cursor: "pointer",
                 border: "1px solid",
-                background: JSON.stringify(months) === JSON.stringify(opt.value) ? "rgba(124,108,255,0.15)" : "transparent",
-                borderColor: JSON.stringify(months) === JSON.stringify(opt.value) ? "rgba(124,108,255,0.3)" : "var(--border)",
+                background: JSON.stringify(months) === JSON.stringify(opt.value) ? "color-mix(in srgb, var(--accent) 15%, transparent)" : "transparent",
+                borderColor: JSON.stringify(months) === JSON.stringify(opt.value) ? "color-mix(in srgb, var(--accent) 30%, transparent)" : "var(--border)",
                 color: JSON.stringify(months) === JSON.stringify(opt.value) ? "var(--accent-2)" : "var(--text-dim)",
               }}
             >
@@ -190,7 +189,6 @@ export default function LoginReportPage() {
         </div>
       ) : logs.length === 0 ? (
         <div className="card" style={{ textAlign: "center", padding: 60 }}>
-          <div style={{ fontSize: 40, marginBottom: 16 }}>📊</div>
           <div style={{ fontSize: 15, fontWeight: 600, color: "var(--text)", marginBottom: 8 }}>Chưa có dữ liệu đăng nhập</div>
           <p style={{ fontSize: 13, color: "var(--text-dim)", maxWidth: 400, margin: "0 auto", lineHeight: 1.7 }}>
             Hệ thống tracking đã được kích hoạt. Dữ liệu sẽ bắt đầu ghi nhận từ lần đăng nhập tiếp theo của mỗi user.
@@ -201,18 +199,17 @@ export default function LoginReportPage() {
           {/* KPI Cards */}
           <div className="grid-4" style={{ marginBottom: 20 }}>
             {[
-              { label: "Tổng lượt đăng nhập", value: fmt(filtered.length), color: "var(--accent-2)", icon: "🔑" },
-              { label: "User hoạt động", value: fmt(userStats.length), color: "var(--green)", icon: "👤" },
-              { label: "TB lượt/user", value: userStats.length > 0 ? (filtered.length / userStats.length).toFixed(1) : "0", color: "#f59e0b", icon: "📈" },
-              { label: "TB lượt/ngày", value: dailyData.length > 0 ? (filtered.length / dailyData.length).toFixed(1) : "0", color: "#06b6d4", icon: "📅" },
+              { label: "Tổng lượt đăng nhập", value: fmt(filtered.length), color: "var(--accent-2)" },
+              { label: "User hoạt động", value: fmt(userStats.length), color: "var(--green)" },
+              { label: "TB lượt/user", value: userStats.length > 0 ? (filtered.length / userStats.length).toFixed(1) : "0", color: "var(--amber)" },
+              { label: "TB lượt/ngày", value: dailyData.length > 0 ? (filtered.length / dailyData.length).toFixed(1) : "0", color: "var(--cyan)" },
             ].map((kpi, i) => (
               <div key={i} className="card" style={{ padding: "18px 20px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                   <div>
-                    <div style={{ fontSize: 10, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 8 }}>{kpi.label}</div>
-                    <div style={{ fontSize: 26, fontWeight: 800, color: kpi.color, fontVariantNumeric: "tabular-nums" }}>{kpi.value}</div>
+                    <div style={{ fontSize: 11.5, color: "var(--text-faint)", marginBottom: 8 }}>{kpi.label}</div>
+                    <div style={{ fontSize: 26, fontWeight: 700, color: kpi.color, fontVariantNumeric: "tabular-nums" }}>{kpi.value}</div>
                   </div>
-                  <span style={{ fontSize: 22 }}>{kpi.icon}</span>
                 </div>
               </div>
             ))}
@@ -223,15 +220,15 @@ export default function LoginReportPage() {
             <div className="grid-2" style={{ marginBottom: 20 }}>
               {monthlyBreakdown.map((mb) => (
                 <div key={mb.month} className="card" style={{ padding: "16px 20px" }}>
-                  <div style={{ fontSize: 11, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 10 }}>{mb.label}</div>
+                  <div style={{ fontSize: 12, color: "var(--text-faint)", marginBottom: 10 }}>{mb.label}</div>
                   <div style={{ display: "flex", gap: 24, alignItems: "baseline" }}>
                     <div>
-                      <span style={{ fontSize: 24, fontWeight: 800, color: "var(--accent-2)" }}>{fmt(mb.total)}</span>
-                      <span style={{ fontSize: 11, color: "var(--text-dim)", marginLeft: 6 }}>lượt</span>
+                      <span style={{ fontSize: 24, fontWeight: 700, color: "var(--accent-2)" }}>{fmt(mb.total)}</span>
+                      <span style={{ fontSize: 12, color: "var(--text-dim)", marginLeft: 6 }}>lượt</span>
                     </div>
                     <div>
                       <span style={{ fontSize: 18, fontWeight: 700, color: "var(--green)" }}>{mb.uniqueUsers}</span>
-                      <span style={{ fontSize: 11, color: "var(--text-dim)", marginLeft: 6 }}>user</span>
+                      <span style={{ fontSize: 12, color: "var(--text-dim)", marginLeft: 6 }}>user</span>
                     </div>
                     <div style={{ fontSize: 12, color: "var(--text-dim)" }}>
                       TB {mb.uniqueUsers > 0 ? (mb.total / mb.uniqueUsers).toFixed(1) : 0} lượt/user
@@ -245,14 +242,14 @@ export default function LoginReportPage() {
           {/* Filter by user */}
           {uniqueUsers.length > 1 && (
             <div style={{ marginBottom: 16, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
-              <span style={{ fontSize: 11, color: "var(--text-faint)", marginRight: 4 }}>Lọc:</span>
+              <span style={{ fontSize: 12, color: "var(--text-faint)", marginRight: 4 }}>Lọc:</span>
               <button
                 onClick={() => setFilterUser("all")}
                 style={{
-                  padding: "4px 12px", fontSize: 11, fontWeight: 600, borderRadius: 16, cursor: "pointer",
+                  padding: "4px 12px", fontSize: 12, fontWeight: 600, borderRadius: 12, cursor: "pointer",
                   border: "1px solid",
-                  background: filterUser === "all" ? "rgba(124,108,255,0.15)" : "transparent",
-                  borderColor: filterUser === "all" ? "rgba(124,108,255,0.3)" : "var(--border-faint)",
+                  background: filterUser === "all" ? "color-mix(in srgb, var(--accent) 15%, transparent)" : "transparent",
+                  borderColor: filterUser === "all" ? "color-mix(in srgb, var(--accent) 30%, transparent)" : "var(--border-faint)",
                   color: filterUser === "all" ? "var(--accent-2)" : "var(--text-dim)",
                 }}
               >
@@ -263,10 +260,10 @@ export default function LoginReportPage() {
                   key={u.user}
                   onClick={() => setFilterUser(u.user)}
                   style={{
-                    padding: "4px 12px", fontSize: 11, fontWeight: 600, borderRadius: 16, cursor: "pointer",
+                    padding: "4px 12px", fontSize: 12, fontWeight: 600, borderRadius: 12, cursor: "pointer",
                     border: "1px solid",
-                    background: filterUser === u.user ? `${userColor(u.user, i)}22` : "transparent",
-                    borderColor: filterUser === u.user ? `${userColor(u.user, i)}44` : "var(--border-faint)",
+                    background: filterUser === u.user ? `color-mix(in srgb, ${userColor(u.user, i)} 13%, transparent)` : "transparent",
+                    borderColor: filterUser === u.user ? `color-mix(in srgb, ${userColor(u.user, i)} 27%, transparent)` : "var(--border-faint)",
                     color: filterUser === u.user ? userColor(u.user, i) : "var(--text-dim)",
                   }}
                 >
@@ -280,8 +277,8 @@ export default function LoginReportPage() {
             {/* User ranking table */}
             <div className="card" style={{ padding: 0, overflow: "hidden" }}>
               <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--border)" }}>
-                <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", margin: 0 }}>🏆 Xếp hạng theo user</h3>
-                <p style={{ fontSize: 11, color: "var(--text-dim)", margin: "4px 0 0" }}>Số lượt đăng nhập theo từng tài khoản</p>
+                <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", margin: 0 }}>Xếp hạng theo user</h3>
+                <p style={{ fontSize: 12, color: "var(--text-dim)", margin: "4px 0 0" }}>Số lượt đăng nhập theo từng tài khoản</p>
               </div>
               <div style={{ overflowX: "auto" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse" }}>
@@ -296,23 +293,23 @@ export default function LoginReportPage() {
                   </thead>
                   <tbody>
                     {userStats.map((u, i) => (
-                      <tr key={u.user} style={{ cursor: "pointer", background: filterUser === u.user ? "rgba(124,108,255,0.05)" : "transparent" }}
+                      <tr key={u.user} style={{ cursor: "pointer", background: filterUser === u.user ? "color-mix(in srgb, var(--accent) 5%, transparent)" : "transparent" }}
                           onClick={() => setFilterUser(filterUser === u.user ? "all" : u.user)}>
                         <td style={{ ...cellSt, textAlign: "center", fontWeight: 700, color: i < 3 ? "var(--accent-2)" : "var(--text-faint)" }}>{i + 1}</td>
                         <td style={cellSt}>
                           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                             <div style={{
                               width: 28, height: 28, borderRadius: "50%",
-                              background: `${userColor(u.user, i)}22`,
+                              background: `color-mix(in srgb, ${userColor(u.user, i)} 13%, transparent)`,
                               color: userColor(u.user, i),
                               display: "flex", alignItems: "center", justifyContent: "center",
-                              fontSize: 10, fontWeight: 800, flexShrink: 0,
+                              fontSize: 11.5, fontWeight: 700, flexShrink: 0,
                             }}>
                               {u.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase()}
                             </div>
                             <div>
                               <div style={{ fontWeight: 600, fontSize: 12, color: "var(--text)" }}>{u.name}</div>
-                              <div style={{ fontSize: 10, color: "var(--text-faint)" }}>@{u.user} · {u.role}</div>
+                              <div style={{ fontSize: 11.5, color: "var(--text-faint)" }}>@{u.user} · {u.role}</div>
                             </div>
                           </div>
                         </td>
@@ -322,12 +319,12 @@ export default function LoginReportPage() {
                             <div style={{ flex: 1, height: 6, borderRadius: 3, background: "var(--border-faint)", overflow: "hidden" }}>
                               <div style={{ width: `${(u.count / maxBar) * 100}%`, height: "100%", borderRadius: 3, background: userColor(u.user, i) }} />
                             </div>
-                            <span style={{ fontSize: 10, color: "var(--text-faint)", minWidth: 28, textAlign: "right" }}>
+                            <span style={{ fontSize: 11.5, color: "var(--text-faint)", minWidth: 28, textAlign: "right" }}>
                               {filtered.length > 0 ? ((u.count / filtered.length) * 100).toFixed(0) : 0}%
                             </span>
                           </div>
                         </td>
-                        <td style={{ ...cellSt, textAlign: "right", fontSize: 11, color: "var(--text-dim)", fontVariantNumeric: "tabular-nums" }}>{toFullStr(u.last)}</td>
+                        <td style={{ ...cellSt, textAlign: "right", fontSize: 12, color: "var(--text-dim)", fontVariantNumeric: "tabular-nums" }}>{toFullStr(u.last)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -337,12 +334,12 @@ export default function LoginReportPage() {
 
             {/* Hourly heatmap */}
             <div className="card" style={{ padding: "20px" }}>
-              <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", margin: "0 0 4px" }}>🕐 Phân bổ theo giờ</h3>
-              <p style={{ fontSize: 11, color: "var(--text-dim)", margin: "0 0 16px" }}>Số lượt đăng nhập theo khung giờ trong ngày</p>
+              <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", margin: "0 0 4px" }}>Phân bổ theo giờ</h3>
+              <p style={{ fontSize: 12, color: "var(--text-dim)", margin: "0 0 16px" }}>Số lượt đăng nhập theo khung giờ trong ngày</p>
               <div style={{ display: "flex", alignItems: "flex-end", gap: 3, height: 140 }}>
                 {hourlyData.map((count, h) => (
                   <div key={h} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-                    <span style={{ fontSize: 9, color: count > 0 ? "var(--accent-2)" : "var(--text-faint)", fontWeight: 600 }}>
+                    <span style={{ fontSize: 11, color: count > 0 ? "var(--accent-2)" : "var(--text-faint)", fontWeight: 600 }}>
                       {count > 0 ? count : ""}
                     </span>
                     <div style={{
@@ -350,20 +347,20 @@ export default function LoginReportPage() {
                       height: `${Math.max((count / maxHourly) * 100, count > 0 ? 4 : 0)}%`,
                       minHeight: count > 0 ? 4 : 1,
                       background: count > 0
-                        ? (h >= 8 && h <= 18 ? "var(--accent-2)" : "rgba(124,108,255,0.4)")
+                        ? (h >= 8 && h <= 18 ? "var(--accent-2)" : "color-mix(in srgb, var(--accent) 40%, transparent)")
                         : "var(--border-faint)",
                       transition: "height 0.3s",
                     }} />
-                    <span style={{ fontSize: 8, color: "var(--text-faint)" }}>{pad2(h)}</span>
+                    <span style={{ fontSize: 10.5, color: "var(--text-faint)" }}>{pad2(h)}</span>
                   </div>
                 ))}
               </div>
-              <div style={{ marginTop: 12, display: "flex", gap: 16, fontSize: 10, color: "var(--text-faint)" }}>
+              <div style={{ marginTop: 12, display: "flex", gap: 16, fontSize: 11.5, color: "var(--text-faint)" }}>
                 <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
                   <span style={{ width: 8, height: 8, borderRadius: 2, background: "var(--accent-2)" }} /> Giờ hành chính (8h-18h)
                 </span>
                 <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                  <span style={{ width: 8, height: 8, borderRadius: 2, background: "rgba(124,108,255,0.4)" }} /> Ngoài giờ
+                  <span style={{ width: 8, height: 8, borderRadius: 2, background: "color-mix(in srgb, var(--accent) 40%, transparent)" }} /> Ngoài giờ
                 </span>
               </div>
             </div>
@@ -372,20 +369,20 @@ export default function LoginReportPage() {
           {/* Daily chart */}
           {dailyData.length > 0 && (
             <div className="card" style={{ padding: "20px", marginBottom: 20 }}>
-              <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", margin: "0 0 4px" }}>📅 Lượt đăng nhập theo ngày</h3>
-              <p style={{ fontSize: 11, color: "var(--text-dim)", margin: "0 0 16px" }}>Biểu đồ hàng ngày — {months.map(monthLabel).join(" & ")}</p>
+              <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", margin: "0 0 4px" }}>Lượt đăng nhập theo ngày</h3>
+              <p style={{ fontSize: 12, color: "var(--text-dim)", margin: "0 0 16px" }}>Biểu đồ hàng ngày — {months.map(monthLabel).join(" & ")}</p>
               <div style={{ overflowX: "auto" }}>
                 <div style={{ display: "flex", alignItems: "flex-end", gap: 2, height: 120, minWidth: dailyData.length * 18 }}>
                   {dailyData.map(([day, count]) => (
                     <div key={day} style={{ flex: 1, minWidth: 14, display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
-                      <span style={{ fontSize: 8, color: "var(--accent-2)", fontWeight: 600 }}>{count}</span>
+                      <span style={{ fontSize: 10.5, color: "var(--accent-2)", fontWeight: 600 }}>{count}</span>
                       <div style={{
                         width: "100%", maxWidth: 16, borderRadius: "3px 3px 0 0",
                         height: `${(count / maxDaily) * 100}%`,
                         minHeight: 4,
                         background: "var(--accent-2)",
                       }} />
-                      <span style={{ fontSize: 7, color: "var(--text-faint)", writingMode: "vertical-lr", transform: "rotate(180deg)", height: 28 }}>{day}</span>
+                      <span style={{ fontSize: 10, color: "var(--text-faint)", writingMode: "vertical-lr", transform: "rotate(180deg)", height: 28 }}>{day}</span>
                     </div>
                   ))}
                 </div>
@@ -397,8 +394,8 @@ export default function LoginReportPage() {
           <div className="card" style={{ padding: 0, overflow: "hidden" }}>
             <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div>
-                <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", margin: 0 }}>📋 Chi tiết lượt đăng nhập</h3>
-                <p style={{ fontSize: 11, color: "var(--text-dim)", margin: "4px 0 0" }}>
+                <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", margin: 0 }}>Chi tiết lượt đăng nhập</h3>
+                <p style={{ fontSize: 12, color: "var(--text-dim)", margin: "4px 0 0" }}>
                   {fmt(filtered.length)} lượt · Sắp xếp mới nhất trước
                 </p>
               </div>
@@ -425,23 +422,23 @@ export default function LoginReportPage() {
                     const isSession = l.type === "session";
                     return (
                       <tr key={i} style={{ borderBottom: "1px solid var(--border-faint)" }}>
-                        <td style={{ ...cellSt, textAlign: "center", color: "var(--text-faint)", fontSize: 11 }}>{i + 1}</td>
+                        <td style={{ ...cellSt, textAlign: "center", color: "var(--text-faint)", fontSize: 12 }}>{i + 1}</td>
                         <td style={cellSt}>
                           <span style={{ fontWeight: 600 }}>{l.name || l.user}</span>
-                          <span style={{ fontSize: 10, color: "var(--text-faint)", marginLeft: 6 }}>@{l.user}</span>
+                          <span style={{ fontSize: 11.5, color: "var(--text-faint)", marginLeft: 6 }}>@{l.user}</span>
                         </td>
-                        <td style={{ ...cellSt, fontSize: 11, color: "var(--text-dim)" }}>{l.role || "—"}</td>
+                        <td style={{ ...cellSt, fontSize: 12, color: "var(--text-dim)" }}>{l.role || "—"}</td>
                         <td style={{ ...cellSt, textAlign: "right", fontVariantNumeric: "tabular-nums", fontSize: 12, fontWeight: 600, color: "var(--text)" }}>
                           {toFullStr(l.ts)}
                         </td>
-                        <td style={{ ...cellSt, fontSize: 11, color: "var(--text-dim)" }}>
+                        <td style={{ ...cellSt, fontSize: 12, color: "var(--text-dim)" }}>
                           {isMobile ? "📱" : "💻"} {browser}
                         </td>
-                        <td style={{ ...cellSt, fontSize: 10, textAlign: "center" }}>
+                        <td style={{ ...cellSt, fontSize: 11.5, textAlign: "center" }}>
                           <span style={{
                             padding: "2px 8px", borderRadius: 10, fontWeight: 600,
-                            background: isSession ? "rgba(251,191,36,0.12)" : "rgba(52,211,153,0.12)",
-                            color: isSession ? "#f59e0b" : "var(--green)",
+                            background: isSession ? "color-mix(in srgb, var(--amber) 12%, transparent)" : "color-mix(in srgb, var(--green) 12%, transparent)",
+                            color: isSession ? "var(--amber)" : "var(--green)",
                           }}>
                             {isSession ? "Phiên" : "Đăng nhập"}
                           </span>

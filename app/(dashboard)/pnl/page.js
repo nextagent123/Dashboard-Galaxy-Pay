@@ -1,5 +1,6 @@
 "use client";
 
+import useChartWidth from "@/components/charts/useChartWidth";
 import { useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { getPnlReport } from "@/lib/metrics";
@@ -22,11 +23,11 @@ function pFmt(v, d) {
 function StatTile({ label, value, sub, accent, trend, trendColor }) {
   return (
     <div className="card" style={{ padding: "18px 20px" }}>
-      <div style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 0.8, color: "var(--text-dim)", textTransform: "uppercase", marginBottom: 8 }}>
+      <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-dim)", marginBottom: 8 }}>
         {label}
       </div>
       <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-        <span style={{ fontSize: 26, fontWeight: 800, color: accent || "var(--text-strong)", fontVariantNumeric: "tabular-nums" }}>
+        <span style={{ fontSize: 26, fontWeight: 700, color: accent || "var(--text-strong)", fontVariantNumeric: "tabular-nums" }}>
           {value}
         </span>
         {trend != null && (
@@ -35,7 +36,7 @@ function StatTile({ label, value, sub, accent, trend, trendColor }) {
           </span>
         )}
       </div>
-      {sub && <div style={{ fontSize: 11.5, color: "var(--text-faint)", marginTop: 4 }}>{sub}</div>}
+      {sub && <div style={{ fontSize: 12, color: "var(--text-faint)", marginTop: 4 }}>{sub}</div>}
     </div>
   );
 }
@@ -46,7 +47,7 @@ function ProgressBar({ pct, color, label }) {
     <div style={{ marginBottom: 12 }}>
       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
         <span style={{ fontSize: 12, color: "var(--text-dim)" }}>{label}</span>
-        <span style={{ fontSize: 12, fontWeight: 700, color: pct >= 50 ? color : "#fb7185", fontVariantNumeric: "tabular-nums" }}>{vn(pct, 1)}%</span>
+        <span style={{ fontSize: 12, fontWeight: 700, color: pct >= 50 ? color : "var(--red)", fontVariantNumeric: "tabular-nums" }}>{vn(pct, 1)}%</span>
       </div>
       <div style={{ height: 6, background: "var(--surface-raised)", borderRadius: 3 }}>
         <div style={{ height: "100%", width: w + "%", background: color, borderRadius: 3, transition: "width 0.5s ease" }} />
@@ -57,25 +58,26 @@ function ProgressBar({ pct, color, label }) {
 
 function MiniBar({ data, labels, color, height = 120 }) {
   const max = Math.max(...data.map(Math.abs), 0.001);
-  const w = 100 / data.length;
+  const [ref, W] = useChartWidth(320, 240);
+  const step = W / data.length;
+  const barW = Math.min(step * 0.62, 44);
   const hasNeg = data.some((v) => v < 0);
   const zeroY = hasNeg ? height * 0.6 : height;
   return (
-    <svg viewBox={`0 0 ${data.length * 40} ${height + 20}`} width="100%" style={{ display: "block" }}>
-      {hasNeg && <line x1="0" x2={data.length * 40} y1={zeroY} y2={zeroY} stroke="#3a3f52" strokeWidth="1" />}
+    <svg ref={ref} viewBox={`0 -14 ${W} ${height + 36}`} width="100%" style={{ display: "block" }}>
+      {hasNeg && <line x1="0" x2={W} y1={zeroY} y2={zeroY} stroke="var(--border)" strokeWidth="1" />}
       {data.map((v, i) => {
         const barH = (Math.abs(v) / max) * (hasNeg ? zeroY - 8 : height - 8);
-        const x = i * 40 + 6;
-        const barW = 28;
+        const x = i * step + (step - barW) / 2;
         const y = v >= 0 ? zeroY - barH : zeroY;
         return (
           <g key={i}>
-            <rect x={x} y={y} width={barW} height={Math.max(barH, 2)} fill={v < 0 ? "#fb7185" : color} rx={3} opacity={0.85} />
-            <text x={x + barW / 2} y={y - 4} fontSize="9" fill="var(--text-dim)" textAnchor="middle" fontWeight="600" className="mono">
+            <rect x={x} y={y} width={barW} height={Math.max(barH, 2)} fill={v < 0 ? "var(--red)" : color} rx={3} opacity={0.85} />
+            <text x={x + barW / 2} y={y - 4} fontSize="11" fill="var(--text-dim)" textAnchor="middle" fontWeight="600" className="mono">
               {pFmt(v)}
             </text>
             {labels && (
-              <text x={x + barW / 2} y={height + 14} fontSize="9" fill="var(--text-faint)" textAnchor="middle">
+              <text x={x + barW / 2} y={height + 16} fontSize="11" fill="var(--text-faint)" textAnchor="middle">
                 {labels[i]}
               </text>
             )}
@@ -87,7 +89,8 @@ function MiniBar({ data, labels, color, height = 120 }) {
 }
 
 function WaterfallPnL({ waterfall, accent }) {
-  const W = 500, H = 200, padL = 10, padR = 10, padT = 30, padB = 36;
+  const [ref, W] = useChartWidth(500, 380);
+  const H = 220, padL = 10, padR = 10, padT = 30, padB = 36;
   const innerW = W - padL - padR;
   const innerH = H - padT - padB;
   const vals = waterfall.map((w) => Math.abs(w.value));
@@ -100,8 +103,8 @@ function WaterfallPnL({ waterfall, accent }) {
 
   let running = 0;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ display: "block" }}>
-      <line x1={padL} x2={W - padR} y1={y(0)} y2={y(0)} stroke="#3a3f52" strokeWidth="1" />
+    <svg ref={ref} viewBox={`0 0 ${W} ${H}`} width="100%" style={{ display: "block" }}>
+      <line x1={padL} x2={W - padR} y1={y(0)} y2={y(0)} stroke="var(--border)" strokeWidth="1" />
       {waterfall.map((w, i) => {
         let barTop, barBot, fill;
         if (w.type === "revenue") {
@@ -111,38 +114,65 @@ function WaterfallPnL({ waterfall, accent }) {
           barTop = y(running);
           running += w.value;
           barBot = y(running);
-          fill = "#fb7185";
+          fill = "var(--red)";
         } else if (w.type === "subtotal") {
-          barBot = y(0); barTop = y(w.value); fill = "#fbbf24";
+          barBot = y(0); barTop = y(w.value); fill = "var(--amber)";
           running = w.value;
         } else {
           barBot = y(0);
           barTop = w.value >= 0 ? y(w.value) : y(0);
           const barH = w.value >= 0 ? y(0) - y(w.value) : y(Math.abs(w.value)) - y(0);
-          fill = w.value >= 0 ? "#34d399" : "#fb7185";
+          fill = w.value >= 0 ? "var(--green)" : "var(--red)";
           return (
             <g key={i}>
               <rect x={x(i)} y={w.value >= 0 ? barTop : y(0)} width={barW} height={Math.max(barH, 2)} fill={fill} rx={3} />
-              <text x={x(i) + barW / 2} y={(w.value >= 0 ? barTop : y(0) + barH) - 5} fontSize="10" fill="var(--text-strong)" fontWeight="700" textAnchor="middle" className="mono">
+              <text x={x(i) + barW / 2} y={(w.value >= 0 ? barTop : y(0) + barH) - 5} fontSize="12" fill="var(--text-strong)" fontWeight="700" textAnchor="middle" className="mono">
                 {pFmt(w.value)}
               </text>
-              <text x={x(i) + barW / 2} y={H - 8} fontSize="9" fill="var(--text-dim)" textAnchor="middle" fontWeight="600">{w.label}</text>
+              <text x={x(i) + barW / 2} y={H - 8} fontSize="11.5" fill="var(--text-dim)" textAnchor="middle" fontWeight="600">{w.label}</text>
             </g>
           );
         }
         return (
           <g key={i}>
             <rect x={x(i)} y={Math.min(barTop, barBot)} width={barW} height={Math.max(Math.abs(barBot - barTop), 2)} fill={fill} rx={3} />
-            <text x={x(i) + barW / 2} y={Math.min(barTop, barBot) - 5} fontSize="10" fill="var(--text-strong)" fontWeight="700" textAnchor="middle" className="mono">
+            <text x={x(i) + barW / 2} y={Math.min(barTop, barBot) - 5} fontSize="12" fill="var(--text-strong)" fontWeight="700" textAnchor="middle" className="mono">
               {pFmt(Math.abs(w.value))}
             </text>
-            <text x={x(i) + barW / 2} y={H - 8} fontSize="9" fill="var(--text-dim)" textAnchor="middle" fontWeight="600">{w.label}</text>
+            <text x={x(i) + barW / 2} y={H - 8} fontSize="11.5" fill="var(--text-dim)" textAnchor="middle" fontWeight="600">{w.label}</text>
             {i < waterfall.length - 1 && (
-              <line x1={x(i) + barW} x2={x(i + 1)} y1={y(running)} y2={y(running)} stroke="#5b5f74" strokeWidth="1" strokeDasharray="3,3" />
+              <line x1={x(i) + barW} x2={x(i + 1)} y1={y(running)} y2={y(running)} stroke="var(--text-faint)" strokeWidth="1" strokeDasharray="3,3" />
             )}
           </g>
         );
       })}
+    </svg>
+  );
+}
+
+function ConsolidatedTrend({ rows }) {
+  const [ref, W] = useChartWidth(900, 420);
+  const H = 240, top = 26, base = 206;
+  const max = Math.max(...rows.map((m) => m.revenue), 0.001);
+  const step = W / rows.length;
+  const barW = Math.min(step * 0.5, 64);
+  const y = (v) => base - (v / max) * (base - top);
+  const cx = (i) => i * step + step / 2;
+  return (
+    <svg ref={ref} viewBox={`0 0 ${W} ${H}`} width="100%" style={{ display: "block" }}>
+      <line x1={0} x2={W} y1={base} y2={base} stroke="var(--border)" />
+      {rows.map((m, i) => (
+        <g key={m.label}>
+          <rect x={cx(i) - barW / 2} y={y(m.revenue)} width={barW} height={base - y(m.revenue)} fill="var(--accent)" rx={4} />
+          <text x={cx(i)} y={y(m.revenue) - 8} fontSize="12.5" fill="var(--text)" textAnchor="middle" fontWeight="650" className="mono">{pFmt(m.revenue)}</text>
+          <text x={cx(i)} y={H - 12} fontSize="12" fill="var(--text-dim)" textAnchor="middle">{m.label}</text>
+        </g>
+      ))}
+      <polyline points={rows.map((m, i) => `${cx(i)},${y(m.netProfit)}`).join(" ")} fill="none" stroke="var(--card-bg)" strokeWidth="5" strokeLinejoin="round" />
+      <polyline points={rows.map((m, i) => `${cx(i)},${y(m.netProfit)}`).join(" ")} fill="none" stroke="var(--green)" strokeWidth="2.5" strokeLinejoin="round" />
+      {rows.map((m, i) => (
+        <circle key={m.label} cx={cx(i)} cy={y(m.netProfit)} r="4.5" fill="var(--green)" stroke="var(--card-bg)" strokeWidth="2" />
+      ))}
     </svg>
   );
 }
@@ -181,11 +211,11 @@ function PnlTable({ product }) {
                   {row.label}
                 </td>
                 {row.data.map((v, i) => (
-                  <td key={i} style={{ ...TD, textAlign: "right", color: row.isPct ? row.color : v < 0 ? "#fb7185" : "var(--text)", fontWeight: row.bold ? 700 : 400 }}>
+                  <td key={i} style={{ ...TD, textAlign: "right", color: row.isPct ? row.color : v < 0 ? "var(--red)" : "var(--text)", fontWeight: row.bold ? 700 : 400 }}>
                     {row.isPct ? vn(v, 1) + "%" : pFmt(Math.abs(v))}
                   </td>
                 ))}
-                <td style={{ ...TD, textAlign: "right", fontWeight: 800, color: row.isPct ? row.color : total < 0 ? "#fb7185" : row.color || "var(--text-strong)" }}>
+                <td style={{ ...TD, textAlign: "right", fontWeight: 700, color: row.isPct ? row.color : total < 0 ? "var(--red)" : row.color || "var(--text-strong)" }}>
                   {row.isPct ? vn(total, 1) + "%" : pFmt(Math.abs(total))}
                 </td>
               </tr>
@@ -206,54 +236,54 @@ function pnlMarginCalc(profit, revenue) {
 function SubItemDetail({ sub }) {
   return (
     <div style={{
-      background: `${sub.accent}08`,
-      border: `1px solid ${sub.accent}22`,
-      borderRadius: 14,
+      background: `color-mix(in srgb, ${sub.accent} 3%, transparent)`,
+      border: `1px solid color-mix(in srgb, ${sub.accent} 13%, transparent)`,
+      borderRadius: 12,
       padding: "18px 20px",
     }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
         <div style={{
           width: 28, height: 28, borderRadius: 8,
-          background: `${sub.accent}18`, border: `1px solid ${sub.accent}33`,
+          background: `color-mix(in srgb, ${sub.accent} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${sub.accent} 20%, transparent)`,
           display: "flex", alignItems: "center", justifyContent: "center",
-          fontSize: 11, fontWeight: 800, color: sub.accent,
+          fontSize: 12, fontWeight: 700, color: sub.accent,
         }}>
           {sub.name.slice(0, 2)}
         </div>
         <div>
           <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-strong)" }}>{sub.name}</div>
-          <div style={{ fontSize: 11, color: "var(--text-faint)" }}>{sub.description}</div>
+          <div style={{ fontSize: 12, color: "var(--text-faint)" }}>{sub.description}</div>
         </div>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: 10, marginBottom: 14 }}>
         <div>
-          <div style={{ fontSize: 9.5, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.5 }}>Doanh thu</div>
-          <div style={{ fontSize: 16, fontWeight: 800, color: sub.accent, fontVariantNumeric: "tabular-nums" }}>{sub.totalRevenueStr} <span style={{ fontSize: 10, color: "var(--text-faint)" }}>tỷ</span></div>
+          <div style={{ fontSize: 11, color: "var(--text-faint)", }}>Doanh thu</div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: sub.accent, fontVariantNumeric: "tabular-nums" }}>{sub.totalRevenueStr} <span style={{ fontSize: 11.5, color: "var(--text-faint)" }}>tỷ</span></div>
         </div>
         <div>
-          <div style={{ fontSize: 9.5, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.5 }}>LN gộp</div>
-          <div style={{ fontSize: 16, fontWeight: 800, color: "var(--amber)", fontVariantNumeric: "tabular-nums" }}>{sub.totalGrossProfitStr} <span style={{ fontSize: 10, color: "var(--text-faint)" }}>tỷ</span></div>
+          <div style={{ fontSize: 11, color: "var(--text-faint)", }}>LN gộp</div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: "var(--amber)", fontVariantNumeric: "tabular-nums" }}>{sub.totalGrossProfitStr} <span style={{ fontSize: 11.5, color: "var(--text-faint)" }}>tỷ</span></div>
         </div>
         <div>
-          <div style={{ fontSize: 9.5, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.5 }}>LN ròng</div>
-          <div style={{ fontSize: 16, fontWeight: 800, color: sub.totalNetProfit >= 0 ? "#34d399" : "#fb7185", fontVariantNumeric: "tabular-nums" }}>{sub.totalNetProfitStr} <span style={{ fontSize: 10, color: "var(--text-faint)" }}>tỷ</span></div>
+          <div style={{ fontSize: 11, color: "var(--text-faint)", }}>LN ròng</div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: sub.totalNetProfit >= 0 ? "var(--green)" : "var(--red)", fontVariantNumeric: "tabular-nums" }}>{sub.totalNetProfitStr} <span style={{ fontSize: 11.5, color: "var(--text-faint)" }}>tỷ</span></div>
         </div>
         <div>
-          <div style={{ fontSize: 9.5, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.5 }}>Biên LN gộp</div>
-          <div style={{ fontSize: 16, fontWeight: 800, color: "var(--amber)", fontVariantNumeric: "tabular-nums" }}>{sub.grossMarginStr}</div>
+          <div style={{ fontSize: 11, color: "var(--text-faint)", }}>Biên LN gộp</div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: "var(--amber)", fontVariantNumeric: "tabular-nums" }}>{sub.grossMarginStr}</div>
         </div>
         {sub.totalMerchants > 0 && (
           <div>
-            <div style={{ fontSize: 9.5, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.5 }}>Merchant</div>
-            <div style={{ fontSize: 16, fontWeight: 800, color: "#60a5fa", fontVariantNumeric: "tabular-nums" }}>{sub.totalMerchants}</div>
+            <div style={{ fontSize: 11, color: "var(--text-faint)", }}>Merchant</div>
+            <div style={{ fontSize: 16, fontWeight: 700, color: "var(--accent)", fontVariantNumeric: "tabular-nums" }}>{sub.totalMerchants}</div>
           </div>
         )}
       </div>
 
       {/* Mini revenue chart for sub-item */}
       <div style={{ marginTop: 4 }}>
-        <div style={{ fontSize: 10.5, color: "var(--text-dim)", fontWeight: 600, marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.5 }}>Doanh thu theo tháng</div>
+        <div style={{ fontSize: 12, color: "var(--text-dim)", fontWeight: 600, marginBottom: 6, }}>Doanh thu theo tháng</div>
         <MiniBar data={sub.monthly.revenue} labels={sub.labels} color={sub.accent} height={80} />
       </div>
 
@@ -288,28 +318,28 @@ function ProductDetail({ product }) {
           sub={`Target: ${pFmt(product.targets.revenue)} tỷ · ${product.revPctStr}`}
           accent={product.accent}
           trend={product.lastRevMoM}
-          trendColor={product.lastRevMoM >= 0 ? "#34d399" : "#fb7185"}
+          trendColor={product.lastRevMoM >= 0 ? "var(--green)" : "var(--red)"}
         />
         <StatTile
           label="Lợi nhuận gộp"
           value={product.totalGrossProfitStr + " tỷ"}
           sub={`Biên LN gộp: ${product.grossMarginStr}`}
-          accent="#fbbf24"
+          accent="var(--amber)"
           trend={product.lastGpMoM}
-          trendColor={product.lastGpMoM >= 0 ? "#34d399" : "#fb7185"}
+          trendColor={product.lastGpMoM >= 0 ? "var(--green)" : "var(--red)"}
         />
         <StatTile
           label="Lợi nhuận ròng"
           value={product.totalNetProfitStr + " tỷ"}
           sub={`Biên LN ròng: ${product.netMarginStr}`}
-          accent={product.totalNetProfit >= 0 ? "#34d399" : "#fb7185"}
+          accent={product.totalNetProfit >= 0 ? "var(--green)" : "var(--red)"}
         />
         {hasMerchants && (
           <StatTile
             label="Merchant hoạt động"
             value={String(product.totalMerchants)}
             sub={`${product.totalTransactions.toLocaleString("vi-VN")} giao dịch`}
-            accent="#60a5fa"
+            accent="var(--accent)"
           />
         )}
       </div>
@@ -321,12 +351,12 @@ function ProductDetail({ product }) {
           <ProgressBar pct={product.revPct} color={product.accent} label="Doanh thu" />
         )}
         {product.targets.grossProfit > 0 && (
-          <ProgressBar pct={product.gpPct} color="#fbbf24" label="Lợi nhuận gộp" />
+          <ProgressBar pct={product.gpPct} color="var(--amber)" label="Lợi nhuận gộp" />
         )}
         {product.targets.netProfit !== 0 && (
-          <ProgressBar pct={product.npPct} color="#34d399" label="Lợi nhuận ròng" />
+          <ProgressBar pct={product.npPct} color="var(--green)" label="Lợi nhuận ròng" />
         )}
-        <div style={{ fontSize: 11, color: "var(--text-faint)", marginTop: 8 }}>
+        <div style={{ fontSize: 12, color: "var(--text-faint)", marginTop: 8 }}>
           Runrate doanh thu: <strong style={{ color: "var(--text)" }}>{pFmt(product.revRunrate)} tỷ/năm</strong>
           {product.targets.revenue > 0 && (
             <> · {product.revRunrate >= product.targets.revenue
@@ -340,19 +370,19 @@ function ProductDetail({ product }) {
       {/* Waterfall P&L */}
       <div className="card" style={{ padding: "18px 20px" }}>
         <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 4 }}>P&L Waterfall (tỷ VND)</div>
-        <div style={{ fontSize: 11, color: "var(--text-faint)", marginBottom: 14 }}>Doanh thu &rarr; COGS &rarr; LN gộp &rarr; OPEX &rarr; LN ròng</div>
+        <div style={{ fontSize: 12, color: "var(--text-faint)", marginBottom: 14 }}>Doanh thu &rarr; COGS &rarr; LN gộp &rarr; OPEX &rarr; LN ròng</div>
         <WaterfallPnL waterfall={product.waterfall} accent={product.accent} />
       </div>
 
       {/* Revenue trend chart */}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
         <div className="card" style={{ padding: "18px 20px" }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-dim)", marginBottom: 10 }}>DOANH THU THEO THÁNG</div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-dim)", marginBottom: 10 }}>Doanh thu theo tháng</div>
           <MiniBar data={product.monthly.revenue} labels={product.labels} color={product.accent} />
         </div>
         <div className="card" style={{ padding: "18px 20px" }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-dim)", marginBottom: 10 }}>LỢI NHUẬN RÒNG THEO THÁNG</div>
-          <MiniBar data={product.monthly.netProfit} labels={product.labels} color="#34d399" />
+          <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-dim)", marginBottom: 10 }}>Lợi nhuận ròng theo tháng</div>
+          <MiniBar data={product.monthly.netProfit} labels={product.labels} color="var(--green)" />
         </div>
       </div>
 
@@ -370,9 +400,9 @@ function ProductDetail({ product }) {
       <div className="card" style={{ padding: "18px 20px" }}>
         <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 14 }}>Cơ cấu chi phí</div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16 }}>
-          <CostPie label="COGS / Doanh thu" pct={product.cogsRatio} color="#fb7185" />
-          <CostPie label="OPEX / Doanh thu" pct={product.opexRatio} color="#f59e0b" />
-          <CostPie label="Biên LN gộp" pct={product.grossMargin} color="#34d399" />
+          <CostPie label="COGS / Doanh thu" pct={product.cogsRatio} color="var(--red)" />
+          <CostPie label="OPEX / Doanh thu" pct={product.opexRatio} color="var(--amber)" />
+          <CostPie label="Biên LN gộp" pct={product.grossMargin} color="var(--green)" />
         </div>
       </div>
 
@@ -392,7 +422,7 @@ function ProductDetail({ product }) {
                 Chi tiết dịch vụ con
               </span>
               <span style={{
-                fontSize: 11, fontWeight: 600, color: product.accent,
+                fontSize: 12, fontWeight: 600, color: product.accent,
                 background: product.accentLight, padding: "2px 8px", borderRadius: 6,
               }}>
                 {product.subItems.length} dịch vụ
@@ -435,7 +465,7 @@ function CostPie({ label, pct, color }) {
           {vn(pct, 1)}%
         </text>
       </svg>
-      <div style={{ fontSize: 10.5, color: "var(--text-dim)", textAlign: "center" }}>{label}</div>
+      <div style={{ fontSize: 12, color: "var(--text-dim)", textAlign: "center" }}>{label}</div>
     </div>
   );
 }
@@ -449,55 +479,55 @@ function OverviewView({ data }) {
     <div style={{ display: "flex", flexDirection: "column", gap: 20, marginTop: 20 }}>
       {/* Consolidated KPI */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
-        <StatTile label="Tổng doanh thu" value={data.consolidatedRevenueStr + " tỷ"} sub="Lũy kế T1–T7/2026" accent="#7c6cff" />
-        <StatTile label="Tổng LN gộp" value={data.consolidatedGPStr + " tỷ"} sub={`Biên: ${data.consolidatedGrossMarginStr}`} accent="#fbbf24" />
-        <StatTile label="Tổng LN ròng" value={data.consolidatedNPStr + " tỷ"} sub={`Biên: ${data.consolidatedNetMarginStr}`} accent={consolidatedNP >= 0 ? "#34d399" : "#fb7185"} />
+        <StatTile label="Tổng doanh thu" value={data.consolidatedRevenueStr + " tỷ"} sub="Lũy kế T1–T7/2026" accent="var(--accent)" />
+        <StatTile label="Tổng LN gộp" value={data.consolidatedGPStr + " tỷ"} sub={`Biên: ${data.consolidatedGrossMarginStr}`} accent="var(--amber)" />
+        <StatTile label="Tổng LN ròng" value={data.consolidatedNPStr + " tỷ"} sub={`Biên: ${data.consolidatedNetMarginStr}`} accent={consolidatedNP >= 0 ? "var(--green)" : "var(--red)"} />
       </div>
 
       {/* Product comparison cards */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: 12 }}>
         {products.map((p) => {
           const hasMerchants = p.totalMerchants > 0;
           return (
             <div key={p.key} className="card" style={{ padding: "20px", position: "relative", overflow: "hidden" }}>
               <div style={{
                 position: "absolute", top: 0, left: 0, right: 0, height: 3,
-                background: `linear-gradient(90deg, ${p.accent}, ${p.accent}88)`,
+                background: `${p.accent}`,
               }} />
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
                 <div style={{
                   width: 36, height: 36, borderRadius: 10,
-                  background: p.accentLight, border: `1px solid ${p.accent}33`,
+                  background: p.accentLight, border: `1px solid color-mix(in srgb, ${p.accent} 20%, transparent)`,
                   display: "flex", alignItems: "center", justifyContent: "center",
-                  fontSize: 14, fontWeight: 800, color: p.accent,
+                  fontSize: 14, fontWeight: 700, color: p.accent,
                 }}>
                   {p.shortName.slice(0, 2)}
                 </div>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 700 }}>{p.name}</div>
-                  <div style={{ fontSize: 11, color: "var(--text-faint)" }}>{p.description.split("—")[0]}</div>
+                  <div style={{ fontSize: 12, color: "var(--text-faint)" }}>{p.description.split("—")[0]}</div>
                 </div>
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 12 }}>
                 <div>
-                  <div style={{ fontSize: 10, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.5 }}>Doanh thu</div>
-                  <div style={{ fontSize: 18, fontWeight: 800, color: p.accent, fontVariantNumeric: "tabular-nums" }}>{p.totalRevenueStr}</div>
-                  <div style={{ fontSize: 10, color: "var(--text-faint)" }}>tỷ VND</div>
+                  <div style={{ fontSize: 11.5, color: "var(--text-faint)", }}>Doanh thu</div>
+                  <div style={{ fontSize: 18, fontWeight: 700, color: p.accent, fontVariantNumeric: "tabular-nums" }}>{p.totalRevenueStr}</div>
+                  <div style={{ fontSize: 11.5, color: "var(--text-faint)" }}>tỷ VND</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: 10, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.5 }}>LN ròng</div>
-                  <div style={{ fontSize: 18, fontWeight: 800, color: p.totalNetProfit >= 0 ? "#34d399" : "#fb7185", fontVariantNumeric: "tabular-nums" }}>
+                  <div style={{ fontSize: 11.5, color: "var(--text-faint)", }}>LN ròng</div>
+                  <div style={{ fontSize: 18, fontWeight: 700, color: p.totalNetProfit >= 0 ? "var(--green)" : "var(--red)", fontVariantNumeric: "tabular-nums" }}>
                     {p.totalNetProfitStr}
                   </div>
-                  <div style={{ fontSize: 10, color: "var(--text-faint)" }}>tỷ VND</div>
+                  <div style={{ fontSize: 11.5, color: "var(--text-faint)" }}>tỷ VND</div>
                 </div>
               </div>
 
               <div style={{ display: "flex", gap: 12, paddingTop: 10, borderTop: "1px solid var(--border-soft)" }}>
-                <MiniMetric label="Biên LN gộp" value={p.grossMarginStr} color="#fbbf24" />
-                <MiniMetric label="Biên LN ròng" value={p.netMarginStr} color={p.totalNetProfit >= 0 ? "#34d399" : "#fb7185"} />
-                {hasMerchants && <MiniMetric label="KH" value={String(p.totalMerchants)} color="#60a5fa" />}
+                <MiniMetric label="Biên LN gộp" value={p.grossMarginStr} color="var(--amber)" />
+                <MiniMetric label="Biên LN ròng" value={p.netMarginStr} color={p.totalNetProfit >= 0 ? "var(--green)" : "var(--red)"} />
+                {hasMerchants && <MiniMetric label="KH" value={String(p.totalMerchants)} color="var(--accent)" />}
               </div>
             </div>
           );
@@ -518,7 +548,7 @@ function OverviewView({ data }) {
                 </span>
               </div>
               <div style={{ height: 8, background: "var(--surface-raised)", borderRadius: 4 }}>
-                <div style={{ height: "100%", width: Math.min(share, 100) + "%", background: `linear-gradient(90deg, ${p.accent}, ${p.accent}aa)`, borderRadius: 4, transition: "width 0.5s" }} />
+                <div style={{ height: "100%", width: Math.min(share, 100) + "%", background: p.accent, borderRadius: 4, transition: "width 0.5s" }} />
               </div>
             </div>
           );
@@ -528,44 +558,13 @@ function OverviewView({ data }) {
       {/* Consolidated monthly trend */}
       <div className="card" style={{ padding: "18px 20px" }}>
         <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 14 }}>Xu hướng doanh thu & lợi nhuận ròng hợp nhất</div>
-        <svg viewBox="0 0 300 140" width="100%" style={{ display: "block" }}>
-          {consolidatedMonthly.map((m, i) => {
-            const maxR = Math.max(...consolidatedMonthly.map((m) => m.revenue), 0.001);
-            const barH = maxR > 0 ? (m.revenue / maxR) * 95 : 0;
-            const x = i * 42 + 8;
-            return (
-              <g key={i}>
-                <rect x={x} y={110 - barH} width={28} height={barH} fill="#7c6cff" rx={3} opacity={0.7} />
-                <text x={x + 14} y={110 - barH - 5} fontSize="9" fill="var(--text)" textAnchor="middle" fontWeight="600" className="mono">
-                  {pFmt(m.revenue)}
-                </text>
-                <text x={x + 14} y={128} fontSize="9" fill="var(--text-faint)" textAnchor="middle">{m.label}</text>
-              </g>
-            );
-          })}
-          {/* Net profit line */}
-          {(() => {
-            const maxR = Math.max(...consolidatedMonthly.map((m) => m.revenue), 0.001);
-            const points = consolidatedMonthly.map((m, i) => {
-              const x = i * 42 + 22;
-              const yVal = maxR > 0 ? 110 - (m.netProfit / maxR) * 95 : 110;
-              return `${x},${yVal}`;
-            }).join(" ");
-            return <polyline points={points} fill="none" stroke="#34d399" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />;
-          })()}
-          {consolidatedMonthly.map((m, i) => {
-            const maxR = Math.max(...consolidatedMonthly.map((m) => m.revenue), 0.001);
-            const x = i * 42 + 22;
-            const yVal = maxR > 0 ? 110 - (m.netProfit / maxR) * 95 : 110;
-            return <circle key={"d" + i} cx={x} cy={yVal} r="3" fill="#34d399" />;
-          })}
-        </svg>
+        <ConsolidatedTrend rows={consolidatedMonthly} />
         <div style={{ display: "flex", gap: 20, justifyContent: "center", marginTop: 8 }}>
-          <span style={{ fontSize: 11, color: "var(--text-dim)", display: "flex", alignItems: "center", gap: 4 }}>
-            <span style={{ width: 10, height: 10, borderRadius: 2, background: "#7c6cff", display: "inline-block" }} /> Doanh thu
+          <span style={{ fontSize: 12, color: "var(--text-dim)", display: "flex", alignItems: "center", gap: 4 }}>
+            <span style={{ width: 10, height: 10, borderRadius: 2, background: "var(--accent)", display: "inline-block" }} /> Doanh thu
           </span>
-          <span style={{ fontSize: 11, color: "var(--text-dim)", display: "flex", alignItems: "center", gap: 4 }}>
-            <span style={{ width: 10, height: 2, background: "#34d399", display: "inline-block" }} /> LN ròng
+          <span style={{ fontSize: 12, color: "var(--text-dim)", display: "flex", alignItems: "center", gap: 4 }}>
+            <span style={{ width: 10, height: 2, background: "var(--green)", display: "inline-block" }} /> LN ròng
           </span>
         </div>
       </div>
@@ -601,12 +600,12 @@ function OverviewView({ data }) {
                     {products.map((p) => {
                       const v = row.neg ? -p[row.key] : p[row.key];
                       return (
-                        <td key={p.key} style={{ ...TD, textAlign: "right", color: v < 0 ? "#fb7185" : row.bold ? "var(--text-strong)" : "var(--text)", fontWeight: row.bold ? 700 : 400 }}>
+                        <td key={p.key} style={{ ...TD, textAlign: "right", color: v < 0 ? "var(--red)" : row.bold ? "var(--text-strong)" : "var(--text)", fontWeight: row.bold ? 700 : 400 }}>
                           {pFmt(Math.abs(p[row.key]))}
                         </td>
                       );
                     })}
-                    <td style={{ ...TD, textAlign: "right", fontWeight: 800, color: (row.neg ? -total : total) < 0 ? "#fb7185" : "var(--accent-light)" }}>
+                    <td style={{ ...TD, textAlign: "right", fontWeight: 700, color: (row.neg ? -total : total) < 0 ? "var(--red)" : "var(--accent-light)" }}>
                       {pFmt(Math.abs(total))}
                     </td>
                   </tr>
@@ -622,9 +621,9 @@ function OverviewView({ data }) {
               <tr style={{ borderTop: "1px solid var(--border-faint)" }}>
                 <td style={{ ...TD, fontWeight: 600, color: "var(--green)" }}>Biên LN ròng</td>
                 {products.map((p) => (
-                  <td key={p.key} style={{ ...TD, textAlign: "right", color: p.totalNetProfit >= 0 ? "#34d399" : "#fb7185" }}>{p.netMarginStr}</td>
+                  <td key={p.key} style={{ ...TD, textAlign: "right", color: p.totalNetProfit >= 0 ? "var(--green)" : "var(--red)" }}>{p.netMarginStr}</td>
                 ))}
-                <td style={{ ...TD, textAlign: "right", color: consolidatedNP >= 0 ? "#34d399" : "#fb7185", fontWeight: 700 }}>{data.consolidatedNetMarginStr}</td>
+                <td style={{ ...TD, textAlign: "right", color: consolidatedNP >= 0 ? "var(--green)" : "var(--red)", fontWeight: 700 }}>{data.consolidatedNetMarginStr}</td>
               </tr>
             </tbody>
           </table>
@@ -637,15 +636,14 @@ function OverviewView({ data }) {
 function MiniMetric({ label, value, color }) {
   return (
     <div style={{ flex: 1 }}>
-      <div style={{ fontSize: 9.5, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.5 }}>{label}</div>
+      <div style={{ fontSize: 11, color: "var(--text-faint)", }}>{label}</div>
       <div style={{ fontSize: 13, fontWeight: 700, color, fontVariantNumeric: "tabular-nums" }}>{value}</div>
     </div>
   );
 }
 
 const TH = {
-  padding: "10px 12px", fontSize: 10.5, fontWeight: 700, color: "var(--text-dim)",
-  textTransform: "uppercase", letterSpacing: 0.8,
+  padding: "10px 12px", fontSize: 12, fontWeight: 700, color: "var(--text-dim)",
   borderBottom: "1px solid var(--border)",
 };
 const TD = { padding: "9px 12px" };
@@ -676,7 +674,6 @@ export default function PnlPage() {
   return (
     <>
       <ReportHeader
-        eyebrow="GALAXY PAY · PHÂN TÍCH LỢI NHUẬN"
         title="Báo cáo P&L theo nhóm sản phẩm"
         subtitle="Phân tích Doanh thu — Chi phí — Lợi nhuận cho Cổng thanh toán, Ví điện tử và Dịch vụ khác · T1–T7/2026"
         right={<DateBadge>Số liệu đến 05/08/2026</DateBadge>}
@@ -690,7 +687,7 @@ export default function PnlPage() {
       }}>
         {VIEWS.map((v) => {
           const prod = v.value !== "overview" ? data.products.find((p) => p.key === v.value) : null;
-          const accent = prod ? prod.accent : "#7c6cff";
+          const accent = prod ? prod.accent : "var(--accent)";
           const isActive = view === v.value;
           return (
             <button
@@ -698,12 +695,12 @@ export default function PnlPage() {
               onClick={() => setView(v.value)}
               style={{
                 padding: "8px 16px", border: "none", borderRadius: 9,
-                background: isActive ? `${accent}22` : "transparent",
+                background: isActive ? `color-mix(in srgb, ${accent} 13%, transparent)` : "transparent",
                 color: isActive ? accent : "var(--text-faint)",
                 fontSize: 12.5, fontWeight: isActive ? 700 : 500,
                 cursor: "pointer", transition: "all 0.2s",
                 borderWidth: 1, borderStyle: "solid",
-                borderColor: isActive ? `${accent}44` : "transparent",
+                borderColor: isActive ? `color-mix(in srgb, ${accent} 27%, transparent)` : "transparent",
               }}
             >
               {v.label}

@@ -3,11 +3,13 @@
 import { useState } from "react";
 import { vnTy } from "@/lib/format";
 import ChartTooltip from "./ChartTooltip";
+import useChartWidth from "./useChartWidth";
 
 // Runrate progression line: prevYear anchor + cumulative YTD monthly points,
 // against a dashed Target reference line (with a Gap bracket when short).
 export default function PipelineLineChart({ monthlyTargets, prevYear, runrate, target, unit, color }) {
-  const chartW = 400, chartH = 175, padX = 28, padY = 30;
+  const [ref, chartW] = useChartWidth(440, 320);
+  const chartH = 190, padX = 10, padY = 34;
   const monthly = [{ x: 0, v: prevYear * 0.42, label: "2025" }];
   let cum = 0;
   monthlyTargets.forEach((v, i) => {
@@ -26,25 +28,25 @@ export default function PipelineLineChart({ monthlyTargets, prevYear, runrate, t
   const [hover, setHover] = useState(null);
 
   return (
-    <div style={{ position: "relative" }}>
-      <svg viewBox="0 0 400 200" width="100%" style={{ overflow: "visible", display: "block" }}>
+    <div ref={ref} style={{ position: "relative" }}>
+      <svg viewBox={`0 0 ${chartW} 215`} width="100%" style={{ overflow: "visible", display: "block" }}>
         <line x1={padX} x2={chartW - padX - 8} y1={targetY} y2={targetY} stroke={color} strokeWidth={1.6} strokeDasharray="7,5" opacity={0.9} />
-        <text x={chartW - padX - 12} y={targetY - 8} fontSize={15} fill={color} textAnchor="end" fontWeight={700} style={{ letterSpacing: "0.2px" }}>
-          Target 2026: {vnTy(target)} {unit}
+        <text x={chartW - padX - 12} y={targetY - 8} fontSize={13} fill={color} textAnchor="end" fontWeight={700}>
+          Mục tiêu 2026: {vnTy(target)} {unit}
         </text>
         {gap > 0 && (
           <g>
             <line x1={chartW - padX - 6} x2={chartW - padX - 6} y1={targetY} y2={runrateY} stroke={color} strokeWidth={1.4} />
             <polygon points={`${chartW - padX - 10},${targetY + 3} ${chartW - padX - 2},${targetY + 3} ${chartW - padX - 6},${targetY - 3}`} fill={color} />
             <polygon points={`${chartW - padX - 10},${runrateY - 3} ${chartW - padX - 2},${runrateY - 3} ${chartW - padX - 6},${runrateY + 3}`} fill={color} />
-            <text x={chartW - padX - 14} y={(targetY + runrateY) / 2 + 4} fontSize={14} fill="#c084fc" textAnchor="end" fontWeight={700} fontStyle="italic">
-              Gap: {vnTy(Math.abs(gap))} {unit}
+            <text x={chartW - padX - 14} y={(targetY + runrateY) / 2 + 4} fontSize={12.5} fill="var(--text-dim)" textAnchor="end" fontWeight={600}>
+              Còn thiếu {vnTy(Math.abs(gap))} {unit}
             </text>
           </g>
         )}
         <polyline fill="none" stroke={color} strokeWidth={2.4} strokeLinejoin="round" strokeLinecap="round" points={pts} />
         {monthly.map((p, i) => (
-          <circle key={i} cx={xScale(i)} cy={yScale(p.v)} r={hover === i ? 6 : i === monthly.length - 1 ? 4.5 : 0} fill={color} stroke="#0a0b12" strokeWidth={1.5} style={{ transition: "r 0.15s" }} />
+          <circle key={i} cx={xScale(i)} cy={yScale(p.v)} r={hover === i ? 6 : i === monthly.length - 1 ? 4.5 : 0} fill={color} stroke="var(--card-bg)" strokeWidth={1.5} style={{ transition: "r 0.15s" }} />
         ))}
         {monthly.map((p, i) => (
           <rect
@@ -59,18 +61,18 @@ export default function PipelineLineChart({ monthlyTargets, prevYear, runrate, t
             style={{ cursor: "pointer" }}
           />
         ))}
-        <text x={padX} y={chartH - 6} fontSize={15} fill="var(--text-strong)" fontWeight={600}>
-          <tspan>Current Run Rate: </tspan>
-          <tspan fill={color} fontWeight={800}>{vnTy(runrate)} {unit}</tspan>
+        <text x={padX} y={chartH - 6} fontSize={13} fill="var(--text-strong)" fontWeight={600}>
+          <tspan>Runrate hiện tại: </tspan>
+          <tspan fill={color} fontWeight={700}>{vnTy(runrate)} {unit}</tspan>
         </text>
-        <text x={padX} y={chartH + 12} fontSize={13} fill="var(--text-dim)">
+        <text x={padX} y={chartH + 12} fontSize={12} fill="var(--text-dim)">
           (so với {vnTy(prevYear)} {unit} năm 2025)
         </text>
       </svg>
       {hover != null && (
-        <ChartTooltip x={(xScale(hover) / chartW) * 100} y={(yScale(monthly[hover].v) / 200) * 100}>
-          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{monthly[hover].label}</div>
-          <div style={{ color, fontWeight: 800 }}>{vnTy(monthly[hover].v)} {unit}</div>
+        <ChartTooltip x={(xScale(hover) / chartW) * 100} y={(yScale(monthly[hover].v) / 215) * 100}>
+          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 12 }}>{monthly[hover].label}</div>
+          <div style={{ color, fontWeight: 700 }}>{vnTy(monthly[hover].v)} {unit}</div>
         </ChartTooltip>
       )}
     </div>

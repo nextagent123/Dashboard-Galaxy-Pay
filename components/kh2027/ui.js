@@ -34,11 +34,11 @@ export function Kh27Nav() {
   );
 }
 
-export function Head({ eyebrow = "Galaxy Pay · Khối Kinh doanh", title, sub, children }) {
+export function Head({ eyebrow, title, sub, children }) {
   return (
     <div className="k7-head">
       <div>
-        <div className="k7-eyebrow">{eyebrow}</div>
+        {eyebrow && <div className="k7-eyebrow">{eyebrow}</div>}
         <h1>{title}</h1>
         {sub && <div className="k7-sub">{sub}</div>}
       </div>

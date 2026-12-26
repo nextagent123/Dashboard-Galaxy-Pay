@@ -139,7 +139,7 @@ export default function ProjectDetail2027() {
 function Info({ l, v }) {
   return (
     <div>
-      <div style={{ fontSize: 11.5, color: "var(--text-faint)" }}>{l}</div>
+      <div style={{ fontSize: 12, color: "var(--text-faint)" }}>{l}</div>
       <div style={{ fontSize: 14, fontWeight: 650, color: "var(--text)", marginTop: 2 }}>{v}</div>
     </div>
   );

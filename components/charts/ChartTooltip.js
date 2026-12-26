@@ -16,7 +16,7 @@ export default function ChartTooltip({ x, y, align = "top", children }) {
         border: "1px solid var(--border)",
         borderRadius: 10,
         padding: "7px 11px",
-        fontSize: 11.5,
+        fontSize: 12,
         color: "var(--text)",
         pointerEvents: "none",
         whiteSpace: "nowrap",

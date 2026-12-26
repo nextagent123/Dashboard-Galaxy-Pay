@@ -27,16 +27,13 @@ export default function LoginScreen() {
     <div className="login">
       <aside className="login__brand" aria-hidden="true">
         <div className="login__brand-inner">
-          <div className="login__eyebrow">Galaxy Pay · Business Intelligence</div>
           <h1 className="login__headline">Toàn cảnh kinh doanh, rõ ràng trong một màn hình.</h1>
           <ul className="login__points">
-            <li><span>01</span>GMV, doanh thu, lợi nhuận theo tháng, quý, năm</li>
-            <li><span>02</span>KPI khối, KPI cá nhân và Sale Pipeline</li>
-            <li><span>03</span>Trợ lý AI hỏi đáp số liệu ngay trên dashboard</li>
+            <li>GMV, doanh thu, lợi nhuận theo tháng, quý, năm</li>
+            <li>KPI khối, KPI cá nhân và Sale Pipeline</li>
+            <li>Trợ lý AI hỏi đáp số liệu ngay trên dashboard</li>
           </ul>
         </div>
-        <div className="login__orb login__orb--a" />
-        <div className="login__orb login__orb--b" />
       </aside>
 
       <main className="login__main">

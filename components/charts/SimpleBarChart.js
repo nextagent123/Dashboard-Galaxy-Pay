@@ -2,23 +2,25 @@
 
 import { useState } from "react";
 import ChartTooltip from "./ChartTooltip";
+import useChartWidth from "./useChartWidth";
 
 // Single-series bar chart with value labels — used for the OTA "Revenue Report" trend.
-export default function SimpleBarChart({ labels, values, color = "#fb7185", formatValue }) {
-  const cW = 700, cH = 260, pL = 40, pR = 20, pT = 36, pB = 36;
+export default function SimpleBarChart({ labels, values, color = "var(--red)", formatValue }) {
+  const [ref, cW] = useChartWidth(700, 440);
+  const cH = 260, pL = 40, pR = 20, pT = 36, pB = 36;
   const iW = cW - pL - pR, iH = cH - pT - pB;
   const maxV = Math.max(...values, 1) * 1.2;
   const n = labels.length;
   const step = iW / n;
-  const barW = step * 0.55;
+  const barW = Math.min(step * 0.55, 56);
   const y = (v) => pT + iH - (v / maxV) * iH;
   const fmt = formatValue || ((v) => v.toLocaleString("vi-VN"));
   const [hover, setHover] = useState(null);
 
   return (
-    <div style={{ position: "relative" }}>
+    <div ref={ref} style={{ position: "relative" }}>
       <svg viewBox={`0 0 ${cW} ${cH}`} width="100%" style={{ display: "block" }}>
-        <line x1={pL} x2={cW - pR} y1={pT + iH} y2={pT + iH} stroke="#3a3f52" strokeWidth={1} />
+        <line x1={pL} x2={cW - pR} y1={pT + iH} y2={pT + iH} stroke="var(--border)" strokeWidth={1} />
         {values.map((v, i) => {
           const bx = pL + step * i + (step - barW) / 2;
           const by = y(v);
@@ -50,8 +52,8 @@ export default function SimpleBarChart({ labels, values, color = "#fb7185", form
       </svg>
       {hover != null && (
         <ChartTooltip x={((pL + step * hover + step / 2) / cW) * 100} y={(y(values[hover]) / cH) * 100}>
-          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{labels[hover]}</div>
-          <div style={{ color, fontWeight: 800 }}>{fmt(values[hover])}</div>
+          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 12 }}>{labels[hover]}</div>
+          <div style={{ color, fontWeight: 700 }}>{fmt(values[hover])}</div>
         </ChartTooltip>
       )}
     </div>

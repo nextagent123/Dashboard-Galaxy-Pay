@@ -2,19 +2,21 @@
 
 import { useState } from "react";
 import ChartTooltip from "./ChartTooltip";
+import useChartWidth from "./useChartWidth";
 
 // Horizontal grouped bar: customer count vs loa count per segment.
 export default function LoaGroupedBar({ customers }) {
-  const cW = 900, cH = 300, pL = 180, pR = 90, pT = 30, pB = 30;
+  const [ref, cW] = useChartWidth(900, 520);
+  const cH = 300, pL = 170, pR = 90, pT = 30, pB = 30;
   const iW = cW - pL - pR, iH = cH - pT - pB;
   const maxL = Math.max(...customers.map((c) => Math.max(c.lastLoas, c.lastCust)));
   const rowH = iH / customers.length;
   const [hover, setHover] = useState(null);
 
   return (
-    <div style={{ position: "relative" }}>
+    <div ref={ref} style={{ position: "relative" }}>
       <svg viewBox={`0 0 ${cW} ${cH}`} width="100%" style={{ display: "block" }}>
-        <line x1={pL} x2={cW - pR} y1={pT + iH} y2={pT + iH} stroke="#3a3f52" strokeWidth={1} />
+        <line x1={pL} x2={cW - pR} y1={pT + iH} y2={pT + iH} stroke="var(--border)" strokeWidth={1} />
         {customers.map((c, i) => {
           const yBase = pT + i * rowH;
           const bh = (rowH - 6) / 2;
@@ -48,8 +50,8 @@ export default function LoaGroupedBar({ customers }) {
         const yBase = pT + hover * rowH;
         return (
           <ChartTooltip x={((pL + iW * 0.3) / cW) * 100} y={(yBase / cH) * 100}>
-            <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{c.name}</div>
-            <div style={{ color: "#c8ccd9" }}>Khách hàng: <b>{c.lastCustStr}</b></div>
+            <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 12 }}>{c.name}</div>
+            <div style={{ color: "var(--text-dimmer)" }}>Khách hàng: <b>{c.lastCustStr}</b></div>
             <div style={{ color: c.color }}>Số loa: <b>{c.lastLoasStr}</b></div>
             <div style={{ color: c.color, opacity: 0.85 }}>TB: {c.avgLoaStr} loa/KH</div>
           </ChartTooltip>

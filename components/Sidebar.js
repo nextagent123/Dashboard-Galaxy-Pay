@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -21,6 +21,17 @@ export function useVisibleNav() {
   })).filter((section) => section.items.length > 0);
 }
 
+const OPEN_KEY = "gpNavOpen";
+
+function readToggled() {
+  if (typeof window === "undefined") return {};
+  try {
+    return JSON.parse(localStorage.getItem(OPEN_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
 const Chevron = () => (
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M6 9l6 6 6-6" />
@@ -30,9 +41,21 @@ const Chevron = () => (
 export default function Sidebar({ desktopHidden, onDesktopToggle, mobileOpen, onMobileClose }) {
   const pathname = usePathname();
   const sections = useVisibleNav();
-  const [collapsed, setCollapsed] = useState({});
+  // Chỉ mở sẵn nhóm chứa trang đang xem; nhóm anh/chị tự mở hoặc đóng thì được ghi nhớ.
+  const [toggled, setToggled] = useState(readToggled);
+  const navRef = useRef(null);
 
-  const toggleSection = (header) => setCollapsed((prev) => ({ ...prev, [header]: !prev[header] }));
+  const toggleSection = (header, isOpen) => {
+    const next = { ...toggled, [header]: !isOpen };
+    setToggled(next);
+    try {
+      localStorage.setItem(OPEN_KEY, JSON.stringify(next));
+    } catch {}
+  };
+
+  useEffect(() => {
+    navRef.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "nearest" });
+  }, [pathname]);
 
   const cls = ["sidebar"];
   if (mobileOpen) cls.push("sidebar--open");
@@ -60,21 +83,21 @@ export default function Sidebar({ desktopHidden, onDesktopToggle, mobileOpen, on
           </button>
         </div>
 
-        <nav className="sidebar__nav">
+        <nav className="sidebar__nav" ref={navRef}>
           {sections.map((section) => {
-            const isCollapsed = !!collapsed[section.header];
             const hasActive = section.items.some((item) => isOn(pathname, item.href));
+            const isOpen = toggled[section.header] ?? (hasActive || section === sections[0]);
             return (
               <div key={section.header} className="nav-section">
                 <button
                   className={hasActive ? "nav-section__btn nav-section__btn--active" : "nav-section__btn"}
-                  onClick={() => toggleSection(section.header)}
-                  aria-expanded={!isCollapsed}
+                  onClick={() => toggleSection(section.header, isOpen)}
+                  aria-expanded={isOpen}
                 >
                   <span>{section.header}</span>
                   <Chevron />
                 </button>
-                {!isCollapsed && (
+                {isOpen && (
                   <div className="nav-section__items">
                     {section.items.map((item) => {
                       const active = isOn(pathname, item.href);
@@ -86,7 +109,7 @@ export default function Sidebar({ desktopHidden, onDesktopToggle, mobileOpen, on
                           aria-current={active ? "page" : undefined}
                           onClick={onMobileClose}
                         >
-                          <Icon paths={item.icon} size={18} />
+                          <Icon paths={item.icon} size={17} />
                           <span>{item.label}</span>
                         </Link>
                       );
@@ -98,22 +121,13 @@ export default function Sidebar({ desktopHidden, onDesktopToggle, mobileOpen, on
           })}
         </nav>
 
-        <div className="sidebar__foot">
-          <div className="sidebar__status">
-            <div className="sidebar__status-logo">GP</div>
-            <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: 12.5, fontWeight: 650, color: "var(--text)" }}>Galaxy Pay Salereport</div>
-              <div style={{ fontSize: 11, color: "var(--text-faint)", display: "flex", alignItems: "center", gap: 6 }}>
-                <span className="live-dot" /> Dữ liệu trực tuyến
-              </div>
-            </div>
-          </div>
-        </div>
       </aside>
     </>
   );
 }
 
 function isOn(pathname, href) {
-  return pathname === href || (href.startsWith("/kh2027/") && pathname.startsWith(href + "/"));
+  if (pathname === href) return true;
+  // Trang nhóm chi tiết (/kh2027/nhom/...) vẫn sáng mục "Kế hoạch theo nhóm".
+  return href === "/kh2027/nhom" && pathname.startsWith(href + "/");
 }

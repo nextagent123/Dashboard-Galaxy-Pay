@@ -49,7 +49,7 @@ export default function SigningView({ merchants, loading, onRefresh }) {
       </div>
 
       {/* Awaiting signature */}
-      <SectionTitle color="#2dd4bf" count={awaitSign.length}>Chờ ký hợp đồng</SectionTitle>
+      <SectionTitle color="var(--cyan)" count={awaitSign.length}>Chờ ký hợp đồng</SectionTitle>
       {awaitSign.length === 0 ? (
         <EmptyCard>Không có merchant nào chờ ký</EmptyCard>
       ) : (
@@ -59,11 +59,11 @@ export default function SigningView({ merchants, loading, onRefresh }) {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text)" }}>{m.company_name}</div>
-                  <div style={{ fontSize: 11.5, color: "var(--text-dim)", marginTop: 3 }}>
+                  <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 3 }}>
                     {m.tax_id || "—"} · {m.contact_name || "—"} · {m.contact_phone || "—"}
                   </div>
                   {m.contract_data?.contract_number && (
-                    <div style={{ fontSize: 11, color: "var(--accent-soft)", marginTop: 4 }}>
+                    <div style={{ fontSize: 12, color: "var(--accent-soft)", marginTop: 4 }}>
                       HĐ: {m.contract_data.contract_number}
                     </div>
                   )}
@@ -73,7 +73,7 @@ export default function SigningView({ merchants, loading, onRefresh }) {
                   disabled={busy === m.id}
                   style={{
                     padding: "8px 16px", borderRadius: 8, fontSize: 12, fontWeight: 600,
-                    background: "linear-gradient(135deg,#a78bfa,#7c6cff)", color: "#fff",
+                    background: "var(--accent-solid)", color: "#fff",
                     border: "none", cursor: "pointer", whiteSpace: "nowrap",
                     opacity: busy === m.id ? 0.6 : 1,
                   }}
@@ -87,7 +87,7 @@ export default function SigningView({ merchants, loading, onRefresh }) {
       )}
 
       {/* Signed - awaiting activation */}
-      <SectionTitle color="#a78bfa" count={signed.length}>Đã ký — Chờ kích hoạt</SectionTitle>
+      <SectionTitle color="var(--accent)" count={signed.length}>Đã ký — Chờ kích hoạt</SectionTitle>
       {signed.length === 0 ? (
         <EmptyCard>Không có merchant nào chờ kích hoạt</EmptyCard>
       ) : (
@@ -97,7 +97,7 @@ export default function SigningView({ merchants, loading, onRefresh }) {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text)" }}>{m.company_name}</div>
-                  <div style={{ fontSize: 11.5, color: "var(--text-dim)", marginTop: 3 }}>
+                  <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 3 }}>
                     {m.tax_id || "—"} · Sales: {m.sales_owner || "—"}
                   </div>
                 </div>
@@ -106,7 +106,7 @@ export default function SigningView({ merchants, loading, onRefresh }) {
                   disabled={busy === m.id}
                   style={{
                     padding: "8px 16px", borderRadius: 8, fontSize: 12, fontWeight: 600,
-                    background: "linear-gradient(135deg,#22c55e,#16a34a)", color: "#fff",
+                    background: "var(--green)", color: "#fff",
                     border: "none", cursor: "pointer", whiteSpace: "nowrap",
                     opacity: busy === m.id ? 0.6 : 1,
                   }}
@@ -120,15 +120,15 @@ export default function SigningView({ merchants, loading, onRefresh }) {
       )}
 
       {/* Active */}
-      <SectionTitle color="#22c55e" count={active.length}>Đang hoạt động</SectionTitle>
+      <SectionTitle color="var(--green)" count={active.length}>Đang hoạt động</SectionTitle>
       {active.length === 0 ? (
         <EmptyCard>Chưa có merchant nào hoạt động</EmptyCard>
       ) : (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 8 }}>
           {active.map((m) => (
-            <div key={m.id} style={{ ...cardStyle, padding: "10px 14px", borderLeft: "3px solid #22c55e" }}>
+            <div key={m.id} style={{ ...cardStyle, padding: "10px 14px", borderLeft: "3px solid var(--green)" }}>
               <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{m.company_name}</div>
-              <div style={{ fontSize: 11, color: "var(--text-dim)", marginTop: 2 }}>
+              <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>
                 {m.tax_id || "—"} · {m.sales_owner || "—"}
               </div>
             </div>
@@ -145,8 +145,8 @@ function SectionTitle({ children, color, count }) {
       <span style={{ width: 8, height: 8, borderRadius: "50%", background: color }} />
       <span style={{ fontSize: 13, fontWeight: 700, color }}>{children}</span>
       <span style={{
-        fontSize: 11, fontWeight: 600, padding: "1px 8px", borderRadius: 10,
-        background: `${color}15`, color,
+        fontSize: 12, fontWeight: 600, padding: "1px 8px", borderRadius: 10,
+        background: `color-mix(in srgb, ${color} 8%, transparent)`, color,
       }}>
         {count}
       </span>

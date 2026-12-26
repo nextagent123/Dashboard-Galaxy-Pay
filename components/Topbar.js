@@ -249,7 +249,7 @@ export default function Topbar({ onMenu, sidebarHidden, onShowSidebar }) {
   }
 
   if (!user) return null;
-  const sectionLabel = current ? current.section.charAt(0) + current.section.slice(1).toLowerCase() : "Galaxy Pay";
+  const sectionLabel = current ? current.section : "Galaxy Pay";
 
   return (
     <>

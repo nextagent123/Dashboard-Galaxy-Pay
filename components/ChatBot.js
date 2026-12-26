@@ -442,7 +442,7 @@ export default function ChatBot() {
           </span>
           <span className="cb-launcher__text">
             <span className="cb-launcher__title">
-              Trợ lý AI <SparkleIcon size={12} className="cb-launcher__spark" />
+              Trợ lý AI
             </span>
             <span className="cb-launcher__sub">Hỏi số liệu & kiến thức</span>
           </span>

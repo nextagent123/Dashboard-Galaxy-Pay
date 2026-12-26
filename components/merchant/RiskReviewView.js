@@ -4,10 +4,10 @@ import { useState } from "react";
 import { MERCHANT_STATUSES } from "@/lib/merchantSchema";
 
 const RISK_LEVELS = [
-  { key: "low", label: "Thấp", color: "#22c55e" },
+  { key: "low", label: "Thấp", color: "var(--green)" },
   { key: "medium", label: "Trung bình", color: "var(--amber)" },
-  { key: "high", label: "Cao", color: "#f97316" },
-  { key: "critical", label: "Rất cao", color: "#ef4444" },
+  { key: "high", label: "Cao", color: "var(--amber)" },
+  { key: "critical", label: "Rất cao", color: "var(--red)" },
 ];
 
 const RISK_CHECKLIST = [
@@ -113,13 +113,13 @@ export default function RiskReviewView({ merchants, loading, onRefresh }) {
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                       <div>
                         <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{m.company_name}</div>
-                        <div style={{ fontSize: 11, color: "var(--text-dim)", marginTop: 2 }}>
+                        <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>
                           {m.tax_id || "Chưa có MST"} · {m.sales_owner || "—"}
                         </div>
                       </div>
                       <span style={{
-                        padding: "3px 8px", borderRadius: 5, fontSize: 10, fontWeight: 600,
-                        background: `${st?.color}18`, color: st?.color,
+                        padding: "3px 8px", borderRadius: 5, fontSize: 11.5, fontWeight: 600,
+                        background: `color-mix(in srgb, ${st?.color} 9%, transparent)`, color: st?.color,
                       }}>
                         {st?.label}
                       </span>
@@ -140,7 +140,7 @@ export default function RiskReviewView({ merchants, loading, onRefresh }) {
                     <div key={m.id} style={{ ...cardStyle, padding: "10px 14px", opacity: 0.7 }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                         <span style={{ fontSize: 12, color: "var(--text-dim)" }}>{m.company_name}</span>
-                        <span style={{ fontSize: 10, color: st?.color, fontWeight: 600 }}>{st?.label}</span>
+                        <span style={{ fontSize: 11.5, color: st?.color, fontWeight: 600 }}>{st?.label}</span>
                       </div>
                     </div>
                   );
@@ -169,7 +169,7 @@ export default function RiskReviewView({ merchants, loading, onRefresh }) {
               {/* Declaration summary */}
               {selected.declaration_data && (
                 <div style={{ marginBottom: 16, padding: "10px 12px", background: "var(--surface-soft)", borderRadius: 10, fontSize: 12 }}>
-                  <div style={{ fontWeight: 600, color: "var(--text-dim)", marginBottom: 6, fontSize: 10, textTransform: "uppercase", letterSpacing: 0.6 }}>Tóm tắt khai báo</div>
+                  <div style={{ fontWeight: 600, color: "var(--text-dim)", marginBottom: 6, fontSize: 11.5, }}>Tóm tắt khai báo</div>
                   {[
                     ["Loại hình", selected.declaration_data.business_type],
                     ["Website", selected.declaration_data.website],
@@ -183,7 +183,7 @@ export default function RiskReviewView({ merchants, loading, onRefresh }) {
 
               {/* Checklist */}
               <div style={{ marginBottom: 16 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 8 }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-faint)", marginBottom: 8 }}>
                   Checklist kiểm tra
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
@@ -196,7 +196,7 @@ export default function RiskReviewView({ merchants, loading, onRefresh }) {
                           ...d,
                           checklist: { ...d.checklist, [item.id]: !d.checklist?.[item.id] },
                         }))}
-                        style={{ accentColor: "#7c6cff" }}
+                        style={{ accentColor: "var(--accent)" }}
                       />
                       {item.label}
                     </label>
@@ -206,7 +206,7 @@ export default function RiskReviewView({ merchants, loading, onRefresh }) {
 
               {/* Risk level */}
               <div style={{ marginBottom: 16 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 8 }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-faint)", marginBottom: 8 }}>
                   Mức độ rủi ro
                 </div>
                 <div style={{ display: "flex", gap: 6 }}>
@@ -216,9 +216,9 @@ export default function RiskReviewView({ merchants, loading, onRefresh }) {
                       onClick={() => setReviewData((d) => ({ ...d, risk_level: rl.key }))}
                       style={{
                         padding: "6px 14px", borderRadius: 8, fontSize: 12, fontWeight: 600,
-                        background: reviewData.risk_level === rl.key ? `${rl.color}20` : "var(--surface-soft)",
+                        background: reviewData.risk_level === rl.key ? `color-mix(in srgb, ${rl.color} 13%, transparent)` : "var(--surface-soft)",
                         color: reviewData.risk_level === rl.key ? rl.color : "var(--text-dim)",
-                        border: reviewData.risk_level === rl.key ? `1px solid ${rl.color}50` : "1px solid var(--border)",
+                        border: reviewData.risk_level === rl.key ? `1px solid color-mix(in srgb, ${rl.color} 31%, transparent)` : "1px solid var(--border)",
                         cursor: "pointer",
                       }}
                     >
@@ -257,14 +257,14 @@ export default function RiskReviewView({ merchants, loading, onRefresh }) {
                 <button
                   onClick={() => saveReview(false)}
                   disabled={busy}
-                  style={{ ...actionBtn, background: "rgba(251,113,133,0.12)", color: "var(--red)", border: "1px solid rgba(251,113,133,0.3)" }}
+                  style={{ ...actionBtn, background: "color-mix(in srgb, var(--red) 12%, transparent)", color: "var(--red)", border: "1px solid color-mix(in srgb, var(--red) 30%, transparent)" }}
                 >
                   Từ chối
                 </button>
                 <button
                   onClick={() => saveReview(true)}
                   disabled={busy}
-                  style={{ ...actionBtn, flex: 1, background: "linear-gradient(135deg,#22c55e,#16a34a)", color: "#fff", border: "none", fontWeight: 700 }}
+                  style={{ ...actionBtn, flex: 1, background: "var(--green)", color: "#fff", border: "none", fontWeight: 700 }}
                 >
                   Phê duyệt
                 </button>
@@ -280,8 +280,7 @@ export default function RiskReviewView({ merchants, loading, onRefresh }) {
 function SectionHeader({ children, style }) {
   return (
     <div style={{
-      fontSize: 11, fontWeight: 700, color: "var(--text-faint)",
-      textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 10,
+      fontSize: 12, fontWeight: 700, color: "var(--text-faint)", marginBottom: 10,
       ...style,
     }}>
       {children}

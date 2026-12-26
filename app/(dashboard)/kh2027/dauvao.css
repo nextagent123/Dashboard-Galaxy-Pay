@@ -6,7 +6,7 @@
 .dv-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-dim); align-items: center; }
 .dv-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .dv-flow { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--fc); color: #fff; font-size: 11px; font-weight: 800; flex: none; }
-.dv-kb { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: var(--accent-soft-bg); color: var(--accent); letter-spacing: .02em; }
+.dv-kb { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 6px; border-radius: 5px; background: var(--accent-soft-bg); color: var(--accent); }
 .dv-kb.kb2 { background: var(--red-bg); color: var(--red); }
 .dv-ma { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--sunken); padding: 1px 6px; border-radius: 5px; text-decoration: none; white-space: nowrap; }
 .dv-ma:hover { text-decoration: underline; }
@@ -134,7 +134,7 @@
 .dv-gantt td.q0, .dv-gantt th.mh.q0 { background: var(--sunken); }
 .dv-gantt td.y26, .dv-gantt th.y26 { background: var(--green-bg); }
 .dv-gantt td.nm, .dv-gantt th.nm { background: var(--red-bg); color: var(--red); font-size: 11px; font-style: italic; width: 92px; }
-.dv-gsec td { background: color-mix(in srgb, var(--fc) 9%, transparent) !important; color: var(--fc); font-weight: 800; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; text-align: left; height: 30px; }
+.dv-gsec td { background: color-mix(in srgb, var(--fc) 9%, transparent) !important; color: var(--fc); font-weight: 800; font-size: 12.5px; text-align: left; height: 30px; }
 .dv-gsec td .dv-flow { margin-right: 6px; vertical-align: middle; }
 .dv-glabel { display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; font: inherit; color: var(--text); text-align: left; cursor: default; }
 .dv-glabel.edit { cursor: pointer; }

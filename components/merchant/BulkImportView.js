@@ -106,10 +106,10 @@ export default function BulkImportView({ merchants, loading, onRefresh }) {
         />
 
         {errors.length > 0 && (
-          <div style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 8, padding: "10px 14px", marginBottom: 12 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "#ef4444", marginBottom: 6 }}>Lỗi validation</div>
+          <div style={{ background: "color-mix(in srgb, var(--red) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--red) 20%, transparent)", borderRadius: 8, padding: "10px 14px", marginBottom: 12 }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: "var(--red)", marginBottom: 6 }}>Lỗi validation</div>
             {errors.map((e, i) => (
-              <div key={i} style={{ fontSize: 11.5, color: "#ef4444" }}>{e}</div>
+              <div key={i} style={{ fontSize: 12, color: "var(--red)" }}>{e}</div>
             ))}
           </div>
         )}
@@ -120,7 +120,7 @@ export default function BulkImportView({ merchants, loading, onRefresh }) {
               {rows.length} merchant sẵn sàng import
             </div>
             <div style={{ maxHeight: 300, overflowY: "auto", marginBottom: 14 }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11.5 }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
                 <thead>
                   <tr>
                     {["#", "Tên DN", "MST", "Liên hệ", "Email", "SĐT", "Sales"].map((h) => (
@@ -148,7 +148,7 @@ export default function BulkImportView({ merchants, loading, onRefresh }) {
               disabled={busy}
               style={{
                 padding: "10px 24px", borderRadius: 10, fontSize: 13, fontWeight: 700,
-                background: "linear-gradient(135deg,#7c6cff,#9d8bff)", color: "#fff",
+                background: "var(--accent-solid)", color: "#fff",
                 border: "none", cursor: "pointer", opacity: busy ? 0.6 : 1,
               }}
             >
@@ -160,20 +160,20 @@ export default function BulkImportView({ merchants, loading, onRefresh }) {
         {result && (
           <div style={{
             marginTop: 14, padding: "12px 16px", borderRadius: 10,
-            background: result.failed === 0 ? "rgba(34,197,94,0.08)" : "rgba(251,191,36,0.08)",
-            border: `1px solid ${result.failed === 0 ? "rgba(34,197,94,0.2)" : "rgba(251,191,36,0.2)"}`,
+            background: result.failed === 0 ? "color-mix(in srgb, var(--green) 8%, transparent)" : "color-mix(in srgb, var(--amber) 8%, transparent)",
+            border: `1px solid ${result.failed === 0 ? "color-mix(in srgb, var(--green) 20%, transparent)" : "color-mix(in srgb, var(--amber) 20%, transparent)"}`,
           }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", marginBottom: 4 }}>
               Kết quả import
             </div>
             <div style={{ fontSize: 12, color: "var(--text-dim)" }}>
-              Thành công: <span style={{ color: "#22c55e", fontWeight: 600 }}>{result.success}</span>
+              Thành công: <span style={{ color: "var(--green)", fontWeight: 600 }}>{result.success}</span>
               {result.failed > 0 && (
-                <> · Thất bại: <span style={{ color: "#ef4444", fontWeight: 600 }}>{result.failed}</span></>
+                <> · Thất bại: <span style={{ color: "var(--red)", fontWeight: 600 }}>{result.failed}</span></>
               )}
             </div>
             {result.errors.length > 0 && (
-              <div style={{ marginTop: 6, fontSize: 11, color: "#ef4444" }}>
+              <div style={{ marginTop: 6, fontSize: 12, color: "var(--red)" }}>
                 {result.errors.map((e, i) => <div key={i}>{e}</div>)}
               </div>
             )}
@@ -214,12 +214,11 @@ const cardStyle = {
 };
 const codeStyle = {
   background: "var(--surface-soft)", padding: "1px 6px", borderRadius: 4,
-  fontSize: 11, fontFamily: "monospace",
+  fontSize: 12, fontFamily: "monospace",
 };
 const thStyle = {
   textAlign: "left", padding: "6px 8px", borderBottom: "1px solid var(--border)",
-  color: "var(--text-faint)", fontSize: 10, fontWeight: 700, textTransform: "uppercase",
-  letterSpacing: 0.4,
+  color: "var(--text-faint)", fontSize: 11.5, fontWeight: 700,
 };
 const tdStyle = {
   padding: "6px 8px", borderBottom: "1px solid var(--border-soft)",

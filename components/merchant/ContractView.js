@@ -118,7 +118,7 @@ export default function ContractView({ merchants, loading, onRefresh }) {
                   }}
                 >
                   <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{m.company_name}</div>
-                  <div style={{ fontSize: 11, color: "var(--text-dim)", marginTop: 2 }}>{m.tax_id || "—"}</div>
+                  <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>{m.tax_id || "—"}</div>
                 </div>
               ))}
             </div>
@@ -132,8 +132,8 @@ export default function ContractView({ merchants, loading, onRefresh }) {
                   const st = MERCHANT_STATUSES.find((s) => s.key === m.status);
                   return (
                     <div key={m.id} style={{ ...cardStyle, padding: "8px 12px", opacity: 0.6, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span style={{ fontSize: 11.5, color: "var(--text-dim)" }}>{m.company_name}</span>
-                      <span style={{ fontSize: 10, color: st?.color }}>{st?.label}</span>
+                      <span style={{ fontSize: 12, color: "var(--text-dim)" }}>{m.company_name}</span>
+                      <span style={{ fontSize: 11.5, color: st?.color }}>{st?.label}</span>
                     </div>
                   );
                 })}
@@ -225,7 +225,7 @@ export default function ContractView({ merchants, loading, onRefresh }) {
                 <button
                   onClick={generateContract}
                   disabled={busy}
-                  style={{ ...actionBtn, flex: 1, background: "linear-gradient(135deg,#7c6cff,#9d8bff)", color: "#fff", border: "none", fontWeight: 700 }}
+                  style={{ ...actionBtn, flex: 1, background: "var(--accent-solid)", color: "#fff", border: "none", fontWeight: 700 }}
                 >
                   {busy ? "Đang xử lý..." : "Sinh hợp đồng & chuyển trạng thái"}
                 </button>
@@ -241,7 +241,7 @@ export default function ContractView({ merchants, loading, onRefresh }) {
 function FormInput({ label, value, onChange, type = "text", placeholder }) {
   return (
     <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-      <span style={{ fontSize: 10.5, fontWeight: 600, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.4 }}>{label}</span>
+      <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-faint)", }}>{label}</span>
       <input type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} style={inputStyle} />
     </label>
   );
@@ -249,7 +249,7 @@ function FormInput({ label, value, onChange, type = "text", placeholder }) {
 
 function SectionLabel({ children, style }) {
   return (
-    <div style={{ fontSize: 11, fontWeight: 700, color: "var(--accent-soft)", textTransform: "uppercase", letterSpacing: 0.6, marginTop: 6, marginBottom: 2, ...style }}>
+    <div style={{ fontSize: 12, fontWeight: 700, color: "var(--accent-soft)", marginTop: 6, marginBottom: 2, ...style }}>
       {children}
     </div>
   );

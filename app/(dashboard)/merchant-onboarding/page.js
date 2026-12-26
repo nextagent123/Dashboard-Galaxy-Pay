@@ -26,7 +26,7 @@ const TABS = [
 const cardStyle = {
   background: "var(--card-bg)",
   border: "1px solid var(--border)",
-  borderRadius: 14,
+  borderRadius: 12,
   padding: "20px 22px",
 };
 
@@ -188,12 +188,12 @@ function LeadsView({ merchants, loading, search, setSearch, statusFilter, setSta
               padding: "10px 12px",
               cursor: "pointer",
               borderColor: statusFilter === s.key ? s.color : "var(--border)",
-              background: statusFilter === s.key ? `${s.color}11` : "var(--card-bg)",
+              background: statusFilter === s.key ? `color-mix(in srgb, ${s.color} 7%, transparent)` : "var(--card-bg)",
               textAlign: "left",
             }}
           >
             <div style={{ fontSize: 18, fontWeight: 700, color: s.color }}>{statusCounts[s.key]}</div>
-            <div style={{ fontSize: 10.5, color: "var(--text-dim)", marginTop: 2 }}>{s.label}</div>
+            <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>{s.label}</div>
           </button>
         ))}
       </div>
@@ -239,21 +239,21 @@ function LeadsView({ merchants, loading, search, setSearch, statusFilter, setSta
                   </div>
                 </div>
                 <div style={{
-                  padding: "4px 10px", borderRadius: 6, fontSize: 11, fontWeight: 600,
-                  background: `${st.color}18`, color: st.color, border: `1px solid ${st.color}30`,
+                  padding: "4px 10px", borderRadius: 6, fontSize: 12, fontWeight: 600,
+                  background: `color-mix(in srgb, ${st.color} 9%, transparent)`, color: st.color, border: `1px solid color-mix(in srgb, ${st.color} 19%, transparent)`,
                   whiteSpace: "nowrap",
                 }}>
                   {st.label}
                 </div>
-                <div style={{ fontSize: 11, color: "var(--text-faint)", minWidth: 80, textAlign: "right" }}>
+                <div style={{ fontSize: 12, color: "var(--text-faint)", minWidth: 80, textAlign: "right" }}>
                   {m.sales_owner || "—"}
                 </div>
                 <button
                   onClick={(e) => { e.stopPropagation(); copyLink(m.form_token); }}
                   style={{
-                    padding: "6px 12px", borderRadius: 8, fontSize: 11, fontWeight: 600,
-                    background: linkCopied === m.form_token ? "rgba(52,211,153,0.15)" : "var(--surface-soft)",
-                    color: linkCopied === m.form_token ? "#34d399" : "var(--accent-soft)",
+                    padding: "6px 12px", borderRadius: 8, fontSize: 12, fontWeight: 600,
+                    background: linkCopied === m.form_token ? "color-mix(in srgb, var(--green) 15%, transparent)" : "var(--surface-soft)",
+                    color: linkCopied === m.form_token ? "var(--green)" : "var(--accent-soft)",
                     border: "1px solid var(--border)", cursor: "pointer", whiteSpace: "nowrap",
                   }}
                   title="Copy link khai báo cho Merchant"
@@ -294,13 +294,13 @@ function PipelineView({ merchants, loading }) {
               <div style={{
                 display: "flex", alignItems: "center", gap: 8,
                 padding: "10px 12px", marginBottom: 8, borderRadius: 10,
-                background: `${col.color}10`, borderBottom: `2px solid ${col.color}`,
+                background: `color-mix(in srgb, ${col.color} 6%, transparent)`, borderBottom: `2px solid ${col.color}`,
               }}>
                 <span style={{ width: 8, height: 8, borderRadius: "50%", background: col.color, flexShrink: 0 }} />
                 <span style={{ fontSize: 12, fontWeight: 700, color: col.color }}>{col.label}</span>
                 <span style={{
-                  marginLeft: "auto", fontSize: 11, fontWeight: 700,
-                  background: `${col.color}20`, color: col.color,
+                  marginLeft: "auto", fontSize: 12, fontWeight: 700,
+                  background: `color-mix(in srgb, ${col.color} 13%, transparent)`, color: col.color,
                   padding: "2px 8px", borderRadius: 10,
                 }}>
                   {items.length}
@@ -309,7 +309,7 @@ function PipelineView({ merchants, loading }) {
               <div style={{ display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
                 {items.length === 0 ? (
                   <div style={{
-                    padding: "20px 12px", textAlign: "center", fontSize: 11,
+                    padding: "20px 12px", textAlign: "center", fontSize: 12,
                     color: "var(--text-faintest)", border: "1px dashed var(--border-soft)", borderRadius: 10,
                   }}>
                     Trống
@@ -325,7 +325,7 @@ function PipelineView({ merchants, loading }) {
       {rejected.length > 0 && (
         <div style={{ marginTop: 20 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: "var(--red)", marginBottom: 10, display: "flex", alignItems: "center", gap: 6 }}>
-            <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#fb7185" }} />
+            <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--red)" }} />
             Từ chối ({rejected.length})
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: 8 }}>
@@ -342,12 +342,12 @@ function PipelineCard({ merchant }) {
   return (
     <div style={{ background: "var(--card-bg)", border: "1px solid var(--border)", borderRadius: 10, padding: "12px 14px" }}>
       <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", marginBottom: 4, lineHeight: 1.3 }}>{merchant.company_name}</div>
-      <div style={{ fontSize: 11, color: "var(--text-dim)", marginBottom: 6 }}>{merchant.contact_name || "Chưa có LH"}</div>
+      <div style={{ fontSize: 12, color: "var(--text-dim)", marginBottom: 6 }}>{merchant.contact_name || "Chưa có LH"}</div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <span style={{ fontSize: 10, color: "var(--text-faint)" }}>{merchant.sales_owner || "—"}</span>
+        <span style={{ fontSize: 11.5, color: "var(--text-faint)" }}>{merchant.sales_owner || "—"}</span>
         <span style={{
-          fontSize: 10,
-          color: daysSince > 7 ? "#fb7185" : daysSince > 3 ? "#fbbf24" : "var(--text-faint)",
+          fontSize: 11.5,
+          color: daysSince > 7 ? "var(--red)" : daysSince > 3 ? "var(--amber)" : "var(--text-faint)",
           fontWeight: daysSince > 3 ? 600 : 400,
         }}>
           {daysSince === 0 ? "Hôm nay" : `${daysSince} ngày`}
@@ -402,7 +402,7 @@ function CreateLeadModal({ user, onClose, onCreated }) {
           </div>
           <Field label="Email" type="email" value={form.contact_email} onChange={(v) => update("contact_email", v)} />
           <Field label="Ghi chú" value={form.notes} onChange={(v) => update("notes", v)} multiline />
-          {error && <div style={{ fontSize: 12.5, color: "var(--red)", background: "rgba(251,113,133,0.09)", borderRadius: 8, padding: "8px 12px" }}>⚠ {error}</div>}
+          {error && <div style={{ fontSize: 12.5, color: "var(--red)", background: "color-mix(in srgb, var(--red) 9%, transparent)", borderRadius: 8, padding: "8px 12px" }}>⚠ {error}</div>}
           <button type="submit" disabled={busy} style={submitBtnStyle}>
             {busy ? "Đang tạo..." : "Tạo Lead"}
           </button>
@@ -461,8 +461,8 @@ function MerchantDetailModal({ merchant, user, isAdmin, onClose, onUpdated }) {
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <span style={{
-              padding: "4px 10px", borderRadius: 6, fontSize: 11, fontWeight: 600,
-              background: `${st.color}18`, color: st.color, border: `1px solid ${st.color}30`,
+              padding: "4px 10px", borderRadius: 6, fontSize: 12, fontWeight: 600,
+              background: `color-mix(in srgb, ${st.color} 9%, transparent)`, color: st.color, border: `1px solid color-mix(in srgb, ${st.color} 19%, transparent)`,
             }}>
               {st.label}
             </span>
@@ -520,9 +520,9 @@ function MerchantDetailModal({ merchant, user, isAdmin, onClose, onUpdated }) {
               <button
                 key={s.key} disabled={busy} onClick={() => changeStatus(s.key)}
                 style={{
-                  padding: "6px 12px", borderRadius: 8, fontSize: 11, fontWeight: 600,
-                  background: `${s.color}12`, color: s.color,
-                  border: `1px solid ${s.color}30`, cursor: "pointer",
+                  padding: "6px 12px", borderRadius: 8, fontSize: 12, fontWeight: 600,
+                  background: `color-mix(in srgb, ${s.color} 7%, transparent)`, color: s.color,
+                  border: `1px solid color-mix(in srgb, ${s.color} 19%, transparent)`, cursor: "pointer",
                 }}
               >
                 → {s.label}
@@ -540,7 +540,7 @@ function MerchantDetailModal({ merchant, user, isAdmin, onClose, onUpdated }) {
                 const to = MERCHANT_STATUSES.find((s) => s.key === h.to_status);
                 return (
                   <div key={i} style={{ fontSize: 12, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                    <span style={{ color: "var(--text-faint)", fontSize: 11, minWidth: 120 }}>
+                    <span style={{ color: "var(--text-faint)", fontSize: 12, minWidth: 120 }}>
                       {new Date(h.changed_at).toLocaleString("vi-VN")}
                     </span>
                     <span style={{ color: from?.color || "var(--text-dim)" }}>{from?.label || h.from_status}</span>
@@ -563,7 +563,7 @@ function MerchantDetailModal({ merchant, user, isAdmin, onClose, onUpdated }) {
 function DetailSection({ title, children }) {
   return (
     <div style={{ ...cardStyle, marginBottom: 14, padding: "14px 16px" }}>
-      <div style={{ fontSize: 11, fontWeight: 700, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 8 }}>
+      <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-faint)", marginBottom: 8 }}>
         {title}
       </div>
       {children}
@@ -575,7 +575,7 @@ function Field({ label, value, onChange, type = "text", autoFocus, multiline }) 
   const Tag = multiline ? "textarea" : "input";
   return (
     <label style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-      <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.6, color: "var(--text-dim)", textTransform: "uppercase" }}>{label}</span>
+      <span style={{ fontSize: 12, fontWeight: 700, color: "var(--text-dim)", }}>{label}</span>
       <Tag
         type={type} value={value} onChange={(e) => onChange(e.target.value)}
         autoFocus={autoFocus} rows={multiline ? 3 : undefined}
@@ -596,7 +596,7 @@ const overlayStyle = {
 };
 const modalStyle = {
   background: "var(--bg)", border: "1px solid var(--border)",
-  borderRadius: 16, padding: "24px 28px", width: "100%", maxWidth: 520,
+  borderRadius: 12, padding: "24px 28px", width: "100%", maxWidth: 520,
   boxShadow: "0 30px 80px rgba(0,0,0,0.5)",
 };
 const closeBtnStyle = {
@@ -605,13 +605,13 @@ const closeBtnStyle = {
 };
 const createBtnStyle = {
   padding: "10px 20px", border: "none", borderRadius: 10,
-  background: "linear-gradient(135deg,#7c6cff,#9d8bff)", color: "#fff",
+  background: "var(--accent-solid)", color: "#fff",
   fontSize: 13, fontWeight: 600, cursor: "pointer",
-  boxShadow: "0 4px 16px rgba(124,108,255,0.3)",
+  boxShadow: "0 4px 16px color-mix(in srgb, var(--accent) 30%, transparent)",
 };
 const submitBtnStyle = {
   marginTop: 4, padding: "12px 16px", border: "none", borderRadius: 10,
-  background: "linear-gradient(135deg,#7c6cff,#9d8bff)", color: "#fff",
+  background: "var(--accent-solid)", color: "#fff",
   fontSize: 14, fontWeight: 700, cursor: "pointer",
-  boxShadow: "0 8px 24px rgba(124,108,255,0.35)",
+  boxShadow: "0 8px 24px color-mix(in srgb, var(--accent) 35%, transparent)",
 };

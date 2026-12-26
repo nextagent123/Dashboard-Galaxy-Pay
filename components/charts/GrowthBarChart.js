@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ChartTooltip from "./ChartTooltip";
+import useChartWidth from "./useChartWidth";
 
 function polyFit(ys, degree) {
   const n = ys.length;
@@ -39,7 +40,7 @@ export default function GrowthBarChart({ title, unit, years, h1, fullYear, forec
   const poly = useMemo(() => polyFit(fullYear, 2), [fullYear]);
   const suffix = unit === "Triệu đồng" ? "m" : "b";
 
-  const svgW = 520;
+  const [ref, svgW] = useChartWidth(520, 420);
   const svgH = heightPx;
   const padL = 65;
   const padR = 20;
@@ -68,23 +69,16 @@ export default function GrowthBarChart({ title, unit, years, h1, fullYear, forec
   const fmt = (v) => v >= 1000 ? v.toLocaleString("vi-VN") : String(v);
 
   return (
-    <div style={{ position: "relative" }}>
+    <div ref={ref} style={{ position: "relative" }}>
       <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-strong)", marginBottom: 6 }}>{title} ({unit})</div>
       <svg viewBox={`0 0 ${svgW} ${svgH}`} width="100%">
-        <defs>
-          <linearGradient id={`fg-${title}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#a78bfa" />
-            <stop offset="100%" stopColor="#7c3aed" />
-          </linearGradient>
-        </defs>
-
         {Array.from({ length: gridLines + 1 }, (_, i) => {
           const val = Math.round(gridStep * i);
           const y = toY(val);
           return (
             <g key={i}>
               <line x1={padL} x2={svgW - padR} y1={y} y2={y} stroke="var(--border-soft)" strokeWidth="1" />
-              <text x={padL - 8} y={y + 4} textAnchor="end" fill="var(--text-faint)" fontSize="10" fontFamily="monospace">{fmt(val)}</text>
+              <text x={padL - 8} y={y + 4} textAnchor="end" fill="var(--text-faint)" fontSize="11">{fmt(val)}</text>
             </g>
           );
         })}
@@ -106,9 +100,9 @@ export default function GrowthBarChart({ title, unit, years, h1, fullYear, forec
                     width={barW}
                     height={toH(h1Val)}
                     rx={4}
-                    fill={isHovered ? "rgba(200,175,255,0.5)" : "rgba(180,155,240,0.3)"}
+                    fill="color-mix(in srgb, var(--accent) 32%, transparent)"
                   />
-                  <text x={cx - barW / 2 - barGap / 2} y={toY(h1Val) - 6} textAnchor="middle" fill="#b09de0" fontSize="9" fontWeight="600" fontFamily="monospace">
+                  <text x={cx - barW / 2 - barGap / 2} y={toY(h1Val) - 6} textAnchor="middle" fill="var(--text-dim)" fontSize="11" fontWeight="600">
                     {fmt(h1Val)} {suffix}
                   </text>
                 </>
@@ -120,10 +114,10 @@ export default function GrowthBarChart({ title, unit, years, h1, fullYear, forec
                 width={barW}
                 height={toH(fyVal)}
                 rx={4}
-                fill={isForecast ? `url(#fg-${title})` : isHovered ? "rgba(140,100,220,0.95)" : "rgba(120,80,200,0.7)"}
+                fill="var(--accent)" opacity={isForecast ? 0.55 : 1}
                 style={isHovered ? { filter: "brightness(1.2)" } : undefined}
               />
-              <text x={cx + barW / 2 + barGap / 2} y={toY(fyVal) - 6} textAnchor="middle" fill={isForecast ? "#a78bfa" : "var(--text)"} fontSize="9.5" fontWeight="700" fontFamily="monospace">
+              <text x={cx + barW / 2 + barGap / 2} y={toY(fyVal) - 6} textAnchor="middle" fill={isForecast ? "var(--accent)" : "var(--text)"} fontSize="11" fontWeight="700">
                 {fmt(fyVal)} {suffix}
               </text>
 
@@ -132,25 +126,25 @@ export default function GrowthBarChart({ title, unit, years, h1, fullYear, forec
           );
         })}
 
-        <polyline points={trendPoints} fill="none" stroke="#f87171" strokeWidth="2" strokeDasharray="6 4" opacity="0.6" />
+        <polyline points={trendPoints} fill="none" stroke="var(--red)" strokeWidth="2" strokeDasharray="6 4" opacity="0.6" />
       </svg>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 8, fontSize: 11, color: "var(--text-dim)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 8, fontSize: 12, color: "var(--text-dim)" }}>
         <span style={{ display: "flex", alignItems: "center", gap: 5 }}>
-          <span style={{ width: 14, height: 10, borderRadius: 2, background: "rgba(180,155,240,0.35)", display: "inline-block" }} /> H1
+          <span style={{ width: 14, height: 10, borderRadius: 2, background: "color-mix(in srgb, var(--accent) 32%, transparent)", display: "inline-block" }} /> H1
         </span>
         <span style={{ display: "flex", alignItems: "center", gap: 5 }}>
-          <span style={{ width: 14, height: 10, borderRadius: 2, background: "rgba(120,80,200,0.7)", display: "inline-block" }} /> Full year
+          <span style={{ width: 14, height: 10, borderRadius: 2, background: "var(--accent)", display: "inline-block" }} /> Full year
         </span>
         <span style={{ display: "flex", alignItems: "center", gap: 5 }}>
-          <span style={{ width: 20, height: 0, borderTop: "2px dashed #f87171", display: "inline-block", opacity: 0.6 }} /> Poly. (Full year)
+          <span style={{ width: 20, height: 0, borderTop: "2px dashed var(--red)", display: "inline-block", opacity: 0.6 }} /> Poly. (Full year)
         </span>
       </div>
 
       {hover != null && (
         <ChartTooltip x={((hover + 0.5) / years.length) * 100} y={0}>
-          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 10.5 }}>{years[hover]}</div>
-          <div style={{ color: "#b09de0" }}>H1: <b>{fmt(h1[hover])} {suffix}</b></div>
+          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 12 }}>{years[hover]}</div>
+          <div style={{ color: "var(--text-dim)" }}>H1: <b>{fmt(h1[hover])} {suffix}</b></div>
           <div style={{ color: "var(--accent-light)" }}>Full Year: <b>{fmt(fullYear[hover])} {suffix}</b>{years[hover] === forecastYear ? " (F)" : ""}</div>
         </ChartTooltip>
       )}

@@ -45,7 +45,6 @@ export default function CompanyPage() {
   return (
     <>
       <PageHeader
-        eyebrow="GALAXY PAY · KẾ HOẠCH KINH DOANH TOÀN CÔNG TY"
         title="KPI Company 2026"
         subtitle={'Nguồn: sheet "Overall KPI Công ty" — kế hoạch tổng công ty theo 12 tháng'}
         right={<DateBadge>FY 2026 · Kế hoạch</DateBadge>}
@@ -55,7 +54,7 @@ export default function CompanyPage() {
         title="Chỉ số tăng trưởng — Tăng trưởng bền vững, tạo giá trị"
         subtitle="So sánh H1 vs Full Year qua các năm · Đường nét đứt = xu hướng đa thức (Full Year)"
       >
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))", gap: 32 }}>
           <GrowthBarChart {...GROWTH_REVENUE} />
           <GrowthBarChart {...GROWTH_GMV} />
         </div>
@@ -70,15 +69,15 @@ export default function CompanyPage() {
             </div>
             <div style={{ display: "flex", gap: 24, marginTop: 18, position: "relative", paddingTop: 14, borderTop: "1px solid var(--border-soft)" }}>
               <div>
-                <div style={{ fontSize: 11, color: "var(--text-dim)" }}>H1</div>
+                <div style={{ fontSize: 12, color: "var(--text-dim)" }}>H1</div>
                 <div className="mono" style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginTop: 3 }}>{k.h1} tỷ</div>
               </div>
               <div>
-                <div style={{ fontSize: 11, color: "var(--text-dim)" }}>H2</div>
+                <div style={{ fontSize: 12, color: "var(--text-dim)" }}>H2</div>
                 <div className="mono" style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginTop: 3 }}>{k.h2} tỷ</div>
               </div>
               <div>
-                <div style={{ fontSize: 11, color: "var(--text-dim)" }}>Tháng cao nhất</div>
+                <div style={{ fontSize: 12, color: "var(--text-dim)" }}>Tháng cao nhất</div>
                 <div className="mono" style={{ fontSize: 15, fontWeight: 700, color: "var(--accent-light)", marginTop: 3 }}>T{k.peakM} · {k.peakV}</div>
               </div>
             </div>
@@ -113,7 +112,7 @@ export default function CompanyPage() {
                   {r.cells.map((c, i) => (
                     <td key={i} className="mono" style={{ padding: "12px 6px", borderBottom: "1px solid var(--border-faint)", textAlign: "right", color: c.color }}>{c.v}</td>
                   ))}
-                  <td className="mono" style={{ padding: "12px 8px", borderBottom: "1px solid var(--border-faint)", textAlign: "right", fontWeight: 800, color: "var(--accent-light)" }}>{r.total}</td>
+                  <td className="mono" style={{ padding: "12px 8px", borderBottom: "1px solid var(--border-faint)", textAlign: "right", fontWeight: 700, color: "var(--accent-light)" }}>{r.total}</td>
                 </tr>
               ))}
             </tbody>

@@ -1,13 +1,12 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { ReportHeader } from "@/components/ui/PageHeader";
 
-const ACCENT = "#0891B2";
-const GP1 = "#0F3D8C";
-const GP2 = "#0B6FA4";
+const ACCENT = "var(--cyan)";
 
 const PARTNERS = [
-  { name: "Galaxy Pay", color: `linear-gradient(135deg, ${GP1}, ${ACCENT})` },
+  { name: "Galaxy Pay", color: "var(--accent)" },
   { name: "HDBank", color: "var(--green)" },
   { name: "VietinBank", color: "var(--accent)" },
   { name: "Vietcombank", color: "#0F766E" },
@@ -18,7 +17,7 @@ const PROVIDERS = [
     title: "Thẻ / Tài khoản thanh toán",
     badge: "Trực tiếp",
     badgeType: "direct",
-    headGrad: `linear-gradient(135deg, rgba(15,61,140,0.25), rgba(8,145,178,0.15))`,
+    headGrad: "var(--surface-soft)",
     content: (
       <>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -35,7 +34,7 @@ const PROVIDERS = [
         <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
           <Chip>NAPAS</Chip>
         </div>
-        <div style={{ fontSize: 10, color: "var(--text-dim)", marginTop: 4 }}>
+        <div style={{ fontSize: 11.5, color: "var(--text-dim)", marginTop: 4 }}>
           Thẻ/Tài khoản TT Nội địa và Quốc tế
         </div>
         <GroupLabel>Big Tech Payment</GroupLabel>
@@ -51,16 +50,16 @@ const PROVIDERS = [
     title: "Ví điện tử & QR",
     badge: "Trực tiếp",
     badgeType: "direct",
-    headGrad: `linear-gradient(135deg, rgba(13,148,136,0.25), rgba(8,145,178,0.15))`,
+    headGrad: "var(--surface-soft)",
     content: (
       <>
         <div style={{ textAlign: "center", padding: "6px 0" }}>
-          <div style={{ fontSize: 20, fontWeight: 800, color: "#6B9CF0" }}>SkyPay</div>
-          <div style={{ fontSize: 10, color: "var(--text-dim)" }}>Ví điện tử tích hợp</div>
+          <div style={{ fontSize: 20, fontWeight: 700, color: "var(--accent)" }}>SkyPay</div>
+          <div style={{ fontSize: 11.5, color: "var(--text-dim)" }}>Ví điện tử tích hợp</div>
         </div>
         <GroupLabel>Đổi SkyPoint</GroupLabel>
         <div style={{ display: "flex", justifyContent: "center" }}>
-          <Chip style={{ borderColor: "#B45309", color: "var(--amber)" }}>💰 SkyPoint</Chip>
+          <Chip style={{ borderColor: "var(--amber)", color: "var(--amber)" }}>SkyPoint</Chip>
         </div>
         <GroupLabel>Ví điện tử khác</GroupLabel>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
@@ -79,7 +78,7 @@ const PROVIDERS = [
     title: "Đa tiền tệ quốc tế",
     badge: "Mở rộng",
     badgeType: "new",
-    headGrad: `linear-gradient(135deg, rgba(8,145,178,0.25), rgba(15,61,140,0.15))`,
+    headGrad: "var(--surface-soft)",
     content: (
       <>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -87,7 +86,7 @@ const PROVIDERS = [
             <Chip key={n} large>{n}</Chip>
           ))}
         </div>
-        <div style={{ fontSize: 10, color: "var(--text-dim)", marginTop: 4 }}>
+        <div style={{ fontSize: 11.5, color: "var(--text-dim)", marginTop: 4 }}>
           Payment Gateway Services
         </div>
         <GroupLabel>Tiền tệ hỗ trợ</GroupLabel>
@@ -96,7 +95,7 @@ const PROVIDERS = [
             <CurrencyDot key={i}>{c}</CurrencyDot>
           ))}
         </div>
-        <div style={{ fontSize: 10, color: "var(--text-dim)", marginTop: 4 }}>
+        <div style={{ fontSize: 11.5, color: "var(--text-dim)", marginTop: 4 }}>
           12+ tiền tệ · 13+ thị trường
         </div>
       </>
@@ -106,7 +105,7 @@ const PROVIDERS = [
     title: "Alternative Payment",
     badge: "Mở rộng",
     badgeType: "new",
-    headGrad: `linear-gradient(135deg, rgba(124,58,237,0.2), rgba(8,145,178,0.15))`,
+    headGrad: "var(--surface-soft)",
     content: (
       <>
         {[
@@ -122,7 +121,7 @@ const PROVIDERS = [
             <span style={{ fontSize: 16, width: 24, textAlign: "center", flexShrink: 0 }}>{a.flag}</span>
             <div>
               <div style={{ fontSize: 13, fontWeight: 700 }}>{a.name}</div>
-              <div className="mono" style={{ fontSize: 10, color: "var(--text-dim)" }}>{a.detail}</div>
+              <div className="mono" style={{ fontSize: 11.5, color: "var(--text-dim)" }}>{a.detail}</div>
             </div>
           </div>
         ))}
@@ -175,9 +174,9 @@ function GroupLabel({ children }) {
   return (
     <div
       style={{
-        fontSize: 10,
+        fontSize: 11.5,
         fontWeight: 600,
-        color: "#6B9CF0",
+        color: "var(--accent)",
         display: "flex",
         alignItems: "center",
         gap: 6,
@@ -202,7 +201,7 @@ function CurrencyDot({ children }) {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: 600,
         color: "var(--text-dim)",
         background: "var(--surface-hover)",
@@ -214,15 +213,14 @@ function CurrencyDot({ children }) {
 }
 
 const badgeStyles = {
-  direct: { background: "rgba(13,148,136,0.2)", color: "#2DD4BF" },
-  new: { background: "rgba(8,145,178,0.2)", color: "var(--cyan)" },
+  direct: { background: "rgba(13,148,136,0.2)", color: "var(--cyan)" },
+  new: { background: "color-mix(in srgb, var(--cyan) 20%, transparent)", color: "var(--cyan)" },
 };
 
 export default function PspPage() {
   return (
     <>
       <ReportHeader
-        eyebrow="GALAXY PAY · QUẢN LÝ ĐẦU VÀO & DỰ ÁN"
         title="Nền tảng điều phối thanh toán"
         subtitle="Payment Orchestration Platform — Quy hoạch đầu vào PSP"
       />
@@ -230,7 +228,7 @@ export default function PspPage() {
       {/* Flow diagram */}
       <section className="card" style={{ padding: "28px 32px 24px" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 0, marginBottom: 24, flexWrap: "wrap" }}>
-          <FlowNode icon="🏪" label="Merchant" />
+          <FlowNode icon={<Icon paths={["M4 9l1.5-5h13L20 9", "M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9", "M5 12v8h14v-8", "M10 20v-5h4v5"]} size={24} />} label="Merchant" />
           <FlowArrow />
           <FlowNode
             icon={
@@ -244,9 +242,9 @@ export default function PspPage() {
             platform
           />
           <FlowArrow />
-          <FlowNode icon="💻" label="Web" />
-          <FlowNode icon="📱" label="Mobile" />
-          <FlowNode icon="💳" label="POS / SDK" />
+          <FlowNode icon={<Icon paths={["M4 5h16v11H4z", "M2 20h20"]} size={24} />} label="Web" />
+          <FlowNode icon={<Icon paths={["M7 2h10v20H7z", "M11 18h2"]} size={24} />} label="Mobile" />
+          <FlowNode icon={<Icon paths={["M3 5h18v14H3z", "M3 10h18", "M7 15h3"]} size={24} />} label="POS / SDK" />
         </div>
 
         {/* Partners */}
@@ -274,9 +272,9 @@ export default function PspPage() {
 
         {/* Axis */}
         <div style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", margin: "12px 0 20px", height: 32 }}>
-          <span style={{ fontSize: 16, fontWeight: 800, color: "var(--red)", position: "relative", zIndex: 1 }}>Việt Nam</span>
+          <span style={{ fontSize: 16, fontWeight: 700, color: "var(--red)", position: "relative", zIndex: 1 }}>Việt Nam</span>
           <div style={{ position: "absolute", left: 70, right: 70, top: "50%", height: 0, borderTop: "2px dashed var(--border)" }} />
-          <span style={{ fontSize: 16, fontWeight: 800, color: "#A78BFA", position: "relative", zIndex: 1 }}>Quốc tế</span>
+          <span style={{ fontSize: 16, fontWeight: 700, color: "var(--accent)", position: "relative", zIndex: 1 }}>Quốc tế</span>
         </div>
 
         {/* Provider grid */}
@@ -296,7 +294,7 @@ export default function PspPage() {
                 <span style={{ fontSize: 12.5, fontWeight: 700 }}>{p.title}</span>
                 <span
                   style={{
-                    fontSize: 10,
+                    fontSize: 11.5,
                     fontWeight: 600,
                     padding: "3px 9px",
                     borderRadius: 999,
@@ -319,11 +317,11 @@ export default function PspPage() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, flexWrap: "wrap", gap: 12 }}>
           <h2 style={{ fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
             Phạm vi toàn cầu
-            <span style={{ fontSize: 10, fontWeight: 600, padding: "3px 9px", borderRadius: 999, background: "rgba(52,211,153,0.15)", color: "var(--green)" }}>Tương lai</span>
+            <span style={{ fontSize: 11.5, fontWeight: 600, padding: "3px 9px", borderRadius: 999, background: "color-mix(in srgb, var(--green) 15%, transparent)", color: "var(--green)" }}>Tương lai</span>
           </h2>
           <div style={{ display: "flex", gap: 12 }}>
-            <LegendItem color="#34d399" label="Đang chạy" />
-            <LegendItem color="#22D3EE" label="Mở rộng" />
+            <LegendItem color="var(--green)" label="Đang chạy" />
+            <LegendItem color="var(--cyan)" label="Mở rộng" />
           </div>
         </div>
 
@@ -344,15 +342,15 @@ export default function PspPage() {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span style={{ fontSize: 13, fontWeight: 700 }}>{m.flag} {m.name}</span>
                 {m.live && (
-                  <span style={{ fontSize: 9, fontWeight: 600, padding: "2px 7px", borderRadius: 999, background: "rgba(52,211,153,0.15)", color: "var(--green)" }}>
+                  <span style={{ fontSize: 11, fontWeight: 600, padding: "2px 7px", borderRadius: 999, background: "color-mix(in srgb, var(--green) 15%, transparent)", color: "var(--green)" }}>
                     Đang chạy
                   </span>
                 )}
               </div>
-              <div className="mono" style={{ fontSize: 10, color: "var(--text-dim)" }}>{m.psp}</div>
+              <div className="mono" style={{ fontSize: 11.5, color: "var(--text-dim)" }}>{m.psp}</div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 3 }}>
                 {m.methods.map((mt) => (
-                  <span key={mt} style={{ fontSize: 9, fontWeight: 600, padding: "2px 6px", borderRadius: 4, background: "rgba(107,156,240,0.15)", color: "#6B9CF0" }}>
+                  <span key={mt} style={{ fontSize: 11, fontWeight: 600, padding: "2px 6px", borderRadius: 4, background: "color-mix(in srgb, var(--accent) 15%, transparent)", color: "var(--accent)" }}>
                     {mt}
                   </span>
                 ))}
@@ -363,8 +361,8 @@ export default function PspPage() {
             style={{
               padding: 14,
               borderRadius: 10,
-              border: "1px dashed rgba(107,156,240,0.4)",
-              background: "rgba(107,156,240,0.04)",
+              border: "1px dashed color-mix(in srgb, var(--accent) 40%, transparent)",
+              background: "color-mix(in srgb, var(--accent) 4%, transparent)",
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
@@ -372,8 +370,8 @@ export default function PspPage() {
               gap: 4,
             }}
           >
-            <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "#6B9CF0" }}>Có thể mở rộng</div>
-            <div style={{ fontSize: 11, color: "var(--text-dim)" }}>PSP mới cắm vào cùng lớp điều phối</div>
+            <div style={{ fontSize: 11.5, fontWeight: 700, color: "var(--accent)" }}>Có thể mở rộng</div>
+            <div style={{ fontSize: 12, color: "var(--text-dim)" }}>PSP mới cắm vào cùng lớp điều phối</div>
           </div>
         </div>
 
@@ -383,25 +381,23 @@ export default function PspPage() {
             display: "grid",
             gridTemplateColumns: "repeat(4, 1fr)",
             gap: 12,
-            marginTop: 18,
-            padding: 20,
-            borderRadius: 16,
-            background: `linear-gradient(135deg, ${GP1}, ${GP2} 50%, ${ACCENT})`,
-            boxShadow: `0 6px 24px -6px rgba(15,61,140,0.3)`,
+            marginTop: 20,
+            paddingTop: 20,
+            borderTop: "1px solid var(--border)",
           }}
         >
           {STATS.map((s) => (
-            <div key={s.label} style={{ padding: "18px 16px", borderRadius: 12, background: "rgba(255,255,255,0.12)", backdropFilter: "blur(4px)" }}>
-              <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1, color: "white" }}>
+            <div key={s.label}>
+              <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1, color: "var(--text)" }}>
                 {s.val}
               </div>
-              <div style={{ fontSize: 11, color: "rgba(255,255,255,0.75)", marginTop: 5, fontWeight: 500 }}>{s.label}</div>
+              <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 5, fontWeight: 500 }}>{s.label}</div>
             </div>
           ))}
         </div>
       </section>
 
-      <div className="mono" style={{ fontSize: 11, color: "var(--text-faint)" }}>
+      <div className="mono" style={{ fontSize: 12, color: "var(--text-faint)" }}>
         Galaxy Pay · ©2025 — Bảo mật — Galaxy Pay Confidential
       </div>
     </>
@@ -415,27 +411,27 @@ function FlowNode({ icon, label, platform }) {
         style={{
           width: 56,
           height: 56,
-          borderRadius: 14,
+          borderRadius: 12,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           fontSize: 24,
           ...(platform
             ? {
-                background: `linear-gradient(135deg, ${GP1}, ${ACCENT})`,
+                background: "var(--accent-grad)",
                 color: "white",
                 border: "none",
-                boxShadow: `0 6px 18px -4px rgba(8,145,178,0.35)`,
               }
             : {
-                background: "rgba(107,156,240,0.1)",
+                background: "var(--surface-soft)",
+                color: "var(--text-dim)",
                 border: "1px solid var(--border)",
               }),
         }}
       >
         {icon}
       </div>
-      <span style={{ fontSize: 11, fontWeight: 600, color: platform ? "#6B9CF0" : "var(--text-dim)", textAlign: "center", maxWidth: 90 }}>
+      <span style={{ fontSize: 12, fontWeight: 600, color: platform ? "var(--accent)" : "var(--text-dim)", textAlign: "center", maxWidth: 90 }}>
         {label}
       </span>
     </div>
@@ -446,14 +442,14 @@ function FlowArrow() {
   return (
     <div style={{ display: "flex", alignItems: "center", padding: "0 6px", flexShrink: 0 }}>
       <div style={{ width: 40, height: 0, borderTop: "2px dashed var(--border)" }} />
-      <div style={{ width: 0, height: 0, borderTop: "6px solid transparent", borderBottom: "6px solid transparent", borderLeft: "8px solid #6B9CF0" }} />
+      <div style={{ width: 0, height: 0, borderTop: "6px solid transparent", borderBottom: "6px solid transparent", borderLeft: "8px solid var(--accent)" }} />
     </div>
   );
 }
 
 function LegendItem({ color, label }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 11, fontWeight: 600, color: "var(--text-dim)" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--text-dim)" }}>
       <span style={{ width: 7, height: 7, borderRadius: "50%", background: color }} />
       {label}
     </div>

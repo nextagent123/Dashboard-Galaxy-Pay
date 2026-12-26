@@ -1,5 +1,7 @@
 "use client";
 
+import StatCard from "@/components/ui/StatCard";
+import useChartWidth from "@/components/charts/useChartWidth";
 import { useState } from "react";
 import { getSingleChannelReport, getChannelDetail } from "@/lib/metrics";
 import { ReportHeader, DateBadge } from "@/components/ui/PageHeader";
@@ -17,7 +19,6 @@ export default function KhcnPage() {
   return (
     <>
       <ReportHeader
-        eyebrow="GALAXY PAY · BÁO CÁO KÊNH BÁN KHCN"
         title="Báo cáo Kênh Khách hàng Cá nhân"
         subtitle={`Kênh KHCN · ${rpt.periodLabel}`}
         right={<DateBadge>{rpt.uniqueCustomers} khách hàng</DateBadge>}
@@ -26,9 +27,9 @@ export default function KhcnPage() {
       {/* Hero */}
       <section
         style={{
-          position: "relative", overflow: "hidden", borderRadius: 20,
-          border: "1px solid rgba(124,108,255,0.28)",
-          background: "radial-gradient(600px 280px at 80% -10%, rgba(124,108,255,0.22), transparent 60%), linear-gradient(160deg, rgba(124,108,255,0.14), var(--surface-hover))",
+          position: "relative", overflow: "hidden", borderRadius: 12,
+          border: "1px solid color-mix(in srgb, var(--accent) 28%, transparent)",
+          background: "var(--card-bg)",
           padding: "28px 30px",
         }}
       >
@@ -37,33 +38,32 @@ export default function KhcnPage() {
             <ContributionRing pct={100} color={rpt.color} size={90} sub="KHCN" big />
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-                <span style={{ width: 34, height: 34, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", background: `linear-gradient(135deg, ${rpt.color}, ${rpt.color}66)`, flexShrink: 0 }}>
-                  <Icon paths={ICON} size={18} stroke="#0a0b12" strokeWidth={2.2} />
+                <span style={{ width: 34, height: 34, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", background: `${rpt.color}`, flexShrink: 0 }}>
+                  <Icon paths={ICON} size={18} stroke="var(--card-bg)" strokeWidth={2.2} />
                 </span>
-                <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: 1, color: rpt.color }}>KHCN</span>
+                <span style={{ fontSize: 12, fontWeight: 700, color: rpt.color }}>KHCN</span>
               </div>
               <div style={{ fontSize: 14.5, fontWeight: 700, color: "var(--text)", lineHeight: 1.35 }}>Khách hàng Cá nhân</div>
             </div>
           </div>
 
           <div style={{ flex: 1, minWidth: 260 }}>
-            <div style={{ fontSize: 11, letterSpacing: 1.6, fontWeight: 800, color: "var(--accent-light)", textTransform: "uppercase" }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: "var(--accent-light)", }}>
               Tổng doanh thu KHCN
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 10 }}>
               <span className="mono" style={{
-                fontSize: 42, fontWeight: 800, letterSpacing: -1.5, lineHeight: 1,
-                background: "linear-gradient(120deg,var(--text),#c3b9ff)", WebkitBackgroundClip: "text",
-                backgroundClip: "text", WebkitTextFillColor: "transparent",
+                fontSize: 42, fontWeight: 700, letterSpacing: -1.5, lineHeight: 1,
+                color: "var(--text)",
               }}>
                 {rpt.revenueStr}
               </span>
               {rpt.momentumStr && (
                 <span style={{
-                  display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12.5, fontWeight: 800,
+                  display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12.5, fontWeight: 700,
                   padding: "5px 11px", borderRadius: 9,
-                  color: rpt.momentum >= 0 ? "#34d399" : "#fb7185",
-                  background: rpt.momentum >= 0 ? "rgba(52,211,153,0.14)" : "rgba(251,113,133,0.14)",
+                  color: rpt.momentum >= 0 ? "var(--green)" : "var(--red)",
+                  background: rpt.momentum >= 0 ? "color-mix(in srgb, var(--green) 14%, transparent)" : "color-mix(in srgb, var(--red) 14%, transparent)",
                 }}>
                   {rpt.momentum >= 0 ? "▲" : "▼"} {rpt.momentumStr}
                 </span>
@@ -85,17 +85,12 @@ export default function KhcnPage() {
       {/* KPI Cards */}
       <section className="grid-4">
         {[
-          { label: "Khách hàng", value: rpt.uniqueCustomers, icon: "👥" },
-          { label: "Thiết bị", value: rpt.quantity.toLocaleString("vi-VN"), icon: "📱" },
-          { label: "Hoa hồng", value: rpt.commissionStr, icon: "💰" },
-          { label: "TB / Khách hàng", value: rpt.avgRevenueStr, icon: "📊" },
+          { label: "Khách hàng", value: rpt.uniqueCustomers },
+          { label: "Thiết bị", value: rpt.quantity.toLocaleString("vi-VN") },
+          { label: "Hoa hồng", value: rpt.commissionStr },
+          { label: "TB / Khách hàng", value: rpt.avgRevenueStr },
         ].map((s) => (
-          <div key={s.label} className="card" style={{ padding: "18px 20px" }}>
-            <div style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 0.8, color: "var(--text-dim)", textTransform: "uppercase", marginBottom: 8 }}>
-              {s.label}
-            </div>
-            <div className="mono" style={{ fontSize: 22, fontWeight: 800, color: "var(--text)" }}>{s.value}</div>
-          </div>
+          <StatCard key={s.label} label={s.label} val={s.value} />
         ))}
       </section>
 
@@ -112,7 +107,7 @@ export default function KhcnPage() {
         <div className="table-wrap" style={{ marginTop: 14, border: "1px solid var(--border)", borderRadius: 12 }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5, minWidth: 520 }}>
             <thead>
-              <tr style={{ textAlign: "left", color: "var(--text-dim)", fontSize: 10.5, textTransform: "uppercase", letterSpacing: 0.4, background: "var(--surface-hover)" }}>
+              <tr style={{ textAlign: "left", color: "var(--text-dim)", fontSize: 12, background: "var(--surface-hover)" }}>
                 <th style={TH}>#</th>
                 <th style={TH}>Khách hàng</th>
                 <th style={{ ...TH, textAlign: "right" }}>SL</th>
@@ -133,7 +128,7 @@ export default function KhcnPage() {
                       <div style={{ width: 50, height: 5, borderRadius: 3, background: "var(--border)", overflow: "hidden" }}>
                         <div style={{ width: `${Math.min(c.sharePct, 100)}%`, height: "100%", borderRadius: 3, background: rpt.color }} />
                       </div>
-                      <span className="mono" style={{ fontSize: 11 }}>{c.sharePct.toFixed(1)}%</span>
+                      <span className="mono" style={{ fontSize: 12 }}>{c.sharePct.toFixed(1)}%</span>
                     </div>
                   </td>
                   <td className="mono" style={{ ...TD, textAlign: "right" }}>{c.months}</td>
@@ -159,7 +154,7 @@ export default function KhcnPage() {
         <div className="table-wrap" style={{ marginTop: 14, border: "1px solid var(--border)", borderRadius: 12 }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5, minWidth: 520 }}>
             <thead>
-              <tr style={{ textAlign: "left", color: "var(--text-dim)", fontSize: 10.5, textTransform: "uppercase", letterSpacing: 0.4, background: "var(--surface-hover)" }}>
+              <tr style={{ textAlign: "left", color: "var(--text-dim)", fontSize: 12, background: "var(--surface-hover)" }}>
                 <th style={TH}>Khách hàng</th>
                 <th style={TH}>Tháng</th>
                 <th style={{ ...TH, textAlign: "right" }}>SL</th>
@@ -189,15 +184,16 @@ export default function KhcnPage() {
 }
 
 function MonthlyBarChart({ data, color }) {
+  const [ref, w] = useChartWidth(600, 320);
   if (!data || data.length === 0) return null;
   const max = Math.max(...data.map((d) => d.revenue), 1);
-  const w = 600, h = 200, pad = { t: 10, b: 30, l: 0, r: 0 };
+  const h = 200, pad = { t: 10, b: 30, l: 0, r: 0 };
   const plotW = w - pad.l - pad.r, plotH = h - pad.t - pad.b;
-  const barW = Math.min(32, (plotW / data.length) * 0.6);
+  const barW = Math.min(44, (plotW / data.length) * 0.6);
   const gap = plotW / data.length;
 
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} style={{ width: "100%", maxHeight: 200 }}>
+    <svg ref={ref} viewBox={`0 0 ${w} ${h}`} style={{ width: "100%", display: "block" }}>
       {data.map((d, i) => {
         const bh = (d.revenue / max) * plotH;
         const x = pad.l + i * gap + (gap - barW) / 2;
@@ -206,8 +202,8 @@ function MonthlyBarChart({ data, color }) {
         return (
           <g key={i}>
             <rect x={x} y={y} width={barW} height={bh} rx={4} fill={color} opacity={0.85} />
-            {bh > 18 && <text x={x + barW / 2} y={y + bh - 6} textAnchor="middle" fontSize="9" fontWeight="700" fill="#0a0b12">{fmt}</text>}
-            <text x={x + barW / 2} y={h - 8} textAnchor="middle" fontSize="9.5" fill="var(--text-dim)">{d.label}</text>
+            {bh > 18 && <text x={x + barW / 2} y={y + bh - 6} textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--card-bg)">{fmt}</text>}
+            <text x={x + barW / 2} y={h - 8} textAnchor="middle" fontSize="11.5" fill="var(--text-dim)">{d.label}</text>
           </g>
         );
       })}

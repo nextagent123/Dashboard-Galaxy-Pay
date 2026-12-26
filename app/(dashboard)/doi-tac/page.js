@@ -3,13 +3,11 @@
 import { useState, useMemo } from "react";
 import { ReportHeader } from "@/components/ui/PageHeader";
 
-const GP1 = "#0F3D8C";
-const GP2 = "#0B6FA4";
-const ACCENT = "#0891B2";
-const DIRECT = "#2DD4BF";
-const BANK = "#F59E0B";
-const HUB = "#22D3EE";
-const PLAN = "#6B9CF0";
+const ACCENT = "var(--cyan)";
+const DIRECT = "var(--cyan)";
+const BANK = "var(--amber)";
+const HUB = "var(--cyan)";
+const PLAN = "var(--accent)";
 
 const CONTRACTS = [
   { id: 1, partner: "VietinBank & Vietjet", svc: "Cổng thanh toán (Báo có ngoại tệ)", svcKey: "cong-tt", type: "tgtt", deploy: "live", validity: "Còn hiệu lực", model: "giantiep", modelDesc: "Cổng CYBS — Gián tiếp qua Master merchant VTB" },
@@ -82,11 +80,11 @@ function FilterBtn({ active, onClick, children }) {
       style={{
         padding: "5px 14px",
         borderRadius: 999,
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: 600,
-        border: active ? `1px solid ${GP1}` : "1px solid var(--border)",
-        background: active ? GP1 : "transparent",
-        color: active ? "white" : "var(--text-dim)",
+        border: `1px solid ${active ? "var(--accent)" : "var(--border)"}`,
+        background: active ? "var(--accent-soft-bg)" : "transparent",
+        color: active ? "var(--accent)" : "var(--text-dim)",
         cursor: "pointer",
         transition: "all .15s",
       }}
@@ -104,7 +102,7 @@ function SelectFilter({ value, onChange, options }) {
       style={{
         padding: "5px 28px 5px 10px",
         borderRadius: 999,
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: 600,
         border: "1px solid var(--border)",
         background: "var(--surface-soft)",
@@ -136,11 +134,11 @@ function FlowDiagramSVG() {
 }
 
 function buildFlowSvg() {
-  const W = 1340, H = 1020;
-  const FONT = "system-ui, sans-serif";
-  const ink = "#EFF1F7", ink3 = "#5A6478";
-  const card = "#0E1628", bdr = "rgba(255,255,255,0.07)", sf = "#070C1A";
-  const chipBg = "rgba(107,156,240,0.12)", chipTxt = "#93B5F0";
+  const W = 1340, H = 900;
+  const FONT = "inherit";
+  const ink = "var(--text)", ink3 = "var(--text-faint)";
+  const card = "var(--card-bg)", bdr = "var(--border)", sf = "var(--sunken)";
+  const chipBg = "color-mix(in srgb, var(--accent) 12%, transparent)", chipTxt = "var(--accent)";
 
   const R = (x,y,w,h,r,fill,stroke,sw) =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"${stroke?` stroke="${stroke}" stroke-width="${sw||1}"`:""}/>`;
@@ -161,28 +159,21 @@ function buildFlowSvg() {
   const cx = W/2, cy = 100;
   let o = R(0,0,W,H,16,sf);
 
-  o += `<defs>
-    <linearGradient id="gp" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1E4FAE"/><stop offset="50%" stop-color="#1A8FC9"/><stop offset="100%" stop-color="#22B8CF"/>
-    </linearGradient>
-    <filter id="fs"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1E4FAE" flood-opacity="0.22"/></filter>
-  </defs>`;
 
   // Merchant
   o += R(cx-90,18,180,38,10,card,bdr,1);
   o += `<text x="${cx}" y="42" font-size="13" font-weight="700" fill="${ink}" text-anchor="middle" font-family="${FONT}">Merchant / App</text>`;
-  o += bezier(cx,56,cx,cy-32,"#4B7BD5",true,"a0");
+  o += bezier(cx,56,cx,cy-32,"var(--accent)",true,"a0");
 
   // Galaxy Pay Platform
-  o += R(cx-220,cy-32,440,82,18,"url(#gp)");
-  o += `<rect x="${cx-220}" y="${cy-32}" width="440" height="82" rx="18" fill="none" filter="url(#fs)"/>`;
+  o += R(cx-220,cy-32,440,82,18,"var(--accent-solid)");
   o += `<text x="${cx}" y="${cy+2}" font-size="22" font-weight="700" fill="white" text-anchor="middle" font-family="${FONT}">Galaxy Pay Platform</text>`;
-  o += `<text x="${cx}" y="${cy+20}" font-size="11" fill="white" fill-opacity="0.7" text-anchor="middle" font-family="${FONT}">Payment Orchestration Platform</text>`;
+  o += `<text x="${cx}" y="${cy+20}" font-size="11" fill="white" fill-opacity="0.85" text-anchor="middle" font-family="${FONT}">Payment Orchestration Platform</text>`;
   let cx2 = cx - 148;
   ["Định tuyến","Token hóa","Đối soát","Rủi ro","Dự phòng"].forEach(t => {
-    const tw = t.length*6+14;
-    o += R(cx2,cy+28,tw,20,6,"rgba(255,255,255,0.13)");
-    o += `<text x="${cx2+tw/2}" y="${cy+41}" font-size="9" fill="white" fill-opacity="0.8" text-anchor="middle" font-family="${FONT}">${t}</text>`;
+    const tw = t.length*6.2+14;
+    o += R(cx2,cy+28,tw,20,6,"rgba(255,255,255,0.16)");
+    o += `<text x="${cx2+tw/2}" y="${cy+41}" font-size="10.5" fill="white"  text-anchor="middle" font-family="${FONT}">${t}</text>`;
     cx2 += tw+6;
   });
 
@@ -196,70 +187,70 @@ function buildFlowSvg() {
   // === LEFT: QUA NGÂN HÀNG ===
   const lW=380, lH=320;
   o += R(LX,LY,lW,lH,14,card,bdr,1);
-  o += R(LX,LY,lW,40,14,"rgba(245,158,11,0.08)");
-  o += R(LX,LY+26,lW,14,0,"rgba(245,158,11,0.08)");
-  o += `<text x="${LX+18}" y="${LY+26}" font-size="11" font-weight="700" letter-spacing="0.06em" fill="${BANK}" font-family="${FONT}">QUA NGÂN HÀNG HỢP TÁC</text>`;
-  o += `<text x="${LX+lW-18}" y="${LY+26}" font-size="10" fill="${ink3}" text-anchor="end" font-family="${FONT}">Hiện tại</text>`;
+  o += R(LX,LY,lW,40,14,"color-mix(in srgb, var(--amber) 8%, transparent)");
+  o += R(LX,LY+26,lW,14,0,"color-mix(in srgb, var(--amber) 8%, transparent)");
+  o += `<text x="${LX+18}" y="${LY+26}" font-size="12.5" font-weight="700" fill="${BANK}" font-family="${FONT}">Qua ngân hàng hợp tác</text>`;
+  o += `<text x="${LX+lW-18}" y="${LY+26}" font-size="11.5" fill="${ink3}" text-anchor="end" font-family="${FONT}">Hiện tại</text>`;
 
   const c1y = LY+58;
   o += R(LX+16,c1y,170,76,10,card,bdr,1);
   o += `<text x="${LX+28}" y="${c1y+22}" font-size="14" font-weight="700" fill="${ink}" font-family="${FONT}">Cybersource</text>`;
-  o += `<text x="${LX+28}" y="${c1y+37}" font-size="10" fill="${ink3}" font-family="${FONT}">A Visa Solution</text>`;
+  o += `<text x="${LX+28}" y="${c1y+37}" font-size="11.5" fill="${ink3}" font-family="${FONT}">A Visa Solution</text>`;
   let mx1 = LX+28;
   ["Visa","MC","JCB","Amex"].forEach(m => {
-    const tw=m.length*6+12;
+    const tw=m.length*6.6+12;
     o += R(mx1,c1y+46,tw,20,5,chipBg);
-    o += `<text x="${mx1+tw/2}" y="${c1y+59}" font-size="9" font-weight="600" fill="${chipTxt}" text-anchor="middle" font-family="${FONT}">${m}</text>`;
+    o += `<text x="${mx1+tw/2}" y="${c1y+59}" font-size="10.5" font-weight="600" fill="${chipTxt}" text-anchor="middle" font-family="${FONT}">${m}</text>`;
     mx1 += tw+4;
   });
   o += `<circle cx="${LX+170}" cy="${c1y+14}" r="5" fill="${DIRECT}"/>`;
 
   o += hArrow(LX+186,c1y+30,LX+240,c1y+16,BANK,"a4");
   o += hArrow(LX+186,c1y+46,LX+240,c1y+56,BANK,"a5");
-  o += R(LX+240,c1y+2,120,32,8,"rgba(245,158,11,0.08)",BANK,1.2);
-  o += `<text x="${LX+300}" y="${c1y+23}" font-size="11" font-weight="700" fill="${BANK}" text-anchor="middle" font-family="${FONT}">Vietcombank</text>`;
-  o += R(LX+240,c1y+42,120,32,8,"rgba(245,158,11,0.08)",BANK,1.2);
-  o += `<text x="${LX+300}" y="${c1y+63}" font-size="11" font-weight="700" fill="${BANK}" text-anchor="middle" font-family="${FONT}">VietinBank</text>`;
+  o += R(LX+240,c1y+2,120,32,8,"color-mix(in srgb, var(--amber) 8%, transparent)",BANK,1.2);
+  o += `<text x="${LX+300}" y="${c1y+23}" font-size="12.5" font-weight="700" fill="${BANK}" text-anchor="middle" font-family="${FONT}">Vietcombank</text>`;
+  o += R(LX+240,c1y+42,120,32,8,"color-mix(in srgb, var(--amber) 8%, transparent)",BANK,1.2);
+  o += `<text x="${LX+300}" y="${c1y+63}" font-size="12.5" font-weight="700" fill="${BANK}" text-anchor="middle" font-family="${FONT}">VietinBank</text>`;
 
   const c2y = LY+155;
   o += R(LX+16,c2y,170,76,10,card,bdr,1);
   o += `<text x="${LX+28}" y="${c2y+22}" font-size="14" font-weight="700" fill="${ink}" font-family="${FONT}">MPGS</text>`;
-  o += `<text x="${LX+28}" y="${c2y+37}" font-size="10" fill="${ink3}" font-family="${FONT}">Mastercard Gateway</text>`;
+  o += `<text x="${LX+28}" y="${c2y+37}" font-size="11.5" fill="${ink3}" font-family="${FONT}">Mastercard Gateway</text>`;
   let mx2 = LX+28;
   ["Visa","MC","JCB"].forEach(m => {
-    const tw=m.length*6+12;
+    const tw=m.length*6.6+12;
     o += R(mx2,c2y+46,tw,20,5,chipBg);
-    o += `<text x="${mx2+tw/2}" y="${c2y+59}" font-size="9" font-weight="600" fill="${chipTxt}" text-anchor="middle" font-family="${FONT}">${m}</text>`;
+    o += `<text x="${mx2+tw/2}" y="${c2y+59}" font-size="10.5" font-weight="600" fill="${chipTxt}" text-anchor="middle" font-family="${FONT}">${m}</text>`;
     mx2 += tw+4;
   });
   o += `<circle cx="${LX+170}" cy="${c2y+14}" r="5" fill="${DIRECT}"/>`;
   o += hArrow(LX+186,c2y+38,LX+240,c2y+38,BANK,"a6");
-  o += R(LX+240,c2y+22,120,32,8,"rgba(245,158,11,0.08)",BANK,1.2);
-  o += `<text x="${LX+300}" y="${c2y+43}" font-size="11" font-weight="700" fill="${BANK}" text-anchor="middle" font-family="${FONT}">HDBank</text>`;
+  o += R(LX+240,c2y+22,120,32,8,"color-mix(in srgb, var(--amber) 8%, transparent)",BANK,1.2);
+  o += `<text x="${LX+300}" y="${c2y+43}" font-size="12.5" font-weight="700" fill="${BANK}" text-anchor="middle" font-family="${FONT}">HDBank</text>`;
 
-  o += R(LX+16,LY+258,lW-32,42,8,"rgba(107,156,240,0.06)",PLAN,1);
+  o += R(LX+16,LY+258,lW-32,42,8,"color-mix(in srgb, var(--accent) 6%, transparent)",PLAN,1);
   o += `<text x="${LX+lW/2}" y="${LY+284}" font-size="11" font-weight="600" fill="${PLAN}" text-anchor="middle" font-family="${FONT}">Kế hoạch: chuyển kết nối trực tiếp</text>`;
 
   // === CENTER: TRỰC TIẾP ===
   const mW=240, mH=290;
   o += R(MX,MY,mW,mH,14,card,bdr,1);
-  o += R(MX,MY,mW,40,14,"rgba(45,212,191,0.06)");
-  o += R(MX,MY+26,mW,14,0,"rgba(45,212,191,0.06)");
-  o += `<text x="${MX+16}" y="${MY+26}" font-size="11" font-weight="700" letter-spacing="0.06em" fill="${DIRECT}" font-family="${FONT}">KẾT NỐI TRỰC TIẾP</text>`;
-  o += `<text x="${MX+mW-16}" y="${MY+26}" font-size="10" fill="${ink3}" text-anchor="end" font-family="${FONT}">Hiện tại</text>`;
+  o += R(MX,MY,mW,40,14,"color-mix(in srgb, var(--cyan) 6%, transparent)");
+  o += R(MX,MY+26,mW,14,0,"color-mix(in srgb, var(--cyan) 6%, transparent)");
+  o += `<text x="${MX+16}" y="${MY+26}" font-size="12.5" font-weight="700" fill="${DIRECT}" font-family="${FONT}">Kết nối trực tiếp</text>`;
+  o += `<text x="${MX+mW-16}" y="${MY+26}" font-size="11.5" fill="${ink3}" text-anchor="end" font-family="${FONT}">Hiện tại</text>`;
 
   [{name:"NAPAS",sub:"Liên ngân hàng VN",tags:["Thẻ nội địa","VietQR"]},{name:"MoMo",sub:"Ví điện tử",tags:["Ví MoMo","QR"]},{name:"ZaloPay",sub:"Ví điện tử",tags:["Ví ZaloPay","QR"]}].forEach((d,i) => {
     const dy = MY+56+i*76;
-    o += R(MX+14,dy,mW-28,66,10,"rgba(45,212,191,0.06)",DIRECT,1);
+    o += R(MX+14,dy,mW-28,66,10,"color-mix(in srgb, var(--cyan) 6%, transparent)",DIRECT,1);
     o += `<circle cx="${MX+32}" cy="${dy+18}" r="6" fill="${DIRECT}"/>`;
     o += `<path d="M${MX+28} ${dy+18} l3 3.5 l6-7" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
     o += `<text x="${MX+44}" y="${dy+22}" font-size="13" font-weight="700" fill="${ink}" font-family="${FONT}">${d.name}</text>`;
-    o += `<text x="${MX+44}" y="${dy+36}" font-size="10" fill="${ink3}" font-family="${FONT}">${d.sub}</text>`;
+    o += `<text x="${MX+44}" y="${dy+36}" font-size="11.5" fill="${ink3}" font-family="${FONT}">${d.sub}</text>`;
     let tx = MX+28;
     d.tags.forEach(t => {
-      const tw=t.length*5.5+12;
+      const tw=t.length*6+13;
       o += R(tx,dy+42,tw,18,4,chipBg);
-      o += `<text x="${tx+tw/2}" y="${dy+54}" font-size="8.5" font-weight="600" fill="${chipTxt}" text-anchor="middle" font-family="${FONT}">${t}</text>`;
+      o += `<text x="${tx+tw/2}" y="${dy+54}" font-size="10.5" font-weight="600" fill="${chipTxt}" text-anchor="middle" font-family="${FONT}">${t}</text>`;
       tx += tw+4;
     });
   });
@@ -267,26 +258,26 @@ function buildFlowSvg() {
   // === RIGHT: QUA HUB ===
   const rW=440, rH=480;
   o += R(RX,RY,rW,rH,14,card,bdr,1);
-  o += R(RX,RY,rW,40,14,"rgba(34,211,238,0.06)");
-  o += R(RX,RY+26,rW,14,0,"rgba(34,211,238,0.06)");
-  o += `<text x="${RX+18}" y="${RY+26}" font-size="11" font-weight="700" letter-spacing="0.06em" fill="${HUB}" font-family="${FONT}">QUA HUB (CHƯA TRỰC TIẾP)</text>`;
-  o += `<text x="${RX+rW-18}" y="${RY+26}" font-size="10" fill="${ink3}" text-anchor="end" font-family="${FONT}">Mở rộng</text>`;
+  o += R(RX,RY,rW,40,14,"color-mix(in srgb, var(--cyan) 6%, transparent)");
+  o += R(RX,RY+26,rW,14,0,"color-mix(in srgb, var(--cyan) 6%, transparent)");
+  o += `<text x="${RX+18}" y="${RY+26}" font-size="12.5" font-weight="700" fill="${HUB}" font-family="${FONT}">Qua hub (chưa trực tiếp)</text>`;
+  o += `<text x="${RX+rW-18}" y="${RY+26}" font-size="11.5" fill="${ink3}" text-anchor="end" font-family="${FONT}">Mở rộng</text>`;
 
   [{name:"Smartro",region:"Hàn Quốc",cur:"KRW",tags:["KakaoPay","TossPay","NaverPay"]},{name:"2C2P",region:"Thái · Nhật",cur:"THB/JPY",tags:["PayPay","Konbini"]},{name:"PayU",region:"Ấn Độ",cur:"INR",tags:["UPI","PhonePe","LazyPay"]},{name:"DOKU",region:"Indonesia",cur:"IDR",tags:["QRIS","OVO","ShopeePay"]},{name:"Alipay+",region:"Trung Quốc",cur:"CNY",tags:["Alipay","WeChat Pay"]},{name:"Adyen",region:"Châu Âu · Úc",cur:"EUR/AUD",tags:["iDEAL","Klarna","Trustly"]},{name:"POLi",region:"Úc · NZ",cur:"AUD/NZD",tags:["POLi","Afterpay","Zip"]}].forEach((h,i) => {
     const hy = RY+52+i*54;
-    o += R(RX+14,hy,rW-28,46,8,"rgba(34,211,238,0.04)",HUB,0.8);
+    o += R(RX+14,hy,rW-28,46,8,"color-mix(in srgb, var(--cyan) 4%, transparent)",HUB,0.8);
     o += `<text x="${RX+28}" y="${hy+20}" font-size="13" font-weight="700" fill="${ink}" font-family="${FONT}">${h.name}</text>`;
-    o += `<text x="${RX+28}" y="${hy+34}" font-size="9" fill="${ink3}" font-family="${FONT}">${h.region} — ${h.cur}</text>`;
+    o += `<text x="${RX+28}" y="${hy+34}" font-size="10.5" fill="${ink3}" font-family="${FONT}">${h.region} — ${h.cur}</text>`;
     let tx = RX+160;
     h.tags.forEach(t => {
-      const tw=t.length*5.5+12;
+      const tw=t.length*6+13;
       o += R(tx,hy+12,tw,20,5,chipBg);
-      o += `<text x="${tx+tw/2}" y="${hy+25}" font-size="9" font-weight="600" fill="${chipTxt}" text-anchor="middle" font-family="${FONT}">${t}</text>`;
+      o += `<text x="${tx+tw/2}" y="${hy+25}" font-size="10.5" font-weight="600" fill="${chipTxt}" text-anchor="middle" font-family="${FONT}">${t}</text>`;
       tx += tw+4;
     });
   });
 
-  o += R(RX+14,RY+rH-46,rW-28,34,8,"rgba(107,156,240,0.06)",PLAN,1);
+  o += R(RX+14,RY+rH-46,rW-28,34,8,"color-mix(in srgb, var(--accent) 6%, transparent)",PLAN,1);
   o += `<text x="${RX+rW/2}" y="${RY+rH-24}" font-size="11" font-weight="600" fill="${PLAN}" text-anchor="middle" font-family="${FONT}">Kế hoạch: chuyển toàn bộ sang kết nối trực tiếp</text>`;
 
   // === FOOTER: Vai trò ngân hàng ===
@@ -297,9 +288,8 @@ function buildFlowSvg() {
     const rw=260, rg=20, rsx=(W-(4*260+3*20))/2;
     const rx=rsx+i*(rw+rg);
     o += R(rx,fy+36,rw,64,10,sf,bdr,1);
-    o += `<text x="${rx+rw/2}" y="${fy+60}" font-size="20" text-anchor="middle">${r.icon}</text>`;
-    o += `<text x="${rx+rw/2}" y="${fy+78}" font-size="12" font-weight="700" fill="${ink}" text-anchor="middle" font-family="${FONT}">${r.t}</text>`;
-    o += `<text x="${rx+rw/2}" y="${fy+92}" font-size="9" fill="${ink3}" text-anchor="middle" font-family="${FONT}">${r.d}</text>`;
+    o += `<text x="${rx+rw/2}" y="${fy+64}" font-size="12" font-weight="700" fill="${ink}" text-anchor="middle" font-family="${FONT}">${r.t}</text>`;
+    o += `<text x="${rx+rw/2}" y="${fy+82}" font-size="10.5" fill="${ink3}" text-anchor="middle" font-family="${FONT}">${r.d}</text>`;
   });
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">${o}</svg>`;
@@ -326,7 +316,6 @@ export default function DoiTacPage() {
   return (
     <>
       <ReportHeader
-        eyebrow="GALAXY PAY · QUẢN LÝ ĐẦU VÀO & DỰ ÁN"
         title="Kiến trúc tổng thể kết nối đối tác"
         subtitle="Flow diagram — Trực tiếp, qua Ngân hàng, qua Hub"
       />
@@ -353,18 +342,18 @@ export default function DoiTacPage() {
       <section className="card" style={{ padding: "22px 28px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 50px 1fr", gap: 20, alignItems: "center" }}>
           <div>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 5, color: BANK }}>Hiện tại</div>
+            <div style={{ fontSize: 11.5, fontWeight: 700, marginBottom: 5, color: BANK }}>Hiện tại</div>
             <div style={{ fontSize: 13, fontWeight: 600, lineHeight: 1.5 }}>
-              Cybs & MPGS <HL color="rgba(245,158,11,0.15)">qua ngân hàng</HL> (HDB, CTG, VCB). PSP quốc tế <HL color="rgba(245,158,11,0.15)">qua Hub</HL>, chưa trực tiếp.
+              Cybs & MPGS <HL color="color-mix(in srgb, var(--amber) 15%, transparent)">qua ngân hàng</HL> (HDB, CTG, VCB). PSP quốc tế <HL color="color-mix(in srgb, var(--amber) 15%, transparent)">qua Hub</HL>, chưa trực tiếp.
             </div>
           </div>
-          <div style={{ width: 40, height: 40, borderRadius: "50%", background: `linear-gradient(135deg, ${GP1}, ${ACCENT})`, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 4px 14px -3px rgba(15,61,140,0.35)`, margin: "0 auto" }}>
+          <div style={{ width: 40, height: 40, borderRadius: "50%", background: "var(--accent-grad)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
           </div>
           <div>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 5, color: DIRECT }}>Tương lai</div>
+            <div style={{ fontSize: 11.5, fontWeight: 700, marginBottom: 5, color: DIRECT }}>Tương lai</div>
             <div style={{ fontSize: 13, fontWeight: 600, lineHeight: 1.5 }}>
-              Toàn bộ PSP <HL color="rgba(45,212,191,0.15)">kết nối trực tiếp</HL>. Ngân hàng chuyển vai trò quyết toán, acquiring & BD.
+              Toàn bộ PSP <HL color="color-mix(in srgb, var(--cyan) 15%, transparent)">kết nối trực tiếp</HL>. Ngân hàng chuyển vai trò quyết toán, acquiring & BD.
             </div>
           </div>
         </div>
@@ -374,7 +363,7 @@ export default function DoiTacPage() {
       <section className="card" style={{ padding: "28px 30px" }}>
         <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 16, display: "flex", alignItems: "center", gap: 10 }}>
           Lộ trình chuyển đổi kết nối trực tiếp
-          <span style={{ fontSize: 10, fontWeight: 600, padding: "3px 10px", borderRadius: 999, background: "rgba(13,148,136,0.15)", color: DIRECT }}>Kế hoạch</span>
+          <span style={{ fontSize: 11.5, fontWeight: 600, padding: "3px 10px", borderRadius: 999, background: "rgba(13,148,136,0.15)", color: DIRECT }}>Kế hoạch</span>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 12 }}>
           {ROADMAP.map((r) => (
@@ -382,8 +371,8 @@ export default function DoiTacPage() {
               <span style={{ fontSize: 26, display: "flex", alignItems: "center", justifyContent: "center" }}>{r.flag}</span>
               <div>
                 <div style={{ fontSize: 14, fontWeight: 700 }}>{r.name}</div>
-                <div style={{ fontSize: 11, color: "var(--text-dim)", marginTop: 3, lineHeight: 1.4 }}>{r.desc}</div>
-                <div style={{ fontSize: 10, color: "var(--text-faint)", marginTop: 5, display: "flex", alignItems: "center", gap: 6 }}>
+                <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 3, lineHeight: 1.4 }}>{r.desc}</div>
+                <div style={{ fontSize: 11.5, color: "var(--text-faint)", marginTop: 5, display: "flex", alignItems: "center", gap: 6 }}>
                   <span style={{ width: 7, height: 7, borderRadius: "50%", background: r.fromColor }} />
                   {r.from} →
                   <span style={{ width: 7, height: 7, borderRadius: "50%", background: r.toColor }} />
@@ -400,20 +389,20 @@ export default function DoiTacPage() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 16 }}>
           <h2 style={{ fontSize: 17, fontWeight: 700, margin: 0 }}>Checklist đối tác đầu vào</h2>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <StatPill bg={`linear-gradient(135deg, ${GP1}, ${ACCENT})`} color="white">
-              <span style={{ fontSize: 18, fontWeight: 800 }}>32</span> hợp đồng
+            <StatPill bg="var(--accent-soft-bg)" color="var(--accent)">
+              <span style={{ fontSize: 18, fontWeight: 700 }}>32</span> hợp đồng
             </StatPill>
             <StatPill bg="rgba(13,148,136,0.15)" color={DIRECT}>
-              <span style={{ fontSize: 18, fontWeight: 800 }}>19</span> TGTT
+              <span style={{ fontSize: 18, fontWeight: 700 }}>19</span> TGTT
             </StatPill>
-            <StatPill bg="rgba(124,58,237,0.12)" color="#A78BFA">
-              <span style={{ fontSize: 18, fontWeight: 800 }}>13</span> Ngoài TGTT
+            <StatPill bg="rgba(124,58,237,0.12)" color="var(--accent)">
+              <span style={{ fontSize: 18, fontWeight: 700 }}>13</span> Ngoài TGTT
             </StatPill>
-            <StatPill bg="rgba(52,211,153,0.15)" color="#34d399">
-              <span style={{ fontSize: 18, fontWeight: 800 }}>27</span> Golive
+            <StatPill bg="color-mix(in srgb, var(--green) 15%, transparent)" color="var(--green)">
+              <span style={{ fontSize: 18, fontWeight: 700 }}>27</span> Golive
             </StatPill>
-            <StatPill bg="rgba(245,158,11,0.15)" color={BANK}>
-              <span style={{ fontSize: 18, fontWeight: 800 }}>5</span> Chưa/Đang triển khai
+            <StatPill bg="color-mix(in srgb, var(--amber) 15%, transparent)" color={BANK}>
+              <span style={{ fontSize: 18, fontWeight: 700 }}>5</span> Chưa/Đang triển khai
             </StatPill>
           </div>
         </div>
@@ -421,47 +410,45 @@ export default function DoiTacPage() {
         {/* Filters */}
         <div style={{ display: "flex", gap: 12, marginBottom: 14, flexWrap: "wrap", alignItems: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Loại hình:</span>
+            <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Loại hình:</span>
             <FilterBtn active={filters.type === "all"} onClick={() => set("type", "all")}>Tất cả</FilterBtn>
             <FilterBtn active={filters.type === "tgtt"} onClick={() => set("type", "tgtt")}>TGTT (19)</FilterBtn>
             <FilterBtn active={filters.type === "ngoai"} onClick={() => set("type", "ngoai")}>Ngoài TGTT (13)</FilterBtn>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Triển khai:</span>
+            <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Triển khai:</span>
             <FilterBtn active={filters.deploy === "all"} onClick={() => set("deploy", "all")}>Tất cả</FilterBtn>
             <FilterBtn active={filters.deploy === "live"} onClick={() => set("deploy", "live")}>Golive (27)</FilterBtn>
             <FilterBtn active={filters.deploy === "pending"} onClick={() => set("deploy", "pending")}>Chưa golive (5)</FilterBtn>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Dịch vụ:</span>
+            <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Dịch vụ:</span>
             <SelectFilter value={filters.svc} onChange={(v) => set("svc", v)} options={SVC_OPTIONS} />
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Mô hình:</span>
+            <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Mô hình:</span>
             <SelectFilter value={filters.model} onChange={(v) => set("model", v)} options={MODEL_OPTIONS} />
           </div>
-          <span className="mono" style={{ fontSize: 11, color: "var(--text-faint)", fontWeight: 600, padding: "4px 10px", borderRadius: 999, background: "rgba(8,145,178,0.1)" }}>
+          <span className="mono" style={{ fontSize: 12, color: "var(--text-faint)", fontWeight: 600, padding: "4px 10px", borderRadius: 999, background: "color-mix(in srgb, var(--cyan) 10%, transparent)" }}>
             {filtered.length} / 32 hợp đồng
           </span>
         </div>
 
         {/* Table */}
         <div style={{ overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0, fontSize: 12, border: "1px solid var(--border)", borderRadius: 16, overflow: "hidden" }}>
+          <table style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0, fontSize: 12, border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden" }}>
             <thead>
               <tr>
                 {["#", "", "Đối tác", "Dịch vụ", "Loại hình", "Triển khai", "Hiệu lực", "Mô hình hợp tác"].map((h) => (
                   <th
                     key={h}
                     style={{
-                      background: `linear-gradient(135deg, rgba(15,61,140,0.12), rgba(8,145,178,0.06))`,
+                      background: "var(--card-bg)",
                       padding: "10px 12px",
                       textAlign: "left",
                       fontWeight: 700,
-                      fontSize: 11,
+                      fontSize: 12,
                       color: "var(--text-dim)",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.04em",
                       borderBottom: "1px solid var(--border)",
                       whiteSpace: "nowrap",
                     }}
@@ -491,8 +478,8 @@ export default function DoiTacPage() {
                   <td style={tdStyle}>
                     <DeployBadge deploy={c.deploy} />
                   </td>
-                  <td style={{ ...tdStyle, fontSize: 11 }}>{c.validity}</td>
-                  <td style={{ ...tdStyle, fontSize: 11, color: "var(--text-faint)", maxWidth: 260 }}>{c.modelDesc}</td>
+                  <td style={{ ...tdStyle, fontSize: 12 }}>{c.validity}</td>
+                  <td style={{ ...tdStyle, fontSize: 12, color: "var(--text-faint)", maxWidth: 260 }}>{c.modelDesc}</td>
                 </tr>
               ))}
             </tbody>
@@ -500,7 +487,7 @@ export default function DoiTacPage() {
         </div>
       </section>
 
-      <div className="mono" style={{ fontSize: 11, color: "var(--text-faint)" }}>
+      <div className="mono" style={{ fontSize: 12, color: "var(--text-faint)" }}>
         Galaxy Pay · ©2025 — Bảo mật — Galaxy Pay Confidential
       </div>
     </>
@@ -527,9 +514,9 @@ function StatPill({ bg, color, children }) {
 
 function CheckDot({ status }) {
   const s = {
-    live: { bg: "#059669", border: "#059669", check: true },
-    pending: { bg: "rgba(217,119,6,0.2)", border: "#D97706", check: false },
-    expired: { bg: "rgba(220,38,38,0.2)", border: "#DC2626", check: false },
+    live: { bg: "var(--green)", border: "var(--green)", check: true },
+    pending: { bg: "rgba(217,119,6,0.2)", border: "var(--amber)", check: false },
+    expired: { bg: "rgba(220,38,38,0.2)", border: "var(--red)", check: false },
   }[status] || { bg: "transparent", border: "var(--border)", check: false };
 
   return (
@@ -543,7 +530,7 @@ function CheckDot({ status }) {
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
-        fontSize: 8,
+        fontSize: 10.5,
         color: "white",
       }}
     >
@@ -559,10 +546,10 @@ function TypeBadge({ type }) {
       display: "inline-block",
       padding: "2px 8px",
       borderRadius: 999,
-      fontSize: 10,
+      fontSize: 11.5,
       fontWeight: 600,
       background: isTgtt ? "rgba(13,148,136,0.15)" : "rgba(124,58,237,0.12)",
-      color: isTgtt ? "#2DD4BF" : "#A78BFA",
+      color: isTgtt ? "var(--cyan)" : "var(--accent)",
     }}>
       {isTgtt ? "TGTT" : "Ngoài TGTT"}
     </span>
@@ -577,7 +564,7 @@ function DeployBadge({ deploy }) {
   }[deploy] || { bg: "transparent", color: "var(--text-dim)", label: deploy };
 
   return (
-    <span style={{ display: "inline-block", padding: "2px 8px", borderRadius: 999, fontSize: 10, fontWeight: 600, background: styles.bg, color: styles.color }}>
+    <span style={{ display: "inline-block", padding: "2px 8px", borderRadius: 999, fontSize: 11.5, fontWeight: 600, background: styles.bg, color: styles.color }}>
       {styles.label}
     </span>
   );
