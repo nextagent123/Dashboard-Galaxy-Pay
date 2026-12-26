@@ -51,10 +51,10 @@ export default function DauVaoFlow() {
       {d.error && <div className="k7-alert bad">Không đồng bộ được dữ liệu mới nhất: {d.error}</div>}
 
       <div className="k7-grid4">
-        <Kpi variant="dark" label="Đã go-live" value={count("golive")} sub={`${items.length} dự án đầu vào · 4 luồng`} />
+        <Kpi variant="dark" label="Đã go-live" value={count("golive")} sub={`${items.length} dự án đầu vào · ${FLOWS.length} luồng`} />
         <Kpi variant="violet" label="Đang tích hợp" value={count("tich_hop")} sub={`Mốc 2027: Q1 ${q[0]} · Q2 ${q[1]} · Q3 ${q[2]} · Q4 ${q[3]}`} />
         <Kpi label="Tiềm năng" value={count("tiem_nang")} sub="Chủ yếu thuộc KB2" />
-        <Kpi variant="amber" label="Cần xác nhận" value={count("can_xac_nhan")} sub="Chưa có mục tiêu hoặc mốc go-live" />
+        <Kpi variant="amber" label="Đang cập nhật" value={count("can_xac_nhan")} sub="Chưa đủ mục tiêu, KB hoặc mốc go-live" />
       </div>
 
       <Card title="Sơ đồ luồng đầu vào" cap={d.isAdmin ? "Bấm vào dự án để cập nhật tiến độ, mốc go-live, mục tiêu" : "Di chuột vào dự án để xem mục tiêu"}>
@@ -82,7 +82,7 @@ export default function DauVaoFlow() {
                         <div key={p.key} className="dv-row direct">
                           <div className="dv-box strong">
                             <b>{p.key}</b>
-                            <span>{DIRECT_PARTNERS[p.key]}{p.key === "Mastercard" ? ` · ${p.items.length} dự án đang theo dõi` : ""}</span>
+                            <span>{DIRECT_PARTNERS[p.key]}{p.key === "Mastercard" ? ` · ${p.items.filter((x) => !x.side).length} dự án đang theo dõi + MPGS Thailand` : ""}</span>
                           </div>
                           <div className="dv-projects">
                             {p.items.map((it) => <Chip key={it.id} it={it} />)}
@@ -141,7 +141,7 @@ export default function DauVaoFlow() {
         </Card>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 18, minWidth: 0 }}>
-          <Card title={`Cần xác nhận · ${confirm.length} dự án`} cap="Việc cần chốt: mục tiêu, kịch bản và mốc go-live">
+          <Card title={`Đang cập nhật · ${confirm.length} dự án`} cap="Việc cần chốt thêm: mục tiêu, kịch bản, mốc go-live">
             <ul className="dv-todo">
               {groupBy([...confirm].sort((a, b) => a.partner.localeCompare(b.partner, "vi")), "partner").map((p) => (
                 <li key={p.key}>
@@ -162,10 +162,10 @@ export default function DauVaoFlow() {
                   </span>
                 </li>
               ))}
-              {items.filter((x) => x.note === "Chưa có trong Kế hoạch 2027").map((it) => (
+              {items.filter((x) => x.note === "Theo dõi riêng, không đưa vào Kế hoạch 2027").map((it) => (
                 <li key={it.id} className="warn">
-                  <b>Chưa có mã</b>
-                  <span>{it.project} ({it.target}) – chưa có trong Kế hoạch 2027</span>
+                  <b>Theo dõi riêng</b>
+                  <span>{it.project} ({it.target}) – không đưa vào Kế hoạch 2027</span>
                 </li>
               ))}
             </ul>

@@ -85,7 +85,7 @@ export default function DauVaoTimeline() {
                           {MONTHS.map((mm) => (
                             <td key={mm} className={`q${Math.ceil(mm / 3) % 2}`}>{m === mm && <Mark it={it} />}</td>
                           ))}
-                          <td className="nm">{!it.golive && <span>Cần xác nhận</span>}</td>
+                          <td className="nm">{!it.golive && <span>Đang cập nhật</span>}</td>
                         </tr>
                       );
                     })}

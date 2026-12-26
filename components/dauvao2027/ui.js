@@ -49,7 +49,6 @@ export function MaLink({ it }) {
   return (
     <Link href={`/kh2027/du-an/${it.ma}`} className="dv-ma" title={it.maNote || `Dự án ${it.ma} trong Kế hoạch 2027`}>
       {it.ma}
-      {it.maNote ? "*" : ""}
     </Link>
   );
 }

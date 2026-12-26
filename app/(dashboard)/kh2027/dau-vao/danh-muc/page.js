@@ -61,9 +61,9 @@ export default function DauVaoList() {
                     <b>{it.project}</b> <MaLink it={it} />
                     {it.note && <div className="k7-cap">{it.note}</div>}
                   </td>
-                  <td>{it.target || <span className="k7-dim">Cần xác nhận</span>}</td>
+                  <td>{it.target || <span className="k7-dim">Đang cập nhật</span>}</td>
                   <td className="c"><KbTag kb={it.kb} /></td>
-                  <td className="nw">{it.golive ? goliveLabel(it.golive) : <span className="k7-dim">Cần xác nhận</span>}</td>
+                  <td className="nw">{it.golive ? goliveLabel(it.golive) : <span className="k7-dim">Đang cập nhật</span>}</td>
                   <td className="nw"><StatusPill status={it.status} /></td>
                   {d.isAdmin && (
                     <td><button type="button" className="k7-btn sm" onClick={() => setEdit(it)}>Sửa</button></td>
@@ -77,7 +77,7 @@ export default function DauVaoList() {
           </table>
         </div>
         <p className="k7-cap" style={{ marginTop: 10 }}>
-          * Trace ID ghép với dự án 3.2 (KH 2027), cần xác nhận. Kiều hối Visa xếp theo HDBank (KHCN HDBank). “GMV 2025” là số thực tế PTTT 2025; còn lại theo KH 2027.
+          Ví SDWO là dự án 3.4, Trace ID là dự án 3.2 trong KH 2027. Trạm Công dân số theo dõi riêng, không đưa vào KH 2027. Kiều hối Visa xếp theo HDBank (KHCN HDBank). “GMV 2025” là số thực tế PTTT 2025; còn lại theo KH 2027.
         </p>
       </Card>
 
