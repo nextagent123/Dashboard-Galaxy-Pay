@@ -380,7 +380,6 @@ function BlueChipSection({ stocks, onTickerClick }) {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ fontSize: 18 }}>{""}</span>
           <span style={{ fontSize: 15, fontWeight: 700, color: "var(--text)" }}>Danh mục của Hải Bùi</span>
           <span style={{ fontSize: 12, color: "var(--text-faint)", fontWeight: 500 }}>({filtered.length} mã)</span>
         </div>

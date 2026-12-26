@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { f, fpct, marginText, marginTone } from "@/lib/kh2027/calc";
@@ -17,8 +18,18 @@ export const KH27_TABS = [
 
 export function Kh27Nav() {
   const path = usePathname();
+  const ref = useRef(null);
+  // Trên điện thoại thanh tab cuộn ngang: đưa tab đang mở vào giữa.
+  useEffect(() => {
+    const nav = ref.current;
+    const on = nav?.querySelector("a.on");
+    if (!on) return;
+    const n = nav.getBoundingClientRect();
+    const a = on.getBoundingClientRect();
+    nav.scrollLeft += a.left - n.left - (n.width - a.width) / 2;
+  }, [path]);
   return (
-    <nav className="k7-nav" aria-label="Kế hoạch 2027">
+    <nav ref={ref} className="k7-nav" aria-label="Kế hoạch 2027">
       {KH27_TABS.map((t) => {
         const on = t.href === "/kh2027" || t.href === "/kh2027/dau-vao" ? path === t.href : path.startsWith(t.href);
         return (
