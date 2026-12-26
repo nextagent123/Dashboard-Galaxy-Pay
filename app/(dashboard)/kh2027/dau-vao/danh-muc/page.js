@@ -61,9 +61,9 @@ export default function DauVaoList() {
                     <b>{it.project}</b> <MaLink it={it} />
                     {it.note && <div className="k7-cap">{it.note}</div>}
                   </td>
-                  <td>{it.target || <span className="k7-dim">Cần xác nhận</span>}</td>
+                  <td>{it.target || <span className="k7-dim">Đang cập nhật</span>}</td>
                   <td className="c"><KbTag kb={it.kb} /></td>
-                  <td className="nw">{it.golive ? goliveLabel(it.golive) : <span className="k7-dim">Cần xác nhận</span>}</td>
+                  <td className="nw">{it.golive ? goliveLabel(it.golive) : <span className="k7-dim">Đang cập nhật</span>}</td>
                   <td className="nw"><StatusPill status={it.status} /></td>
                   {d.isAdmin && (
                     <td><button type="button" className="k7-btn sm" onClick={() => setEdit(it)}>Sửa</button></td>
