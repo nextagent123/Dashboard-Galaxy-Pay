@@ -1,0 +1,72 @@
+/* Quản lý đầu vào 2027 – dùng chung nền k7 của Kế hoạch 2027 */
+.dv-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--text-dim); opacity: .55; }
+.dv-dot.golive { background: var(--green); opacity: 1; }
+.dv-dot.tich_hop { background: var(--accent); opacity: 1; }
+.dv-dot.tiem_nang { background: var(--red); opacity: 1; }
+.dv-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-dim); align-items: center; }
+.dv-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dv-flow { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--fc); color: #fff; font-size: 11px; font-weight: 800; flex: none; }
+.dv-kb { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: var(--accent-soft-bg); color: var(--accent); letter-spacing: .02em; }
+.dv-kb.kb2 { background: var(--red-bg); color: var(--red); }
+.dv-ma { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--sunken); padding: 1px 6px; border-radius: 5px; text-decoration: none; white-space: nowrap; }
+.dv-ma:hover { text-decoration: underline; }
+
+/* Sơ đồ luồng */
+.dv-map { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; overflow-x: auto; }
+.dv-hub { background: linear-gradient(160deg, var(--accent), #4b2fc4); color: #fff; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; padding: 14px 8px; }
+.dv-hub b { font-size: 15px; letter-spacing: .04em; }
+.dv-hub span { font-size: 11px; opacity: .85; }
+.dv-bands { display: flex; flex-direction: column; gap: 12px; min-width: 760px; }
+.dv-cols { display: grid; grid-template-columns: 180px 170px 1fr; gap: 10px; font-size: 11.5px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: .05em; padding: 0 12px; }
+.dv-band { border-radius: 12px; padding: 10px 12px 12px; background: color-mix(in srgb, var(--fc) 7%, var(--card-bg)); border: 1px solid color-mix(in srgb, var(--fc) 22%, transparent); display: flex; flex-direction: column; gap: 8px; }
+.dv-band h3 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--fc); text-transform: uppercase; letter-spacing: .04em; }
+.dv-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.dv-row.direct { grid-template-columns: 360px minmax(0, 1fr); }
+.dv-sub { display: flex; flex-direction: column; gap: 6px; }
+.dv-subrow { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 10px; align-items: center; }
+.dv-box { border-radius: 9px; padding: 7px 10px; display: flex; flex-direction: column; justify-content: center; gap: 2px; font-size: 12.5px; min-height: 34px; }
+.dv-box.bank { background: var(--card-bg); border: 1.5px solid color-mix(in srgb, var(--fc) 45%, transparent); color: var(--text); text-align: center; }
+.dv-box.partner { background: var(--fc); color: #fff; text-align: center; font-size: 12px; }
+.dv-box.strong { background: var(--fc); color: #fff; }
+.dv-box.strong b { font-size: 14px; letter-spacing: .03em; }
+.dv-box.strong span { font-size: 11.5px; opacity: .9; }
+.dv-projects { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.dv-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text); font: inherit; font-size: 12.5px; cursor: default; text-align: left; }
+.dv-chip.edit { cursor: pointer; }
+.dv-chip.edit:hover { border-color: var(--accent); box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 18%, transparent); }
+.dv-chip .when { font-size: 11px; font-weight: 700; color: var(--text-dim); }
+.dv-todo { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.dv-todo li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+.dv-todo li:last-child { border-bottom: 0; padding-bottom: 0; }
+.dv-todo li b { color: var(--text); }
+.dv-todo li span { color: var(--text-dim); }
+.dv-todo li.warn b { color: var(--amber); }
+.dv-quarters .dv-todo li { grid-template-columns: 34px minmax(0, 1fr); }
+
+/* Danh mục */
+.dv-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.dv-table td { vertical-align: top; }
+.dv-table .nw { white-space: nowrap; }
+
+/* Gantt tiến độ */
+.dv-gantt { width: 100%; min-width: 980px; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
+.dv-gantt th { font-size: 11px; font-weight: 700; color: var(--text-dim); padding: 6px 4px; text-align: center; }
+.dv-gantt th.l, .dv-gantt td.l { text-align: left; width: 330px; }
+.dv-gantt th.qh { background: var(--accent); color: #fff; border-radius: 8px 8px 0 0; }
+.dv-gantt th.qh.q0 { background: #8f74f7; }
+.dv-gantt td { border-bottom: 1px solid var(--border); padding: 4px; text-align: center; height: 38px; }
+.dv-gantt td.q0, .dv-gantt th.mh.q0 { background: var(--sunken); }
+.dv-gantt td.y26, .dv-gantt th.y26 { background: var(--green-bg); }
+.dv-gantt td.nm, .dv-gantt th.nm { background: var(--red-bg); color: var(--red); font-size: 11px; font-style: italic; width: 92px; }
+.dv-gsec td { background: color-mix(in srgb, var(--fc) 9%, transparent) !important; color: var(--fc); font-weight: 800; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; text-align: left; height: 30px; }
+.dv-gsec td .dv-flow { margin-right: 6px; vertical-align: middle; }
+.dv-glabel { display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; font: inherit; color: var(--text); text-align: left; cursor: default; }
+.dv-glabel.edit { cursor: pointer; }
+.dv-glabel.edit:hover b { color: var(--accent); text-decoration: underline; }
+.dv-glabel > span { display: flex; flex-direction: column; gap: 1px; }
+.dv-glabel .t { display: block; }
+.dv-glabel small { font-size: 11px; color: var(--text-dim); }
+.dv-mk { display: inline-block; width: 13px; height: 13px; vertical-align: middle; }
+.dv-mk.done { border-radius: 50%; background: var(--green); }
+.dv-mk.kb1 { background: var(--accent); transform: rotate(45deg) scale(.85); border-radius: 2px; }
+.dv-mk.kb2 { background: var(--red); transform: rotate(45deg) scale(.85); border-radius: 2px; }

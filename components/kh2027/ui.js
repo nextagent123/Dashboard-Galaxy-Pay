@@ -9,9 +9,9 @@ export const KH27_TABS = [
   { href: "/kh2027", label: "Tổng quan", sec: "Theo dõi" },
   { href: "/kh2027/nhom", label: "Theo nhóm" },
   { href: "/kh2027/pipeline", label: "Pipeline go-live" },
-  { href: "/kh2027/du-an", label: "Danh sách dự án" },
-  { href: "/kh2027/nhap-so", label: "Nhập số liệu", sec: "Cập nhật" },
-  { href: "/kh2027/bao-cao", label: "Báo cáo 1 trang" },
+  { href: "/kh2027/dau-vao", label: "Đầu vào: Sơ đồ luồng", sec: "Quản lý đầu vào" },
+  { href: "/kh2027/dau-vao/danh-muc", label: "Danh mục đầu vào" },
+  { href: "/kh2027/dau-vao/tien-do", label: "Tiến độ đầu vào" },
   { href: "/kh2027/phan-quyen", label: "Phân quyền", sec: "Quản trị" },
 ];
 
@@ -20,7 +20,7 @@ export function Kh27Nav() {
   return (
     <nav className="k7-nav" aria-label="Kế hoạch 2027">
       {KH27_TABS.map((t) => {
-        const on = t.href === "/kh2027" ? path === t.href : path.startsWith(t.href);
+        const on = t.href === "/kh2027" || t.href === "/kh2027/dau-vao" ? path === t.href : path.startsWith(t.href);
         return (
           <span key={t.href} className="k7-navitem">
             {t.sec && t.href !== "/kh2027" && <span className="k7-navsep" aria-hidden="true" />}
