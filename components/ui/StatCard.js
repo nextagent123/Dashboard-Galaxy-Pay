@@ -5,7 +5,7 @@ export default function StatCard({ label, val, sub, deltaStr, deltaColor }) {
       <div className="kpi-card__label">{label}</div>
       <div className="stat-card__val mono">{val}</div>
       {sub && <div className="stat-card__sub">{sub}</div>}
-      {deltaStr && <div className="stat-card__sub" style={{ color: deltaColor, fontWeight: 600 }}>{deltaStr}</div>}
+      {deltaStr && <div className="stat-card__sub" style={{ color: deltaColor, fontWeight: 500 }}>{deltaStr}</div>}
     </div>
   );
 }

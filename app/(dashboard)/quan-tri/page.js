@@ -7,7 +7,7 @@ import { NAV_SECTIONS } from "@/lib/nav";
 const INPUT = {
   background: "var(--surface-soft)",
   border: "1px solid var(--border)",
-  borderRadius: 9,
+  borderRadius: 12,
   padding: "10px 12px",
   fontSize: 13.5,
   color: "var(--text-strong)",
@@ -60,14 +60,14 @@ function RoutesPicker({ value, onChange }) {
           onChange={toggleFullAccess}
           style={{ accentColor: "var(--accent)", width: 16, height: 16 }}
         />
-        <span style={{ fontSize: 13, fontWeight: 600, color: isFullAccess ? "var(--green)" : "var(--text-dim)" }}>
+        <span style={{ fontSize: 13, fontWeight: 500, color: isFullAccess ? "var(--green)" : "var(--text-dim)" }}>
           Toàn quyền truy cập
         </span>
       </label>
       {!isFullAccess && (
         <div style={{
           display: "flex", flexDirection: "column", gap: 6,
-          padding: "12px 14px", borderRadius: 10,
+          padding: "12px 14px", borderRadius: 14,
           background: "var(--surface-hover)", border: "1px solid var(--border-soft)",
           maxHeight: 240, overflowY: "auto",
         }}>
@@ -84,7 +84,7 @@ function RoutesPicker({ value, onChange }) {
                     onChange={() => toggleSection(s.routes)}
                     style={{ accentColor: "var(--accent)", width: 14, height: 14 }}
                   />
-                  <span style={{ fontSize: 12, fontWeight: 700, color: "var(--text-dim)", }}>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-dim)", }}>
                     {s.header}
                   </span>
                 </label>
@@ -197,7 +197,7 @@ export default function QuanTriPage() {
 
   return (
     <>
-      <h1 style={{ fontSize: 26, fontWeight: 700, letterSpacing: -0.4, marginBottom: -16 }}>
+      <h1 style={{ fontSize: 26, fontWeight: 600, letterSpacing: -0.4, marginBottom: -16 }}>
         Quản lý tài khoản
       </h1>
       <p style={{ fontSize: 14, color: "var(--text-dim)" }}>
@@ -207,15 +207,15 @@ export default function QuanTriPage() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 14 }}>
         <div className="card" style={{ padding: "18px 20px", display: "flex", alignItems: "center", gap: 14 }}>
           <div style={{
-            width: 42, height: 42, borderRadius: 12,
+            width: 42, height: 42, borderRadius: 20,
             background: "var(--accent-solid)",
             display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: 18, fontWeight: 700, color: "#fff",
+            fontSize: 18, fontWeight: 600, color: "#fff",
           }}>
             {allUsers.length}
           </div>
           <div>
-            <div style={{ fontSize: 14, fontWeight: 700 }}>Tổng tài khoản</div>
+            <div style={{ fontSize: 14, fontWeight: 600 }}>Tổng tài khoản</div>
             <div style={{ fontSize: 12, color: "var(--text-dim)" }}>
               {defaultCount} mặc định · {dynamicCount} Supabase
             </div>
@@ -224,7 +224,7 @@ export default function QuanTriPage() {
 
         <div className="card" style={{ padding: "18px 20px", display: "flex", alignItems: "center", gap: 14 }}>
           <div style={{
-            width: 42, height: 42, borderRadius: 12,
+            width: 42, height: 42, borderRadius: 20,
             background: "var(--green)",
             display: "flex", alignItems: "center", justifyContent: "center",
           }}>
@@ -233,14 +233,14 @@ export default function QuanTriPage() {
             </svg>
           </div>
           <div>
-            <div style={{ fontSize: 14, fontWeight: 700 }}>Lưu trữ</div>
+            <div style={{ fontSize: 14, fontWeight: 600 }}>Lưu trữ</div>
             <div style={{ fontSize: 12, color: "var(--text-dim)" }}>Supabase · Đồng bộ mọi thiết bị</div>
           </div>
         </div>
 
         <div className="card" style={{ padding: "18px 20px", display: "flex", alignItems: "center", gap: 14 }}>
           <div style={{
-            width: 42, height: 42, borderRadius: 12,
+            width: 42, height: 42, borderRadius: 20,
             background: "var(--amber)",
             display: "flex", alignItems: "center", justifyContent: "center",
           }}>
@@ -249,14 +249,14 @@ export default function QuanTriPage() {
             </svg>
           </div>
           <div>
-            <div style={{ fontSize: 14, fontWeight: 700 }}>Bảo mật</div>
+            <div style={{ fontSize: 14, fontWeight: 600 }}>Bảo mật</div>
             <div style={{ fontSize: 12, color: "var(--text-dim)" }}>Mật khẩu SHA-256</div>
           </div>
         </div>
       </div>
 
       {success && (
-        <div style={{ fontSize: 12.5, color: "var(--green)", background: "color-mix(in srgb, var(--green) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--green) 22%, transparent)", borderRadius: 8, padding: "9px 12px", marginBottom: 16 }}>
+        <div style={{ fontSize: 12.5, color: "var(--green)", background: "color-mix(in srgb, var(--green) 8%, transparent)", border: "none", borderRadius: 12, padding: "9px 12px", marginBottom: 16 }}>
           {success}
         </div>
       )}
@@ -268,7 +268,7 @@ export default function QuanTriPage() {
           borderBottom: "1px solid var(--border-soft)",
           display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12,
         }}>
-          <div style={{ fontSize: 13, fontWeight: 700, }}>
+          <div style={{ fontSize: 13, fontWeight: 600, }}>
             Danh sách người dùng
           </div>
           <input
@@ -300,17 +300,17 @@ export default function QuanTriPage() {
                   <tr key={u.u} style={{ borderBottom: "1px solid var(--border-faint)" }}>
                     <td style={{ ...TD, width: 48 }}>
                       <div style={{
-                        width: 32, height: 32, borderRadius: 9,
+                        width: 32, height: 32, borderRadius: 12,
                         background: u.isDefault
                           ? "var(--text-faint)"
                           : "#1a4a4a",
                         display: "flex", alignItems: "center", justifyContent: "center",
-                        fontWeight: 700, fontSize: 12, color: "#fff",
+                        fontWeight: 600, fontSize: 12, color: "#fff",
                       }}>
                         {u.ini}
                       </div>
                     </td>
-                    <td style={{ ...TD, fontWeight: 600 }}>{u.name}</td>
+                    <td style={{ ...TD, fontWeight: 500 }}>{u.name}</td>
                     <td style={TD}>
                       <span className="mono" style={{ color: "var(--accent-soft)", fontSize: 12 }}>@{u.u}</span>
                     </td>
@@ -318,29 +318,29 @@ export default function QuanTriPage() {
                     <td style={TD}>
                       {u.isAdmin ? (
                         <span style={{
-                          display: "inline-block", padding: "3px 8px", borderRadius: 6,
-                          fontSize: 12, fontWeight: 600,
+                          display: "inline-block", padding: "3px 8px", borderRadius: 8,
+                          fontSize: 12, fontWeight: 500,
                           background: "color-mix(in srgb, var(--amber) 12%, transparent)", color: "var(--amber)",
-                          border: "1px solid color-mix(in srgb, var(--amber) 25%, transparent)",
+                          border: "none",
                         }}>Admin</span>
                       ) : (
                         <span style={{
-                          display: "inline-block", padding: "3px 8px", borderRadius: 6,
-                          fontSize: 12, fontWeight: 600,
+                          display: "inline-block", padding: "3px 8px", borderRadius: 8,
+                          fontSize: 12, fontWeight: 500,
                           background: "rgba(107,114,128,0.12)", color: "var(--text-faint)",
                           border: "1px solid rgba(107,114,128,0.2)",
                         }}>User</span>
                       )}
                     </td>
                     <td style={TD}>
-                      <span style={{ fontSize: 12, color: u.allowedRoutes ? "var(--amber)" : "var(--green)", fontWeight: 600 }}>
+                      <span style={{ fontSize: 12, color: u.allowedRoutes ? "var(--amber)" : "var(--green)", fontWeight: 500 }}>
                         {u.allowedRoutes ? `${routeCount} trang` : "Toàn quyền"}
                       </span>
                     </td>
                     <td style={TD}>
                       <span style={{
-                        display: "inline-block", padding: "3px 8px", borderRadius: 6,
-                        fontSize: 12, fontWeight: 600,
+                        display: "inline-block", padding: "3px 8px", borderRadius: 8,
+                        fontSize: 12, fontWeight: 500,
                         background: u.isDefault ? "color-mix(in srgb, var(--accent) 12%, transparent)" : "color-mix(in srgb, var(--green) 12%, transparent)",
                         color: u.isDefault ? "var(--accent-light)" : "var(--green)",
                         border: `1px solid ${u.isDefault ? "color-mix(in srgb, var(--accent) 25%, transparent)" : "color-mix(in srgb, var(--green) 25%, transparent)"}`,
@@ -383,7 +383,7 @@ export default function QuanTriPage() {
       {/* Edit permissions */}
       {editTarget && (
         <div className="card" style={{ padding: "20px", marginBottom: 24 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: "var(--accent-light)", marginBottom: 14 }}>
+          <div style={{ fontSize: 13, fontWeight: 600, color: "var(--accent-light)", marginBottom: 14 }}>
             Phân quyền cho @{editTarget}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -394,24 +394,24 @@ export default function QuanTriPage() {
                 onChange={(e) => setEditAdmin(e.target.checked)}
                 style={{ accentColor: "var(--amber)", width: 16, height: 16 }}
               />
-              <span style={{ fontSize: 13, fontWeight: 600, color: editAdmin ? "var(--amber)" : "var(--text-dim)" }}>
+              <span style={{ fontSize: 13, fontWeight: 500, color: editAdmin ? "var(--amber)" : "var(--text-dim)" }}>
                 Quyền Admin (xem tất cả trang, quản trị hệ thống)
               </span>
             </label>
             <div>
-              <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-dim)", marginBottom: 8 }}>Trang được truy cập:</div>
+              <div style={{ fontSize: 12, fontWeight: 500, color: "var(--text-dim)", marginBottom: 8 }}>Trang được truy cập:</div>
               <RoutesPicker value={editRoutes} onChange={setEditRoutes} />
             </div>
             <div style={{ display: "flex", gap: 8, marginTop: 4 }}>
               <button onClick={handleEditSave} style={{
-                padding: "8px 16px", border: "none", borderRadius: 8,
+                padding: "8px 16px", border: "none", borderRadius: 12,
                 background: "var(--accent-solid)", color: "#fff",
-                fontSize: 12.5, fontWeight: 700, cursor: "pointer",
+                fontSize: 12.5, fontWeight: 600, cursor: "pointer",
               }}>Lưu</button>
               <button onClick={() => setEditTarget(null)} style={{
                 padding: "8px 16px", border: "1px solid var(--border)",
-                background: "transparent", color: "var(--text-dim)", borderRadius: 8,
-                fontSize: 12.5, fontWeight: 600, cursor: "pointer",
+                background: "transparent", color: "var(--text-dim)", borderRadius: 12,
+                fontSize: 12.5, fontWeight: 500, cursor: "pointer",
               }}>Hủy</button>
             </div>
           </div>
@@ -422,7 +422,7 @@ export default function QuanTriPage() {
       {resetTarget && (
         <div className="card" style={{ padding: "20px", marginBottom: 24 }}>
           <form onSubmit={handleResetSubmit} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: "var(--accent-light)" }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "var(--accent-light)" }}>
               Đổi mật khẩu cho @{resetTarget}
             </div>
             <input type="password" value={resetPw} onChange={(e) => setResetPw(e.target.value)} placeholder="Mật khẩu mới (min 6 ký tự)" style={{ ...INPUT, }} autoFocus />
@@ -430,14 +430,14 @@ export default function QuanTriPage() {
             {resetErr && <div style={{ fontSize: 12, color: "var(--red)" }}>{resetErr}</div>}
             <div style={{ display: "flex", gap: 8 }}>
               <button type="submit" style={{
-                padding: "8px 16px", border: "none", borderRadius: 8,
+                padding: "8px 16px", border: "none", borderRadius: 12,
                 background: "var(--accent-solid)", color: "#fff",
-                fontSize: 12.5, fontWeight: 700, cursor: "pointer",
+                fontSize: 12.5, fontWeight: 600, cursor: "pointer",
               }}>Xác nhận</button>
               <button type="button" onClick={() => setResetTarget(null)} style={{
                 padding: "8px 16px", border: "1px solid var(--border)",
-                background: "transparent", color: "var(--text-dim)", borderRadius: 8,
-                fontSize: 12.5, fontWeight: 600, cursor: "pointer",
+                background: "transparent", color: "var(--text-dim)", borderRadius: 12,
+                fontSize: 12.5, fontWeight: 500, cursor: "pointer",
               }}>Hủy</button>
             </div>
           </form>
@@ -449,7 +449,7 @@ export default function QuanTriPage() {
         <div style={{
           padding: "16px 20px",
           borderBottom: "1px solid var(--border-soft)",
-          fontSize: 13, fontWeight: 700,
+          fontSize: 13, fontWeight: 600,
         }}>
           Tạo tài khoản mới
         </div>
@@ -466,11 +466,11 @@ export default function QuanTriPage() {
           </div>
 
           <div style={{
-            padding: "14px 16px", borderRadius: 10,
+            padding: "14px 16px", borderRadius: 14,
             background: "var(--surface-hover)", border: "1px solid var(--border-soft)",
             display: "flex", flexDirection: "column", gap: 12,
           }}>
-            <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-dim)", }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-dim)", }}>
               Phân quyền
             </div>
             <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
@@ -480,18 +480,18 @@ export default function QuanTriPage() {
                 onChange={(e) => setNewIsAdmin(e.target.checked)}
                 style={{ accentColor: "var(--amber)", width: 16, height: 16 }}
               />
-              <span style={{ fontSize: 13, fontWeight: 600, color: newIsAdmin ? "var(--amber)" : "var(--text-dim)" }}>
+              <span style={{ fontSize: 13, fontWeight: 500, color: newIsAdmin ? "var(--amber)" : "var(--text-dim)" }}>
                 Quyền Admin
               </span>
             </label>
             <div>
-              <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-dim)", marginBottom: 6 }}>Trang được truy cập:</div>
+              <div style={{ fontSize: 12, fontWeight: 500, color: "var(--text-dim)", marginBottom: 6 }}>Trang được truy cập:</div>
               <RoutesPicker value={newRoutes} onChange={setNewRoutes} />
             </div>
           </div>
 
           {error && (
-            <div style={{ fontSize: 12.5, color: "var(--red)", background: "color-mix(in srgb, var(--red) 9%, transparent)", border: "1px solid color-mix(in srgb, var(--red) 20%, transparent)", borderRadius: 8, padding: "9px 12px" }}>
+            <div style={{ fontSize: 12.5, color: "var(--red)", background: "color-mix(in srgb, var(--red) 9%, transparent)", border: "none", borderRadius: 12, padding: "9px 12px" }}>
               {error}
             </div>
           )}
@@ -500,9 +500,9 @@ export default function QuanTriPage() {
             type="submit"
             disabled={loading}
             style={{
-              marginTop: 4, padding: "11px 16px", border: "none", borderRadius: 10,
+              marginTop: 4, padding: "11px 16px", border: "none", borderRadius: 14,
               background: loading ? "var(--text-faint)" : "var(--accent-solid)", color: "#fff",
-              fontSize: 13.5, fontWeight: 700, cursor: loading ? "default" : "pointer",
+              fontSize: 13.5, fontWeight: 600, cursor: loading ? "default" : "pointer",
               boxShadow: loading ? "none" : "0 6px 20px color-mix(in srgb, var(--accent) 30%, transparent)",
             }}
           >
@@ -517,16 +517,16 @@ export default function QuanTriPage() {
 
       <div
         style={{
-          marginTop: 24, padding: "14px 18px", borderRadius: 12,
+          marginTop: 24, padding: "14px 18px", borderRadius: 20,
           background: "var(--surface-hover)", border: "1px solid var(--border-soft)",
           display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{
-            width: 32, height: 32, borderRadius: 8,
+            width: 32, height: 32, borderRadius: 12,
             background: "var(--card-bg)",
-            border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)",
+            border: "none",
             display: "flex", alignItems: "center", justifyContent: "center",
           }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-soft)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -535,7 +535,7 @@ export default function QuanTriPage() {
             </svg>
           </div>
           <div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: "var(--accent-light)" }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: "var(--accent-light)" }}>
               Galaxy Pay Dashboard v2.0
             </div>
             <div style={{ fontSize: 12, color: "var(--text-faint)" }}>
@@ -544,9 +544,9 @@ export default function QuanTriPage() {
           </div>
         </div>
         <div style={{
-          padding: "4px 10px", borderRadius: 6, fontSize: 11.5, fontWeight: 600,
+          padding: "4px 10px", borderRadius: 8, fontSize: 11.5, fontWeight: 500,
           background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)",
-          border: "1px solid color-mix(in srgb, var(--green) 20%, transparent)", whiteSpace: "nowrap",
+          border: "none", whiteSpace: "nowrap",
         }}>
           Stable
         </div>
@@ -559,7 +559,7 @@ const TH = {
   padding: "10px 14px",
   textAlign: "left",
   fontSize: 12,
-  fontWeight: 700,
+  fontWeight: 600,
   color: "var(--text-dim)",
 };
 
@@ -567,33 +567,33 @@ const TD = { padding: "10px 14px" };
 
 const BTN_EDIT = {
   padding: "5px 10px",
-  border: "1px solid color-mix(in srgb, var(--accent) 30%, transparent)",
+  border: "none",
   background: "color-mix(in srgb, var(--accent) 10%, transparent)",
   color: "var(--accent-light)",
-  borderRadius: 7,
+  borderRadius: 8,
   fontSize: 12,
-  fontWeight: 600,
+  fontWeight: 500,
   cursor: "pointer",
 };
 
 const BTN_SETTING = {
   padding: "5px 10px",
-  border: "1px solid color-mix(in srgb, var(--amber) 30%, transparent)",
+  border: "none",
   background: "color-mix(in srgb, var(--amber) 8%, transparent)",
   color: "var(--amber)",
-  borderRadius: 7,
+  borderRadius: 8,
   fontSize: 12,
-  fontWeight: 600,
+  fontWeight: 500,
   cursor: "pointer",
 };
 
 const BTN_DEL = {
   padding: "5px 10px",
-  border: "1px solid color-mix(in srgb, var(--red) 30%, transparent)",
+  border: "none",
   background: "color-mix(in srgb, var(--red) 8%, transparent)",
   color: "var(--red)",
-  borderRadius: 7,
+  borderRadius: 8,
   fontSize: 12,
-  fontWeight: 600,
+  fontWeight: 500,
   cursor: "pointer",
 };

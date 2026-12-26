@@ -37,8 +37,8 @@ export default function LoaPage() {
         style={{
           position: "relative",
           overflow: "hidden",
-          borderRadius: 12,
-          border: `1px solid color-mix(in srgb, ${ACCENT} 20%, transparent)`,
+          borderRadius: 20,
+          border: "none",
           background: "var(--card-bg)",
           padding: "26px 28px",
         }}
@@ -49,18 +49,18 @@ export default function LoaPage() {
         <div style={{ position: "relative", display: "flex", alignItems: "center", gap: 18 }}>
           <div
             style={{
-              width: 54, height: 54, borderRadius: 12, background: `${ACCENT}`,
+              width: 54, height: 54, borderRadius: 20, background: `${ACCENT}`,
               display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
-              boxShadow: `0 8px 24px color-mix(in srgb, ${ACCENT} 27%, transparent)`,
+              boxShadow: "none",
             }}
           >
             <SoundboxIcon size={26} color="#fff" />
           </div>
           <div>
-            <div style={{ fontSize: 12, color: ACCENT, fontWeight: 700 }}>Rollout · Thiết bị Loa thanh toán</div>
+            <div style={{ fontSize: 12, color: ACCENT, fontWeight: 600 }}>Rollout · Thiết bị Loa thanh toán</div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginTop: 4 }}>
-              <span className="mono" style={{ fontSize: 34, fontWeight: 700, color: "var(--text-strong)", letterSpacing: -1 }}>{r.totalUnitsStr}</span>
-              <span style={{ fontSize: 13, color: "var(--text-dim)", fontWeight: 600 }}>thiết bị đã bán ra · {r.kpiCards[0].val} nguồn khách hàng</span>
+              <span className="mono" style={{ fontSize: 34, fontWeight: 600, color: "var(--text-strong)", letterSpacing: -1 }}>{r.totalUnitsStr}</span>
+              <span style={{ fontSize: 13, color: "var(--text-dim)", fontWeight: 500 }}>thiết bị đã bán ra · {r.kpiCards[0].val} nguồn khách hàng</span>
             </div>
           </div>
         </div>
@@ -76,7 +76,7 @@ export default function LoaPage() {
       <section className="card" style={{ padding: "22px 24px" }}>
         <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 14, flexWrap: "wrap", gap: 12 }}>
           <div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-strong)" }}>Chi tiết theo nguồn khách hàng</div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text-strong)" }}>Chi tiết theo nguồn khách hàng</div>
             <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>Theo đúng thứ tự sheet nguồn · Số liệu chưa gồm VAT</div>
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -85,7 +85,7 @@ export default function LoaPage() {
                 key={f.value}
                 onClick={() => setFilter(f.value)}
                 style={{
-                  fontSize: 12, fontWeight: 700, padding: "7px 13px", borderRadius: 999,
+                  fontSize: 12, fontWeight: 600, padding: "7px 13px", borderRadius: 999,
                   border: `1px solid ${filter === f.value ? ACCENT : "var(--border)"}`,
                   background: filter === f.value ? ACCENT : "transparent",
                   color: filter === f.value ? "var(--card-bg)" : "var(--text-dim)",
@@ -98,28 +98,28 @@ export default function LoaPage() {
           </div>
         </div>
 
-        <div className="table-wrap" style={{ border: "1px solid var(--border-soft)", borderRadius: 10 }}>
+        <div className="table-wrap" style={{ border: "1px solid var(--border-soft)", borderRadius: 14 }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5, minWidth: 760 }}>
             <thead>
               <tr style={{ background: "var(--surface-soft)" }}>
-                <th style={{ padding: "9px 10px", textAlign: "right", color: "var(--text-dim)", fontWeight: 700, fontSize: 12, width: 40 }}>STT</th>
-                <th style={{ padding: "9px 10px", textAlign: "left", color: "var(--text-dim)", fontWeight: 700, fontSize: 12 }}>Nguồn khách hàng</th>
-                <th style={{ padding: "9px 10px", textAlign: "right", color: "var(--text-dim)", fontWeight: 700, fontSize: 12 }}>Số lượng thiết bị</th>
-                <th style={{ padding: "9px 10px", textAlign: "right", color: "var(--text-dim)", fontWeight: 700, fontSize: 12 }}>Doanh thu</th>
-                <th style={{ padding: "9px 10px", textAlign: "right", color: "var(--text-dim)", fontWeight: 700, fontSize: 12 }}>Lợi nhuận gộp</th>
-                <th style={{ padding: "9px 10px", textAlign: "left", color: "var(--text-dim)", fontWeight: 700, fontSize: 12 }}>Tình trạng</th>
+                <th style={{ padding: "9px 10px", textAlign: "right", color: "var(--text-dim)", fontWeight: 600, fontSize: 12, width: 40 }}>STT</th>
+                <th style={{ padding: "9px 10px", textAlign: "left", color: "var(--text-dim)", fontWeight: 600, fontSize: 12 }}>Nguồn khách hàng</th>
+                <th style={{ padding: "9px 10px", textAlign: "right", color: "var(--text-dim)", fontWeight: 600, fontSize: 12 }}>Số lượng thiết bị</th>
+                <th style={{ padding: "9px 10px", textAlign: "right", color: "var(--text-dim)", fontWeight: 600, fontSize: 12 }}>Doanh thu</th>
+                <th style={{ padding: "9px 10px", textAlign: "right", color: "var(--text-dim)", fontWeight: 600, fontSize: 12 }}>Lợi nhuận gộp</th>
+                <th style={{ padding: "9px 10px", textAlign: "left", color: "var(--text-dim)", fontWeight: 600, fontSize: 12 }}>Tình trạng</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((row) => (
                 <tr key={row.stt}>
                   <td className="mono" style={{ padding: "12px 10px", borderTop: "1px solid var(--border-soft)", textAlign: "right", color: "var(--text-dim)" }}>{row.stt}</td>
-                  <td style={{ padding: "12px 10px", borderTop: "1px solid var(--border-soft)", fontWeight: 700, color: "var(--text-strong)" }}>{row.name}</td>
-                  <td className="mono" style={{ padding: "12px 10px", borderTop: "1px solid var(--border-soft)", textAlign: "right", fontWeight: 700 }}>{row.unitsStr}</td>
-                  <td className="mono" style={{ padding: "12px 10px", borderTop: "1px solid var(--border-soft)", textAlign: "right", fontWeight: 700, color: ACCENT }}>{row.revenueStr}</td>
+                  <td style={{ padding: "12px 10px", borderTop: "1px solid var(--border-soft)", fontWeight: 600, color: "var(--text-strong)" }}>{row.name}</td>
+                  <td className="mono" style={{ padding: "12px 10px", borderTop: "1px solid var(--border-soft)", textAlign: "right", fontWeight: 600 }}>{row.unitsStr}</td>
+                  <td className="mono" style={{ padding: "12px 10px", borderTop: "1px solid var(--border-soft)", textAlign: "right", fontWeight: 600, color: ACCENT }}>{row.revenueStr}</td>
                   <td className="mono" style={{ padding: "12px 10px", borderTop: "1px solid var(--border-soft)", textAlign: "right", color: "var(--text)" }}>{row.grossProfitStr}</td>
                   <td style={{ padding: "12px 10px", borderTop: "1px solid var(--border-soft)" }}>
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 700, padding: "5px 10px", borderRadius: 7, color: row.statusColor, background: row.statusBg }}>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 600, padding: "5px 10px", borderRadius: 8, color: row.statusColor, background: row.statusBg }}>
                       <span style={{ width: 6, height: 6, borderRadius: "50%", background: row.statusColor }} />
                       {row.statusLabel}
                     </span>
@@ -130,10 +130,10 @@ export default function LoaPage() {
             <tfoot>
               <tr>
                 <td></td>
-                <td style={{ padding: "12px 10px", borderTop: "1px solid var(--border)", fontWeight: 700, color: "var(--text-dim)" }}>Tổng cộng</td>
-                <td className="mono" style={{ padding: "12px 10px", borderTop: "1px solid var(--border)", textAlign: "right", fontWeight: 700 }}>{r.totalUnitsStr}</td>
-                <td className="mono" style={{ padding: "12px 10px", borderTop: "1px solid var(--border)", textAlign: "right", fontWeight: 700, color: ACCENT }}>{r.totalRevenueStr}</td>
-                <td className="mono" style={{ padding: "12px 10px", borderTop: "1px solid var(--border)", textAlign: "right", fontWeight: 700, color: "var(--text)" }}>{r.totalGrossProfitStr}</td>
+                <td style={{ padding: "12px 10px", borderTop: "1px solid var(--border)", fontWeight: 600, color: "var(--text-dim)" }}>Tổng cộng</td>
+                <td className="mono" style={{ padding: "12px 10px", borderTop: "1px solid var(--border)", textAlign: "right", fontWeight: 600 }}>{r.totalUnitsStr}</td>
+                <td className="mono" style={{ padding: "12px 10px", borderTop: "1px solid var(--border)", textAlign: "right", fontWeight: 600, color: ACCENT }}>{r.totalRevenueStr}</td>
+                <td className="mono" style={{ padding: "12px 10px", borderTop: "1px solid var(--border)", textAlign: "right", fontWeight: 600, color: "var(--text)" }}>{r.totalGrossProfitStr}</td>
                 <td style={{ borderTop: "1px solid var(--border)" }}></td>
               </tr>
             </tfoot>

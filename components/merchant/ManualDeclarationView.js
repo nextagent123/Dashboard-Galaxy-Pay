@@ -197,13 +197,13 @@ export default function ManualDeclarationView({ merchants, loading, onRefresh })
 
       {result && (
         <div style={{
-          padding: "14px 18px", borderRadius: 10, marginBottom: 16,
+          padding: "14px 18px", borderRadius: 14, marginBottom: 16,
           background: result.ok ? "color-mix(in srgb, var(--green) 8%, transparent)" : "color-mix(in srgb, var(--red) 8%, transparent)",
           border: `1px solid ${result.ok ? "color-mix(in srgb, var(--green) 20%, transparent)" : "color-mix(in srgb, var(--red) 20%, transparent)"}`,
           display: "flex", justifyContent: "space-between", alignItems: "center",
         }}>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: result.ok ? "var(--green)" : "var(--red)" }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: result.ok ? "var(--green)" : "var(--red)" }}>
               {result.ok ? "Tạo merchant thành công" : "Lỗi"}
             </div>
             <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>
@@ -290,7 +290,7 @@ export default function ManualDeclarationView({ merchants, loading, onRefresh })
                         type="button"
                         onClick={() => togglePayment(pm.key)}
                         style={{
-                          padding: "6px 14px", borderRadius: 8, fontSize: 12, fontWeight: 600,
+                          padding: "6px 14px", borderRadius: 12, fontSize: 12, fontWeight: 500,
                           background: active ? "color-mix(in srgb, var(--accent) 12%, transparent)" : "var(--surface-soft)",
                           color: active ? "var(--accent)" : "var(--text-dim)",
                           border: active ? "1px solid color-mix(in srgb, var(--accent) 30%, transparent)" : "1px solid var(--border)",
@@ -328,7 +328,7 @@ export default function ManualDeclarationView({ merchants, loading, onRefresh })
                 style={{
                   ...actionBtn, flex: 1,
                   background: "var(--accent-solid)", color: "#fff",
-                  border: "none", fontWeight: 700,
+                  border: "none", fontWeight: 600,
                 }}
               >
                 Tiếp → Khai báo phí dịch vụ
@@ -356,7 +356,7 @@ export default function ManualDeclarationView({ merchants, loading, onRefresh })
             {/* Fee table */}
             <div>
               <div style={{
-                border: "1px solid var(--border)", borderRadius: 10, overflow: "hidden",
+                border: "1px solid var(--border)", borderRadius: 14, overflow: "hidden",
               }}>
                 <div style={{
                   display: "grid", gridTemplateColumns: "40px 1fr 120px 100px 100px",
@@ -388,7 +388,7 @@ export default function ManualDeclarationView({ merchants, loading, onRefresh })
                         style={{ accentColor: "var(--accent)" }}
                       />
                     </label>
-                    <div style={{ fontSize: 12.5, fontWeight: 600, color: "var(--text)" }}>{fee.label}</div>
+                    <div style={{ fontSize: 12.5, fontWeight: 500, color: "var(--text)" }}>{fee.label}</div>
                     <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                       <input
                         value={fee.rate}
@@ -465,20 +465,20 @@ export default function ManualDeclarationView({ merchants, loading, onRefresh })
 
             {/* Fee summary */}
             <div style={{
-              background: "var(--surface-soft)", borderRadius: 10, padding: "14px 16px",
+              background: "var(--surface-soft)", borderRadius: 14, padding: "14px 16px",
             }}>
-              <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-faint)", marginBottom: 8 }}>
+              <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-faint)", marginBottom: 8 }}>
                 Tóm tắt biểu phí
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 {form.fees.filter((f) => f.enabled).map((f) => (
                   <div key={f.key} style={{
-                    padding: "6px 12px", borderRadius: 8, fontSize: 12,
-                    background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)",
+                    padding: "6px 12px", borderRadius: 12, fontSize: 12,
+                    background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "none",
                     color: "var(--text)",
                   }}>
-                    <span style={{ fontWeight: 600 }}>{f.label}</span>
-                    <span style={{ color: "var(--accent)", fontWeight: 700, marginLeft: 6 }}>
+                    <span style={{ fontWeight: 500 }}>{f.label}</span>
+                    <span style={{ color: "var(--accent)", fontWeight: 600, marginLeft: 6 }}>
                       {f.rate}{f.unit === "%/giao dịch" ? "%" : " VND"}
                     </span>
                   </div>
@@ -504,7 +504,7 @@ export default function ManualDeclarationView({ merchants, loading, onRefresh })
                 style={{
                   ...actionBtn, flex: 1,
                   background: "var(--accent-solid)", color: "#fff",
-                  border: "none", fontWeight: 700,
+                  border: "none", fontWeight: 600,
                   opacity: busy ? 0.6 : 1,
                 }}
               >
@@ -524,15 +524,15 @@ function StepBadge({ num, label, active, done, onClick }) {
       onClick={onClick}
       style={{
         display: "flex", alignItems: "center", gap: 8,
-        padding: "8px 16px", borderRadius: 10, cursor: "pointer",
+        padding: "8px 16px", borderRadius: 14, cursor: "pointer",
         background: active ? "color-mix(in srgb, var(--accent) 10%, transparent)" : done ? "color-mix(in srgb, var(--green) 8%, transparent)" : "var(--surface-soft)",
         border: active ? "1px solid color-mix(in srgb, var(--accent) 30%, transparent)" : done ? "1px solid color-mix(in srgb, var(--green) 20%, transparent)" : "1px solid var(--border)",
         color: active ? "var(--accent)" : done ? "var(--green)" : "var(--text-dim)",
-        fontSize: 12, fontWeight: 600,
+        fontSize: 12, fontWeight: 500,
       }}
     >
       <span style={{
-        width: 22, height: 22, borderRadius: "50%", fontSize: 12, fontWeight: 700,
+        width: 22, height: 22, borderRadius: "50%", fontSize: 12, fontWeight: 600,
         display: "flex", alignItems: "center", justifyContent: "center",
         background: active ? "var(--accent)" : done ? "var(--green)" : "var(--border)",
         color: "#fff",
@@ -566,7 +566,7 @@ function Field({ label, value, onChange, type = "text", placeholder, error }) {
 function SectionLabel({ children }) {
   return (
     <div style={{
-      fontSize: 12, fontWeight: 700, color: "var(--accent-soft)",
+      fontSize: 12, fontWeight: 600, color: "var(--accent-soft)",
     }}>
       {children}
     </div>
@@ -574,25 +574,25 @@ function SectionLabel({ children }) {
 }
 
 const cardStyle = {
-  background: "var(--card-bg)", border: "1px solid var(--border)",
-  borderRadius: 12, padding: "20px 24px",
+  background: "var(--card-bg)", border: "none",
+  borderRadius: 24, padding: "20px 24px",
 };
 const inputStyle = {
   background: "var(--surface-soft)", border: "1px solid var(--border)",
-  borderRadius: 8, padding: "9px 12px", fontSize: 12.5,
+  borderRadius: 12, padding: "9px 12px", fontSize: 12.5,
   color: "var(--text)", outline: "none", width: "100%",
 };
 const labelStyle = {
-  fontSize: 12, fontWeight: 600, color: "var(--text-faint)",
+  fontSize: 12, fontWeight: 500, color: "var(--text-faint)",
 };
 const thStyle = {
-  fontSize: 11.5, fontWeight: 700, color: "var(--text-faint)",
+  fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)",
 };
 const actionBtn = {
-  padding: "11px 20px", borderRadius: 10, fontSize: 13, cursor: "pointer",
+  padding: "11px 20px", borderRadius: 14, fontSize: 13, cursor: "pointer",
 };
 const closeBtnStyle = {
-  padding: "6px 14px", borderRadius: 8, fontSize: 12, fontWeight: 600,
+  padding: "6px 14px", borderRadius: 12, fontSize: 12, fontWeight: 500,
   background: "var(--surface-soft)", color: "var(--text-dim)",
   border: "1px solid var(--border)", cursor: "pointer",
 };

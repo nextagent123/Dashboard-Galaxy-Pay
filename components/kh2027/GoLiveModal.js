@@ -107,13 +107,13 @@ export default function GoLiveModal({ p, k, onClose }) {
         Kinh doanh đồng ý ngày go-live thực tế
       </label>
 
-      <label style={{ display: "flex", flexDirection: "column", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--text-dim)" }}>
+      <label style={{ display: "flex", flexDirection: "column", gap: 5, fontSize: 12, fontWeight: 500, color: "var(--text-dim)" }}>
         Ghi chú vướng mắc (bên đang giữ việc)
         <textarea className="k7-textarea" value={form.blocker} disabled={!canTech || busy} onChange={(e) => set("blocker", e.target.value)} />
       </label>
 
       {canTech && commitChanged && gl.commit && (
-        <label style={{ display: "flex", flexDirection: "column", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--red)" }}>
+        <label style={{ display: "flex", flexDirection: "column", gap: 5, fontSize: 12, fontWeight: 500, color: "var(--red)" }}>
           Lý do đổi ngày cam kết (bắt buộc)
           <input className="k7-input" value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Ví dụ: đối tác chậm bàn giao môi trường UAT" />
         </label>
@@ -134,7 +134,7 @@ export default function GoLiveModal({ p, k, onClose }) {
       </div>
 
       <div>
-        <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-dim)", marginBottom: 6 }}>Lịch sử thay đổi</div>
+        <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-dim)", marginBottom: 6 }}>Lịch sử thay đổi</div>
         <div className="k7-hist">
           {gl.hist.length === 0 && <div>Chưa có thay đổi. Mục tiêu KD mặc định {monthLabel(gl.target)} theo kế hoạch.</div>}
           {gl.hist.map((h, i) => (

@@ -3,8 +3,8 @@
 import { useState } from "react";
 import ChartTooltip from "./ChartTooltip";
 
-// Khối Kinh doanh "Thực đạt vs Kế hoạch" chart: dashed ghost plan bar + solid
-// actual bar, with a % completion badge floating above each pair.
+// Khối Kinh doanh "Thực đạt vs Kế hoạch" chart: a wide pale plan column with the
+// actual bar standing inside it, with a % completion badge floating above each pair.
 export default function PlanActualBarChart({ data, heightPx = 280 }) {
   const [hover, setHover] = useState(null);
   return (
@@ -23,28 +23,22 @@ export default function PlanActualBarChart({ data, heightPx = 280 }) {
                 className="mono"
                 style={{
                   position: "absolute", top: -20, left: "50%", transform: "translateX(-50%)",
-                  fontSize: 11, fontWeight: 700, padding: "2px 6px", borderRadius: 5,
+                  fontSize: 11, fontWeight: 600, padding: "2px 6px", borderRadius: 8,
                   color: b.pctColor, background: b.pctBg, whiteSpace: "nowrap",
                 }}
               >
                 {b.pct}
               </span>
+              <div style={{ position: "absolute", bottom: 0, width: "min(44px, 100%)", height: b.planH, borderRadius: 16, background: "var(--data-plan)" }} />
               <div
                 style={{
-                  width: 22, height: b.planH, borderRadius: "6px 6px 3px 3px",
-                  background: "color-mix(in srgb, var(--accent) 16%, transparent)", border: "1px dashed color-mix(in srgb, var(--accent) 55%, transparent)",
-                  transition: "filter 0.15s", filter: hover === i ? "brightness(1.3)" : "none",
-                }}
-              />
-              <div
-                style={{
-                  width: 22, height: b.actH, borderRadius: "6px 6px 3px 3px", background: b.actBg,
-                  transition: "filter 0.15s", filter: hover === i ? "brightness(1.25)" : "none",
+                  position: "relative", width: "min(24px, 60%)", height: b.actH, borderRadius: 12, background: b.actBg,
+                  transition: "filter 0.15s", filter: hover === i ? "brightness(1.08)" : "none",
                 }}
               />
             </div>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
-              <span className="mono" style={{ fontSize: 11, color: b.actColor, fontWeight: 700 }}>{b.actV}</span>
+              <span className="mono" style={{ fontSize: 11, color: b.actColor, fontWeight: 600 }}>{b.actV}</span>
               <span style={{ fontSize: 12, color: b.labelColor, fontWeight: b.labelWeight }}>T{b.label}</span>
             </div>
           </div>
@@ -52,10 +46,10 @@ export default function PlanActualBarChart({ data, heightPx = 280 }) {
       </div>
       {hover != null && (
         <ChartTooltip x={((hover + 0.5) / data.length) * 100} y={0}>
-          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 12 }}>Tháng {data[hover].label}</div>
+          <div style={{ fontWeight: 600, color: "var(--text-dim)", fontSize: 12 }}>Tháng {data[hover].label}</div>
           <div style={{ color: "var(--accent-light)" }}>Kế hoạch: <b>{data[hover].planVStr ?? "—"}</b></div>
           <div style={{ color: data[hover].actColor }}>Thực tế: <b>{data[hover].actV}</b></div>
-          <div style={{ color: data[hover].pctColor, fontWeight: 700 }}>{data[hover].pct}</div>
+          <div style={{ color: data[hover].pctColor, fontWeight: 600 }}>{data[hover].pct}</div>
         </ChartTooltip>
       )}
     </div>

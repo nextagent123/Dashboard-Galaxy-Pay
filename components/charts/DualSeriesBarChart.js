@@ -1,5 +1,7 @@
 "use client";
 
+import { fillOf } from "@/components/charts/chartColors";
+
 import { useState } from "react";
 import ChartTooltip from "./ChartTooltip";
 import useChartWidth from "./useChartWidth";
@@ -30,11 +32,11 @@ export default function DualSeriesBarChart({ data, seriesA, seriesB, colorA, col
           const keyB = `${i}-b`;
           return (
             <g key={i}>
-              <rect x={gx} y={ay} width={barW} height={Math.max(pT + iH - ay, 1)} fill={colorA} rx={3} opacity={hover === keyA ? 1 : 0.9} style={{ transition: "opacity 0.15s" }} />
-              <rect x={gx + barW + barGap} y={by} width={barW} height={Math.max(pT + iH - by, 1)} fill={colorB} rx={3} opacity={hover === keyB ? 1 : 0.9} style={{ transition: "opacity 0.15s" }} />
+              <rect x={gx} y={ay} width={barW} height={Math.max(pT + iH - ay, 1)} fill={fillOf(colorA)} rx={8} opacity={hover === keyA ? 0.8 : 1} style={{ transition: "opacity 0.15s" }} />
+              <rect x={gx + barW + barGap} y={by} width={barW} height={Math.max(pT + iH - by, 1)} fill={fillOf(colorB)} rx={8} opacity={hover === keyB ? 0.8 : 1} style={{ transition: "opacity 0.15s" }} />
               <rect x={gx - 2} y={pT} width={barW + 4} height={iH} fill="transparent" onMouseEnter={() => setHover(keyA)} onMouseLeave={() => setHover(null)} style={{ cursor: "pointer" }} />
               <rect x={gx + barW + barGap - 2} y={pT} width={barW + 4} height={iH} fill="transparent" onMouseEnter={() => setHover(keyB)} onMouseLeave={() => setHover(null)} style={{ cursor: "pointer" }} />
-              <text x={pL + i * groupW + groupW / 2} y={cH - 14} fontSize={11.5} fill="var(--text-dim)" textAnchor="middle" fontWeight={600}>
+              <text x={pL + i * groupW + groupW / 2} y={cH - 14} fontSize={11.5} fill="var(--text-dim)" textAnchor="middle" fontWeight={500}>
                 {d.label}
               </text>
             </g>
@@ -53,8 +55,8 @@ export default function DualSeriesBarChart({ data, seriesA, seriesB, colorA, col
           const color = isA ? colorA : colorB;
           return (
             <ChartTooltip x={((bx + barW / 2) / cW) * 100} y={(y(val) / cH) * 100}>
-              <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 12 }}>{d.label}</div>
-              <div style={{ color, fontWeight: 700 }}>{fmt(val)}</div>
+              <div style={{ fontWeight: 600, color: "var(--text-dim)", fontSize: 12 }}>{d.label}</div>
+              <div style={{ color, fontWeight: 600 }}>{fmt(val)}</div>
             </ChartTooltip>
           );
         })()}

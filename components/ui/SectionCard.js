@@ -7,8 +7,8 @@ export default function SectionCard({ title, subtitle, icon, right, children, st
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               {icon && <span style={{ fontSize: 18 }}>{icon}</span>}
               <div>
-                <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700, letterSpacing: -0.2 }}>{title}</h2>
-                {subtitle && <div style={{ fontSize: 12, color: "var(--text-faint)", marginTop: 3 }}>{subtitle}</div>}
+                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 500, letterSpacing: -0.2 }}>{title}</h2>
+                {subtitle && <div style={{ fontSize: 13, color: "var(--text-dim)", marginTop: 3 }}>{subtitle}</div>}
               </div>
             </div>
           )}

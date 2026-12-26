@@ -123,8 +123,8 @@ export default function ForexPage() {
 
       {error && (
         <section style={{
-          background: "color-mix(in srgb, var(--red) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--red) 30%, transparent)",
-          borderRadius: 12, padding: "16px 22px", color: "var(--red)", fontSize: 13,
+          background: "color-mix(in srgb, var(--red) 10%, transparent)", border: "none",
+          borderRadius: 20, padding: "16px 22px", color: "var(--red)", fontSize: 13,
           display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap",
         }}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
@@ -132,8 +132,8 @@ export default function ForexPage() {
           <button
             onClick={loadRates}
             style={{
-              padding: "6px 14px", borderRadius: 8, border: "1px solid var(--red)",
-              background: "transparent", color: "var(--red)", cursor: "pointer", fontSize: 12, fontWeight: 700,
+              padding: "6px 14px", borderRadius: 12, border: "1px solid var(--red)",
+              background: "transparent", color: "var(--red)", cursor: "pointer", fontSize: 12, fontWeight: 600,
             }}
           >
             Thử lại
@@ -144,25 +144,25 @@ export default function ForexPage() {
       {/* Hero — USD/VND */}
       <section
         style={{
-          position: "relative", overflow: "hidden", borderRadius: 12,
-          border: "1px solid color-mix(in srgb, var(--accent) 28%, transparent)",
+          position: "relative", overflow: "hidden", borderRadius: 20,
+          border: "none",
           background: "var(--card-bg)",
           padding: "28px 30px",
         }}
       >
         <div style={{ display: "flex", flexWrap: "wrap", gap: 28, alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ minWidth: 260 }}>
-            <div style={{ fontSize: 12, fontWeight: 700, color: "var(--accent-light)", }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: "var(--accent-light)", }}>
               {"\u{1F1FA}\u{1F1F8}"} USD / VND {"\u{1F1FB}\u{1F1F3}"}
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 10 }}>
               <span className="mono" style={{
-                fontSize: 46, fontWeight: 700, letterSpacing: -1.5, lineHeight: 1,
+                fontSize: 46, fontWeight: 600, letterSpacing: -1.5, lineHeight: 1,
                 color: "var(--text)",
               }}>
                 {loading ? "—" : fmtVND(usdVnd)}
               </span>
-              <span style={{ fontSize: 14, color: "var(--text-dim)", fontWeight: 600 }}>VND</span>
+              <span style={{ fontSize: 14, color: "var(--text-dim)", fontWeight: 500 }}>VND</span>
             </div>
             <div style={{ fontSize: 13, color: "var(--text-dim)", marginTop: 12 }}>
               1 USD = {loading ? "..." : fmtVND(usdVnd)} VND
@@ -185,14 +185,14 @@ export default function ForexPage() {
                   style={{
                     background: selectedCcy === code ? "var(--card-bg)" : "var(--sunken)",
                     border: selectedCcy === code ? `1px solid color-mix(in srgb, ${color} 40%, transparent)` : "1px solid var(--border-soft)",
-                    borderRadius: 12, padding: "12px 16px", minWidth: 120, cursor: "pointer",
+                    borderRadius: 20, padding: "12px 16px", minWidth: 120, cursor: "pointer",
                     transition: "border-color 0.18s",
                   }}
                 >
                   <div style={{ fontSize: 11.5, color: "var(--text-dim)", }}>
                     {meta?.flag} {code}/VND
                   </div>
-                  <div className="mono" style={{ fontSize: 16, fontWeight: 700, color: "var(--text-strong)", marginTop: 4 }}>
+                  <div className="mono" style={{ fontSize: 16, fontWeight: 600, color: "var(--text-strong)", marginTop: 4 }}>
                     {loading || !row ? "—" : fmtVND(row.vnd)}
                   </div>
                 </div>
@@ -216,7 +216,7 @@ export default function ForexPage() {
                 onClick={() => setSelectedCcy(r.code)}
                 style={{
                   position: "relative", overflow: "hidden", cursor: "pointer",
-                  borderRadius: 12, padding: "20px 22px",
+                  borderRadius: 20, padding: "20px 22px",
                   border: `1px solid ${isSelected ? accent : "var(--border)"}`,
                   background: "var(--card-bg)",
                   transition: "border-color 0.18s",
@@ -225,11 +225,11 @@ export default function ForexPage() {
                 <div style={{ display: "flex", alignItems: "center", gap: 12, position: "relative" }}>
                   <span style={{ fontSize: 28 }}>{meta.flag || "\u{1F3F3}"}</span>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 12, fontWeight: 700, color: accent }}>{r.code}</div>
+                    <div style={{ fontSize: 12, fontWeight: 600, color: accent }}>{r.code}</div>
                     <div style={{ fontSize: 13, color: "var(--text-dim)", marginTop: 2 }}>{meta.name || r.code}</div>
                   </div>
                   <div style={{ textAlign: "right" }}>
-                    <div className="mono" style={{ fontSize: 20, fontWeight: 700, color: "var(--text-strong)" }}>{fmtVND(r.vnd)}</div>
+                    <div className="mono" style={{ fontSize: 20, fontWeight: 600, color: "var(--text-strong)" }}>{fmtVND(r.vnd)}</div>
                     <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>VND</div>
                   </div>
                 </div>
@@ -244,7 +244,7 @@ export default function ForexPage() {
         title="Tỷ giá các ngoại tệ chính"
         subtitle={`${rows.length} loại tiền tệ chủ chốt · Quy đổi sang VND`}
       >
-        <div className="table-wrap" style={{ border: "1px solid var(--border-soft)", borderRadius: 12 }}>
+        <div className="table-wrap" style={{ border: "1px solid var(--border-soft)", borderRadius: 20 }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5, minWidth: 500 }}>
             <thead>
               <tr style={{ textAlign: "left", color: "var(--text-dim)", fontSize: 12, background: "var(--surface-hover)" }}>
@@ -273,12 +273,12 @@ export default function ForexPage() {
                       transition: "background 0.15s",
                     }}
                   >
-                    <td style={{ ...tdStyle, fontWeight: 700, color: "var(--text-strong)" }}>
+                    <td style={{ ...tdStyle, fontWeight: 600, color: "var(--text-strong)" }}>
                       <span style={{ marginRight: 8, fontSize: 16 }}>{meta.flag || "\u{1F3F3}"}</span>
                       {r.code}
                     </td>
                     <td style={{ ...tdStyle, color: "var(--text-dim)" }}>{meta.name || r.code}</td>
-                    <td className="mono" style={{ ...tdStyle, textAlign: "right", fontWeight: 700, color: "var(--text-strong)", fontSize: 14 }}>
+                    <td className="mono" style={{ ...tdStyle, textAlign: "right", fontWeight: 600, color: "var(--text-strong)", fontSize: 14 }}>
                       {fmtVND(r.vnd)}
                     </td>
                     <td className="mono" style={{ ...tdStyle, textAlign: "right", color: "var(--text-dim)" }}>
@@ -307,13 +307,13 @@ export default function ForexPage() {
             placeholder="Tìm ngoại tệ (VD: EUR, Bảng Anh)..."
             style={{
               background: "var(--surface-soft)", border: "1px solid var(--border)",
-              borderRadius: 10, padding: "9px 14px", fontSize: 12.5, color: "var(--text-strong)",
+              borderRadius: 14, padding: "9px 14px", fontSize: 12.5, color: "var(--text-strong)",
               outline: "none", minWidth: 220,
             }}
           />
         }
       >
-        <div className="table-wrap" style={{ border: "1px solid var(--border-soft)", borderRadius: 12, maxHeight: 520, overflowY: "auto" }}>
+        <div className="table-wrap" style={{ border: "1px solid var(--border-soft)", borderRadius: 20, maxHeight: 520, overflowY: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5, minWidth: 500 }}>
             <thead style={{ position: "sticky", top: 0, zIndex: 2 }}>
               <tr style={{ textAlign: "left", color: "var(--text-dim)", fontSize: 12, background: "var(--card-bg, #14151f)" }}>
@@ -338,12 +338,12 @@ export default function ForexPage() {
                       background: selectedCcy === r.code ? "color-mix(in srgb, var(--accent) 8%, transparent)" : undefined,
                     }}
                   >
-                    <td style={{ ...tdStyle, fontWeight: 700, color: "var(--text-strong)" }}>
+                    <td style={{ ...tdStyle, fontWeight: 600, color: "var(--text-strong)" }}>
                       {meta.flag && <span style={{ marginRight: 6 }}>{meta.flag}</span>}
                       {r.code}
                     </td>
                     <td style={{ ...tdStyle, color: "var(--text-dim)" }}>{meta.name || r.code}</td>
-                    <td className="mono" style={{ ...tdStyle, textAlign: "right", fontWeight: 700, color: "var(--text-strong)" }}>
+                    <td className="mono" style={{ ...tdStyle, textAlign: "right", fontWeight: 600, color: "var(--text-strong)" }}>
                       {fmtVND(r.vnd)}
                     </td>
                     <td className="mono" style={{ ...tdStyle, textAlign: "right", color: "var(--text-dim)" }}>
@@ -358,8 +358,8 @@ export default function ForexPage() {
       </SectionCard>
 
       <section style={{
-        background: "var(--surface-hover)", border: "1px solid var(--border-soft)",
-        borderRadius: 12, padding: "14px 20px", fontSize: 12, color: "var(--text-dim)", lineHeight: 1.6,
+        background: "var(--surface-hover)", border: "none",
+        borderRadius: 24, padding: "14px 20px", fontSize: 12, color: "var(--text-dim)", lineHeight: 1.6,
       }}>
         <strong style={{ color: "var(--text-dim)" }}>Nguồn dữ liệu:</strong> {source || "Open Exchange Rates"} · Tỷ giá tham chiếu cập nhật hàng ngày. Dữ liệu chỉ mang tính tham khảo.
         {data?.nextUpdate && (
@@ -394,7 +394,7 @@ function ConverterCard({ rates, toVND }) {
             onChange={(e) => setAmount(e.target.value)}
             style={{
               width: "100%", background: "var(--surface-soft)", border: "1px solid var(--border)",
-              borderRadius: 10, padding: "12px 14px", fontSize: 18, fontWeight: 700, color: "var(--text-strong)",
+              borderRadius: 14, padding: "12px 14px", fontSize: 18, fontWeight: 600, color: "var(--text-strong)",
               outline: "none", fontFamily: "var(--font-mono)",
             }}
           />
@@ -406,7 +406,7 @@ function ConverterCard({ rates, toVND }) {
             onChange={(e) => setFromCcy(e.target.value)}
             style={{
               width: "100%", background: "var(--surface-soft)", border: "1px solid var(--border)",
-              borderRadius: 10, padding: "12px 14px", fontSize: 14, color: "var(--text-strong)",
+              borderRadius: 14, padding: "12px 14px", fontSize: 14, color: "var(--text-strong)",
               outline: "none", cursor: "pointer",
             }}
           >
@@ -417,10 +417,10 @@ function ConverterCard({ rates, toVND }) {
         </div>
         <div style={{
           flex: "1 1 220px", background: "var(--card-bg)",
-          border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)", borderRadius: 12, padding: "14px 18px",
+          border: "none", borderRadius: 20, padding: "14px 18px",
         }}>
           <div style={{ fontSize: 12, color: "var(--text-dim)", }}>Kết quả (VND)</div>
-          <div className="mono" style={{ fontSize: 26, fontWeight: 700, color: "var(--text-strong)", marginTop: 4 }}>
+          <div className="mono" style={{ fontSize: 26, fontWeight: 600, color: "var(--text-strong)", marginTop: 4 }}>
             {result != null ? fmtVND(result) : "—"}
           </div>
           {vndPerUnit && (

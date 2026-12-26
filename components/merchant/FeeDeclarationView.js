@@ -137,13 +137,13 @@ export default function FeeDeclarationView({ merchants, loading, onRefresh }) {
 
       {result && (
         <div style={{
-          padding: "14px 18px", borderRadius: 10, marginBottom: 16,
+          padding: "14px 18px", borderRadius: 14, marginBottom: 16,
           background: result.ok ? "color-mix(in srgb, var(--green) 8%, transparent)" : "color-mix(in srgb, var(--red) 8%, transparent)",
           border: `1px solid ${result.ok ? "color-mix(in srgb, var(--green) 20%, transparent)" : "color-mix(in srgb, var(--red) 20%, transparent)"}`,
           display: "flex", justifyContent: "space-between", alignItems: "center",
         }}>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: result.ok ? "var(--green)" : "var(--red)" }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: result.ok ? "var(--green)" : "var(--red)" }}>
               {result.ok ? "Lưu biểu phí thành công" : "Lỗi"}
             </div>
             <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>
@@ -164,7 +164,7 @@ export default function FeeDeclarationView({ merchants, loading, onRefresh }) {
             placeholder="Tìm merchant..."
             style={{ ...inputStyle, marginBottom: 10, width: "100%" }}
           />
-          <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-faint)", marginBottom: 8 }}>
+          <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-faint)", marginBottom: 8 }}>
             Merchant ({filtered.length})
           </div>
           {loading ? (
@@ -190,9 +190,9 @@ export default function FeeDeclarationView({ merchants, loading, onRefresh }) {
                     }}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <div style={{ fontSize: 12.5, fontWeight: 600, color: "var(--text)" }}>{m.company_name}</div>
+                      <div style={{ fontSize: 12.5, fontWeight: 500, color: "var(--text)" }}>{m.company_name}</div>
                       {hasFee && (
-                        <span style={{ fontSize: 11, fontWeight: 700, color: "var(--green)", background: "color-mix(in srgb, var(--green) 10%, transparent)", padding: "2px 6px", borderRadius: 4 }}>
+                        <span style={{ fontSize: 11, fontWeight: 600, color: "var(--green)", background: "color-mix(in srgb, var(--green) 10%, transparent)", padding: "2px 6px", borderRadius: 4 }}>
                           Đã khai
                         </span>
                       )}
@@ -227,7 +227,7 @@ export default function FeeDeclarationView({ merchants, loading, onRefresh }) {
               {/* Header */}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
                 <div>
-                  <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)" }}>
+                  <div style={{ fontSize: 15, fontWeight: 600, color: "var(--text)" }}>
                     Biểu phí — {selected.company_name}
                   </div>
                   <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>
@@ -243,7 +243,7 @@ export default function FeeDeclarationView({ merchants, loading, onRefresh }) {
               <div style={{ marginBottom: 20 }}>
                 <div style={sectionLabel}>Phụ lục 01 — Biểu phí dịch vụ</div>
                 <div style={{
-                  border: "1px solid var(--border)", borderRadius: 10, overflow: "hidden",
+                  border: "1px solid var(--border)", borderRadius: 14, overflow: "hidden",
                 }}>
                   {/* Header row */}
                   <div style={{
@@ -278,7 +278,7 @@ export default function FeeDeclarationView({ merchants, loading, onRefresh }) {
                         />
                       </label>
                       <div>
-                        <div style={{ fontSize: 12.5, fontWeight: 600, color: "var(--text)" }}>{fee.label}</div>
+                        <div style={{ fontSize: 12.5, fontWeight: 500, color: "var(--text)" }}>{fee.label}</div>
                         <div style={{ fontSize: 11.5, color: "var(--text-faint)" }}>{fee.desc}</div>
                       </div>
                       <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
@@ -412,20 +412,20 @@ export default function FeeDeclarationView({ merchants, loading, onRefresh }) {
 
               {/* Fee summary */}
               <div style={{
-                background: "var(--surface-soft)", borderRadius: 10, padding: "14px 16px", marginBottom: 16,
+                background: "var(--surface-soft)", borderRadius: 14, padding: "14px 16px", marginBottom: 16,
               }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-faint)", marginBottom: 8 }}>
+                <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-faint)", marginBottom: 8 }}>
                   Tóm tắt biểu phí
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                   {feeForm.fees.filter((f) => f.enabled).map((f) => (
                     <div key={f.key} style={{
-                      padding: "6px 12px", borderRadius: 8, fontSize: 12,
-                      background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)",
+                      padding: "6px 12px", borderRadius: 12, fontSize: 12,
+                      background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "none",
                       color: "var(--text)",
                     }}>
-                      <span style={{ fontWeight: 600 }}>{f.label}</span>
-                      <span style={{ color: "var(--accent)", fontWeight: 700, marginLeft: 6 }}>
+                      <span style={{ fontWeight: 500 }}>{f.label}</span>
+                      <span style={{ color: "var(--accent)", fontWeight: 600, marginLeft: 6 }}>
                         {f.rate}{f.unit === "%/giao dịch" ? "%" : " VND"}
                       </span>
                     </div>
@@ -455,7 +455,7 @@ export default function FeeDeclarationView({ merchants, loading, onRefresh }) {
                   style={{
                     ...actionBtn, flex: 1,
                     background: "var(--accent-solid)", color: "#fff",
-                    border: "none", fontWeight: 700,
+                    border: "none", fontWeight: 600,
                     opacity: busy ? 0.6 : 1,
                   }}
                 >
@@ -471,28 +471,28 @@ export default function FeeDeclarationView({ merchants, loading, onRefresh }) {
 }
 
 const cardStyle = {
-  background: "var(--card-bg)", border: "1px solid var(--border)",
-  borderRadius: 12, padding: "14px 16px",
+  background: "var(--card-bg)", border: "none",
+  borderRadius: 24, padding: "14px 16px",
 };
 const inputStyle = {
   background: "var(--surface-soft)", border: "1px solid var(--border)",
-  borderRadius: 8, padding: "8px 12px", fontSize: 12.5,
+  borderRadius: 12, padding: "8px 12px", fontSize: 12.5,
   color: "var(--text)", outline: "none",
 };
 const thStyle = {
-  fontSize: 11.5, fontWeight: 700, color: "var(--text-faint)",
+  fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)",
 };
 const sectionLabel = {
-  fontSize: 12, fontWeight: 700, color: "var(--accent-soft)", marginBottom: 10,
+  fontSize: 12, fontWeight: 600, color: "var(--accent-soft)", marginBottom: 10,
 };
 const fieldLabel = {
-  display: "block", fontSize: 12, fontWeight: 600, color: "var(--text-faint)", marginBottom: 4,
+  display: "block", fontSize: 12, fontWeight: 500, color: "var(--text-faint)", marginBottom: 4,
 };
 const actionBtn = {
-  padding: "11px 18px", borderRadius: 10, fontSize: 13, cursor: "pointer",
+  padding: "11px 18px", borderRadius: 14, fontSize: 13, cursor: "pointer",
 };
 const chipBtn = {
-  padding: "6px 14px", borderRadius: 8, fontSize: 12, fontWeight: 600,
+  padding: "6px 14px", borderRadius: 12, fontSize: 12, fontWeight: 500,
   background: "var(--surface-soft)", color: "var(--text-dim)",
   border: "1px solid var(--border)", cursor: "pointer",
 };

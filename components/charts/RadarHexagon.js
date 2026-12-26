@@ -38,12 +38,12 @@ export default function RadarHexagon({ axes, accent }) {
           <circle key={"d" + i} cx={p.inner.x} cy={p.inner.y} r={hover === i ? 5 : 2.8} fill={accent} style={{ transition: "r 0.15s" }} />
         ))}
         {axPts.map((p, i) => (
-          <text key={"lb" + i} x={p.labelPos.x} y={p.labelPos.y + 4} fontSize={10.5} fill="var(--text-dim)" textAnchor="middle" fontWeight={600}>
+          <text key={"lb" + i} x={p.labelPos.x} y={p.labelPos.y + 4} fontSize={10.5} fill="var(--text-dim)" textAnchor="middle" fontWeight={500}>
             {p.label}
           </text>
         ))}
         {axPts.map((p, i) => (
-          <text key={"v" + i} x={p.inner.x} y={p.inner.y - 6} fontSize={9.5} fill={accent} textAnchor="middle" fontWeight={800} className="mono">
+          <text key={"v" + i} x={p.inner.x} y={p.inner.y - 6} fontSize={9.5} fill={accent} textAnchor="middle" fontWeight={600} className="mono">
             {p.val.toFixed(0)}
           </text>
         ))}
@@ -62,8 +62,8 @@ export default function RadarHexagon({ axes, accent }) {
       </svg>
       {hover != null && (
         <ChartTooltip x={(axPts[hover].inner.x / 220) * 100} y={(axPts[hover].inner.y / 220) * 100}>
-          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 12 }}>{axPts[hover].label}</div>
-          <div style={{ color: accent, fontWeight: 700 }}>{axPts[hover].val.toFixed(0)} / 100</div>
+          <div style={{ fontWeight: 600, color: "var(--text-dim)", fontSize: 12 }}>{axPts[hover].label}</div>
+          <div style={{ color: accent, fontWeight: 600 }}>{axPts[hover].val.toFixed(0)} / 100</div>
         </ChartTooltip>
       )}
     </div>

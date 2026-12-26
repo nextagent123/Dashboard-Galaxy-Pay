@@ -1,5 +1,7 @@
 "use client";
 
+import { fillOf } from "@/components/charts/chartColors";
+
 import { useState } from "react";
 import { vnTy } from "@/lib/format";
 import { STATUS_COLORS } from "@/lib/data";
@@ -75,10 +77,10 @@ export default function WaterfallChart({ runrate, target, projects, unit, barCol
     }
     barTops.push(barTop);
     bars.push(
-      <rect key={"bar" + i} x={bx} y={barTop} width={wfBarW} height={Math.max(2, barBot - barTop)} fill={barCol_} opacity={s.type === "step" ? (hover === i ? 1 : 0.92) : 1} rx={4} style={{ transition: "opacity 0.15s" }} />
+      <rect key={"bar" + i} x={bx} y={barTop} width={wfBarW} height={Math.max(2, barBot - barTop)} fill={fillOf(barCol_)} opacity={s.type === "step" ? (hover === i ? 1 : 0.92) : 1} rx={8} style={{ transition: "opacity 0.15s" }} />
     );
     labelsTop.push(
-      <text key={"lt" + i} x={bx + wfBarW / 2} y={barTop - 8} fontSize={13} fill="var(--text-strong)" fontWeight={700} textAnchor="middle" className="mono" stroke="var(--card-bg)" strokeWidth={4} paintOrder="stroke" strokeLinejoin="round">
+      <text key={"lt" + i} x={bx + wfBarW / 2} y={barTop - 8} fontSize={13} fill="var(--text-strong)" fontWeight={600} textAnchor="middle" className="mono" stroke="var(--card-bg)" strokeWidth={4} paintOrder="stroke" strokeLinejoin="round">
         {s.type === "step" ? `+${vnTy(s.value)}` : vnTy(s.value)}
       </text>
     );
@@ -98,7 +100,7 @@ export default function WaterfallChart({ runrate, target, projects, unit, barCol
         fontSize={11.5}
         fill={s.type === "base" ? "var(--text-dim)" : s.type === "total" ? (wfFinalReached ? "var(--green)" : "var(--red)") : "var(--text)"}
         textAnchor="middle"
-        fontWeight={s.type === "step" ? 500 : 700}
+        fontWeight={s.type === "step" ? 500 : 600}
       >
         {nameLines.map((ln, li) => (
           <tspan key={li} x={bx + wfBarW / 2} dy={li ? 14 : 0}>{ln}</tspan>
@@ -130,7 +132,7 @@ export default function WaterfallChart({ runrate, target, projects, unit, barCol
       <svg viewBox={`0 0 ${wfW} ${wfH}`} width="100%" style={{ overflow: "visible", display: "block" }}>
         <line x1={wfPadL} x2={wfW - wfPadR} y1={yWf(0)} y2={yWf(0)} stroke="var(--border)" strokeWidth={1} />
         <line x1={wfPadL} x2={wfW - wfPadR} y1={wfTargetY} y2={wfTargetY} stroke="var(--red)" strokeWidth={1.6} strokeDasharray="8,5" opacity={0.85} />
-        <text x={wfPadL} y={wfTargetY - 8} fontSize={12.5} fill="var(--red)" fontWeight={650}>
+        <text x={wfPadL} y={wfTargetY - 8} fontSize={12.5} fill="var(--red)" fontWeight={600}>
           Mục tiêu {vnTy(target)} {unit}
         </text>
         {connectors}
@@ -141,8 +143,8 @@ export default function WaterfallChart({ runrate, target, projects, unit, barCol
       </svg>
       {hover != null && (
         <ChartTooltip x={((xWf(hover) + wfBarW / 2) / wfW) * 100} y={(barTops[hover] / wfH) * 100}>
-          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 12 }}>{steps[hover].label}</div>
-          <div style={{ color: "var(--text)", fontWeight: 700 }}>
+          <div style={{ fontWeight: 600, color: "var(--text-dim)", fontSize: 12 }}>{steps[hover].label}</div>
+          <div style={{ color: "var(--text)", fontWeight: 600 }}>
             {steps[hover].type === "step" ? `+${vnTy(steps[hover].value)}` : vnTy(steps[hover].value)} {unit}
           </div>
           {steps[hover].type === "step" && <div style={{ color: "var(--text-dim)" }}>Lũy kế: {vnTy(steps[hover].running)} {unit}</div>}

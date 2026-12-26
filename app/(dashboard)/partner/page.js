@@ -56,7 +56,7 @@ function FlowStage({ num, label, note, last, children }) {
             background: c.grad,
             boxShadow: "none",
             display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: 16, fontWeight: 700, color: "#fff",
+            fontSize: 16, fontWeight: 600, color: "#fff",
             letterSpacing: "-0.02em",
             position: "relative", zIndex: 2,
           }}>{num}</div>
@@ -66,8 +66,8 @@ function FlowStage({ num, label, note, last, children }) {
           marginTop: 6,
           background: `rgba(${c.rgb},0.10)`,
           border: `1px solid rgba(${c.rgb},0.20)`,
-          borderRadius: 8, padding: "3px 10px",
-          fontSize: 11, fontWeight: 700, color: c.main,
+          borderRadius: 12, padding: "3px 10px",
+          fontSize: 11, fontWeight: 600, color: c.main,
           textAlign: "center", whiteSpace: "nowrap",
         }}>{label}</div>
         {/* Connecting rail */}
@@ -99,7 +99,7 @@ function FlowStage({ num, label, note, last, children }) {
             background: `${c.main}`, flexShrink: 0,
           }} />
           <span style={{
-            fontSize: 12, color: c.main, fontWeight: 600, opacity: 0.85,
+            fontSize: 12, color: c.main, fontWeight: 500, opacity: 0.85,
           }}>{note}</span>
         </div>
         {children}
@@ -126,7 +126,7 @@ function BlocksTab() {
   }, []);
   const totalBase = useMemo(() => SKY_PARTNER_PHASE1.reduce((s, r) => s + r.dtThangBase, 0), []);
 
-  const chipSty = { fontSize: 12, padding: "3px 10px", borderRadius: 12, background: "var(--surface-soft)", color: "var(--text-dim)", whiteSpace: "nowrap" };
+  const chipSty = { fontSize: 12, padding: "3px 10px", borderRadius: 20, background: "var(--surface-soft)", color: "var(--text-dim)", whiteSpace: "nowrap" };
   const sovPartners = ["Vietjet Air", "HDBank", "Vikki", "HD Insurance", "Galaxy Telecom", "Phú Long"];
   const extPartners = ["iMedia", "Vexere", "Got It", "Urbox", "EVN", "VETC", "C06", "Starlink", "eSIM Go", "Petrolimex", "PV Oil"];
 
@@ -151,14 +151,14 @@ function BlocksTab() {
       {/* ── STAGE 1: ĐẦU VÀO ── */}
       <FlowStage num={1} label="Đầu vào" note="Nguồn cung dịch vụ & sản phẩm">
         <div className="grid-2" style={{ marginBottom: 0 }}>
-          <div className="card" style={{ borderTop: "3px solid var(--green)" }}>
-            <h3 style={{ fontSize: 14, fontWeight: 600, color: "var(--green)", margin: "0 0 10px", display: "flex", alignItems: "center", gap: 8 }}>Sovico Ecosystem</h3>
+          <div className="card">
+            <h3 style={{ fontSize: 14, fontWeight: 500, color: "var(--green)", margin: "0 0 10px", display: "flex", alignItems: "center", gap: 8 }}>Sovico Ecosystem</h3>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
               {sovPartners.map((p) => <span key={p} style={chipSty}>{p}</span>)}
             </div>
           </div>
-          <div className="card" style={{ borderTop: "3px solid var(--amber)" }}>
-            <h3 style={{ fontSize: 14, fontWeight: 600, color: "var(--amber)", margin: "0 0 10px", display: "flex", alignItems: "center", gap: 8 }}>External Partners</h3>
+          <div className="card">
+            <h3 style={{ fontSize: 14, fontWeight: 500, color: "var(--amber)", margin: "0 0 10px", display: "flex", alignItems: "center", gap: 8 }}>External Partners</h3>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
               {extPartners.map((p) => <span key={p} style={chipSty}>{p}</span>)}
             </div>
@@ -171,16 +171,16 @@ function BlocksTab() {
         <div className="card" style={{
           textAlign: "center", padding: "22px 24px",
           background: "var(--card-bg)",
-          border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)",
+          border: "none",
         }}>
-          <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--accent-2)", margin: 0 }}>Sky Partner Platform</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 600, color: "var(--accent-2)", margin: 0 }}>Sky Partner Platform</h2>
           <p style={{ fontSize: 12.5, color: "var(--text-dim)", margin: "6px 0 0" }}>Invisible back-end orchestrator · PaaS · API gateway</p>
           <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 8, marginTop: 14 }}>
             {["Galaxy Pay", "Split Settlement", "Auto-Recon", "API Gateway", "Agent Orchestration"].map((f) => (
               <span key={f} style={{
-                fontSize: 12, padding: "4px 12px", borderRadius: 12,
+                fontSize: 12, padding: "4px 12px", borderRadius: 20,
                 background: "color-mix(in srgb, var(--accent) 10%, transparent)", color: "var(--accent-2)",
-                border: "1px solid color-mix(in srgb, var(--accent) 12%, transparent)",
+                border: "none",
               }}>{f}</span>
             ))}
           </div>
@@ -192,14 +192,13 @@ function BlocksTab() {
         <div className="grid-3" style={{ marginBottom: 0 }}>
           {SKY_PARTNER_BLOCKS.map((b) => (
             <div key={b.id} className="card" style={{ padding: 0, overflow: "hidden" }}>
-              <div style={{ height: 3, background: b.color }} />
               <div style={{ padding: "14px 18px" }}>
                 <span style={{
-                  display: "inline-block", fontSize: 11.5, fontWeight: 700,
+                  display: "inline-block", fontSize: 11.5, fontWeight: 600,
                   padding: "2px 8px", borderRadius: 4, marginBottom: 8,
                   background: `color-mix(in srgb, ${b.color} 9%, transparent)`, color: b.color,
                 }}>Khối 0{b.id}</span>
-                <h3 style={{ fontSize: 14, fontWeight: 600, color: "var(--text)", margin: "0 0 10px" }}>{b.name}</h3>
+                <h3 style={{ fontSize: 14, fontWeight: 500, color: "var(--text)", margin: "0 0 10px" }}>{b.name}</h3>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                   {b.items.map((item, i) => (
                     <li key={i} style={{ fontSize: 12, color: "var(--text-dim)", padding: "2.5px 0", display: "flex", alignItems: "center", gap: 6 }}>
@@ -222,11 +221,11 @@ function BlocksTab() {
       <FlowStage num={4} label="Kênh" note="Kênh phân phối đến khách hàng">
         <div className="grid-2" style={{ marginBottom: 0 }}>
           <div className="card">
-            <h3 style={{ fontSize: 14, fontWeight: 600, color: "var(--text)", margin: "0 0 8px", display: "flex", alignItems: "center", gap: 8 }}>Digital</h3>
+            <h3 style={{ fontSize: 14, fontWeight: 500, color: "var(--text)", margin: "0 0 8px", display: "flex", alignItems: "center", gap: 8 }}>Digital</h3>
             <p style={{ fontSize: 12, color: "var(--text-dim)", lineHeight: 1.6, margin: 0 }}>Vietjet App, SkyJoy, HDBank, Vikki, Trạm công dân số</p>
           </div>
           <div className="card">
-            <h3 style={{ fontSize: 14, fontWeight: 600, color: "var(--text)", margin: "0 0 8px", display: "flex", alignItems: "center", gap: 8 }}>O2O Network</h3>
+            <h3 style={{ fontSize: 14, fontWeight: 500, color: "var(--text)", margin: "0 0 8px", display: "flex", alignItems: "center", gap: 8 }}>O2O Network</h3>
             <p style={{ fontSize: 12, color: "var(--text-dim)", lineHeight: 1.6, margin: 0 }}>~10.000 POS trạm xăng, chuỗi tiện lợi, siêu thị</p>
           </div>
         </div>
@@ -235,22 +234,22 @@ function BlocksTab() {
       {/* ── STAGE 5: ĐẦU RA ── */}
       <FlowStage num={5} label="Đầu ra" note="Kết quả kinh doanh & giá trị phân phối" last>
         <div style={{
-          border: "1px solid color-mix(in srgb, var(--green) 15%, transparent)", borderRadius: 12,
+          border: "none", borderRadius: 20,
           background: "color-mix(in srgb, var(--green) 3%, transparent)", padding: 24,
         }}>
-          <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--green)", margin: "0 0 20px", display: "flex", alignItems: "center", gap: 10 }}>
+          <h3 style={{ fontSize: 15, fontWeight: 600, color: "var(--green)", margin: "0 0 20px", display: "flex", alignItems: "center", gap: 10 }}>
             Đầu ra nền tảng
           </h3>
 
           {/* A: Khách hàng cuối */}
-          <div style={{ fontSize: 12, color: "var(--text-faint)", fontWeight: 600, marginBottom: 10 }}>A · Khách hàng cuối</div>
+          <div style={{ fontSize: 12, color: "var(--text-faint)", fontWeight: 500, marginBottom: 10 }}>A · Khách hàng cuối</div>
           <div className="grid-2" style={{ marginBottom: 20 }}>
             {segments.map((seg, i) => (
               <div key={i} className="card" style={{ textAlign: "center" }}>
-                <h4 style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", margin: "0 0 4px" }}>{seg.title}</h4>
+                <h4 style={{ fontSize: 13, fontWeight: 500, color: "var(--text)", margin: "0 0 4px" }}>{seg.title}</h4>
                 <p style={{ fontSize: 12, color: "var(--text-dim)", margin: 0, lineHeight: 1.5, minHeight: 36 }}>{seg.desc}</p>
                 <div style={{ marginTop: 10, paddingTop: 8, borderTop: "1px solid var(--border)" }}>
-                  <div style={{ fontSize: 20, fontWeight: 700, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{seg.metric}</div>
+                  <div style={{ fontSize: 20, fontWeight: 600, color: "var(--green)" }}>{seg.metric}</div>
                   <div style={{ fontSize: 11.5, color: "var(--text-faint)", }}>{seg.label}</div>
                 </div>
               </div>
@@ -258,7 +257,7 @@ function BlocksTab() {
           </div>
 
           {/* B: Mô hình doanh thu */}
-          <div style={{ fontSize: 12, color: "var(--text-faint)", fontWeight: 600, margin: "20px 0 10px" }}>B · Mô hình doanh thu</div>
+          <div style={{ fontSize: 12, color: "var(--text-faint)", fontWeight: 500, margin: "20px 0 10px" }}>B · Mô hình doanh thu</div>
           <div className="card" style={{ padding: 0, overflow: "hidden", marginBottom: 0 }}>
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12, whiteSpace: "nowrap" }}>
@@ -266,7 +265,7 @@ function BlocksTab() {
                   <tr>
                     {["Khối", "Cơ chế thu", "Biên", "DT Base/tháng"].map((h, i) => (
                       <th key={i} style={{
-                        padding: "8px 14px", fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)", borderBottom: "2px solid var(--border)",
+                        padding: "8px 14px", fontSize: 11.5, fontWeight: 500, color: "var(--text-faint)", borderBottom: "2px solid var(--border)",
                         textAlign: i >= 2 ? "right" : "left",
                       }}>{h}</th>
                     ))}
@@ -285,10 +284,10 @@ function BlocksTab() {
                           </span>
                         </td>
                         <td style={{ padding: "9px 14px" }}>
-                          <span style={{ fontSize: 11.5, fontWeight: 600, padding: "2px 8px", borderRadius: 10, background: rm.bg, color: rm.color }}>{rm.fee}</span>
+                          <span style={{ fontSize: 11.5, fontWeight: 500, padding: "2px 8px", borderRadius: 14, background: rm.bg, color: rm.color }}>{rm.fee}</span>
                         </td>
                         <td style={{ padding: "9px 14px", textAlign: "right", color: "var(--text-dim)" }}>{rm.range}</td>
-                        <td style={{ padding: "9px 14px", textAlign: "right", fontWeight: 600, color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>{rev > 0 ? fmt(rev) : "—"}</td>
+                        <td style={{ padding: "9px 14px", textAlign: "right", fontWeight: 500, color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>{rev > 0 ? fmt(rev) : "—"}</td>
                       </tr>
                     );
                   })}
@@ -300,10 +299,10 @@ function BlocksTab() {
                       </span>
                     </td>
                     <td style={{ padding: "9px 14px" }}>
-                      <span style={{ fontSize: 11.5, fontWeight: 600, padding: "2px 8px", borderRadius: 10, background: "rgba(42,157,244,0.10)", color: "#2A9DF4" }}>Phí kênh bán</span>
+                      <span style={{ fontSize: 11.5, fontWeight: 500, padding: "2px 8px", borderRadius: 14, background: "rgba(42,157,244,0.10)", color: "#2A9DF4" }}>Phí kênh bán</span>
                     </td>
                     <td style={{ padding: "9px 14px", textAlign: "right", color: "var(--text-dim)" }}>0.3–1% GTGD</td>
-                    <td style={{ padding: "9px 14px", textAlign: "right", fontWeight: 600, color: "var(--text-faint)", fontVariantNumeric: "tabular-nums" }}>TBD</td>
+                    <td style={{ padding: "9px 14px", textAlign: "right", fontWeight: 500, color: "var(--text-faint)", fontVariantNumeric: "tabular-nums" }}>TBD</td>
                   </tr>
                 </tbody>
               </table>
@@ -311,14 +310,14 @@ function BlocksTab() {
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 12, marginTop: 12 }}>
             <span style={{ fontSize: 12, color: "var(--text-faint)" }}>Tổng DT Base/tháng</span>
-            <span style={{ fontSize: 20, fontWeight: 700, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{fmt(totalBase)}</span>
+            <span style={{ fontSize: 20, fontWeight: 600, color: "var(--green)" }}>{fmt(totalBase)}</span>
           </div>
 
           {/* C: Giá trị hệ sinh thái */}
-          <div style={{ fontSize: 12, color: "var(--text-faint)", fontWeight: 600, margin: "24px 0 10px" }}>C · Giá trị hệ sinh thái</div>
+          <div style={{ fontSize: 12, color: "var(--text-faint)", fontWeight: 500, margin: "24px 0 10px" }}>C · Giá trị hệ sinh thái</div>
           <div className="grid-2" style={{ marginBottom: 0 }}>
             <div className="card">
-              <h4 style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", margin: "0 0 10px", display: "flex", alignItems: "center", gap: 8 }}>Cho Galaxy Pay</h4>
+              <h4 style={{ fontSize: 13, fontWeight: 500, color: "var(--text)", margin: "0 0 10px", display: "flex", alignItems: "center", gap: 8 }}>Cho Galaxy Pay</h4>
               <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {["Doanh thu hoa hồng & phí dịch vụ đa dạng", "Nền tảng PaaS — mở rộng không cần tuyến tính nhân sự", "Data insights từ toàn hệ sinh thái", "Vị thế trung tâm thanh toán Sovico Group"].map((item, i) => (
                   <li key={i} style={{ fontSize: 12, color: "var(--text-dim)", padding: "3px 0", display: "flex", alignItems: "center", gap: 7 }}>
@@ -329,7 +328,7 @@ function BlocksTab() {
               </ul>
             </div>
             <div className="card">
-              <h4 style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", margin: "0 0 10px", display: "flex", alignItems: "center", gap: 8 }}>Cho đối tác</h4>
+              <h4 style={{ fontSize: 13, fontWeight: 500, color: "var(--text)", margin: "0 0 10px", display: "flex", alignItems: "center", gap: 8 }}>Cho đối tác</h4>
               <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {["Mở rộng kênh phân phối (Digital + 10K POS + 50K Merchant)", "Tự động đối soát & thanh toán T+1/T+2", "Cross-sell qua hệ sinh thái 5M+ users", "Merchant HDBank/Vikki bán dịch vụ — thêm nguồn thu phí kênh", "Tích hợp chuẩn hóa qua 1 API duy nhất"].map((item, i) => (
                   <li key={i} style={{ fontSize: 12, color: "var(--text-dim)", padding: "3px 0", display: "flex", alignItems: "center", gap: 7 }}>
@@ -352,7 +351,7 @@ function BlocksTab() {
           { n: "9", l: "tháng triển khai" },
         ].map((s, i) => (
           <div key={i} className="kpi-card" style={{ textAlign: "center" }}>
-            <div style={{ fontSize: 28, fontWeight: 700, color: "var(--text)" }}>{s.n}</div>
+            <div style={{ fontSize: 28, fontWeight: 600, color: "var(--text)" }}>{s.n}</div>
             <div style={{ fontSize: 12, color: "var(--text-faint)", marginTop: 4 }}>{s.l}</div>
           </div>
         ))}
@@ -508,10 +507,10 @@ function Phase1Tab() {
     if (isNaN(gpNum) || isNaN(vnNum)) return <span style={{ fontSize: 12, color: "var(--text-faint)" }}>—</span>;
     const isLower = gpNum < vnNum;
     const isEqual = gpNum === vnNum;
-    if (isEqual) return <span style={{ fontSize: 11.5, fontWeight: 600, padding: "2px 8px", borderRadius: 8, background: "color-mix(in srgb, var(--accent) 10%, transparent)", color: "var(--accent-2)" }}>Bằng</span>;
+    if (isEqual) return <span style={{ fontSize: 11.5, fontWeight: 500, padding: "2px 8px", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 10%, transparent)", color: "var(--accent-2)" }}>Bằng</span>;
     return (
       <span style={{
-        fontSize: 11.5, fontWeight: 700, padding: "2px 8px", borderRadius: 8,
+        fontSize: 11.5, fontWeight: 600, padding: "2px 8px", borderRadius: 12,
         background: isLower ? "color-mix(in srgb, var(--green) 12%, transparent)" : "color-mix(in srgb, var(--red) 10%, transparent)",
         color: isLower ? "var(--green)" : "var(--red)",
       }}>
@@ -521,7 +520,7 @@ function Phase1Tab() {
   }
 
   const cellStyle = { padding: "10px 14px", fontSize: 12, fontVariantNumeric: "tabular-nums" };
-  const headerStyle = { padding: "10px 14px", fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)", borderBottom: "2px solid var(--border)" };
+  const headerStyle = { padding: "10px 14px", fontSize: 11.5, fontWeight: 500, color: "var(--text-faint)", borderBottom: "2px solid var(--border)" };
 
   return (
     <>
@@ -529,19 +528,19 @@ function Phase1Tab() {
       <div className="card" style={{
         padding: "24px 28px",
         background: "var(--card-bg)",
-        border: "1px solid color-mix(in srgb, var(--accent) 15%, transparent)",
+        border: "none",
       }}>
         <div style={{ fontSize: 12, color: "var(--text-faint)", marginBottom: 8 }}>Bảng chào dịch vụ · Giai đoạn 1</div>
-        <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", margin: "0 0 8px" }}>
+        <h3 style={{ fontSize: 16, fontWeight: 600, color: "var(--text)", margin: "0 0 8px" }}>
           Chào giá dịch vụ cho Vikki / HDBank
         </h3>
         <p style={{ fontSize: 13, color: "var(--text-dim)", lineHeight: 1.7, margin: 0 }}>
           So sánh biểu phí Galaxy Pay đề xuất với VNPay (đối tác hiện tại) — 16 dịch vụ Giai đoạn 1 trên nền tảng Sky Partner Platform.
         </p>
         <div style={{ marginTop: 16, display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <span style={{ fontSize: 12, padding: "4px 12px", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 12%, transparent)", color: "var(--accent-2)" }}>Galaxy Pay · Nguồn cung Imedia</span>
-          <span style={{ fontSize: 12, padding: "4px 12px", borderRadius: 12, background: "color-mix(in srgb, var(--amber) 12%, transparent)", color: "var(--amber)" }}>VNPay · Đối tác hiện tại Vikki</span>
-          <span style={{ fontSize: 12, padding: "4px 12px", borderRadius: 12, background: "color-mix(in srgb, var(--green) 12%, transparent)", color: "var(--green)" }}>16 Dịch vụ GĐ1</span>
+          <span style={{ fontSize: 12, padding: "4px 12px", borderRadius: 20, background: "color-mix(in srgb, var(--accent) 12%, transparent)", color: "var(--accent-2)" }}>Galaxy Pay · Nguồn cung Imedia</span>
+          <span style={{ fontSize: 12, padding: "4px 12px", borderRadius: 20, background: "color-mix(in srgb, var(--amber) 12%, transparent)", color: "var(--amber)" }}>VNPay · Đối tác hiện tại Vikki</span>
+          <span style={{ fontSize: 12, padding: "4px 12px", borderRadius: 20, background: "color-mix(in srgb, var(--green) 12%, transparent)", color: "var(--green)" }}>16 Dịch vụ GĐ1</span>
         </div>
       </div>
 
@@ -549,17 +548,17 @@ function Phase1Tab() {
       <div className="grid-3" style={{ marginTop: 20 }}>
         <div className="card" style={{ textAlign: "center", padding: "20px 16px" }}>
           <div style={{ fontSize: 12, color: "var(--text-faint)", marginBottom: 6 }}>Số dịch vụ GĐ1</div>
-          <div style={{ fontSize: 28, fontWeight: 700, color: "var(--accent-2)" }}>16</div>
+          <div style={{ fontSize: 28, fontWeight: 600, color: "var(--accent-2)" }}>16</div>
           <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 4 }}>dịch vụ chào giá</div>
         </div>
         <div className="card" style={{ textAlign: "center", padding: "20px 16px" }}>
           <div style={{ fontSize: 12, color: "var(--text-faint)", marginBottom: 6 }}>Nguồn cung GP</div>
-          <div style={{ fontSize: 28, fontWeight: 700, color: "var(--accent)" }}>Imedia</div>
+          <div style={{ fontSize: 28, fontWeight: 600, color: "var(--accent)" }}>Imedia</div>
           <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 4 }}>Aggregator chính</div>
         </div>
         <div className="card" style={{ textAlign: "center", padding: "20px 16px" }}>
           <div style={{ fontSize: 12, color: "var(--text-faint)", marginBottom: 6 }}>Đối thủ so sánh</div>
-          <div style={{ fontSize: 28, fontWeight: 700, color: "var(--amber)" }}>VNPay</div>
+          <div style={{ fontSize: 28, fontWeight: 600, color: "var(--amber)" }}>VNPay</div>
           <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 4 }}>Đang phục vụ Vikki</div>
         </div>
       </div>
@@ -568,12 +567,12 @@ function Phase1Tab() {
       <div className="card" style={{ marginTop: 20, padding: 0, overflow: "hidden" }}>
         <div style={{ padding: "16px 20px", borderBottom: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div>
-            <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", margin: 0 }}>Bảng so sánh biểu phí dịch vụ</h3>
+            <h3 style={{ fontSize: 15, fontWeight: 600, color: "var(--text)", margin: 0 }}>Bảng so sánh biểu phí dịch vụ</h3>
             <p style={{ fontSize: 12, color: "var(--text-dim)", margin: "4px 0 0" }}>Galaxy Pay đề xuất vs VNPay hiện tại · Đơn vị: VND hoặc % mệnh giá</p>
           </div>
           <div style={{ display: "flex", gap: 12, fontSize: 11.5 }}>
             <span style={{ display: "flex", alignItems: "center", gap: 4 }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--accent-2)" }} /> Galaxy Pay</span>
-            <span style={{ display: "flex", alignItems: "center", gap: 4 }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--amber)" }} /> VNPay</span>
+            <span style={{ display: "flex", alignItems: "center", gap: 4 }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--chart-amber)" }} /> VNPay</span>
           </div>
         </div>
         <div style={{ overflowX: "auto" }}>
@@ -603,8 +602,8 @@ function Phase1Tab() {
                     <React.Fragment key={s.stt}>
                       {/* Group header row */}
                       <tr style={{ background: "color-mix(in srgb, var(--accent) 3%, transparent)" }}>
-                        <td style={{ ...cellStyle, textAlign: "center", fontWeight: 700, color: "var(--accent-2)", borderBottom: "none", verticalAlign: "top", paddingTop: 14 }} rowSpan={s.subItems.length + 1}>{s.stt}</td>
-                        <td colSpan={8} style={{ ...cellStyle, fontWeight: 700, color: "var(--text)", borderBottom: "1px solid var(--border-faint)" }}>
+                        <td style={{ ...cellStyle, textAlign: "center", fontWeight: 600, color: "var(--accent-2)", borderBottom: "none", verticalAlign: "top", paddingTop: 14 }} rowSpan={s.subItems.length + 1}>{s.stt}</td>
+                        <td colSpan={8} style={{ ...cellStyle, fontWeight: 600, color: "var(--text)", borderBottom: "1px solid var(--border-faint)" }}>
                           {s.service}
                           {s.note && <span style={{ fontSize: 11.5, color: "var(--text-faint)", fontWeight: 400, marginLeft: 8 }}>({s.note})</span>}
                         </td>
@@ -617,13 +616,13 @@ function Phase1Tab() {
                               <span style={{ fontSize: 12 }}>└</span> {sub.carrier}
                             </td>
                             <td style={{ ...cellStyle, textAlign: "center" }}>
-                              <span style={{ fontSize: 11.5, padding: "2px 8px", borderRadius: 8, background: catStyle.bg, color: catStyle.color, fontWeight: 600 }}>{s.category}</span>
+                              <span style={{ fontSize: 11.5, padding: "2px 8px", borderRadius: 12, background: catStyle.bg, color: catStyle.color, fontWeight: 500 }}>{s.category}</span>
                             </td>
                             <td style={{ ...cellStyle, textAlign: "center", fontSize: 12, color: "var(--text-dim)" }}>{sub.unit}</td>
-                            <td style={{ ...cellStyle, textAlign: "center", fontWeight: 700, color: "var(--accent-2)", background: "color-mix(in srgb, var(--accent) 2%, transparent)" }}>
+                            <td style={{ ...cellStyle, textAlign: "center", fontWeight: 600, color: "var(--accent-2)", background: "color-mix(in srgb, var(--accent) 2%, transparent)" }}>
                               {sub.gpPrice || <span style={{ color: "var(--text-faint)" }}>—</span>}
                             </td>
-                            <td style={{ ...cellStyle, textAlign: "center", fontWeight: 700, color: "var(--amber)", background: "color-mix(in srgb, var(--amber) 2%, transparent)" }}>
+                            <td style={{ ...cellStyle, textAlign: "center", fontWeight: 600, color: "var(--amber)", background: "color-mix(in srgb, var(--amber) 2%, transparent)" }}>
                               {sub.vnpayPrice || <span style={{ color: "var(--text-faint)", fontWeight: 400, fontStyle: "italic" }}>Chờ bổ sung</span>}
                             </td>
                             <td style={{ ...cellStyle, textAlign: "center" }}>
@@ -642,16 +641,16 @@ function Phase1Tab() {
                 const catStyle = CATEGORY_COLORS[s.category] || {};
                 return (
                   <tr key={s.stt} style={{ borderBottom: "1px solid var(--border-faint)" }}>
-                    <td style={{ ...cellStyle, textAlign: "center", fontWeight: 700, color: "var(--accent-2)" }}>{s.stt}</td>
-                    <td style={{ ...cellStyle, fontWeight: 600, color: "var(--text)" }}>{s.service}</td>
+                    <td style={{ ...cellStyle, textAlign: "center", fontWeight: 600, color: "var(--accent-2)" }}>{s.stt}</td>
+                    <td style={{ ...cellStyle, fontWeight: 500, color: "var(--text)" }}>{s.service}</td>
                     <td style={{ ...cellStyle, textAlign: "center" }}>
-                      <span style={{ fontSize: 11.5, padding: "2px 8px", borderRadius: 8, background: catStyle.bg, color: catStyle.color, fontWeight: 600 }}>{s.category}</span>
+                      <span style={{ fontSize: 11.5, padding: "2px 8px", borderRadius: 12, background: catStyle.bg, color: catStyle.color, fontWeight: 500 }}>{s.category}</span>
                     </td>
                     <td style={{ ...cellStyle, textAlign: "center", fontSize: 12, color: "var(--text-dim)" }}>{s.unit || "—"}</td>
-                    <td style={{ ...cellStyle, textAlign: "center", fontWeight: 700, color: "var(--accent-2)", background: "color-mix(in srgb, var(--accent) 2%, transparent)" }}>
+                    <td style={{ ...cellStyle, textAlign: "center", fontWeight: 600, color: "var(--accent-2)", background: "color-mix(in srgb, var(--accent) 2%, transparent)" }}>
                       {s.gpPrice || <span style={{ color: "var(--text-faint)", fontWeight: 400, fontStyle: "italic" }}>Đang triển khai</span>}
                     </td>
-                    <td style={{ ...cellStyle, textAlign: "center", fontWeight: 700, color: "var(--amber)", background: "color-mix(in srgb, var(--amber) 2%, transparent)" }}>
+                    <td style={{ ...cellStyle, textAlign: "center", fontWeight: 600, color: "var(--amber)", background: "color-mix(in srgb, var(--amber) 2%, transparent)" }}>
                       {s.vnpayPrice || <span style={{ color: "var(--text-faint)", fontWeight: 400, fontStyle: "italic" }}>Chờ bổ sung</span>}
                     </td>
                     <td style={{ ...cellStyle, textAlign: "center" }}>
@@ -674,7 +673,7 @@ function Phase1Tab() {
       {/* Distribution Model */}
       <div className="grid-2" style={{ marginTop: 20 }}>
         <div className="card">
-          <h3 style={{ fontSize: 14, fontWeight: 600, color: "var(--text)", margin: "0 0 12px" }}>Kênh số (Owned Digital)</h3>
+          <h3 style={{ fontSize: 14, fontWeight: 500, color: "var(--text)", margin: "0 0 12px" }}>Kênh số (Owned Digital)</h3>
           {["Vikki Bank App", "HDBank App", "Vietjet Air App", "SkyJoy", "Trạm công dân số"].map((ch, i) => (
             <div key={i} style={{ fontSize: 12, color: "var(--text-dim)", padding: "4px 0", display: "flex", alignItems: "center", gap: 8 }}>
               <span style={{ width: 4, height: 4, borderRadius: "50%", background: "var(--accent)", flexShrink: 0 }} />
@@ -683,7 +682,7 @@ function Phase1Tab() {
           ))}
         </div>
         <div className="card">
-          <h3 style={{ fontSize: 14, fontWeight: 600, color: "var(--text)", margin: "0 0 12px" }}>Kênh vật lý (O2O Network)</h3>
+          <h3 style={{ fontSize: 14, fontWeight: 500, color: "var(--text)", margin: "0 0 12px" }}>Kênh vật lý (O2O Network)</h3>
           {["Smart POS / màn hình thu ngân", "Trạm công dân số (offline)", "Hệ thống cây xăng Petrolimex, PV Oil", "Chuỗi bán lẻ đối tác"].map((ch, i) => (
             <div key={i} style={{ fontSize: 12, color: "var(--text-dim)", padding: "4px 0", display: "flex", alignItems: "center", gap: 8 }}>
               <span style={{ width: 4, height: 4, borderRadius: "50%", background: "var(--amber)", flexShrink: 0 }} />
@@ -760,14 +759,14 @@ function FinanceTab() {
   const SectionHead = ({ num, title, sub }) => (
     <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 28, marginBottom: 14 }}>
       <div style={{
-        width: 28, height: 28, borderRadius: 8,
+        width: 28, height: 28, borderRadius: 12,
         background: "var(--card-bg)",
-        border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)",
+        border: "none",
         display: "flex", alignItems: "center", justifyContent: "center",
-        fontSize: 12, fontWeight: 700, color: "var(--accent-2)", flexShrink: 0,
+        fontSize: 12, fontWeight: 600, color: "var(--accent-2)", flexShrink: 0,
       }}>{num}</div>
       <div>
-        <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>{title}</div>
+        <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text)" }}>{title}</div>
         {sub && <div style={{ fontSize: 12, color: "var(--text-faint)", marginTop: 1 }}>{sub}</div>}
       </div>
     </div>
@@ -779,63 +778,63 @@ function FinanceTab() {
           HERO: Executive Financial Summary
          ════════════════════════════════════════════════ */}
       <div style={{
-        padding: "24px 28px", borderRadius: 12, marginBottom: 4,
+        padding: "24px 28px", borderRadius: 20, marginBottom: 4,
         background: "var(--card-bg)",
-        border: "1px solid color-mix(in srgb, var(--accent) 12%, transparent)",
+        border: "none",
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
-          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--accent-2)" }}>Phân tích tài chính dự án</span>
-          <span style={{ fontSize: 11.5, padding: "2px 8px", borderRadius: 10, background: "color-mix(in srgb, var(--green) 12%, transparent)", color: "var(--green)", fontWeight: 600 }}>Giai đoạn 1 · 17 sản phẩm</span>
+          <span style={{ fontSize: 12, fontWeight: 600, color: "var(--accent-2)" }}>Phân tích tài chính dự án</span>
+          <span style={{ fontSize: 11.5, padding: "2px 8px", borderRadius: 14, background: "color-mix(in srgb, var(--green) 12%, transparent)", color: "var(--green)", fontWeight: 500 }}>Giai đoạn 1 · 17 sản phẩm</span>
         </div>
 
         {/* 3 hero metrics */}
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16 }}>
           {/* GMV */}
           <div style={{
-            padding: "20px 24px", borderRadius: 12,
-            background: "color-mix(in srgb, var(--cyan) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--cyan) 15%, transparent)",
+            padding: "20px 24px", borderRadius: 20,
+            background: "color-mix(in srgb, var(--cyan) 6%, transparent)", border: "none",
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--cyan)" }} />
-              <span style={{ fontSize: 11.5, fontWeight: 700, color: "var(--cyan)" }}>GMV / Tháng</span>
+              <span style={{ fontSize: 11.5, fontWeight: 600, color: "var(--cyan)" }}>GMV / Tháng</span>
             </div>
-            <div style={{ fontSize: 28, fontWeight: 700, color: "var(--text)", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em" }}>{fmt(totals.gmv)}</div>
+            <div style={{ fontSize: 28, fontWeight: 600, color: "var(--text)", letterSpacing: "-0.02em" }}>{fmt(totals.gmv)}</div>
             <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 4 }}>Tổng GTGD dự kiến · {fmtFull(totals.gdMonth)} GD</div>
             <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid color-mix(in srgb, var(--cyan) 10%, transparent)" }}>
               <span style={{ fontSize: 11.5, color: "var(--text-faint)" }}>Year 1: </span>
-              <span style={{ fontSize: 13, fontWeight: 700, color: "var(--cyan)" }}>{fmt(totals.gmvY)}</span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--cyan)" }}>{fmt(totals.gmvY)}</span>
             </div>
           </div>
           {/* Revenue */}
           <div style={{
-            padding: "20px 24px", borderRadius: 12,
-            background: "color-mix(in srgb, var(--green) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--green) 15%, transparent)",
+            padding: "20px 24px", borderRadius: 20,
+            background: "color-mix(in srgb, var(--green) 6%, transparent)", border: "none",
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--green)" }} />
-              <span style={{ fontSize: 11.5, fontWeight: 700, color: "var(--green)" }}>Doanh thu / Tháng</span>
+              <span style={{ fontSize: 11.5, fontWeight: 600, color: "var(--green)" }}>Doanh thu / Tháng</span>
             </div>
-            <div style={{ fontSize: 28, fontWeight: 700, color: "var(--text)", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em" }}>{fmt(totals.dtB)}</div>
+            <div style={{ fontSize: 28, fontWeight: 600, color: "var(--text)", letterSpacing: "-0.02em" }}>{fmt(totals.dtB)}</div>
             <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 4 }}>Phí & hoa hồng · Kịch bản cơ sở</div>
             <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid color-mix(in srgb, var(--green) 10%, transparent)" }}>
               <span style={{ fontSize: 11.5, color: "var(--text-faint)" }}>Year 1: </span>
-              <span style={{ fontSize: 13, fontWeight: 700, color: "var(--green)" }}>{fmt(totals.dtY)}</span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--green)" }}>{fmt(totals.dtY)}</span>
             </div>
           </div>
           {/* Take Rate */}
           <div style={{
-            padding: "20px 24px", borderRadius: 12,
-            background: "color-mix(in srgb, var(--accent) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 15%, transparent)",
+            padding: "20px 24px", borderRadius: 20,
+            background: "color-mix(in srgb, var(--accent) 6%, transparent)", border: "none",
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--accent)" }} />
-              <span style={{ fontSize: 11.5, fontWeight: 700, color: "var(--accent-soft)" }}>Take Rate bình quân</span>
+              <span style={{ fontSize: 11.5, fontWeight: 600, color: "var(--accent-soft)" }}>Take Rate bình quân</span>
             </div>
-            <div style={{ fontSize: 28, fontWeight: 700, color: "var(--text)", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em" }}>{totals.takeRate.toFixed(2)}%</div>
+            <div style={{ fontSize: 28, fontWeight: 600, color: "var(--text)", letterSpacing: "-0.02em" }}>{totals.takeRate.toFixed(2)}%</div>
             <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 4 }}>Revenue / GMV · Weighted avg</div>
             <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid color-mix(in srgb, var(--accent) 10%, transparent)" }}>
               <span style={{ fontSize: 11.5, color: "var(--text-faint)" }}>DT 2T GĐ1: </span>
-              <span style={{ fontSize: 13, fontWeight: 700, color: "var(--accent-soft)" }}>{fmt(totals.dt2)}</span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--accent-soft)" }}>{fmt(totals.dt2)}</span>
             </div>
           </div>
         </div>
@@ -852,18 +851,18 @@ function FinanceTab() {
           { label: "Lạc quan", factor: "×1.4", val: totals.dtO, y1: totals.dtO * 17.3, color: "var(--green)", rgb: "52,211,153", icon: "🚀" },
         ].map((s, i) => (
           <div key={i} style={{
-            padding: s.hero ? "22px 24px" : "18px 20px", borderRadius: 12, textAlign: "center",
+            padding: s.hero ? "22px 24px" : "18px 20px", borderRadius: 20, textAlign: "center",
             background: `rgba(${s.rgb},${s.hero ? 0.08 : 0.04})`,
             border: `${s.hero ? 2 : 1}px solid rgba(${s.rgb},${s.hero ? 0.30 : 0.15})`,
             transform: s.hero ? "scale(1.02)" : "none", position: "relative", zIndex: s.hero ? 1 : 0,
           }}>
-            <div style={{ fontSize: 11.5, fontWeight: 700, color: s.color, marginBottom: 2 }}>{s.label}</div>
+            <div style={{ fontSize: 11.5, fontWeight: 600, color: s.color, marginBottom: 2 }}>{s.label}</div>
             <div style={{ fontSize: 11.5, color: "var(--text-faint)", marginBottom: 10 }}>{s.factor}</div>
-            <div style={{ fontSize: s.hero ? 26 : 22, fontWeight: 700, color: s.color, fontVariantNumeric: "tabular-nums" }}>{fmt(s.val)}</div>
+            <div style={{ fontSize: s.hero ? 26 : 22, fontWeight: 600, color: s.color, fontVariantNumeric: "tabular-nums" }}>{fmt(s.val)}</div>
             <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>/tháng</div>
             <div style={{ marginTop: 12, paddingTop: 10, borderTop: `1px solid rgba(${s.rgb},0.12)`, fontSize: 12 }}>
               <span style={{ color: "var(--text-faint)" }}>Year 1 ≈ </span>
-              <span style={{ fontWeight: 700, color: s.color }}>{fmt(s.y1)}</span>
+              <span style={{ fontWeight: 600, color: s.color }}>{fmt(s.y1)}</span>
             </div>
           </div>
         ))}
@@ -880,7 +879,7 @@ function FinanceTab() {
               <tr>
                 {["Khối", "GD/tháng", "GMV/tháng", "", "DT/tháng", "", "Take Rate", "DT Year 1"].map((h, i) => (
                   <th key={i} style={{
-                    padding: "10px 14px", fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)", borderBottom: "2px solid var(--border)",
+                    padding: "10px 14px", fontSize: 11.5, fontWeight: 500, color: "var(--text-faint)", borderBottom: "2px solid var(--border)",
                     textAlign: i >= 1 ? "right" : "left",
                   }}>{h}</th>
                 ))}
@@ -896,34 +895,34 @@ function FinanceTab() {
                     </span>
                   </td>
                   <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{fmtFull(b.gd)}</td>
-                  <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(b.gmv)}</td>
+                  <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 500, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(b.gmv)}</td>
                   <td style={{ padding: "10px 14px", width: 120 }}>
                     <div style={{ height: 6, borderRadius: 3, background: "var(--border-faint)", overflow: "hidden" }}>
                       <div style={{ height: "100%", width: maxBlockGmv > 0 ? `${(b.gmv / maxBlockGmv) * 100}%` : "0%", borderRadius: 3, background: "var(--cyan)" }} />
                     </div>
                   </td>
-                  <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{b.rev > 0 ? fmt(b.rev) : "—"}</td>
+                  <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 500, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{b.rev > 0 ? fmt(b.rev) : "—"}</td>
                   <td style={{ padding: "10px 14px", width: 120 }}>
                     <div style={{ height: 6, borderRadius: 3, background: "var(--border-faint)", overflow: "hidden" }}>
                       <div style={{ height: "100%", width: maxBlockRev > 0 ? `${(b.rev / maxBlockRev) * 100}%` : "0%", borderRadius: 3, background: "var(--green)" }} />
                     </div>
                   </td>
-                  <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: b.takeRate > 3 ? "var(--amber)" : "var(--text-dim)", fontVariantNumeric: "tabular-nums" }}>
+                  <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 500, color: b.takeRate > 3 ? "var(--amber)" : "var(--text-dim)", fontVariantNumeric: "tabular-nums" }}>
                     {b.takeRate > 0 ? b.takeRate.toFixed(1) + "%" : "—"}
                   </td>
-                  <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{b.revY > 0 ? fmt(b.revY) : "—"}</td>
+                  <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{b.revY > 0 ? fmt(b.revY) : "—"}</td>
                 </tr>
               ))}
               {/* Totals */}
               <tr style={{ background: "color-mix(in srgb, var(--accent) 5%, transparent)" }}>
-                <td style={{ padding: "10px 14px", fontWeight: 700, color: "var(--accent-2)" }}>Tổng cộng</td>
-                <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmtFull(totals.gdMonth)}</td>
-                <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(totals.gmv)}</td>
+                <td style={{ padding: "10px 14px", fontWeight: 600, color: "var(--accent-2)" }}>Tổng cộng</td>
+                <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{fmtFull(totals.gdMonth)}</td>
+                <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(totals.gmv)}</td>
                 <td />
-                <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{fmt(totals.dtB)}</td>
+                <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{fmt(totals.dtB)}</td>
                 <td />
-                <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--accent-2)", fontVariantNumeric: "tabular-nums" }}>{totals.takeRate.toFixed(2)}%</td>
-                <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{fmt(totals.dtY)}</td>
+                <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--accent-2)", fontVariantNumeric: "tabular-nums" }}>{totals.takeRate.toFixed(2)}%</td>
+                <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{fmt(totals.dtY)}</td>
               </tr>
             </tbody>
           </table>
@@ -937,21 +936,17 @@ function FinanceTab() {
       <div className="grid-2" style={{ marginBottom: 0 }}>
         {/* Fixed fee */}
         <div className="card" style={{ position: "relative", overflow: "hidden" }}>
-          <div style={{
-            position: "absolute", top: 0, left: 0, right: 0, height: 3,
-            background: "var(--accent-2)",
-          }} />
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
             <div>
-              <div style={{ fontSize: 11.5, fontWeight: 700, color: "var(--accent-2)" }}>Phí cố định / GD</div>
+              <div style={{ fontSize: 11.5, fontWeight: 600, color: "var(--accent-2)" }}>Phí cố định / GD</div>
               <div style={{ fontSize: 12, color: "var(--text-faint)", marginTop: 2 }}>{data.filter((r) => r.feeType === "fixed").length} sản phẩm · 1K–20K₫/GD</div>
             </div>
             <div style={{
-              fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8,
+              fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: 12,
               background: "color-mix(in srgb, var(--accent) 10%, transparent)", color: "var(--accent-2)",
             }}>{totals.dtB > 0 ? ((feeSplit.fixed.rev / totals.dtB) * 100).toFixed(0) : 0}% DT</div>
           </div>
-          <div style={{ fontSize: 24, fontWeight: 700, color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
+          <div style={{ fontSize: 24, fontWeight: 600, color: "var(--text)" }}>
             {fmt(feeSplit.fixed.rev)}<span style={{ fontSize: 12, fontWeight: 500, color: "var(--text-dim)" }}>/tháng</span>
           </div>
           <div style={{ display: "flex", gap: 16, marginTop: 10, fontSize: 12, color: "var(--text-dim)" }}>
@@ -961,21 +956,17 @@ function FinanceTab() {
         </div>
         {/* Percent commission */}
         <div className="card" style={{ position: "relative", overflow: "hidden" }}>
-          <div style={{
-            position: "absolute", top: 0, left: 0, right: 0, height: 3,
-            background: "var(--green)",
-          }} />
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
             <div>
-              <div style={{ fontSize: 11.5, fontWeight: 700, color: "var(--green)" }}>Hoa hồng % trên GTGD</div>
+              <div style={{ fontSize: 11.5, fontWeight: 600, color: "var(--green)" }}>Hoa hồng % trên GTGD</div>
               <div style={{ fontSize: 12, color: "var(--text-faint)", marginTop: 2 }}>{data.filter((r) => r.feeType === "percent").length} sản phẩm · 3–25% TPV</div>
             </div>
             <div style={{
-              fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8,
+              fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: 12,
               background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)",
             }}>{totals.dtB > 0 ? ((feeSplit.pct.rev / totals.dtB) * 100).toFixed(0) : 0}% DT</div>
           </div>
-          <div style={{ fontSize: 24, fontWeight: 700, color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
+          <div style={{ fontSize: 24, fontWeight: 600, color: "var(--text)" }}>
             {fmt(feeSplit.pct.rev)}<span style={{ fontSize: 12, fontWeight: 500, color: "var(--text-dim)" }}>/tháng</span>
           </div>
           <div style={{ display: "flex", gap: 16, marginTop: 10, fontSize: 12, color: "var(--text-dim)" }}>
@@ -986,7 +977,7 @@ function FinanceTab() {
       </div>
 
       {/* Revenue mix bar */}
-      <div style={{ marginTop: 10, height: 10, borderRadius: 5, overflow: "hidden", display: "flex" }}>
+      <div style={{ marginTop: 10, height: 10, borderRadius: 8, overflow: "hidden", display: "flex" }}>
         <div style={{ width: `${totals.dtB > 0 ? (feeSplit.fixed.rev / totals.dtB) * 100 : 50}%`, height: "100%", background: "var(--accent-2)", transition: "width 0.5s" }} />
         <div style={{ flex: 1, height: "100%", background: "var(--green)" }} />
       </div>
@@ -1009,15 +1000,15 @@ function FinanceTab() {
               <div key={i}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
                   <span style={{
-                    width: 22, height: 22, borderRadius: 6,
+                    width: 22, height: 22, borderRadius: 8,
                     background: `color-mix(in srgb, ${blk?.color || "var(--accent)"} 8%, transparent)`,
                     color: blk?.color || "var(--accent)",
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    fontSize: 12, fontWeight: 700, flexShrink: 0,
+                    fontSize: 12, fontWeight: 600, flexShrink: 0,
                   }}>{i + 1}</span>
-                  <span style={{ fontSize: 12.5, fontWeight: 600, color: "var(--text)", flex: 1 }}>{p.name}</span>
-                  <span style={{ fontSize: 11.5, padding: "2px 7px", borderRadius: 6, background: `color-mix(in srgb, ${blk?.color || "#888"} 8%, transparent)`, color: blk?.color, fontWeight: 600 }}>Khối 0{p.block}</span>
-                  <span style={{ fontSize: 13, fontWeight: 700, color: "var(--green)", fontVariantNumeric: "tabular-nums", width: 80, textAlign: "right" }}>{fmt(p.dtYear1)}</span>
+                  <span style={{ fontSize: 12.5, fontWeight: 500, color: "var(--text)", flex: 1 }}>{p.name}</span>
+                  <span style={{ fontSize: 11.5, padding: "2px 7px", borderRadius: 8, background: `color-mix(in srgb, ${blk?.color || "#888"} 8%, transparent)`, color: blk?.color, fontWeight: 500 }}>Khối 0{p.block}</span>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: "var(--green)", fontVariantNumeric: "tabular-nums", width: 80, textAlign: "right" }}>{fmt(p.dtYear1)}</span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <div style={{ flex: 1, height: 8, background: "var(--border-faint)", borderRadius: 4, overflow: "hidden" }}>
@@ -1050,7 +1041,7 @@ function FinanceTab() {
               <tr>
                 {["TT", "Sản phẩm / Dịch vụ", "GD/tháng", "GTGD TB", "GMV/tháng", "Phí/HH", "Nguồn", "DT Thận trọng", "DT Cơ sở", "DT Lạc quan", "DT Year 1"].map((h, i) => (
                   <th key={i} style={{
-                    padding: "10px 12px", fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)", borderBottom: "2px solid var(--border)",
+                    padding: "10px 12px", fontSize: 11.5, fontWeight: 500, color: "var(--text-faint)", borderBottom: "2px solid var(--border)",
                     textAlign: i >= 2 ? "right" : "left",
                     position: i <= 1 ? "sticky" : undefined,
                     left: i === 0 ? 0 : i === 1 ? 36 : undefined,
@@ -1066,36 +1057,36 @@ function FinanceTab() {
                 const gmv = r.gdMonth * r.avgValue;
                 return (
                   <tr key={i} style={{ borderBottom: "1px solid var(--border-faint)" }}>
-                    <td style={{ padding: "8px 12px", color: "var(--text-faint)", fontWeight: 600, textAlign: "center", position: "sticky", left: 0, background: "var(--card-bg)", zIndex: 1, width: 36 }}>{r.stt}</td>
+                    <td style={{ padding: "8px 12px", color: "var(--text-faint)", fontWeight: 500, textAlign: "center", position: "sticky", left: 0, background: "var(--card-bg)", zIndex: 1, width: 36 }}>{r.stt}</td>
                     <td style={{ padding: "8px 12px", color: "var(--text)", fontWeight: 500, position: "sticky", left: 36, background: "var(--card-bg)", zIndex: 1 }}>
                       <span style={{ display: "inline-block", width: 6, height: 6, borderRadius: 2, background: blk?.color, marginRight: 8, verticalAlign: "middle" }} />
                       {r.name}
                     </td>
                     <td style={{ padding: "8px 12px", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{fmtFull(r.gdMonth)}</td>
                     <td style={{ padding: "8px 12px", textAlign: "right", color: "var(--text-dim)", fontVariantNumeric: "tabular-nums" }}>{fmtFull(r.avgValue)}</td>
-                    <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 600, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(gmv)}</td>
+                    <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 500, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(gmv)}</td>
                     <td style={{ padding: "8px 12px", textAlign: "right" }}>
-                      <span style={{ fontSize: 11.5, fontWeight: 600, padding: "2px 7px", borderRadius: 8, background: r.feeType === "fixed" ? "color-mix(in srgb, var(--accent) 10%, transparent)" : "color-mix(in srgb, var(--green) 10%, transparent)", color: r.feeType === "fixed" ? "var(--accent-2)" : "var(--green)" }}>{r.fee}</span>
+                      <span style={{ fontSize: 11.5, fontWeight: 500, padding: "2px 7px", borderRadius: 12, background: r.feeType === "fixed" ? "color-mix(in srgb, var(--accent) 10%, transparent)" : "color-mix(in srgb, var(--green) 10%, transparent)", color: r.feeType === "fixed" ? "var(--accent-2)" : "var(--green)" }}>{r.fee}</span>
                     </td>
                     <td style={{ padding: "8px 12px", textAlign: "right", fontSize: 12, color: r.source.includes("iMedia") ? "var(--accent)" : "var(--amber)" }}>{r.source}</td>
                     <td style={{ padding: "8px 12px", textAlign: "right", color: "var(--text-dim)", fontVariantNumeric: "tabular-nums" }}>{fmtFull(r.dtThangCautious)}</td>
-                    <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{fmtFull(r.dtThangBase)}</td>
+                    <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 500, fontVariantNumeric: "tabular-nums" }}>{fmtFull(r.dtThangBase)}</td>
                     <td style={{ padding: "8px 12px", textAlign: "right", color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{fmtFull(r.dtThangOptimistic)}</td>
-                    <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 700, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{fmtFull(r.dtYear1)}</td>
+                    <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 600, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{fmtFull(r.dtYear1)}</td>
                   </tr>
                 );
               })}
               <tr style={{ background: "color-mix(in srgb, var(--accent) 5%, transparent)" }}>
-                <td colSpan={2} style={{ padding: "10px 12px", fontWeight: 700, color: "var(--accent-2)", position: "sticky", left: 0, background: "color-mix(in srgb, var(--accent) 5%, transparent)", zIndex: 1 }}>TỔNG CỘNG</td>
-                <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmtFull(totals.gdMonth)}</td>
+                <td colSpan={2} style={{ padding: "10px 12px", fontWeight: 600, color: "var(--accent-2)", position: "sticky", left: 0, background: "color-mix(in srgb, var(--accent) 5%, transparent)", zIndex: 1 }}>TỔNG CỘNG</td>
+                <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{fmtFull(totals.gdMonth)}</td>
                 <td />
-                <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 700, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(totals.gmv)}</td>
+                <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 600, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(totals.gmv)}</td>
                 <td />
                 <td />
-                <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmtFull(totals.dtC)}</td>
-                <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmtFull(totals.dtB)}</td>
-                <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 700, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{fmtFull(totals.dtO)}</td>
-                <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 700, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{fmtFull(totals.dtY)}</td>
+                <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{fmtFull(totals.dtC)}</td>
+                <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{fmtFull(totals.dtB)}</td>
+                <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 600, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{fmtFull(totals.dtO)}</td>
+                <td style={{ padding: "8px 12px", textAlign: "right", fontWeight: 600, color: "var(--green)", fontVariantNumeric: "tabular-nums" }}>{fmtFull(totals.dtY)}</td>
               </tr>
             </tbody>
           </table>
@@ -1121,7 +1112,7 @@ function FinanceTab() {
                     <tr>
                       {["Nhà mạng", "Thị phần GD", "GD/tháng", "Chiết khấu", "GMV/tháng", "DT Base/tháng", "Tỷ trọng DT"].map((h, i) => (
                         <th key={i} style={{
-                          padding: "10px 14px", fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)", borderBottom: "2px solid var(--border)",
+                          padding: "10px 14px", fontSize: 11.5, fontWeight: 500, color: "var(--text-faint)", borderBottom: "2px solid var(--border)",
                           textAlign: i >= 2 ? "right" : "left",
                         }}>{h}</th>
                       ))}
@@ -1133,40 +1124,40 @@ function FinanceTab() {
                       const dtPct = topupRow.dtThangBase > 0 ? (c.dtBase / topupRow.dtThangBase * 100) : 0;
                       return (
                         <tr key={i} style={{ borderBottom: "1px solid var(--border-faint)" }}>
-                          <td style={{ padding: "10px 14px", fontWeight: 600 }}>
+                          <td style={{ padding: "10px 14px", fontWeight: 500 }}>
                             <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: CARRIER_COLORS[c.carrier], marginRight: 10, verticalAlign: "middle" }} />
                             {c.carrier}
                           </td>
                           <td style={{ padding: "10px 14px" }}>
-                            <span style={{ fontSize: 12, fontWeight: 600, padding: "2px 8px", borderRadius: 8, background: "color-mix(in srgb, var(--accent) 8%, transparent)", color: "var(--accent-2)" }}>{(c.share * 100).toFixed(0)}%</span>
+                            <span style={{ fontSize: 12, fontWeight: 500, padding: "2px 8px", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 8%, transparent)", color: "var(--accent-2)" }}>{(c.share * 100).toFixed(0)}%</span>
                           </td>
                           <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{fmtFull(c.gdMonth)}</td>
                           <td style={{ padding: "10px 14px", textAlign: "right" }}>
-                            <span style={{ fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8, background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{c.ck}%</span>
+                            <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: 12, background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{c.ck}%</span>
                           </td>
-                          <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: "var(--cyan)", fontWeight: 600 }}>{fmt(gmv)}</td>
+                          <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: "var(--cyan)", fontWeight: 500 }}>{fmt(gmv)}</td>
                           <td style={{ padding: "10px 14px", textAlign: "right" }}>
                             <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10 }}>
                               <div style={{ width: 80, height: 6, borderRadius: 3, background: "var(--border-faint)", overflow: "hidden" }}>
                                 <div style={{ width: `${(c.dtBase / maxDt) * 100}%`, height: "100%", borderRadius: 3, background: CARRIER_COLORS[c.carrier] }} />
                               </div>
-                              <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums", minWidth: 70, textAlign: "right" }}>{fmt(c.dtBase)}</span>
+                              <span style={{ fontWeight: 500, fontVariantNumeric: "tabular-nums", minWidth: 70, textAlign: "right" }}>{fmt(c.dtBase)}</span>
                             </div>
                           </td>
-                          <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--text-dim)", fontVariantNumeric: "tabular-nums" }}>{dtPct.toFixed(1)}%</td>
+                          <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 500, color: "var(--text-dim)", fontVariantNumeric: "tabular-nums" }}>{dtPct.toFixed(1)}%</td>
                         </tr>
                       );
                     })}
                     <tr style={{ background: "color-mix(in srgb, var(--accent) 5%, transparent)", borderTop: "2px solid var(--border)" }}>
-                      <td style={{ padding: "10px 14px", fontWeight: 700, color: "var(--accent-2)" }}>TỔNG CỘNG</td>
-                      <td style={{ padding: "10px 14px", fontWeight: 600, color: "var(--text-dim)" }}>100%</td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmtFull(topupRow.gdMonth)}</td>
+                      <td style={{ padding: "10px 14px", fontWeight: 600, color: "var(--accent-2)" }}>TỔNG CỘNG</td>
+                      <td style={{ padding: "10px 14px", fontWeight: 500, color: "var(--text-dim)" }}>100%</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{fmtFull(topupRow.gdMonth)}</td>
                       <td style={{ padding: "10px 14px", textAlign: "right" }}>
-                        <span style={{ fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8, background: "color-mix(in srgb, var(--amber) 10%, transparent)", color: "var(--amber)" }}>~4.07%</span>
+                        <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: 12, background: "color-mix(in srgb, var(--amber) 10%, transparent)", color: "var(--amber)" }}>~4.07%</span>
                       </td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(topupRow.gdMonth * topupRow.avgValue)}</td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmt(topupRow.dtThangBase)}</td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--accent-2)" }}>100%</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(topupRow.gdMonth * topupRow.avgValue)}</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{fmt(topupRow.dtThangBase)}</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--accent-2)" }}>100%</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1199,7 +1190,7 @@ function FinanceTab() {
                     <tr>
                       {["Nhà mạng / Loại gói", "Thị phần GD", "GD/tháng", "Chiết khấu", "GMV/tháng", "DT Base/tháng", "Tỷ trọng DT"].map((h, i) => (
                         <th key={i} style={{
-                          padding: "10px 14px", fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)", borderBottom: "2px solid var(--border)",
+                          padding: "10px 14px", fontSize: 11.5, fontWeight: 500, color: "var(--text-faint)", borderBottom: "2px solid var(--border)",
                           textAlign: i >= 2 ? "right" : "left",
                         }}>{h}</th>
                       ))}
@@ -1212,40 +1203,40 @@ function FinanceTab() {
                       const dotColor = DC_COLORS[c.carrier] || "var(--accent)";
                       return (
                         <tr key={i} style={{ borderBottom: "1px solid var(--border-faint)" }}>
-                          <td style={{ padding: "10px 14px", fontWeight: 600 }}>
+                          <td style={{ padding: "10px 14px", fontWeight: 500 }}>
                             <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: dotColor, marginRight: 10, verticalAlign: "middle" }} />
                             {c.carrier}
                           </td>
                           <td style={{ padding: "10px 14px" }}>
-                            <span style={{ fontSize: 12, fontWeight: 600, padding: "2px 8px", borderRadius: 8, background: "color-mix(in srgb, var(--accent) 8%, transparent)", color: "var(--accent-2)" }}>{(c.share * 100).toFixed(0)}%</span>
+                            <span style={{ fontSize: 12, fontWeight: 500, padding: "2px 8px", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 8%, transparent)", color: "var(--accent-2)" }}>{(c.share * 100).toFixed(0)}%</span>
                           </td>
                           <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{fmtFull(c.gdMonth)}</td>
                           <td style={{ padding: "10px 14px", textAlign: "right" }}>
-                            <span style={{ fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8, background: c.ck >= 14 ? "color-mix(in srgb, var(--green) 15%, transparent)" : "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{c.ck}%</span>
+                            <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: 12, background: c.ck >= 14 ? "color-mix(in srgb, var(--green) 15%, transparent)" : "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{c.ck}%</span>
                           </td>
-                          <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: "var(--cyan)", fontWeight: 600 }}>{fmt(gmv)}</td>
+                          <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: "var(--cyan)", fontWeight: 500 }}>{fmt(gmv)}</td>
                           <td style={{ padding: "10px 14px", textAlign: "right" }}>
                             <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10 }}>
                               <div style={{ width: 80, height: 6, borderRadius: 3, background: "var(--border-faint)", overflow: "hidden" }}>
                                 <div style={{ width: `${(c.dtBase / maxDt) * 100}%`, height: "100%", borderRadius: 3, background: dotColor }} />
                               </div>
-                              <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums", minWidth: 70, textAlign: "right" }}>{fmt(c.dtBase)}</span>
+                              <span style={{ fontWeight: 500, fontVariantNumeric: "tabular-nums", minWidth: 70, textAlign: "right" }}>{fmt(c.dtBase)}</span>
                             </div>
                           </td>
-                          <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--text-dim)", fontVariantNumeric: "tabular-nums" }}>{dtPct.toFixed(1)}%</td>
+                          <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 500, color: "var(--text-dim)", fontVariantNumeric: "tabular-nums" }}>{dtPct.toFixed(1)}%</td>
                         </tr>
                       );
                     })}
                     <tr style={{ background: "color-mix(in srgb, var(--accent) 5%, transparent)", borderTop: "2px solid var(--border)" }}>
-                      <td style={{ padding: "10px 14px", fontWeight: 700, color: "var(--accent-2)" }}>TỔNG CỘNG</td>
-                      <td style={{ padding: "10px 14px", fontWeight: 600, color: "var(--text-dim)" }}>100%</td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmtFull(dcRow.gdMonth)}</td>
+                      <td style={{ padding: "10px 14px", fontWeight: 600, color: "var(--accent-2)" }}>TỔNG CỘNG</td>
+                      <td style={{ padding: "10px 14px", fontWeight: 500, color: "var(--text-dim)" }}>100%</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{fmtFull(dcRow.gdMonth)}</td>
                       <td style={{ padding: "10px 14px", textAlign: "right" }}>
-                        <span style={{ fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8, background: "color-mix(in srgb, var(--amber) 10%, transparent)", color: "var(--amber)" }}>~12%</span>
+                        <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: 12, background: "color-mix(in srgb, var(--amber) 10%, transparent)", color: "var(--amber)" }}>~12%</span>
                       </td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(dcRow.gdMonth * dcRow.avgValue)}</td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmt(dcRow.dtThangBase)}</td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--accent-2)" }}>100%</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(dcRow.gdMonth * dcRow.avgValue)}</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{fmt(dcRow.dtThangBase)}</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--accent-2)" }}>100%</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1278,7 +1269,7 @@ function FinanceTab() {
                     <tr>
                       {["Nhà mạng", "Thị phần GD", "GD/tháng", "Phí (%GTGD)", "GMV/tháng", "DT Base/tháng", "Tỷ trọng DT"].map((h, i) => (
                         <th key={i} style={{
-                          padding: "10px 14px", fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)", borderBottom: "2px solid var(--border)",
+                          padding: "10px 14px", fontSize: 11.5, fontWeight: 500, color: "var(--text-faint)", borderBottom: "2px solid var(--border)",
                           textAlign: i >= 2 ? "right" : "left",
                         }}>{h}</th>
                       ))}
@@ -1291,40 +1282,40 @@ function FinanceTab() {
                       const dotColor = PP_COLORS[c.carrier] || "var(--accent)";
                       return (
                         <tr key={i} style={{ borderBottom: "1px solid var(--border-faint)" }}>
-                          <td style={{ padding: "10px 14px", fontWeight: 600 }}>
+                          <td style={{ padding: "10px 14px", fontWeight: 500 }}>
                             <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: dotColor, marginRight: 10, verticalAlign: "middle" }} />
                             {c.carrier}
                           </td>
                           <td style={{ padding: "10px 14px" }}>
-                            <span style={{ fontSize: 12, fontWeight: 600, padding: "2px 8px", borderRadius: 8, background: "color-mix(in srgb, var(--accent) 8%, transparent)", color: "var(--accent-2)" }}>{(c.share * 100).toFixed(0)}%</span>
+                            <span style={{ fontSize: 12, fontWeight: 500, padding: "2px 8px", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 8%, transparent)", color: "var(--accent-2)" }}>{(c.share * 100).toFixed(0)}%</span>
                           </td>
                           <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{fmtFull(c.gdMonth)}</td>
                           <td style={{ padding: "10px 14px", textAlign: "right" }}>
-                            <span style={{ fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8, background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{c.ck}%</span>
+                            <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: 12, background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{c.ck}%</span>
                           </td>
-                          <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: "var(--cyan)", fontWeight: 600 }}>{fmt(gmv)}</td>
+                          <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: "var(--cyan)", fontWeight: 500 }}>{fmt(gmv)}</td>
                           <td style={{ padding: "10px 14px", textAlign: "right" }}>
                             <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10 }}>
                               <div style={{ width: 80, height: 6, borderRadius: 3, background: "var(--border-faint)", overflow: "hidden" }}>
                                 <div style={{ width: `${(c.dtBase / maxDt) * 100}%`, height: "100%", borderRadius: 3, background: dotColor }} />
                               </div>
-                              <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums", minWidth: 70, textAlign: "right" }}>{fmt(c.dtBase)}</span>
+                              <span style={{ fontWeight: 500, fontVariantNumeric: "tabular-nums", minWidth: 70, textAlign: "right" }}>{fmt(c.dtBase)}</span>
                             </div>
                           </td>
-                          <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--text-dim)", fontVariantNumeric: "tabular-nums" }}>{dtPct.toFixed(1)}%</td>
+                          <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 500, color: "var(--text-dim)", fontVariantNumeric: "tabular-nums" }}>{dtPct.toFixed(1)}%</td>
                         </tr>
                       );
                     })}
                     <tr style={{ background: "color-mix(in srgb, var(--accent) 5%, transparent)", borderTop: "2px solid var(--border)" }}>
-                      <td style={{ padding: "10px 14px", fontWeight: 700, color: "var(--accent-2)" }}>TỔNG CỘNG</td>
-                      <td style={{ padding: "10px 14px", fontWeight: 600, color: "var(--text-dim)" }}>100%</td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmtFull(ppRow.gdMonth)}</td>
+                      <td style={{ padding: "10px 14px", fontWeight: 600, color: "var(--accent-2)" }}>TỔNG CỘNG</td>
+                      <td style={{ padding: "10px 14px", fontWeight: 500, color: "var(--text-dim)" }}>100%</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{fmtFull(ppRow.gdMonth)}</td>
                       <td style={{ padding: "10px 14px", textAlign: "right" }}>
-                        <span style={{ fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8, background: "color-mix(in srgb, var(--amber) 10%, transparent)", color: "var(--amber)" }}>~0.45%</span>
+                        <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: 12, background: "color-mix(in srgb, var(--amber) 10%, transparent)", color: "var(--amber)" }}>~0.45%</span>
                       </td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(ppRow.gdMonth * ppRow.avgValue)}</td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmt(ppRow.dtThangBase)}</td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--accent-2)" }}>100%</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--cyan)", fontVariantNumeric: "tabular-nums" }}>{fmt(ppRow.gdMonth * ppRow.avgValue)}</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{fmt(ppRow.dtThangBase)}</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--accent-2)" }}>100%</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1357,7 +1348,7 @@ function FinanceTab() {
                     <tr>
                       {["Nhóm NCC", "Share (%)", "GD/tháng", "Phí (đ/GD)", "DT Base/tháng", "Tỷ trọng DT"].map((h, i) => (
                         <th key={i} style={{
-                          padding: "10px 14px", fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)", borderBottom: "2px solid var(--border)",
+                          padding: "10px 14px", fontSize: 11.5, fontWeight: 500, color: "var(--text-faint)", borderBottom: "2px solid var(--border)",
                           textAlign: i >= 2 ? "right" : "left",
                         }}>{h}</th>
                       ))}
@@ -1369,38 +1360,38 @@ function FinanceTab() {
                       const dotColor = LOAN_COLORS[i] || "var(--accent)";
                       return (
                         <tr key={i} style={{ borderBottom: "1px solid var(--border-faint)" }}>
-                          <td style={{ padding: "10px 14px", fontWeight: 600 }}>
+                          <td style={{ padding: "10px 14px", fontWeight: 500 }}>
                             <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: dotColor, marginRight: 10, verticalAlign: "middle" }} />
                             {p.group}
                           </td>
                           <td style={{ padding: "10px 14px" }}>
-                            <span style={{ fontSize: 12, fontWeight: 600, padding: "2px 8px", borderRadius: 8, background: "color-mix(in srgb, var(--accent) 8%, transparent)", color: "var(--accent-2)" }}>{(p.share * 100).toFixed(0)}%</span>
+                            <span style={{ fontSize: 12, fontWeight: 500, padding: "2px 8px", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 8%, transparent)", color: "var(--accent-2)" }}>{(p.share * 100).toFixed(0)}%</span>
                           </td>
                           <td style={{ padding: "10px 14px", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{fmtFull(p.gdMonth)}</td>
                           <td style={{ padding: "10px 14px", textAlign: "right" }}>
-                            <span style={{ fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8, background: "rgba(216,90,48,0.10)", color: "var(--amber)" }}>{fmtFull(p.fee)}đ</span>
+                            <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: 12, background: "rgba(216,90,48,0.10)", color: "var(--amber)" }}>{fmtFull(p.fee)}đ</span>
                           </td>
                           <td style={{ padding: "10px 14px", textAlign: "right" }}>
                             <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10 }}>
                               <div style={{ width: 80, height: 6, borderRadius: 3, background: "var(--border-faint)", overflow: "hidden" }}>
                                 <div style={{ width: `${(p.dtBase / maxDt) * 100}%`, height: "100%", borderRadius: 3, background: dotColor }} />
                               </div>
-                              <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums", minWidth: 70, textAlign: "right" }}>{fmt(p.dtBase)}</span>
+                              <span style={{ fontWeight: 500, fontVariantNumeric: "tabular-nums", minWidth: 70, textAlign: "right" }}>{fmt(p.dtBase)}</span>
                             </div>
                           </td>
-                          <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--text-dim)", fontVariantNumeric: "tabular-nums" }}>{dtPct.toFixed(1)}%</td>
+                          <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 500, color: "var(--text-dim)", fontVariantNumeric: "tabular-nums" }}>{dtPct.toFixed(1)}%</td>
                         </tr>
                       );
                     })}
                     <tr style={{ background: "rgba(216,90,48,0.05)", borderTop: "2px solid var(--border)" }}>
-                      <td style={{ padding: "10px 14px", fontWeight: 700, color: "var(--amber)" }}>TỔNG CỘNG (19 NCC)</td>
-                      <td style={{ padding: "10px 14px", fontWeight: 600, color: "var(--text-dim)" }}>100%</td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmtFull(loanRow.gdMonth)}</td>
+                      <td style={{ padding: "10px 14px", fontWeight: 600, color: "var(--amber)" }}>TỔNG CỘNG (19 NCC)</td>
+                      <td style={{ padding: "10px 14px", fontWeight: 500, color: "var(--text-dim)" }}>100%</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{fmtFull(loanRow.gdMonth)}</td>
                       <td style={{ padding: "10px 14px", textAlign: "right" }}>
-                        <span style={{ fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 8, background: "color-mix(in srgb, var(--amber) 10%, transparent)", color: "var(--amber)" }}>~4.250đ</span>
+                        <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: 12, background: "color-mix(in srgb, var(--amber) 10%, transparent)", color: "var(--amber)" }}>~4.250đ</span>
                       </td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{fmt(loanRow.dtThangBase)}</td>
-                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "var(--amber)" }}>100%</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{fmt(loanRow.dtThangBase)}</td>
+                      <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 600, color: "var(--amber)" }}>100%</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1417,7 +1408,7 @@ function FinanceTab() {
       {/* ════════════════════════════════════════════════
           APPENDIX: Imedia pricing detail (collapsible)
          ════════════════════════════════════════════════ */}
-      <div className="card" style={{ marginTop: 20, overflow: "hidden", border: "1px solid color-mix(in srgb, var(--accent) 15%, transparent)" }}>
+      <div className="card" style={{ marginTop: 20, overflow: "hidden", border: "none" }}>
         <button
           onClick={() => setShowAppendix(!showAppendix)}
           style={{
@@ -1427,10 +1418,10 @@ function FinanceTab() {
           }}
         >
           <div>
-            <div style={{ fontSize: 12, color: "var(--accent)", marginBottom: 4, fontWeight: 600 }}>
+            <div style={{ fontSize: 12, color: "var(--accent)", marginBottom: 4, fontWeight: 500 }}>
               Phụ lục hợp đồng Imedia
             </div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>
+            <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text)" }}>
               Bảng giá chi tiết dịch vụ Topup, Data Card & Billing
             </div>
             <div style={{ fontSize: 12, color: "var(--text-faint)", marginTop: 2 }}>
@@ -1447,7 +1438,7 @@ function FinanceTab() {
           <div style={{ borderTop: "1px solid var(--border-faint)", padding: "20px" }}>
 
             {/* ── 1. Direct Topup ── */}
-            <h4 style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
+            <h4 style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
               <span style={{ width: 3, height: 16, borderRadius: 2, background: "var(--accent)" }} />
               1. Chính sách Dịch vụ Topup (Direct Topup)
             </h4>
@@ -1456,7 +1447,7 @@ function FinanceTab() {
                 <thead>
                   <tr>
                     {["TT", "Nhà mạng", "Mệnh giá (VNĐ)", "Chiết khấu (đã gồm VAT)"].map((h, i) => (
-                      <th key={i} style={{ padding: "8px 14px", fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)", borderBottom: "2px solid var(--border)", textAlign: i >= 2 ? "center" : "left" }}>{h}</th>
+                      <th key={i} style={{ padding: "8px 14px", fontSize: 11.5, fontWeight: 500, color: "var(--text-faint)", borderBottom: "2px solid var(--border)", textAlign: i >= 2 ? "center" : "left" }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -1468,14 +1459,14 @@ function FinanceTab() {
                     { tt: 4, carrier: "Vietnamobile", price: "Tất cả", ck: "6.5%", color: "var(--amber)" },
                   ].map((r) => (
                     <tr key={r.tt} style={{ borderBottom: "1px solid var(--border-faint)" }}>
-                      <td style={{ padding: "8px 14px", fontWeight: 600, color: "var(--accent-2)", textAlign: "center", width: 40 }}>{r.tt}</td>
-                      <td style={{ padding: "8px 14px", fontWeight: 600 }}>
+                      <td style={{ padding: "8px 14px", fontWeight: 500, color: "var(--accent-2)", textAlign: "center", width: 40 }}>{r.tt}</td>
+                      <td style={{ padding: "8px 14px", fontWeight: 500 }}>
                         <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: r.color, marginRight: 8, verticalAlign: "middle" }} />
                         {r.carrier}
                       </td>
                       <td style={{ padding: "8px 14px", textAlign: "center", color: "var(--text-dim)" }}>{r.price}</td>
                       <td style={{ padding: "8px 14px", textAlign: "center" }}>
-                        <span style={{ fontWeight: 700, padding: "3px 12px", borderRadius: 8, background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{r.ck}</span>
+                        <span style={{ fontWeight: 600, padding: "3px 12px", borderRadius: 12, background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{r.ck}</span>
                       </td>
                     </tr>
                   ))}
@@ -1484,7 +1475,7 @@ function FinanceTab() {
             </div>
 
             {/* ── 2. TopupData ── */}
-            <h4 style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
+            <h4 style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
               <span style={{ width: 3, height: 16, borderRadius: 2, background: "var(--accent)" }} />
               2. Chính sách TopupData (Data Card)
             </h4>
@@ -1564,10 +1555,10 @@ function FinanceTab() {
               },
             ].map((group) => (
               <div key={group.carrier} style={{ marginBottom: 24 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8, padding: "8px 14px", background: "color-mix(in srgb, var(--accent) 3%, transparent)", borderRadius: 8 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8, padding: "8px 14px", background: "color-mix(in srgb, var(--accent) 3%, transparent)", borderRadius: 12 }}>
                   <span style={{ display: "inline-block", width: 10, height: 10, borderRadius: "50%", background: group.color }} />
-                  <span style={{ fontSize: 13, fontWeight: 700, color: "var(--text)" }}>{group.carrier}</span>
-                  <span style={{ fontSize: 12, fontWeight: 700, padding: "2px 10px", borderRadius: 8, background: "color-mix(in srgb, var(--green) 12%, transparent)", color: "var(--green)", marginLeft: "auto" }}>CK {group.ck}</span>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{group.carrier}</span>
+                  <span style={{ fontSize: 12, fontWeight: 600, padding: "2px 10px", borderRadius: 12, background: "color-mix(in srgb, var(--green) 12%, transparent)", color: "var(--green)", marginLeft: "auto" }}>CK {group.ck}</span>
                   <span style={{ fontSize: 12, color: "var(--text-faint)" }}>{group.packages.length} gói</span>
                 </div>
                 <div style={{ overflowX: "auto" }}>
@@ -1576,7 +1567,7 @@ function FinanceTab() {
                       <tr>
                         {["STT", "Mã hệ thống iMedia", "Tên gói", "Dung lượng", "Mệnh giá (VND)", "Thời hạn"].map((h, i) => (
                           <th key={i} style={{
-                            padding: "6px 12px", fontSize: 11, fontWeight: 600, color: "var(--text-faint)", borderBottom: "1px solid var(--border)",
+                            padding: "6px 12px", fontSize: 11, fontWeight: 500, color: "var(--text-faint)", borderBottom: "1px solid var(--border)",
                             textAlign: i === 0 ? "center" : i >= 3 ? "right" : "left",
                           }}>{h}</th>
                         ))}
@@ -1587,8 +1578,8 @@ function FinanceTab() {
                         <tr key={p.stt} style={{ borderBottom: "1px solid var(--border-faint)" }}>
                           <td style={{ padding: "5px 12px", textAlign: "center", color: "var(--text-faint)", fontSize: 11.5 }}>{p.stt}</td>
                           <td style={{ padding: "5px 12px", color: "var(--accent)", fontSize: 11.5, fontFamily: "monospace" }}>{p.sys || "—"}</td>
-                          <td style={{ padding: "5px 12px", fontWeight: 600, color: "var(--text)" }}>{p.name}</td>
-                          <td style={{ padding: "5px 12px", textAlign: "right", color: "var(--accent-2)", fontWeight: 600 }}>{p.data}</td>
+                          <td style={{ padding: "5px 12px", fontWeight: 500, color: "var(--text)" }}>{p.name}</td>
+                          <td style={{ padding: "5px 12px", textAlign: "right", color: "var(--accent-2)", fontWeight: 500 }}>{p.data}</td>
                           <td style={{ padding: "5px 12px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: "var(--text)" }}>{p.price}</td>
                           <td style={{ padding: "5px 12px", textAlign: "right", color: "var(--text-dim)" }}>{p.days}</td>
                         </tr>
@@ -1600,7 +1591,7 @@ function FinanceTab() {
             ))}
 
             {/* ── 3. Billing — Postpaid ── */}
-            <h4 style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
+            <h4 style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
               <span style={{ width: 3, height: 16, borderRadius: 2, background: "var(--amber)" }} />
               3. Chính sách phí Billing — Di động trả sau (Postpaid)
             </h4>
@@ -1609,7 +1600,7 @@ function FinanceTab() {
                 <thead>
                   <tr>
                     {["TT", "Nhà mạng", "Phí GP nhận", "Phí thu KH"].map((h, i) => (
-                      <th key={i} style={{ padding: "8px 14px", fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)", borderBottom: "2px solid var(--border)", textAlign: i >= 2 ? "center" : "left" }}>{h}</th>
+                      <th key={i} style={{ padding: "8px 14px", fontSize: 11.5, fontWeight: 500, color: "var(--text-faint)", borderBottom: "2px solid var(--border)", textAlign: i >= 2 ? "center" : "left" }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -1620,13 +1611,13 @@ function FinanceTab() {
                     { tt: 3, carrier: "MobiFone", fee: "0.4%/GTGD", feeKH: "Miễn phí", color: "var(--green)" },
                   ].map((r) => (
                     <tr key={r.tt} style={{ borderBottom: "1px solid var(--border-faint)" }}>
-                      <td style={{ padding: "8px 14px", fontWeight: 600, color: "var(--accent-2)", textAlign: "center", width: 40 }}>{r.tt}</td>
-                      <td style={{ padding: "8px 14px", fontWeight: 600 }}>
+                      <td style={{ padding: "8px 14px", fontWeight: 500, color: "var(--accent-2)", textAlign: "center", width: 40 }}>{r.tt}</td>
+                      <td style={{ padding: "8px 14px", fontWeight: 500 }}>
                         <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: r.color, marginRight: 8, verticalAlign: "middle" }} />
                         {r.carrier}
                       </td>
                       <td style={{ padding: "8px 14px", textAlign: "center" }}>
-                        <span style={{ fontWeight: 700, padding: "3px 12px", borderRadius: 8, background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{r.fee}</span>
+                        <span style={{ fontWeight: 600, padding: "3px 12px", borderRadius: 12, background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{r.fee}</span>
                       </td>
                       <td style={{ padding: "8px 14px", textAlign: "center", color: "var(--text-dim)" }}>{r.feeKH}</td>
                     </tr>
@@ -1636,7 +1627,7 @@ function FinanceTab() {
             </div>
 
             {/* ── 4. Billing — Công ích & tiện ích ── */}
-            <h4 style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
+            <h4 style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
               <span style={{ width: 3, height: 16, borderRadius: 2, background: "var(--amber)" }} />
               4. Chính sách phí Billing — Công ích & Tiện ích
             </h4>
@@ -1645,7 +1636,7 @@ function FinanceTab() {
                 <thead>
                   <tr>
                     {["TT", "Dịch vụ", "NCC", "Phí GP nhận", "Phí thu KH"].map((h, i) => (
-                      <th key={i} style={{ padding: "8px 14px", fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)", borderBottom: "2px solid var(--border)", textAlign: i >= 3 ? "center" : "left" }}>{h}</th>
+                      <th key={i} style={{ padding: "8px 14px", fontSize: 11.5, fontWeight: 500, color: "var(--text-faint)", borderBottom: "2px solid var(--border)", textAlign: i >= 3 ? "center" : "left" }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -1660,11 +1651,11 @@ function FinanceTab() {
                     { tt: 7, service: "Chung cư", ncc: "24 dự án", fee: "1,700đ", feeKH: "5,500đ" },
                   ].map((r) => (
                     <tr key={r.tt} style={{ borderBottom: "1px solid var(--border-faint)" }}>
-                      <td style={{ padding: "8px 14px", fontWeight: 600, color: "var(--accent-2)", textAlign: "center", width: 40 }}>{r.tt}</td>
-                      <td style={{ padding: "8px 14px", fontWeight: 600, color: "var(--text)" }}>{r.service}</td>
+                      <td style={{ padding: "8px 14px", fontWeight: 500, color: "var(--accent-2)", textAlign: "center", width: 40 }}>{r.tt}</td>
+                      <td style={{ padding: "8px 14px", fontWeight: 500, color: "var(--text)" }}>{r.service}</td>
                       <td style={{ padding: "8px 14px", fontSize: 12, color: "var(--text-dim)" }}>{r.ncc}</td>
                       <td style={{ padding: "8px 14px", textAlign: "center" }}>
-                        <span style={{ fontWeight: 700, padding: "3px 12px", borderRadius: 8, background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{r.fee}</span>
+                        <span style={{ fontWeight: 600, padding: "3px 12px", borderRadius: 12, background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{r.fee}</span>
                       </td>
                       <td style={{ padding: "8px 14px", textAlign: "center", color: "var(--text-dim)" }}>{r.feeKH}</td>
                     </tr>
@@ -1674,7 +1665,7 @@ function FinanceTab() {
             </div>
 
             {/* ── 5. Billing — Tài chính & Bảo hiểm ── */}
-            <h4 style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
+            <h4 style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
               <span style={{ width: 3, height: 16, borderRadius: 2, background: "var(--amber)" }} />
               5. Chính sách phí Billing — Tài chính & Bảo hiểm
             </h4>
@@ -1683,7 +1674,7 @@ function FinanceTab() {
                 <thead>
                   <tr>
                     {["TT", "NCC", "Phí GP nhận", "Phí thu KH"].map((h, i) => (
-                      <th key={i} style={{ padding: "8px 14px", fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)", borderBottom: "2px solid var(--border)", textAlign: i >= 2 ? "center" : "left" }}>{h}</th>
+                      <th key={i} style={{ padding: "8px 14px", fontSize: 11.5, fontWeight: 500, color: "var(--text-faint)", borderBottom: "2px solid var(--border)", textAlign: i >= 2 ? "center" : "left" }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -1700,10 +1691,10 @@ function FinanceTab() {
                     { tt: 9, ncc: "BH Nhân thọ (9 NCC: Prudential, Manulife, Dai-ichi, AIA, Generali, Hanwha Life, Chubb Life, Sun Life, MB Ageas)", fee: "4,000đ", feeKH: "Miễn phí" },
                   ].map((r) => (
                     <tr key={r.tt} style={{ borderBottom: "1px solid var(--border-faint)" }}>
-                      <td style={{ padding: "8px 14px", fontWeight: 600, color: "var(--accent-2)", textAlign: "center", width: 40 }}>{r.tt}</td>
-                      <td style={{ padding: "8px 14px", fontWeight: 600, color: "var(--text)", fontSize: 12 }}>{r.ncc}</td>
+                      <td style={{ padding: "8px 14px", fontWeight: 500, color: "var(--accent-2)", textAlign: "center", width: 40 }}>{r.tt}</td>
+                      <td style={{ padding: "8px 14px", fontWeight: 500, color: "var(--text)", fontSize: 12 }}>{r.ncc}</td>
                       <td style={{ padding: "8px 14px", textAlign: "center" }}>
-                        <span style={{ fontWeight: 700, padding: "3px 12px", borderRadius: 8, background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{r.fee}</span>
+                        <span style={{ fontWeight: 600, padding: "3px 12px", borderRadius: 12, background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{r.fee}</span>
                       </td>
                       <td style={{ padding: "8px 14px", textAlign: "center", color: "var(--text-dim)" }}>{r.feeKH}</td>
                     </tr>
@@ -1713,7 +1704,7 @@ function FinanceTab() {
             </div>
 
             {/* ── 6. Billing — Vé & Dịch vụ khác ── */}
-            <h4 style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
+            <h4 style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
               <span style={{ width: 3, height: 16, borderRadius: 2, background: "var(--amber)" }} />
               6. Chính sách phí Billing — Vé, Bảo hiểm OPES & DV khác
             </h4>
@@ -1722,7 +1713,7 @@ function FinanceTab() {
                 <thead>
                   <tr>
                     {["TT", "Dịch vụ", "Chi tiết", "Phí GP nhận", "Phí thu KH"].map((h, i) => (
-                      <th key={i} style={{ padding: "8px 14px", fontSize: 11.5, fontWeight: 600, color: "var(--text-faint)", borderBottom: "2px solid var(--border)", textAlign: i >= 3 ? "center" : "left" }}>{h}</th>
+                      <th key={i} style={{ padding: "8px 14px", fontSize: 11.5, fontWeight: 500, color: "var(--text-faint)", borderBottom: "2px solid var(--border)", textAlign: i >= 3 ? "center" : "left" }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -1735,11 +1726,11 @@ function FinanceTab() {
                     { tt: 5, service: "BH trễ chuyến bay", detail: "OPES", fee: "20%/GTGD", feeKH: "—" },
                   ].map((r) => (
                     <tr key={r.tt} style={{ borderBottom: "1px solid var(--border-faint)" }}>
-                      <td style={{ padding: "8px 14px", fontWeight: 600, color: "var(--accent-2)", textAlign: "center", width: 40 }}>{r.tt}</td>
-                      <td style={{ padding: "8px 14px", fontWeight: 600, color: "var(--text)" }}>{r.service}</td>
+                      <td style={{ padding: "8px 14px", fontWeight: 500, color: "var(--accent-2)", textAlign: "center", width: 40 }}>{r.tt}</td>
+                      <td style={{ padding: "8px 14px", fontWeight: 500, color: "var(--text)" }}>{r.service}</td>
                       <td style={{ padding: "8px 14px", fontSize: 12, color: "var(--text-dim)" }}>{r.detail}</td>
                       <td style={{ padding: "8px 14px", textAlign: "center" }}>
-                        <span style={{ fontWeight: 700, padding: "3px 12px", borderRadius: 8, background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{r.fee}</span>
+                        <span style={{ fontWeight: 600, padding: "3px 12px", borderRadius: 12, background: "color-mix(in srgb, var(--green) 10%, transparent)", color: "var(--green)" }}>{r.fee}</span>
                       </td>
                       <td style={{ padding: "8px 14px", textAlign: "center", color: "var(--text-dim)" }}>{r.feeKH}</td>
                     </tr>
@@ -1748,7 +1739,7 @@ function FinanceTab() {
               </table>
             </div>
 
-            <div style={{ padding: "10px 14px", background: "color-mix(in srgb, var(--accent) 5%, transparent)", borderRadius: 8, fontSize: 12, color: "var(--text-faint)", lineHeight: 1.7 }}>
+            <div style={{ padding: "10px 14px", background: "color-mix(in srgb, var(--accent) 5%, transparent)", borderRadius: 12, fontSize: 12, color: "var(--text-faint)", lineHeight: 1.7 }}>
               <strong style={{ color: "var(--accent)" }}>Nguồn:</strong> (1) HĐ cung cấp dịch vụ Topup số 1010/2022/HĐKT/PTKD/IMEDIA–GALAXYPAY, ký ngày 10/10/2022 — Phụ lục 01, Phần II.
               (2) Thông báo chính sách phí dịch vụ hợp tác kênh thanh toán tháng 07/2026 — CTCP CNGH & DV Imedia, hiệu lực 10/07/2026.
             </div>
@@ -1759,8 +1750,8 @@ function FinanceTab() {
       {/* ════════════════════════════════════════════════
           SECTION 10: Assumptions
          ════════════════════════════════════════════════ */}
-      <div className="card" style={{ marginTop: 24, background: "color-mix(in srgb, var(--amber) 4%, transparent)", border: "1px solid color-mix(in srgb, var(--amber) 12%, transparent)" }}>
-        <h3 style={{ fontSize: 13, fontWeight: 600, color: "var(--amber)", margin: "0 0 10px", display: "flex", alignItems: "center", gap: 8 }}>Giả định & Ghi chú</h3>
+      <div className="card" style={{ marginTop: 24, background: "color-mix(in srgb, var(--amber) 4%, transparent)", border: "none" }}>
+        <h3 style={{ fontSize: 13, fontWeight: 500, color: "var(--amber)", margin: "0 0 10px", display: "flex", alignItems: "center", gap: 8 }}>Giả định & Ghi chú</h3>
         {[
           "Baseline: Dữ liệu thực tế Vikki Bank (85.4K users, 164.8K trans, ~56.7 tỷ GTGD/tháng)",
           "Hệ số mở rộng kênh GĐ1: ×2.0–3.0 khi thêm HDBank App, POS trạm xăng pilot (50–100 điểm), Kiosk CDS",

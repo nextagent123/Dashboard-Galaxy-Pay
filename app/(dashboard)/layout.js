@@ -70,8 +70,8 @@ function Gate({ children }) {
         />
         {syncError && (
           <div style={{
-            padding: "10px 16px", borderRadius: 10,
-            background: "var(--amber-bg)", border: "1px solid color-mix(in srgb, var(--amber) 30%, transparent)",
+            padding: "10px 16px", borderRadius: 14,
+            background: "var(--amber-bg)", border: "none",
             color: "var(--amber)", fontSize: 13, fontWeight: 500,
           }}>
             Dữ liệu có thể chưa được cập nhật. Vui lòng tải lại trang nếu cần.

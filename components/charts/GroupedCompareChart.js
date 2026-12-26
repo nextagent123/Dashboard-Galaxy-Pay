@@ -1,5 +1,7 @@
 "use client";
 
+import { fillOf } from "@/components/charts/chartColors";
+
 import { useState } from "react";
 import ChartTooltip from "./ChartTooltip";
 import useChartWidth from "./useChartWidth";
@@ -27,7 +29,7 @@ export default function GroupedCompareChart({ people }) {
           <g key={g}>
             <line x1={pL} x2={cW - pR} y1={yBar(g)} y2={yBar(g)} stroke={g === 100 ? "var(--red)" : "var(--border)"} strokeWidth={g === 100 ? 1.4 : 1} strokeDasharray={g === 100 ? "6,4" : "3,4"} opacity={g === 100 ? 0.85 : 0.5} />
             <text x={pL - 8} y={yBar(g) + 4} fontSize={11} fill="var(--text-dim)" textAnchor="end">{g}%</text>
-            {g === 100 && <text x={cW - pR - 4} y={yBar(g) - 6} fontSize={10.5} fill="var(--red)" textAnchor="end" fontWeight={700}>Đạt KPI</text>}
+            {g === 100 && <text x={cW - pR - 4} y={yBar(g) - 6} fontSize={10.5} fill="var(--red)" textAnchor="end" fontWeight={600}>Đạt KPI</text>}
           </g>
         ))}
         {people.map((person, gi) => {
@@ -47,11 +49,11 @@ export default function GroupedCompareChart({ people }) {
                     {isEmpty ? (
                       <rect x={bx} y={pT + iH - 8} width={barW} height={8} fill="none" stroke={m.color} strokeWidth={1.2} strokeDasharray="3,3" opacity={0.4} rx={3} />
                     ) : (
-                      <rect x={bx} y={by} width={barW} height={Math.max(bh, 2)} fill={m.color} rx={3} opacity={isHover ? 1 : 0.92} style={{ transition: "opacity 0.15s" }} />
+                      <rect x={bx} y={by} width={barW} height={Math.max(bh, 2)} fill={fillOf(m.color)} rx={8} opacity={isHover ? 0.8 : 1} style={{ transition: "opacity 0.15s" }} />
                     )}
-                    {!isEmpty && <text x={bx + barW / 2} y={by - 8} fontSize={12} fill={m.color} fontWeight={800} textAnchor="middle" className="mono">{m.pctStr}</text>}
+                    {!isEmpty && <text x={bx + barW / 2} y={by - 8} fontSize={12} fill={m.color} fontWeight={600} textAnchor="middle" className="mono">{m.pctStr}</text>}
                     {isEmpty && <text x={bx + barW / 2} y={pT + iH - 14} fontSize={11} fill="var(--text-faintest)" textAnchor="middle">—</text>}
-                    <text x={bx + barW / 2} y={pT + iH + 14} fontSize={9.5} fill={m.color} textAnchor="middle" fontWeight={600}>{m.label}</text>
+                    <text x={bx + barW / 2} y={pT + iH + 14} fontSize={9.5} fill={m.color} textAnchor="middle" fontWeight={500}>{m.label}</text>
                     {!isEmpty && (
                       <rect
                         x={bx}
@@ -67,7 +69,7 @@ export default function GroupedCompareChart({ people }) {
                   </g>
                 );
               })}
-              <text x={pL + gi * groupW + groupW / 2} y={cH - 24} fontSize={12.5} fill="var(--text-strong)" textAnchor="middle" fontWeight={700}>{person.name}</text>
+              <text x={pL + gi * groupW + groupW / 2} y={cH - 24} fontSize={12.5} fill="var(--text-strong)" textAnchor="middle" fontWeight={600}>{person.name}</text>
               <text x={pL + gi * groupW + groupW / 2} y={cH - 10} fontSize={10.5} fill="var(--text-dim)" textAnchor="middle">{person.role}</text>
             </g>
           );
@@ -82,8 +84,8 @@ export default function GroupedCompareChart({ people }) {
         const by = yBar(m.pct == null ? 0 : m.pct);
         return (
           <ChartTooltip x={((bx + barW / 2) / cW) * 100} y={(by / cH) * 100}>
-            <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 12 }}>{person.name} · {m.label}</div>
-            <div style={{ color: m.color, fontWeight: 700 }}>{m.pctStr} hoàn thành KPI</div>
+            <div style={{ fontWeight: 600, color: "var(--text-dim)", fontSize: 12 }}>{person.name} · {m.label}</div>
+            <div style={{ color: m.color, fontWeight: 600 }}>{m.pctStr} hoàn thành KPI</div>
           </ChartTooltip>
         );
       })()}

@@ -54,7 +54,7 @@ const PROVIDERS = [
     content: (
       <>
         <div style={{ textAlign: "center", padding: "6px 0" }}>
-          <div style={{ fontSize: 20, fontWeight: 700, color: "var(--accent)" }}>SkyPay</div>
+          <div style={{ fontSize: 20, fontWeight: 600, color: "var(--accent)" }}>SkyPay</div>
           <div style={{ fontSize: 11.5, color: "var(--text-dim)" }}>Ví điện tử tích hợp</div>
         </div>
         <GroupLabel>Đổi SkyPoint</GroupLabel>
@@ -120,7 +120,7 @@ const PROVIDERS = [
           <div key={a.name} style={{ display: "flex", alignItems: "center", gap: 8, padding: "5px 0" }}>
             <span style={{ fontSize: 16, width: 24, textAlign: "center", flexShrink: 0 }}>{a.flag}</span>
             <div>
-              <div style={{ fontSize: 13, fontWeight: 700 }}>{a.name}</div>
+              <div style={{ fontSize: 13, fontWeight: 600 }}>{a.name}</div>
               <div className="mono" style={{ fontSize: 11.5, color: "var(--text-dim)" }}>{a.detail}</div>
             </div>
           </div>
@@ -154,11 +154,11 @@ function Chip({ children, large, style }) {
     <span
       style={{
         padding: large ? "8px 12px" : "6px 10px",
-        borderRadius: 8,
+        borderRadius: 12,
         border: "1px solid var(--border)",
         background: "var(--surface-soft)",
         fontSize: large ? 13 : 12,
-        fontWeight: 600,
+        fontWeight: 500,
         whiteSpace: "nowrap",
         display: "inline-flex",
         alignItems: "center",
@@ -175,7 +175,7 @@ function GroupLabel({ children }) {
     <div
       style={{
         fontSize: 11.5,
-        fontWeight: 600,
+        fontWeight: 500,
         color: "var(--accent)",
         display: "flex",
         alignItems: "center",
@@ -202,7 +202,7 @@ function CurrencyDot({ children }) {
         alignItems: "center",
         justifyContent: "center",
         fontSize: 12,
-        fontWeight: 600,
+        fontWeight: 500,
         color: "var(--text-dim)",
         background: "var(--surface-hover)",
       }}
@@ -257,11 +257,11 @@ export default function PspPage() {
                 alignItems: "center",
                 gap: 6,
                 padding: "5px 12px",
-                borderRadius: 7,
+                borderRadius: 8,
                 border: "1px solid var(--border)",
                 background: "var(--surface-hover)",
                 fontSize: 12,
-                fontWeight: 600,
+                fontWeight: 500,
               }}
             >
               <span style={{ width: 7, height: 7, borderRadius: "50%", background: p.color }} />
@@ -272,9 +272,9 @@ export default function PspPage() {
 
         {/* Axis */}
         <div style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", margin: "12px 0 20px", height: 32 }}>
-          <span style={{ fontSize: 16, fontWeight: 700, color: "var(--red)", position: "relative", zIndex: 1 }}>Việt Nam</span>
+          <span style={{ fontSize: 16, fontWeight: 600, color: "var(--red)", position: "relative", zIndex: 1 }}>Việt Nam</span>
           <div style={{ position: "absolute", left: 70, right: 70, top: "50%", height: 0, borderTop: "2px dashed var(--border)" }} />
-          <span style={{ fontSize: 16, fontWeight: 700, color: "var(--accent)", position: "relative", zIndex: 1 }}>Quốc tế</span>
+          <span style={{ fontSize: 16, fontWeight: 600, color: "var(--accent)", position: "relative", zIndex: 1 }}>Quốc tế</span>
         </div>
 
         {/* Provider grid */}
@@ -291,11 +291,11 @@ export default function PspPage() {
                   background: p.headGrad,
                 }}
               >
-                <span style={{ fontSize: 12.5, fontWeight: 700 }}>{p.title}</span>
+                <span style={{ fontSize: 12.5, fontWeight: 600 }}>{p.title}</span>
                 <span
                   style={{
                     fontSize: 11.5,
-                    fontWeight: 600,
+                    fontWeight: 500,
                     padding: "3px 9px",
                     borderRadius: 999,
                     ...badgeStyles[p.badgeType],
@@ -315,9 +315,9 @@ export default function PspPage() {
       {/* Global coverage */}
       <section className="card" style={{ padding: "24px 28px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, flexWrap: "wrap", gap: 12 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
+          <h2 style={{ fontSize: 18, fontWeight: 600, display: "flex", alignItems: "center", gap: 8 }}>
             Phạm vi toàn cầu
-            <span style={{ fontSize: 11.5, fontWeight: 600, padding: "3px 9px", borderRadius: 999, background: "color-mix(in srgb, var(--green) 15%, transparent)", color: "var(--green)" }}>Tương lai</span>
+            <span style={{ fontSize: 11.5, fontWeight: 500, padding: "3px 9px", borderRadius: 999, background: "color-mix(in srgb, var(--green) 15%, transparent)", color: "var(--green)" }}>Tương lai</span>
           </h2>
           <div style={{ display: "flex", gap: 12 }}>
             <LegendItem color="var(--green)" label="Đang chạy" />
@@ -331,7 +331,7 @@ export default function PspPage() {
               key={m.name}
               style={{
                 padding: 14,
-                borderRadius: 10,
+                borderRadius: 14,
                 border: "1px solid var(--border)",
                 background: "var(--surface-hover)",
                 display: "flex",
@@ -340,9 +340,9 @@ export default function PspPage() {
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: 13, fontWeight: 700 }}>{m.flag} {m.name}</span>
+                <span style={{ fontSize: 13, fontWeight: 600 }}>{m.flag} {m.name}</span>
                 {m.live && (
-                  <span style={{ fontSize: 11, fontWeight: 600, padding: "2px 7px", borderRadius: 999, background: "color-mix(in srgb, var(--green) 15%, transparent)", color: "var(--green)" }}>
+                  <span style={{ fontSize: 11, fontWeight: 500, padding: "2px 7px", borderRadius: 999, background: "color-mix(in srgb, var(--green) 15%, transparent)", color: "var(--green)" }}>
                     Đang chạy
                   </span>
                 )}
@@ -350,7 +350,7 @@ export default function PspPage() {
               <div className="mono" style={{ fontSize: 11.5, color: "var(--text-dim)" }}>{m.psp}</div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 3 }}>
                 {m.methods.map((mt) => (
-                  <span key={mt} style={{ fontSize: 11, fontWeight: 600, padding: "2px 6px", borderRadius: 4, background: "color-mix(in srgb, var(--accent) 15%, transparent)", color: "var(--accent)" }}>
+                  <span key={mt} style={{ fontSize: 11, fontWeight: 500, padding: "2px 6px", borderRadius: 4, background: "color-mix(in srgb, var(--accent) 15%, transparent)", color: "var(--accent)" }}>
                     {mt}
                   </span>
                 ))}
@@ -360,7 +360,7 @@ export default function PspPage() {
           <div
             style={{
               padding: 14,
-              borderRadius: 10,
+              borderRadius: 14,
               border: "1px dashed color-mix(in srgb, var(--accent) 40%, transparent)",
               background: "color-mix(in srgb, var(--accent) 4%, transparent)",
               display: "flex",
@@ -370,7 +370,7 @@ export default function PspPage() {
               gap: 4,
             }}
           >
-            <div style={{ fontSize: 11.5, fontWeight: 700, color: "var(--accent)" }}>Có thể mở rộng</div>
+            <div style={{ fontSize: 11.5, fontWeight: 600, color: "var(--accent)" }}>Có thể mở rộng</div>
             <div style={{ fontSize: 12, color: "var(--text-dim)" }}>PSP mới cắm vào cùng lớp điều phối</div>
           </div>
         </div>
@@ -388,7 +388,7 @@ export default function PspPage() {
         >
           {STATS.map((s) => (
             <div key={s.label}>
-              <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1, color: "var(--text)" }}>
+              <div style={{ fontSize: 28, fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1, color: "var(--text)" }}>
                 {s.val}
               </div>
               <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 5, fontWeight: 500 }}>{s.label}</div>
@@ -411,7 +411,7 @@ function FlowNode({ icon, label, platform }) {
         style={{
           width: 56,
           height: 56,
-          borderRadius: 12,
+          borderRadius: 20,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -431,7 +431,7 @@ function FlowNode({ icon, label, platform }) {
       >
         {icon}
       </div>
-      <span style={{ fontSize: 12, fontWeight: 600, color: platform ? "var(--accent)" : "var(--text-dim)", textAlign: "center", maxWidth: 90 }}>
+      <span style={{ fontSize: 12, fontWeight: 500, color: platform ? "var(--accent)" : "var(--text-dim)", textAlign: "center", maxWidth: 90 }}>
         {label}
       </span>
     </div>
@@ -449,7 +449,7 @@ function FlowArrow() {
 
 function LegendItem({ color, label }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--text-dim)" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, fontWeight: 500, color: "var(--text-dim)" }}>
       <span style={{ width: 7, height: 7, borderRadius: "50%", background: color }} />
       {label}
     </div>

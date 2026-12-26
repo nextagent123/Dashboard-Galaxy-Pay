@@ -14,7 +14,7 @@ export default function ChartTooltip({ x, y, align = "top", children }) {
         transform: isTop ? "translate(-50%, -100%) translateY(-10px)" : "translate(-50%, 0) translateY(10px)",
         background: "var(--tooltip-bg)",
         border: "1px solid var(--border)",
-        borderRadius: 10,
+        borderRadius: 14,
         padding: "7px 11px",
         fontSize: 12,
         color: "var(--text)",

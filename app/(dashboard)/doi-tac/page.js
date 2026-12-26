@@ -81,7 +81,7 @@ function FilterBtn({ active, onClick, children }) {
         padding: "5px 14px",
         borderRadius: 999,
         fontSize: 12,
-        fontWeight: 600,
+        fontWeight: 500,
         border: `1px solid ${active ? "var(--accent)" : "var(--border)"}`,
         background: active ? "var(--accent-soft-bg)" : "transparent",
         color: active ? "var(--accent)" : "var(--text-dim)",
@@ -103,7 +103,7 @@ function SelectFilter({ value, onChange, options }) {
         padding: "5px 28px 5px 10px",
         borderRadius: 999,
         fontSize: 12,
-        fontWeight: 600,
+        fontWeight: 500,
         border: "1px solid var(--border)",
         background: "var(--surface-soft)",
         color: "var(--text-dim)",
@@ -321,14 +321,14 @@ export default function DoiTacPage() {
       />
 
       {/* Legend */}
-      <div style={{ display: "flex", gap: 20, flexWrap: "wrap", padding: "14px 20px", background: "var(--surface-hover)", border: "1px solid var(--border)", borderRadius: 10 }}>
+      <div style={{ display: "flex", gap: 20, flexWrap: "wrap", padding: "14px 20px", background: "var(--surface-hover)", border: "1px solid var(--border)", borderRadius: 14 }}>
         {[
           { color: DIRECT, label: "Kết nối trực tiếp" },
           { color: BANK, label: "Qua ngân hàng hợp tác" },
           { color: HUB, label: "Qua Hub (chưa trực tiếp)" },
           { color: PLAN, label: "Kế hoạch chuyển trực tiếp" },
         ].map((l) => (
-          <div key={l.label} style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12, fontWeight: 600, color: "var(--text-dim)" }}>
+          <div key={l.label} style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12, fontWeight: 500, color: "var(--text-dim)" }}>
             <span style={{ width: 10, height: 10, borderRadius: "50%", background: l.color }} />
             {l.label}
           </div>
@@ -342,8 +342,8 @@ export default function DoiTacPage() {
       <section className="card" style={{ padding: "22px 28px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 50px 1fr", gap: 20, alignItems: "center" }}>
           <div>
-            <div style={{ fontSize: 11.5, fontWeight: 700, marginBottom: 5, color: BANK }}>Hiện tại</div>
-            <div style={{ fontSize: 13, fontWeight: 600, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 11.5, fontWeight: 600, marginBottom: 5, color: BANK }}>Hiện tại</div>
+            <div style={{ fontSize: 13, fontWeight: 500, lineHeight: 1.5 }}>
               Cybs & MPGS <HL color="color-mix(in srgb, var(--amber) 15%, transparent)">qua ngân hàng</HL> (HDB, CTG, VCB). PSP quốc tế <HL color="color-mix(in srgb, var(--amber) 15%, transparent)">qua Hub</HL>, chưa trực tiếp.
             </div>
           </div>
@@ -351,8 +351,8 @@ export default function DoiTacPage() {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
           </div>
           <div>
-            <div style={{ fontSize: 11.5, fontWeight: 700, marginBottom: 5, color: DIRECT }}>Tương lai</div>
-            <div style={{ fontSize: 13, fontWeight: 600, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 11.5, fontWeight: 600, marginBottom: 5, color: DIRECT }}>Tương lai</div>
+            <div style={{ fontSize: 13, fontWeight: 500, lineHeight: 1.5 }}>
               Toàn bộ PSP <HL color="color-mix(in srgb, var(--cyan) 15%, transparent)">kết nối trực tiếp</HL>. Ngân hàng chuyển vai trò quyết toán, acquiring & BD.
             </div>
           </div>
@@ -361,16 +361,16 @@ export default function DoiTacPage() {
 
       {/* Roadmap */}
       <section className="card" style={{ padding: "28px 30px" }}>
-        <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 16, display: "flex", alignItems: "center", gap: 10 }}>
+        <div style={{ fontSize: 18, fontWeight: 600, marginBottom: 16, display: "flex", alignItems: "center", gap: 10 }}>
           Lộ trình chuyển đổi kết nối trực tiếp
-          <span style={{ fontSize: 11.5, fontWeight: 600, padding: "3px 10px", borderRadius: 999, background: "rgba(13,148,136,0.15)", color: DIRECT }}>Kế hoạch</span>
+          <span style={{ fontSize: 11.5, fontWeight: 500, padding: "3px 10px", borderRadius: 999, background: "rgba(13,148,136,0.15)", color: DIRECT }}>Kế hoạch</span>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 12 }}>
           {ROADMAP.map((r) => (
-            <div key={r.name} style={{ display: "grid", gridTemplateColumns: "42px 1fr", gap: 12, padding: 16, border: "1px solid var(--border)", borderRadius: 10, alignItems: "start" }}>
+            <div key={r.name} style={{ display: "grid", gridTemplateColumns: "42px 1fr", gap: 12, padding: 16, border: "1px solid var(--border)", borderRadius: 14, alignItems: "start" }}>
               <span style={{ fontSize: 26, display: "flex", alignItems: "center", justifyContent: "center" }}>{r.flag}</span>
               <div>
-                <div style={{ fontSize: 14, fontWeight: 700 }}>{r.name}</div>
+                <div style={{ fontSize: 14, fontWeight: 600 }}>{r.name}</div>
                 <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 3, lineHeight: 1.4 }}>{r.desc}</div>
                 <div style={{ fontSize: 11.5, color: "var(--text-faint)", marginTop: 5, display: "flex", alignItems: "center", gap: 6 }}>
                   <span style={{ width: 7, height: 7, borderRadius: "50%", background: r.fromColor }} />
@@ -387,22 +387,22 @@ export default function DoiTacPage() {
       {/* Contract checklist */}
       <section className="card" style={{ padding: "24px 28px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 16 }}>
-          <h2 style={{ fontSize: 17, fontWeight: 700, margin: 0 }}>Checklist đối tác đầu vào</h2>
+          <h2 style={{ fontSize: 17, fontWeight: 600, margin: 0 }}>Checklist đối tác đầu vào</h2>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <StatPill bg="var(--accent-soft-bg)" color="var(--accent)">
-              <span style={{ fontSize: 18, fontWeight: 700 }}>32</span> hợp đồng
+              <span style={{ fontSize: 18, fontWeight: 600 }}>32</span> hợp đồng
             </StatPill>
             <StatPill bg="rgba(13,148,136,0.15)" color={DIRECT}>
-              <span style={{ fontSize: 18, fontWeight: 700 }}>19</span> TGTT
+              <span style={{ fontSize: 18, fontWeight: 600 }}>19</span> TGTT
             </StatPill>
-            <StatPill bg="rgba(124,58,237,0.12)" color="var(--accent)">
-              <span style={{ fontSize: 18, fontWeight: 700 }}>13</span> Ngoài TGTT
+            <StatPill bg="var(--accent-soft-bg)" color="var(--accent)">
+              <span style={{ fontSize: 18, fontWeight: 600 }}>13</span> Ngoài TGTT
             </StatPill>
             <StatPill bg="color-mix(in srgb, var(--green) 15%, transparent)" color="var(--green)">
-              <span style={{ fontSize: 18, fontWeight: 700 }}>27</span> Golive
+              <span style={{ fontSize: 18, fontWeight: 600 }}>27</span> Golive
             </StatPill>
             <StatPill bg="color-mix(in srgb, var(--amber) 15%, transparent)" color={BANK}>
-              <span style={{ fontSize: 18, fontWeight: 700 }}>5</span> Chưa/Đang triển khai
+              <span style={{ fontSize: 18, fontWeight: 600 }}>5</span> Chưa/Đang triển khai
             </StatPill>
           </div>
         </div>
@@ -410,33 +410,33 @@ export default function DoiTacPage() {
         {/* Filters */}
         <div style={{ display: "flex", gap: 12, marginBottom: 14, flexWrap: "wrap", alignItems: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Loại hình:</span>
+            <span style={{ fontSize: 12, fontWeight: 500, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Loại hình:</span>
             <FilterBtn active={filters.type === "all"} onClick={() => set("type", "all")}>Tất cả</FilterBtn>
             <FilterBtn active={filters.type === "tgtt"} onClick={() => set("type", "tgtt")}>TGTT (19)</FilterBtn>
             <FilterBtn active={filters.type === "ngoai"} onClick={() => set("type", "ngoai")}>Ngoài TGTT (13)</FilterBtn>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Triển khai:</span>
+            <span style={{ fontSize: 12, fontWeight: 500, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Triển khai:</span>
             <FilterBtn active={filters.deploy === "all"} onClick={() => set("deploy", "all")}>Tất cả</FilterBtn>
             <FilterBtn active={filters.deploy === "live"} onClick={() => set("deploy", "live")}>Golive (27)</FilterBtn>
             <FilterBtn active={filters.deploy === "pending"} onClick={() => set("deploy", "pending")}>Chưa golive (5)</FilterBtn>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-            <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Dịch vụ:</span>
+            <span style={{ fontSize: 12, fontWeight: 500, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Dịch vụ:</span>
             <SelectFilter value={filters.svc} onChange={(v) => set("svc", v)} options={SVC_OPTIONS} />
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-            <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Mô hình:</span>
+            <span style={{ fontSize: 12, fontWeight: 500, color: "var(--text-faint)", whiteSpace: "nowrap" }}>Mô hình:</span>
             <SelectFilter value={filters.model} onChange={(v) => set("model", v)} options={MODEL_OPTIONS} />
           </div>
-          <span className="mono" style={{ fontSize: 12, color: "var(--text-faint)", fontWeight: 600, padding: "4px 10px", borderRadius: 999, background: "color-mix(in srgb, var(--cyan) 10%, transparent)" }}>
+          <span className="mono" style={{ fontSize: 12, color: "var(--text-faint)", fontWeight: 500, padding: "4px 10px", borderRadius: 999, background: "color-mix(in srgb, var(--cyan) 10%, transparent)" }}>
             {filtered.length} / 32 hợp đồng
           </span>
         </div>
 
         {/* Table */}
         <div style={{ overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0, fontSize: 12, border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden" }}>
+          <table style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0, fontSize: 12, border: "1px solid var(--border)", borderRadius: 20, overflow: "hidden" }}>
             <thead>
               <tr>
                 {["#", "", "Đối tác", "Dịch vụ", "Loại hình", "Triển khai", "Hiệu lực", "Mô hình hợp tác"].map((h) => (
@@ -446,7 +446,7 @@ export default function DoiTacPage() {
                       background: "var(--card-bg)",
                       padding: "10px 12px",
                       textAlign: "left",
-                      fontWeight: 700,
+                      fontWeight: 600,
                       fontSize: 12,
                       color: "var(--text-dim)",
                       borderBottom: "1px solid var(--border)",
@@ -466,11 +466,11 @@ export default function DoiTacPage() {
                     opacity: c.deploy === "expired" ? 0.5 : 1,
                   }}
                 >
-                  <td style={{ ...tdStyle, color: "var(--text-faint)", fontWeight: 600, textAlign: "center", width: 36 }}>{c.id}</td>
+                  <td style={{ ...tdStyle, color: "var(--text-faint)", fontWeight: 500, textAlign: "center", width: 36 }}>{c.id}</td>
                   <td style={tdStyle}>
                     <CheckDot status={c.deploy} />
                   </td>
-                  <td style={{ ...tdStyle, fontWeight: 600 }}>{c.partner}</td>
+                  <td style={{ ...tdStyle, fontWeight: 500 }}>{c.partner}</td>
                   <td style={tdStyle}>{c.svc}</td>
                   <td style={tdStyle}>
                     <TypeBadge type={c.type} />
@@ -506,7 +506,7 @@ function HL({ color, children }) {
 
 function StatPill({ bg, color, children }) {
   return (
-    <span style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 14px", borderRadius: 999, fontSize: 12, fontWeight: 600, background: bg, color }}>
+    <span style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 14px", borderRadius: 999, fontSize: 12, fontWeight: 500, background: bg, color }}>
       {children}
     </span>
   );
@@ -547,8 +547,8 @@ function TypeBadge({ type }) {
       padding: "2px 8px",
       borderRadius: 999,
       fontSize: 11.5,
-      fontWeight: 600,
-      background: isTgtt ? "rgba(13,148,136,0.15)" : "rgba(124,58,237,0.12)",
+      fontWeight: 500,
+      background: isTgtt ? "rgba(13,148,136,0.15)" : "var(--accent-soft-bg)",
       color: isTgtt ? "var(--cyan)" : "var(--accent)",
     }}>
       {isTgtt ? "TGTT" : "Ngoài TGTT"}
@@ -564,7 +564,7 @@ function DeployBadge({ deploy }) {
   }[deploy] || { bg: "transparent", color: "var(--text-dim)", label: deploy };
 
   return (
-    <span style={{ display: "inline-block", padding: "2px 8px", borderRadius: 999, fontSize: 11.5, fontWeight: 600, background: styles.bg, color: styles.color }}>
+    <span style={{ display: "inline-block", padding: "2px 8px", borderRadius: 999, fontSize: 11.5, fontWeight: 500, background: styles.bg, color: styles.color }}>
       {styles.label}
     </span>
   );

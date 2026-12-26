@@ -20,15 +20,15 @@ function Card({ title, children, style: s, right, subtitle }) {
   return (
     <div style={{
       background: "var(--card-bg)",
-      border: "1px solid color-mix(in srgb, var(--accent) 12%, transparent)",
-      borderRadius: 12, padding: "16px 18px",
+      border: "none",
+      borderRadius: 20, padding: "16px 18px",
       display: "flex", flexDirection: "column", gap: 10,
       ...s,
     }}>
       {(title || right) && (
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-strong)" }}>{title}</div>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-strong)" }}>{title}</div>
             {subtitle && <div style={{ fontSize: 12, color: "var(--text-faint)", marginTop: 2 }}>{subtitle}</div>}
           </div>
           {right}
@@ -79,11 +79,11 @@ function Ring({ pct, color, label, size = 90, thickness = 7 }) {
             strokeWidth={thickness} strokeDasharray={`${dash} ${circ - dash}`}
             strokeLinecap="round" style={{ filter: `drop-shadow(0 0 6px color-mix(in srgb, ${color} 31%, transparent))` }} />
         </svg>
-        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, fontWeight: 700, color: "var(--text-strong)" }}>
+        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, fontWeight: 600, color: "var(--text-strong)" }}>
           {Math.round(pct)}%
         </div>
       </div>
-      <div style={{ fontSize: 12, fontWeight: 700, color, textAlign: "center" }}>{label}</div>
+      <div style={{ fontSize: 12, fontWeight: 600, color, textAlign: "center" }}>{label}</div>
     </div>
   );
 }
@@ -210,11 +210,11 @@ export default function Home2Page() {
     <>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16, flexWrap: "wrap", gap: 10 }}>
         <div>
-          <div style={{ fontSize: 11.5, fontWeight: 700, color: "var(--accent)", }}>GALAXY PAY · DASHBOARD V2</div>
-          <h1 style={{ margin: "3px 0 0", fontSize: 20, fontWeight: 700, letterSpacing: -0.3, color: "var(--text-strong)" }}>Tổng quan dữ liệu kinh doanh</h1>
+          <div style={{ fontSize: 11.5, fontWeight: 600, color: "var(--accent)", }}>GALAXY PAY · DASHBOARD V2</div>
+          <h1 style={{ margin: "3px 0 0", fontSize: 20, fontWeight: 600, letterSpacing: -0.3, color: "var(--text-strong)" }}>Tổng quan dữ liệu kinh doanh</h1>
         </div>
-        <div style={{ fontSize: 12, color: "var(--text-dim)", display: "flex", alignItems: "center", gap: 6, padding: "5px 12px", borderRadius: 8, background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)" }}>
-          Cập nhật <span className="mono" style={{ fontWeight: 700, color: "var(--accent-light)" }}>12/11/2026</span>
+        <div style={{ fontSize: 12, color: "var(--text-dim)", display: "flex", alignItems: "center", gap: 6, padding: "5px 12px", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "none" }}>
+          Cập nhật <span className="mono" style={{ fontWeight: 600, color: "var(--accent-light)" }}>12/11/2026</span>
         </div>
       </div>
 
@@ -225,7 +225,7 @@ export default function Home2Page() {
         <Card title="Phân bổ chỉ tiêu" subtitle="Lũy kế T1–T10/2026">
           <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "4px 0" }}>
             <Donut segments={distSegs} size={100} thickness={12}>
-              <span className="mono" style={{ fontSize: 14, fontWeight: 700, color: "var(--text-strong)" }}>{fv((d.gmvA / d.gmvT) * 100, 0)}%</span>
+              <span className="mono" style={{ fontSize: 14, fontWeight: 600, color: "var(--text-strong)" }}>{fv((d.gmvA / d.gmvT) * 100, 0)}%</span>
               <span style={{ fontSize: 10.5, color: "var(--text-faint)" }}>GMV YTD</span>
             </Donut>
             <div style={{ display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
@@ -235,7 +235,7 @@ export default function Home2Page() {
                     <span style={{ width: 8, height: 8, borderRadius: 2, background: s.color, flexShrink: 0 }} />
                     <span style={{ fontSize: 12, color: "var(--text-dim)" }}>{s.label}</span>
                   </div>
-                  <div className="mono" style={{ fontSize: 14, fontWeight: 700, color: "var(--text-strong)", paddingLeft: 14 }}>{s.val}</div>
+                  <div className="mono" style={{ fontSize: 14, fontWeight: 600, color: "var(--text-strong)", paddingLeft: 14 }}>{s.val}</div>
                 </div>
               ))}
             </div>
@@ -250,15 +250,15 @@ export default function Home2Page() {
           </div>
         }>
           <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 2 }}>
-            <span className="mono" style={{ fontSize: 26, fontWeight: 700, color: "var(--text-strong)" }}>{fv(d.gmvA, 0)}</span>
+            <span className="mono" style={{ fontSize: 26, fontWeight: 600, color: "var(--text-strong)" }}>{fv(d.gmvA, 0)}</span>
             <span style={{ fontSize: 12, color: "var(--text-dim)" }}>tỷ · Thực đạt</span>
-            <span style={{ fontSize: 11.5, fontWeight: 700, color: "var(--green)", background: "color-mix(in srgb, var(--green) 12%, transparent)", padding: "2px 8px", borderRadius: 6 }}>
+            <span style={{ fontSize: 11.5, fontWeight: 600, color: "var(--green)", background: "color-mix(in srgb, var(--green) 12%, transparent)", padding: "2px 8px", borderRadius: 8 }}>
               {fv((d.gmvA / d.gmvH1) * 100, 0)}% H1 ↑
             </span>
-            <span className="mono" style={{ fontSize: 18, fontWeight: 700, color: "var(--text-dim)", marginLeft: "auto" }}>{fv(sum(d.TGT.gmv.slice(0, d.N)), 0)}</span>
+            <span className="mono" style={{ fontSize: 18, fontWeight: 600, color: "var(--text-dim)", marginLeft: "auto" }}>{fv(sum(d.TGT.gmv.slice(0, d.N)), 0)}</span>
             <span style={{ fontSize: 12, color: "var(--text-faint)" }}>tỷ · KH</span>
           </div>
-          <div style={{ borderRadius: 10, overflow: "hidden", background: "var(--surface-hover)", border: "1px solid var(--border)", padding: "8px 4px 0" }}>
+          <div style={{ borderRadius: 14, overflow: "hidden", background: "var(--surface-hover)", border: "1px solid var(--border)", padding: "8px 4px 0" }}>
             <AreaChart dataA={d.ACT.gmv} dataB={d.TGT.gmv.slice(0, d.N)} labels={MONTHS.slice(0, d.N)} height={130} />
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", padding: "0 6px", fontSize: 11.5, color: "var(--text-faint)" }}>
@@ -285,18 +285,18 @@ export default function Home2Page() {
             {d.topProd.map((p, i) => (
               <div key={p.code} style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <span className="mono" style={{
-                  width: 22, height: 22, borderRadius: 6, flexShrink: 0,
-                  background: `color-mix(in srgb, ${p.accent} 13%, transparent)`, border: `1px solid color-mix(in srgb, ${p.accent} 25%, transparent)`,
+                  width: 22, height: 22, borderRadius: 8, flexShrink: 0,
+                  background: `color-mix(in srgb, ${p.accent} 13%, transparent)`, border: "none",
                   display: "flex", alignItems: "center", justifyContent: "center",
-                  fontSize: 11.5, fontWeight: 700, color: p.accent,
+                  fontSize: 11.5, fontWeight: 600, color: p.accent,
                 }}>
                   {i + 1}
                 </span>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-strong)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}</div>
+                  <div style={{ fontSize: 12, fontWeight: 500, color: "var(--text-strong)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}</div>
                   <div style={{ fontSize: 11, color: "var(--text-faint)" }}>{fvInt(p.txn)} GD</div>
                 </div>
-                <span className="mono" style={{ fontSize: 12, fontWeight: 700, color: p.accent, flexShrink: 0 }}>{fv(p.total, 1)}</span>
+                <span className="mono" style={{ fontSize: 12, fontWeight: 600, color: p.accent, flexShrink: 0 }}>{fv(p.total, 1)}</span>
               </div>
             ))}
           </div>
@@ -304,7 +304,7 @@ export default function Home2Page() {
 
         {/* Monthly DT Bar Chart */}
         <Card title="Doanh thu theo tháng" subtitle="Đơn vị: tỷ VND" right={
-          <span className="mono" style={{ fontSize: 13, fontWeight: 700, color: "var(--green)" }}>{fv(d.dtA, 1)} tỷ</span>
+          <span className="mono" style={{ fontSize: 13, fontWeight: 600, color: "var(--green)" }}>{fv(d.dtA, 1)} tỷ</span>
         }>
           <MiniBarChart data={d.monthlyDT} color="var(--green)" height={110} />
         </Card>
@@ -314,11 +314,11 @@ export default function Home2Page() {
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {d.topBDM.map((b, i) => (
               <div key={b.name} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{ width: 28, fontSize: 12, fontWeight: 600, color: "var(--text-dim)", flexShrink: 0 }}>{b.short}</span>
+                <span style={{ width: 28, fontSize: 12, fontWeight: 500, color: "var(--text-dim)", flexShrink: 0 }}>{b.short}</span>
                 <div style={{ flex: 1, height: 8, borderRadius: 4, background: "var(--surface-soft)", overflow: "hidden" }}>
                   <div style={{ width: `${(b.gmv / d.maxBDM) * 100}%`, height: "100%", borderRadius: 4, background: `${b.accent}` }} />
                 </div>
-                <span className="mono" style={{ fontSize: 12, fontWeight: 700, color: "var(--text-strong)", width: 50, textAlign: "right", flexShrink: 0 }}>{fv(b.gmv, 0)} tỷ</span>
+                <span className="mono" style={{ fontSize: 12, fontWeight: 600, color: "var(--text-strong)", width: 50, textAlign: "right", flexShrink: 0 }}>{fv(b.gmv, 0)} tỷ</span>
               </div>
             ))}
           </div>
@@ -348,11 +348,11 @@ export default function Home2Page() {
             {d.pipeline.map(p => (
               <div key={p.name}>
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 5 }}>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-strong)" }}>{p.label}</span>
-                  <span className="mono" style={{ fontSize: 12, fontWeight: 700, color: p.color }}>{p.pct}%</span>
+                  <span style={{ fontSize: 12, fontWeight: 500, color: "var(--text-strong)" }}>{p.label}</span>
+                  <span className="mono" style={{ fontSize: 12, fontWeight: 600, color: p.color }}>{p.pct}%</span>
                 </div>
-                <div style={{ height: 10, borderRadius: 5, background: "var(--surface-soft)", overflow: "hidden" }}>
-                  <div style={{ width: `${Math.min(p.pct, 100)}%`, height: "100%", borderRadius: 5, background: `${p.color}` }} />
+                <div style={{ height: 10, borderRadius: 8, background: "var(--surface-soft)", overflow: "hidden" }}>
+                  <div style={{ width: `${Math.min(p.pct, 100)}%`, height: "100%", borderRadius: 8, background: `${p.color}` }} />
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--text-faint)", marginTop: 3 }}>
                   <span>YTD: {fvInt(p.actYTD)} tỷ</span>
@@ -375,11 +375,11 @@ export default function Home2Page() {
               return (
                 <div key={item.label}>
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 5 }}>
-                    <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-strong)" }}>{item.label}</span>
-                    <span className="mono" style={{ fontSize: 12, fontWeight: 700, color: item.color }}>{fv(pct, 1)}%</span>
+                    <span style={{ fontSize: 12, fontWeight: 500, color: "var(--text-strong)" }}>{item.label}</span>
+                    <span className="mono" style={{ fontSize: 12, fontWeight: 600, color: item.color }}>{fv(pct, 1)}%</span>
                   </div>
-                  <div style={{ height: 10, borderRadius: 5, background: "var(--surface-soft)", overflow: "hidden" }}>
-                    <div style={{ width: `${Math.min(pct, 100)}%`, height: "100%", borderRadius: 5, background: `${item.color}` }} />
+                  <div style={{ height: 10, borderRadius: 8, background: "var(--surface-soft)", overflow: "hidden" }}>
+                    <div style={{ width: `${Math.min(pct, 100)}%`, height: "100%", borderRadius: 8, background: `${item.color}` }} />
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--text-faint)", marginTop: 3 }}>
                     <span>{fv(item.act, 1)} tỷ</span>

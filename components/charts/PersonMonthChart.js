@@ -1,5 +1,7 @@
 "use client";
 
+import { fillOf } from "@/components/charts/chartColors";
+
 import { useState } from "react";
 import ChartTooltip from "./ChartTooltip";
 import useChartWidth from "./useChartWidth";
@@ -33,21 +35,21 @@ export default function PersonMonthChart({ months, kpi, actual, color, fmt }) {
             <g key={i}>
               {kv != null && kv > 0 && (
                 <>
-                  <rect x={gx} y={y(kv)} width={barW} height={pT + iH - y(kv)} fill={color} opacity={isHover ? 0.35 : 0.2} rx={2} style={{ transition: "opacity 0.15s" }} />
-                  <text x={gx + barW / 2} y={y(kv) - 4} fontSize={8.5} fill={color} opacity={0.75} textAnchor="middle" fontWeight={600} className="mono">
+                  <rect x={gx} y={y(kv)} width={barW} height={pT + iH - y(kv)} fill="var(--data-plan)" opacity={isHover ? 0.8 : 1} rx={6} style={{ transition: "opacity 0.15s" }} />
+                  <text x={gx + barW / 2} y={y(kv) - 4} fontSize={8.5} fill={color} opacity={0.75} textAnchor="middle" fontWeight={500} className="mono">
                     {format(kv)}
                   </text>
                 </>
               )}
               {av != null && av > 0 && (
                 <>
-                  <rect x={gx + barW + gap} y={y(av)} width={barW} height={pT + iH - y(av)} fill={color} opacity={isHover ? 1 : 0.95} rx={2} style={{ transition: "opacity 0.15s" }} />
-                  <text x={gx + barW + gap + barW / 2} y={y(av) - 4} fontSize={8.5} fill={color} textAnchor="middle" fontWeight={800} className="mono">
+                  <rect x={gx + barW + gap} y={y(av)} width={barW} height={pT + iH - y(av)} fill={fillOf(color)} opacity={isHover ? 0.8 : 1} rx={6} style={{ transition: "opacity 0.15s" }} />
+                  <text x={gx + barW + gap + barW / 2} y={y(av) - 4} fontSize={8.5} fill={color} textAnchor="middle" fontWeight={600} className="mono">
                     {format(av)}
                   </text>
                 </>
               )}
-              <text x={i * step + step / 2} y={cH - 6} fontSize={9.5} fill="var(--text-faint)" textAnchor="middle" fontWeight={600}>
+              <text x={i * step + step / 2} y={cH - 6} fontSize={9.5} fill="var(--text-faint)" textAnchor="middle" fontWeight={500}>
                 {months[i]}
               </text>
               {(kv != null || av != null) && (
@@ -72,10 +74,10 @@ export default function PersonMonthChart({ months, kpi, actual, color, fmt }) {
         const pct = kv ? Math.round((av / kv) * 100) : null;
         return (
           <ChartTooltip x={((hover * step + step / 2) / cW) * 100} y={(topY / cH) * 100}>
-            <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 12 }}>{months[hover]}</div>
+            <div style={{ fontWeight: 600, color: "var(--text-dim)", fontSize: 12 }}>{months[hover]}</div>
             <div style={{ color, opacity: 0.75 }}>Kế hoạch: <b>{kv != null ? format(kv) : "—"}</b></div>
             <div style={{ color }}>Thực tế: <b>{av != null ? format(av) : "—"}</b></div>
-            {pct != null && <div style={{ color: pct >= 100 ? "var(--green)" : "var(--amber)", fontWeight: 700 }}>{pct}% kế hoạch</div>}
+            {pct != null && <div style={{ color: pct >= 100 ? "var(--green)" : "var(--amber)", fontWeight: 600 }}>{pct}% kế hoạch</div>}
           </ChartTooltip>
         );
       })()}

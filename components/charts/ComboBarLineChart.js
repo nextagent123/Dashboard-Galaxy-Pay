@@ -1,5 +1,8 @@
 "use client";
 
+import { softOf } from "@/components/charts/chartColors";
+
+import { fromPoints } from "@/components/charts/smoothPath";
 import { useState } from "react";
 import { vnInt, vnTy } from "@/lib/format";
 import ChartTooltip from "./ChartTooltip";
@@ -36,13 +39,13 @@ export default function ComboBarLineChart({ labels, gtgd, slgd, accent, header =
       <svg viewBox={`0 0 ${cW} ${cH}`} width="100%" style={{ display: "block" }}>
         {header && (
           <>
-            {cW >= 720 && <text x={pL} y={26} fontSize={13} fontWeight={600} fill="var(--text-dim)">
+            {cW >= 720 && <text x={pL} y={26} fontSize={13} fontWeight={500} fill="var(--text-dim)">
               Theo kỳ: GTGD tỷ VND (cột) và số giao dịch (đường)
             </text>}
-            <rect x={cW - pR - 200} y={16} width={12} height={12} fill={accent} opacity={0.85} rx={2} />
+            <rect x={cW - pR - 200} y={16} width={12} height={12} fill={softOf(accent)} rx={4} />
             <text x={cW - pR - 183} y={26} fontSize={12} fill="var(--text)">GTGD (tỷ)</text>
-            <line x1={cW - pR - 98} x2={cW - pR - 78} y1={22} y2={22} stroke="var(--amber)" strokeWidth={2.4} />
-            <circle cx={cW - pR - 88} cy={22} r={3.5} fill="var(--amber)" />
+            <line x1={cW - pR - 98} x2={cW - pR - 78} y1={22} y2={22} stroke="var(--chart-amber)" strokeWidth={3} />
+            <circle cx={cW - pR - 88} cy={22} r={4} fill="var(--chart-amber)" />
             <text x={cW - pR - 72} y={26} fontSize={12} fill="var(--text)">SLGD</text>
           </>
         )}
@@ -51,27 +54,27 @@ export default function ComboBarLineChart({ labels, gtgd, slgd, accent, header =
           const bh = Math.max(1, pT + iH - barY(v));
           const labelInside = bh > (header ? 32 : 28);
           const ly = labelInside ? barY(v) + (header ? 16 : 14) : pT + iH + (header ? 14 : 13);
-          const lc = labelInside ? "#ffffff" : "var(--text-dim)";
+          const lc = labelInside ? "var(--text)" : "var(--text-dim)";
           return (
             <g key={"b" + i}>
-              <rect x={barX(i)} y={barY(v)} width={barW} height={bh} fill={accent} opacity={hover === i ? 1 : 0.9} rx={4} style={{ transition: "opacity 0.15s" }} />
+              <rect x={barX(i)} y={barY(v)} width={barW} height={bh} fill={softOf(accent)} opacity={hover === i ? 0.8 : 1} rx={10} style={{ transition: "opacity 0.15s" }} />
               {v > 0 && (
-                <text x={barX(i) + barW / 2} y={ly} fontSize={11.5 * fontScale} fontWeight={800} fill={lc} textAnchor="middle" className="mono">
+                <text x={barX(i) + barW / 2} y={ly} fontSize={11.5 * fontScale} fontWeight={600} fill={lc} textAnchor="middle" className="mono">
                   {v >= 1 ? v.toFixed(1) : (v * 1000).toFixed(0) + "tr"}
                 </text>
               )}
             </g>
           );
         })}
-        <polyline fill="none" stroke="var(--amber)" strokeWidth={header ? 2.6 : 2.4} strokeLinecap="round" strokeLinejoin="round" points={slgd.map((v, i) => `${lineX(i)},${lineY(v)}`).join(" ")} />
-        {slgd.map((v, i) => (v > 0 ? <circle key={"d" + i} cx={lineX(i)} cy={lineY(v)} r={hover === i ? (header ? 5.5 : 5) : (header ? 4 : 3.5)} fill="var(--amber)" stroke="var(--card-bg)" strokeWidth={header ? 1.5 : 1.2} style={{ transition: "r 0.15s" }} /> : null))}
+        <path fill="none" stroke="var(--chart-amber)" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" d={fromPoints(slgd.map((v, i) => `${lineX(i)},${lineY(v)}`).join(" "))} />
+        {slgd.map((v, i) => (v > 0 ? <circle key={"d" + i} cx={lineX(i)} cy={lineY(v)} r={hover === i ? (header ? 5.5 : 5) : (header ? 4 : 3.5)} fill="var(--chart-amber)" stroke="var(--card-bg)" strokeWidth={header ? 1.5 : 1.2} style={{ transition: "r 0.15s" }} /> : null))}
         {slgd.map((v, i) => (v > 0 ? (
-          <text key={"l" + i} x={lineX(i)} y={lineY(v) - (header ? 11 : 9)} fontSize={11.5 * fontScale} fontWeight={700} fill="var(--amber)" textAnchor="middle" className="mono">
+          <text key={"l" + i} x={lineX(i)} y={lineY(v) - (header ? 11 : 9)} fontSize={11.5 * fontScale} fontWeight={600} fill="var(--amber)" textAnchor="middle" className="mono">
             {vnInt(v)}
           </text>
         ) : null))}
         {labels.map((w, i) => (
-          <text key={"x" + i} x={lineX(i)} y={cH - (header ? 14 : 12)} fontSize={11.5 * fontScale} fill="var(--text-dim)" textAnchor="middle" fontWeight={600}>
+          <text key={"x" + i} x={lineX(i)} y={cH - (header ? 14 : 12)} fontSize={11.5 * fontScale} fill="var(--text-dim)" textAnchor="middle" fontWeight={500}>
             {w}
           </text>
         ))}
@@ -91,9 +94,9 @@ export default function ComboBarLineChart({ labels, gtgd, slgd, accent, header =
       </svg>
       {hover != null && (
         <ChartTooltip x={(lineX(hover) / cW) * 100} y={(Math.min(barY(gtgd[hover]), lineY(slgd[hover])) / cH) * 100}>
-          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 12 }}>{labels[hover]}</div>
-          <div style={{ color: accent, fontWeight: 700 }}>GTGD: {vnTy(gtgd[hover])} tỷ</div>
-          <div style={{ color: "var(--amber)", fontWeight: 700 }}>SLGD: {vnInt(slgd[hover])}</div>
+          <div style={{ fontWeight: 600, color: "var(--text-dim)", fontSize: 12 }}>{labels[hover]}</div>
+          <div style={{ color: accent, fontWeight: 600 }}>GTGD: {vnTy(gtgd[hover])} tỷ</div>
+          <div style={{ color: "var(--amber)", fontWeight: 600 }}>SLGD: {vnInt(slgd[hover])}</div>
         </ChartTooltip>
       )}
     </div>

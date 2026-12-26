@@ -101,8 +101,8 @@ export default function PipelineV2Page() {
         right={<DateBadge>Số liệu lũy kế đến 12/11/2026</DateBadge>}
       />
 
-      <section style={{ display: "flex", alignItems: "center", gap: 12, background: "var(--card-bg-soft)", border: "1px solid var(--border)", borderRadius: 12, padding: 8, flexWrap: "wrap" }}>
-        <div style={{ padding: "0 14px", display: "flex", alignItems: "center", gap: 8, fontSize: 12, fontWeight: 700, color: "var(--text-dim)", borderRight: "1px solid var(--border-soft)", marginRight: 4 }}>
+      <section style={{ display: "flex", alignItems: "center", gap: 12, background: "var(--card-bg-soft)", border: "none", borderRadius: 24, padding: 8, flexWrap: "wrap" }}>
+        <div style={{ padding: "0 14px", display: "flex", alignItems: "center", gap: 8, fontSize: 12, fontWeight: 600, color: "var(--text-dim)", borderRight: "1px solid var(--border-soft)", marginRight: 4 }}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 4h16M4 12h16M4 20h10" /></svg>
           <span>Lọc theo chiến lược</span>
         </div>
@@ -113,9 +113,9 @@ export default function PipelineV2Page() {
               key={t.id}
               onClick={() => setFilter(t.id)}
               style={{
-                border: "none", fontSize: 12.5, fontWeight: 700, padding: "8px 16px", borderRadius: 9, transition: "all .2s",
-                background: active ? `${t.color}` : "transparent",
-                color: active ? "var(--card-bg)" : "var(--text-dim)",
+                border: "none", fontSize: 12.5, fontWeight: 600, padding: "8px 16px", borderRadius: 999, transition: "all .2s",
+                background: active ? "var(--accent-solid)" : "transparent",
+                color: active ? "#fff" : "var(--text-dim)",
               }}
             >
               {t.label}
@@ -129,8 +129,8 @@ export default function PipelineV2Page() {
         <section
           style={{
             background: "var(--card-bg)",
-            border: "1px solid var(--border)",
-            borderRadius: 12,
+            border: "none",
+            borderRadius: 24,
             overflow: "hidden",
           }}
         >
@@ -138,38 +138,38 @@ export default function PipelineV2Page() {
             <div style={{ display: "flex", alignItems: "center", gap: 16, minWidth: 0, flex: 1 }}>
               <div
                 style={{
-                  width: 56, height: 56, borderRadius: 12, background: `${g.color}`,
-                  display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, color: "#fff",
+                  width: 56, height: 56, borderRadius: 20, background: `${g.color}`,
+                  display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, color: "#fff",
                   fontSize: 16, flexShrink: 0,
                 }}
               >
                 {g.short}
               </div>
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color: g.color }}>{g.zoneTag}</div>
-                <div style={{ fontSize: 22, fontWeight: 700, color: "var(--text-strong)", letterSpacing: -0.3, lineHeight: 1.2, marginTop: 4 }}>Chỉ tiêu {g.label}</div>
+                <div style={{ fontSize: 12, fontWeight: 600, color: g.color }}>{g.zoneTag}</div>
+                <div style={{ fontSize: 22, fontWeight: 600, color: "var(--text-strong)", letterSpacing: -0.3, lineHeight: 1.2, marginTop: 4 }}>Chỉ tiêu {g.label}</div>
                 <div style={{ fontSize: 12.5, color: "var(--text-dim)", marginTop: 5, lineHeight: 1.45, maxWidth: 620 }}>{g.zoneNarrative}</div>
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "stretch", gap: 10, flexShrink: 0, flexWrap: "wrap", width: "100%" }}>
-              <div style={{ background: "var(--sunken)", border: "1px solid var(--border-soft)", borderRadius: 10, padding: "10px 14px", flex: "1 1 100px", minWidth: 0 }}>
+              <div style={{ background: "var(--sunken)", border: "1px solid var(--border-soft)", borderRadius: 14, padding: "10px 14px", flex: "1 1 100px", minWidth: 0 }}>
                 <div style={{ fontSize: 11.5, color: "var(--text-dim)", }}>Thực đạt YTD</div>
-                <div className="mono" style={{ fontSize: 18, fontWeight: 700, color: "var(--text-strong)", marginTop: 2 }}>{g.actYTDStr} <span style={{ fontSize: 12, color: "var(--text-dim)" }}>{g.unit}</span></div>
+                <div className="mono" style={{ fontSize: 18, fontWeight: 600, color: "var(--text-strong)", marginTop: 2 }}>{g.actYTDStr} <span style={{ fontSize: 12, color: "var(--text-dim)" }}>{g.unit}</span></div>
               </div>
-              <div style={{ background: "var(--sunken)", border: "1px solid var(--border-soft)", borderRadius: 10, padding: "10px 14px", flex: "1 1 100px", minWidth: 0 }}>
+              <div style={{ background: "var(--sunken)", border: "1px solid var(--border-soft)", borderRadius: 14, padding: "10px 14px", flex: "1 1 100px", minWidth: 0 }}>
                 <div style={{ fontSize: 11.5, color: "var(--text-dim)", }}>Runrate FY</div>
-                <div className="mono" style={{ fontSize: 18, fontWeight: 700, color: g.color, marginTop: 2 }}>{g.runrateStr} <span style={{ fontSize: 12, color: "var(--text-dim)" }}>{g.unit}</span></div>
+                <div className="mono" style={{ fontSize: 18, fontWeight: 600, color: g.color, marginTop: 2 }}>{g.runrateStr} <span style={{ fontSize: 12, color: "var(--text-dim)" }}>{g.unit}</span></div>
               </div>
-              <div style={{ background: "var(--card-bg)", border: `1px solid ${g.zoneBorder}`, borderRadius: 10, padding: "10px 14px", flex: "1 1 100px", minWidth: 0 }}>
-                <div style={{ fontSize: 11.5, color: g.color, fontWeight: 700 }}>Tỷ lệ đạt (APP)</div>
-                <div className="mono" style={{ fontSize: 22, fontWeight: 700, color: g.appColor, marginTop: 2 }}>{g.appStr}</div>
+              <div style={{ background: "var(--card-bg)", border: `1px solid ${g.zoneBorder}`, borderRadius: 14, padding: "10px 14px", flex: "1 1 100px", minWidth: 0 }}>
+                <div style={{ fontSize: 11.5, color: g.color, fontWeight: 600 }}>Tỷ lệ đạt (APP)</div>
+                <div className="mono" style={{ fontSize: 22, fontWeight: 600, color: g.appColor, marginTop: 2 }}>{g.appStr}</div>
               </div>
             </div>
           </div>
 
           <div style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: 18 }}>
             <div className="grid-pipeline-highlight" data-feat={g.featured.length > 2 ? g.featured.length : undefined} style={{
-              background: "var(--surface-hover)", border: "1px solid var(--border-soft)", borderRadius: 12, padding: "22px 24px", overflow: "visible",
+              background: "var(--surface-hover)", border: "none", borderRadius: 24, padding: "22px 24px", overflow: "visible",
             }}>
               <div style={{ width: "100%", alignSelf: "center" }}>
                 <PipelineLineChart monthlyTargets={g.monthlyTargets} prevYear={g.prevYear} runrate={g.runrate} target={g.target} unit={g.unit} color={g.color} />
@@ -181,7 +181,7 @@ export default function PipelineV2Page() {
                 return (
                 <div key={fi} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, justifyContent: "flex-end", position: "relative" }}>
                   {hasPriority && (
-                    <div style={{ position: "absolute", top: 0, right: 8, width: 22, height: 22, borderRadius: 6, background: "var(--red)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 2px 8px color-mix(in srgb, var(--red) 40%, transparent)", zIndex: 1 }}>
+                    <div style={{ position: "absolute", top: 0, right: 8, width: 22, height: 22, borderRadius: 8, background: "var(--red)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 2px 8px color-mix(in srgb, var(--red) 40%, transparent)", zIndex: 1 }}>
                       <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" /></svg>
                     </div>
                   )}
@@ -199,14 +199,14 @@ export default function PipelineV2Page() {
                     />
                     <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", paddingBottom: 6, lineHeight: 1.35, minWidth: 0 }}>
                       <div style={{ fontSize: 12, color: "var(--text-dim)", whiteSpace: "nowrap" }}>{f.kind}</div>
-                      <div className="mono" style={{ fontSize: 15, fontWeight: 700, color: isNew ? "var(--cyan)" : "var(--text-strong)", marginTop: 2, whiteSpace: "nowrap" }}>{f.valStr}</div>
+                      <div className="mono" style={{ fontSize: 15, fontWeight: 600, color: isNew ? "var(--cyan)" : "var(--text-strong)", marginTop: 2, whiteSpace: "nowrap" }}>{f.valStr}</div>
                     </div>
                   </div>
-                  <div style={{ fontSize: 12, color: isNew ? "var(--cyan)" : "var(--text-dim)", textAlign: "center", lineHeight: 1.4, padding: "0 2px", textWrap: "balance", fontWeight: isNew ? 600 : 400 }}>
-                    {isNew && <span style={{ display: "inline-block", fontSize: 11, background: "color-mix(in srgb, var(--cyan) 15%, transparent)", border: "1px solid color-mix(in srgb, var(--cyan) 30%, transparent)", color: "var(--cyan)", padding: "1px 6px", borderRadius: 4, marginBottom: 3, fontWeight: 700, }}>MỚI</span>}
+                  <div style={{ fontSize: 12, color: isNew ? "var(--cyan)" : "var(--text-dim)", textAlign: "center", lineHeight: 1.4, padding: "0 2px", textWrap: "balance", fontWeight: isNew ? 500 : 400 }}>
+                    {isNew && <span style={{ display: "inline-block", fontSize: 11, background: "color-mix(in srgb, var(--cyan) 15%, transparent)", border: "none", color: "var(--cyan)", padding: "1px 6px", borderRadius: 4, marginBottom: 3, fontWeight: 600, }}>MỚI</span>}
                     {isNew && <br />}
                     {f.title}
-                    {f.sub && <><br /><span style={{ fontSize: 11.5, color: f.priority === "high" ? "var(--red)" : "var(--amber)", fontWeight: 600, fontStyle: "italic" }}>({f.sub})</span></>}
+                    {f.sub && <><br /><span style={{ fontSize: 11.5, color: f.priority === "high" ? "var(--red)" : "var(--amber)", fontWeight: 500, fontStyle: "italic" }}>({f.sub})</span></>}
                   </div>
                 </div>
                 );
@@ -214,38 +214,38 @@ export default function PipelineV2Page() {
             </div>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 28px", padding: "2px 4px" }}>
-              <div style={{ whiteSpace: "nowrap" }}><span style={{ fontSize: 12, color: "var(--text-dim)" }}>Thực đạt T1–T10:</span><span className="mono" style={{ fontWeight: 700, color: "var(--text-strong)" }}>{g.actYTDStr} {g.unit}</span></div>
-              <div style={{ whiteSpace: "nowrap" }}><span style={{ fontSize: 12, color: "var(--text-dim)" }}>Runrate cả năm: </span><span className="mono" style={{ fontWeight: 700, color: g.color }}>{g.runrateStr} {g.unit}</span></div>
-              <div style={{ whiteSpace: "nowrap" }}><span style={{ fontSize: 12, color: "var(--text-dim)" }}>{g.gapLabel}: </span><span className="mono" style={{ fontWeight: 700, color: g.appColor }}>{g.gapStr}</span></div>
-              <div style={{ whiteSpace: "nowrap" }}><span style={{ fontSize: 12, color: "var(--text-dim)" }}>APP: </span><span className="mono" style={{ fontWeight: 700, color: g.appColor }}>{g.appStr}</span></div>
+              <div style={{ whiteSpace: "nowrap" }}><span style={{ fontSize: 12, color: "var(--text-dim)" }}>Thực đạt T1–T10:</span><span className="mono" style={{ fontWeight: 600, color: "var(--text-strong)" }}>{g.actYTDStr} {g.unit}</span></div>
+              <div style={{ whiteSpace: "nowrap" }}><span style={{ fontSize: 12, color: "var(--text-dim)" }}>Runrate cả năm: </span><span className="mono" style={{ fontWeight: 600, color: g.color }}>{g.runrateStr} {g.unit}</span></div>
+              <div style={{ whiteSpace: "nowrap" }}><span style={{ fontSize: 12, color: "var(--text-dim)" }}>{g.gapLabel}: </span><span className="mono" style={{ fontWeight: 600, color: g.appColor }}>{g.gapStr}</span></div>
+              <div style={{ whiteSpace: "nowrap" }}><span style={{ fontSize: 12, color: "var(--text-dim)" }}>APP: </span><span className="mono" style={{ fontWeight: 600, color: g.appColor }}>{g.appStr}</span></div>
             </div>
 
             <div>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-                <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-strong)" }}>Dự án trọng điểm — {g.label}</div>
-                <div style={{ fontSize: 12, color: "var(--text-dim)" }}>Tổng đóng góp: <span className="mono" style={{ color: "var(--text-strong)", fontWeight: 700 }}>{g.totProjStr} {g.unit}</span></div>
+                <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text-strong)" }}>Dự án trọng điểm — {g.label}</div>
+                <div style={{ fontSize: 12, color: "var(--text-dim)" }}>Tổng đóng góp: <span className="mono" style={{ color: "var(--text-strong)", fontWeight: 600 }}>{g.totProjStr} {g.unit}</span></div>
               </div>
-              <div className="table-wrap" style={{ border: "1px solid var(--border-soft)", borderRadius: 11 }}>
+              <div className="table-wrap" style={{ border: "1px solid var(--border-soft)", borderRadius: 14 }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5, minWidth: 760 }}>
                   <thead>
                     <tr style={{ background: "var(--surface-hover)" }}>
-                      <th style={{ padding: "11px 14px", textAlign: "left", fontSize: 12, fontWeight: 700, color: "var(--text-dim)", width: 40 }}>#</th>
-                      <th style={{ padding: "11px 14px", textAlign: "left", fontSize: 12, fontWeight: 700, color: "var(--text-dim)", }}>Dự án</th>
-                      <th style={{ padding: "11px 14px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "var(--text-dim)", }}>Doanh số mục tiêu</th>
-                      <th style={{ padding: "11px 14px", textAlign: "center", fontSize: 12, fontWeight: 700, color: "var(--text-dim)", }}>Go-live dự kiến</th>
-                      <th style={{ padding: "11px 14px", textAlign: "center", fontSize: 12, fontWeight: 700, color: "var(--text-dim)", }}>Trạng thái</th>
-                      <th style={{ padding: "11px 14px", textAlign: "left", fontSize: 12, fontWeight: 700, color: "var(--text-dim)", }}>Ghi chú tiến độ</th>
+                      <th style={{ padding: "11px 14px", textAlign: "left", fontSize: 12, fontWeight: 600, color: "var(--text-dim)", width: 40 }}>#</th>
+                      <th style={{ padding: "11px 14px", textAlign: "left", fontSize: 12, fontWeight: 600, color: "var(--text-dim)", }}>Dự án</th>
+                      <th style={{ padding: "11px 14px", textAlign: "right", fontSize: 12, fontWeight: 600, color: "var(--text-dim)", }}>Doanh số mục tiêu</th>
+                      <th style={{ padding: "11px 14px", textAlign: "center", fontSize: 12, fontWeight: 600, color: "var(--text-dim)", }}>Go-live dự kiến</th>
+                      <th style={{ padding: "11px 14px", textAlign: "center", fontSize: 12, fontWeight: 600, color: "var(--text-dim)", }}>Trạng thái</th>
+                      <th style={{ padding: "11px 14px", textAlign: "left", fontSize: 12, fontWeight: 600, color: "var(--text-dim)", }}>Ghi chú tiến độ</th>
                     </tr>
                   </thead>
                   <tbody>
                     {g.projRows.map((p) => (
                       <tr key={p.idx}>
                         <td className="mono" style={{ padding: "12px 14px", borderTop: "1px solid var(--border-faint)", color: "var(--text-dim)" }}>{p.idx}</td>
-                        <td style={{ padding: "12px 14px", borderTop: "1px solid var(--border-faint)", color: "var(--text-strong)", fontWeight: 600 }}>{p.name}</td>
-                        <td className="mono" style={{ padding: "12px 14px", borderTop: "1px solid var(--border-faint)", textAlign: "right", color: "var(--text-strong)", fontWeight: 700 }}>{p.targetStr}</td>
+                        <td style={{ padding: "12px 14px", borderTop: "1px solid var(--border-faint)", color: "var(--text-strong)", fontWeight: 500 }}>{p.name}</td>
+                        <td className="mono" style={{ padding: "12px 14px", borderTop: "1px solid var(--border-faint)", textAlign: "right", color: "var(--text-strong)", fontWeight: 600 }}>{p.targetStr}</td>
                         <td className="mono" style={{ padding: "12px 14px", borderTop: "1px solid var(--border-faint)", textAlign: "center", color: "var(--text-dim)" }}>{p.goLive}</td>
                         <td style={{ padding: "12px 14px", borderTop: "1px solid var(--border-faint)", textAlign: "center" }}>
-                          <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: 12, fontSize: 12, fontWeight: 700, color: p.statusColor, background: p.statusBg, border: `1px solid ${p.statusColor}`, whiteSpace: "nowrap" }}>{p.status}</span>
+                          <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: 20, fontSize: 12, fontWeight: 600, color: p.statusColor, background: p.statusBg, border: `1px solid ${p.statusColor}`, whiteSpace: "nowrap" }}>{p.status}</span>
                         </td>
                         <td style={{ padding: "12px 14px", borderTop: "1px solid var(--border-faint)", color: "var(--text-dim)", fontSize: 12, lineHeight: 1.45 }}>{p.note}</td>
                       </tr>
@@ -255,17 +255,17 @@ export default function PipelineV2Page() {
               </div>
             </div>
 
-            <div style={{ background: "var(--surface-hover)", border: "1px solid var(--border-soft)", borderRadius: 12, padding: "22px 24px 18px" }}>
+            <div style={{ background: "var(--surface-hover)", border: "none", borderRadius: 24, padding: "22px 24px 18px" }}>
               <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 14, gap: 16, flexWrap: "wrap" }}>
                 <div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-strong)" }}>Biểu đồ Waterfall — Lấp GAP {g.label}</div>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text-strong)" }}>Biểu đồ Waterfall — Lấp GAP {g.label}</div>
                   <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 3 }}>Từ Current Runrate cộng dồn đóng góp từng dự án đến Tổng dự kiến, đối chiếu Target 2026</div>
                 </div>
                 <div style={{ display: "flex", gap: 16, fontSize: 12, color: "var(--text-dim)", alignItems: "center", flexWrap: "wrap" }}>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 12, height: 10, background: "var(--text-faint)", borderRadius: 2 }} />Runrate</span>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 12, height: 10, background: "var(--green)", borderRadius: 2 }} />On Processing</span>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 12, height: 10, background: "var(--amber)", borderRadius: 2 }} />Risk</span>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 12, height: 10, background: "var(--red)", borderRadius: 2 }} />Miss Deadline</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 12, height: 10, background: "var(--chart-green)", borderRadius: 2 }} />On Processing</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 12, height: 10, background: "var(--chart-amber)", borderRadius: 2 }} />Risk</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 12, height: 10, background: "var(--chart-red)", borderRadius: 2 }} />Miss Deadline</span>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 12, height: 2, background: "var(--red)" }} />Target</span>
                 </div>
               </div>

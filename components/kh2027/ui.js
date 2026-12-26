@@ -217,7 +217,7 @@ export function Modal({ title, sub, onClose, children }) {
       <div className="k7-modal" role="dialog" aria-modal="true" aria-label={title}>
         <div className="k7-modal-head">
           <div>
-            <h3 style={{ margin: 0, fontSize: 17, fontWeight: 700, color: "var(--text)" }}>{title}</h3>
+            <h3 style={{ margin: 0, fontSize: 17, fontWeight: 600, color: "var(--text)" }}>{title}</h3>
             {sub && <div className="k7-sub">{sub}</div>}
           </div>
           <button type="button" className="k7-btn sm" onClick={onClose} aria-label="Đóng">

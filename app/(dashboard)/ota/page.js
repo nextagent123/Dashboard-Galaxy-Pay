@@ -40,7 +40,7 @@ export default function OtaPage() {
       />
 
       {/* Annual monthly overview — all partners combined */}
-      <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-strong)", display: "flex", alignItems: "center", gap: 8 }}>
+      <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-strong)", display: "flex", alignItems: "center", gap: 8 }}>
         <PlaneIcon size={15} color={ACCENT} />
         Tổng quan theo tháng · Cả năm 2026 (tất cả đối tác)
       </div>
@@ -53,13 +53,13 @@ export default function OtaPage() {
       </div>
 
       <section className="card" style={{ padding: "22px 24px" }}>
-        <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-strong)", marginBottom: 4 }}>Booking Count</div>
+        <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text-strong)", marginBottom: 4 }}>Booking Count</div>
         <div style={{ fontSize: 12, color: "var(--text-dim)", marginBottom: 6 }}>Số lượng đơn đặt theo tháng · Cả năm 2026</div>
         <SimpleLineChart labels={m.labels} values={m.monthlyBookings} color={ACCENT} />
       </section>
 
       <section className="card" style={{ padding: "22px 24px" }}>
-        <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-strong)", marginBottom: 4 }}>Revenue Report</div>
+        <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text-strong)", marginBottom: 4 }}>Revenue Report</div>
         <div style={{ fontSize: 12, color: "var(--text-dim)", marginBottom: 6 }}>Doanh thu theo tháng (VND) · Cả năm 2026</div>
         <SimpleBarChart labels={m.labels} values={m.monthlyRevenue} color={ACCENT} formatValue={(v) => (v >= 1e6 ? vnLoc(v / 1e6, 0) + "tr" : vnLoc(v, 0))} />
       </section>
@@ -68,15 +68,15 @@ export default function OtaPage() {
         Số liệu theo tháng được quy đổi tỷ lệ từ ảnh biểu đồ báo cáo để khớp đúng 4 số tổng đã xác nhận cả năm (Total/Successful/Cancelled Bookings, Total Revenue) — sẽ cập nhật số chính xác từng tháng khi có dữ liệu gốc.
       </div>
 
-      <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-strong)", marginTop: 4 }}>Chi tiết theo đối tác</div>
+      <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-strong)", marginTop: 4 }}>Chi tiết theo đối tác</div>
 
       {/* Boarding-pass style hero */}
       <section
         style={{
           position: "relative",
           overflow: "hidden",
-          borderRadius: 12,
-          border: `1px solid color-mix(in srgb, ${ACCENT} 20%, transparent)`,
+          borderRadius: 20,
+          border: "none",
           background: "var(--card-bg)",
         }}
       >
@@ -88,16 +88,16 @@ export default function OtaPage() {
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
               <div
                 style={{
-                  width: 46, height: 46, borderRadius: 12, background: `${ACCENT}`,
+                  width: 46, height: 46, borderRadius: 20, background: `${ACCENT}`,
                   display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
-                  boxShadow: `0 8px 20px color-mix(in srgb, ${ACCENT} 27%, transparent)`,
+                  boxShadow: "none",
                 }}
               >
                 <PlaneIcon size={22} color="#fff" />
               </div>
               <div>
-                <div style={{ fontSize: 12, color: ACCENT, fontWeight: 700 }}>Đối tác OTA</div>
-                <div style={{ fontSize: 19, fontWeight: 700, color: "var(--text-strong)", marginTop: 2 }}>{r.agent}</div>
+                <div style={{ fontSize: 12, color: ACCENT, fontWeight: 600 }}>Đối tác OTA</div>
+                <div style={{ fontSize: 19, fontWeight: 600, color: "var(--text-strong)", marginTop: 2 }}>{r.agent}</div>
                 <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>Mã đối tác: {r.agentCode}</div>
               </div>
             </div>
@@ -112,7 +112,7 @@ export default function OtaPage() {
             className="ota-filter-col"
           >
             <label style={{ display: "flex", flexDirection: "column", gap: 5, flex: 1, minWidth: 140 }}>
-              <span style={{ fontSize: 11.5, fontWeight: 700, color: "var(--text-dim)", }}>Đối tác</span>
+              <span style={{ fontSize: 11.5, fontWeight: 600, color: "var(--text-dim)", }}>Đối tác</span>
               <select value={agent} onChange={(e) => handleAgentChange(e.target.value)} style={selectStyle}>
                 {agentOptions.map((o) => (
                   <option key={o.value} value={o.value}>{o.label}</option>
@@ -120,7 +120,7 @@ export default function OtaPage() {
               </select>
             </label>
             <label style={{ display: "flex", flexDirection: "column", gap: 5, flex: 1, minWidth: 140 }}>
-              <span style={{ fontSize: 11.5, fontWeight: 700, color: "var(--text-dim)", }}>Kỳ báo cáo</span>
+              <span style={{ fontSize: 11.5, fontWeight: 600, color: "var(--text-dim)", }}>Kỳ báo cáo</span>
               <select value={periodKey} onChange={(e) => setPeriodKey(e.target.value)} style={selectStyle}>
                 {periodOptions.map((o) => (
                   <option key={o.value} value={o.value}>{o.label}</option>
@@ -139,13 +139,13 @@ export default function OtaPage() {
       </div>
 
       <section className="card" style={{ padding: "22px 24px" }}>
-        <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-strong)", marginBottom: 4 }}>Booking Count</div>
+        <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text-strong)", marginBottom: 4 }}>Booking Count</div>
         <div style={{ fontSize: 12, color: "var(--text-dim)", marginBottom: 6 }}>Số lượng đơn đặt theo ngày · {r.periodLabel}</div>
         <SimpleLineChart labels={r.labels} values={r.dailyBookings} color={ACCENT} />
       </section>
 
       <section className="card" style={{ padding: "22px 24px" }}>
-        <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-strong)", marginBottom: 4 }}>Revenue Report</div>
+        <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text-strong)", marginBottom: 4 }}>Revenue Report</div>
         <div style={{ fontSize: 12, color: "var(--text-dim)", marginBottom: 6 }}>Doanh thu theo ngày (VND) · {r.periodLabel}</div>
         <SimpleBarChart labels={r.labels} values={r.dailyRevenue} color={ACCENT} formatValue={(v) => (v >= 1e6 ? vnLoc(v / 1e6, 0) + "tr" : vnLoc(v, 0))} />
       </section>
@@ -160,7 +160,7 @@ export default function OtaPage() {
 const selectStyle = {
   background: "var(--surface-soft)",
   border: "1px solid var(--border)",
-  borderRadius: 9,
+  borderRadius: 12,
   padding: "9px 10px",
   fontSize: 12.5,
   color: "var(--text-strong)",

@@ -1,5 +1,8 @@
 "use client";
 
+import { fillOf } from "@/components/charts/chartColors";
+
+import { fromPoints } from "@/components/charts/smoothPath";
 import useChartWidth from "@/components/charts/useChartWidth";
 import { useAuth } from "@/components/AuthProvider";
 import { ReportHeader, DateBadge } from "@/components/ui/PageHeader";
@@ -74,7 +77,7 @@ export default function PlanningPage() {
     return (
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "60vh", gap: 16 }}>
         <div style={{ fontSize: 48 }}>🔒</div>
-        <div style={{ fontSize: 18, fontWeight: 700, color: "var(--text)" }}>Không có quyền truy cập</div>
+        <div style={{ fontSize: 18, fontWeight: 600, color: "var(--text)" }}>Không có quyền truy cập</div>
         <div style={{ fontSize: 14, color: "var(--text-dim)" }}>Trang này chỉ dành cho Admin.</div>
       </div>
     );
@@ -104,8 +107,8 @@ export default function PlanningPage() {
 
       {/* ── HERO ── */}
       <section style={{
-        position: "relative", overflow: "hidden", borderRadius: 12,
-        border: "1px solid color-mix(in srgb, var(--accent) 28%, transparent)",
+        position: "relative", overflow: "hidden", borderRadius: 20,
+        border: "none",
         background: "var(--card-bg)",
         padding: "28px 30px",
       }}>
@@ -114,22 +117,22 @@ export default function PlanningPage() {
             <DonutChart data={revByProduct} size={100} />
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-                <span style={{ width: 34, height: 34, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--accent)", flexShrink: 0 }}>
+                <span style={{ width: 34, height: 34, borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--accent)", flexShrink: 0 }}>
                   <Icon paths={ICON} size={18} stroke="#fff" strokeWidth={2.2} />
                 </span>
-                <span style={{ fontSize: 12, fontWeight: 700, color: "var(--accent)" }}>PLANNING KPI 2026</span>
+                <span style={{ fontSize: 12, fontWeight: 600, color: "var(--accent)" }}>PLANNING KPI 2026</span>
               </div>
-              <div style={{ fontSize: 14.5, fontWeight: 700, color: "var(--text)", lineHeight: 1.35 }}>Kế hoạch Kinh doanh năm 2026</div>
+              <div style={{ fontSize: 14.5, fontWeight: 600, color: "var(--text)", lineHeight: 1.35 }}>Kế hoạch Kinh doanh năm 2026</div>
             </div>
           </div>
 
           <div style={{ flex: 1, minWidth: 280 }}>
-            <div style={{ fontSize: 12, fontWeight: 700, color: "var(--accent)", }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: "var(--accent)", }}>
               Tổng doanh thu kế hoạch
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 10 }}>
               <span className="mono" style={{
-                fontSize: 42, fontWeight: 700, letterSpacing: -1.5, lineHeight: 1,
+                fontSize: 42, fontWeight: 600, letterSpacing: -1.5, lineHeight: 1,
                 color: "var(--text)",
               }}>
                 {fv(totalRev)} tỷ
@@ -180,27 +183,27 @@ export default function PlanningPage() {
           const qMargin = (qGP / qRev) * 100;
           const qTxn = sum(q.months.map((i) => TXN[i]));
           return (
-            <div key={q.label} className="card" style={{ padding: "16px 18px", borderLeft: `3px solid var(--accent)` }}>
+            <div key={q.label} className="card" style={{ padding: "16px 18px" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-                <span style={{ fontSize: 13, fontWeight: 700, color: "var(--accent)" }}>{q.label}</span>
+                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--accent)" }}>{q.label}</span>
                 <span style={{ fontSize: 12, color: "var(--text-dim)" }}>{MF[q.months[0]].replace("Tháng ", "T")}–{MF[q.months[2]].replace("Tháng ", "T")}</span>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px 16px", fontSize: 12 }}>
                 <div>
-                  <div style={{ color: "var(--text-dim)", fontSize: 12, fontWeight: 600, }}>Doanh thu</div>
-                  <div className="mono" style={{ fontWeight: 700, color: "var(--text)", marginTop: 2 }}>{fv(qRev)} tỷ</div>
+                  <div style={{ color: "var(--text-dim)", fontSize: 12, fontWeight: 500, }}>Doanh thu</div>
+                  <div className="mono" style={{ fontWeight: 600, color: "var(--text)", marginTop: 2 }}>{fv(qRev)} tỷ</div>
                 </div>
                 <div>
-                  <div style={{ color: "var(--text-dim)", fontSize: 12, fontWeight: 600, }}>LN gộp</div>
-                  <div className="mono" style={{ fontWeight: 700, color: "var(--green)", marginTop: 2 }}>{fv(qGP)} tỷ</div>
+                  <div style={{ color: "var(--text-dim)", fontSize: 12, fontWeight: 500, }}>LN gộp</div>
+                  <div className="mono" style={{ fontWeight: 600, color: "var(--green)", marginTop: 2 }}>{fv(qGP)} tỷ</div>
                 </div>
                 <div>
-                  <div style={{ color: "var(--text-dim)", fontSize: 12, fontWeight: 600, }}>Biên LN</div>
-                  <div className="mono" style={{ fontWeight: 700, color: "var(--amber)", marginTop: 2 }}>{fv(qMargin)}%</div>
+                  <div style={{ color: "var(--text-dim)", fontSize: 12, fontWeight: 500, }}>Biên LN</div>
+                  <div className="mono" style={{ fontWeight: 600, color: "var(--amber)", marginTop: 2 }}>{fv(qMargin)}%</div>
                 </div>
                 <div>
-                  <div style={{ color: "var(--text-dim)", fontSize: 12, fontWeight: 600, }}>Giao dịch</div>
-                  <div className="mono" style={{ fontWeight: 700, color: "var(--text)", marginTop: 2 }}>{fv(qTxn, 0)}K</div>
+                  <div style={{ color: "var(--text-dim)", fontSize: 12, fontWeight: 500, }}>Giao dịch</div>
+                  <div className="mono" style={{ fontWeight: 600, color: "var(--text)", marginTop: 2 }}>{fv(qTxn, 0)}K</div>
                 </div>
               </div>
             </div>
@@ -236,30 +239,30 @@ export default function PlanningPage() {
             const margin = (gp / s.total) * 100;
             return (
               <div key={s.key} style={{
-                flex: "1 1 180px", padding: "16px 18px", borderRadius: 12,
-                background: s.colorLight, border: `1px solid color-mix(in srgb, ${s.color} 20%, transparent)`,
+                flex: "1 1 180px", padding: "16px 18px", borderRadius: 20,
+                background: s.colorLight, border: "none",
               }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
                   <span style={{ width: 10, height: 10, borderRadius: 3, background: s.color }} />
-                  <span style={{ fontSize: 13, fontWeight: 700, color: "var(--text)" }}>{s.name}</span>
-                  <span className="mono" style={{ marginLeft: "auto", fontSize: 12, fontWeight: 700, color: s.color }}>{fv(pct)}%</span>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{s.name}</span>
+                  <span className="mono" style={{ marginLeft: "auto", fontSize: 12, fontWeight: 600, color: s.color }}>{fv(pct)}%</span>
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, fontSize: 12 }}>
                   <div>
                     <div style={{ color: "var(--text-dim)", fontSize: 11.5 }}>Doanh thu</div>
-                    <div className="mono" style={{ fontWeight: 700, color: "var(--text)" }}>{fv(s.total)} tỷ</div>
+                    <div className="mono" style={{ fontWeight: 600, color: "var(--text)" }}>{fv(s.total)} tỷ</div>
                   </div>
                   <div>
                     <div style={{ color: "var(--text-dim)", fontSize: 11.5 }}>LN gộp</div>
-                    <div className="mono" style={{ fontWeight: 700, color: "var(--text)" }}>{fv(gp)} tỷ</div>
+                    <div className="mono" style={{ fontWeight: 600, color: "var(--text)" }}>{fv(gp)} tỷ</div>
                   </div>
                   <div>
                     <div style={{ color: "var(--text-dim)", fontSize: 11.5 }}>Biên LN</div>
-                    <div className="mono" style={{ fontWeight: 700, color: s.color }}>{fv(margin)}%</div>
+                    <div className="mono" style={{ fontWeight: 600, color: s.color }}>{fv(margin)}%</div>
                   </div>
                   <div>
                     <div style={{ color: "var(--text-dim)", fontSize: 11.5 }}>Tỷ trọng DT</div>
-                    <div className="mono" style={{ fontWeight: 700, color: s.color }}>{fv(pct)}%</div>
+                    <div className="mono" style={{ fontWeight: 600, color: s.color }}>{fv(pct)}%</div>
                   </div>
                 </div>
                 <div style={{ height: 5, borderRadius: 3, background: "var(--border)", overflow: "hidden", marginTop: 12 }}>
@@ -334,7 +337,7 @@ function DonutChart({ data, size = 100 }) {
         })}
       </svg>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-        <span className="mono" style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", letterSpacing: -0.5, lineHeight: 1 }}>FY26</span>
+        <span className="mono" style={{ fontSize: 16, fontWeight: 600, color: "var(--text)", letterSpacing: -0.5, lineHeight: 1 }}>FY26</span>
       </div>
     </div>
   );
@@ -363,29 +366,28 @@ function KpiCard({ label, value, unit, data, color, sub, h1, h2 }) {
     y: py + (1 - (v - mn) / rng) * (h - 2 * py),
   }));
   const line = pts.map((p) => `${p.x},${p.y}`).join(" ");
-  const area = line + ` ${pts[pts.length - 1].x},${h - py} ${pts[0].x},${h - py}`;
 
   return (
     <div className="card" style={{ padding: "18px 20px 14px" }}>
-      <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-dim)", marginBottom: 4 }}>{label}</div>
+      <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-dim)", marginBottom: 4 }}>{label}</div>
       <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 2 }}>
-        <span className="mono" style={{ fontSize: 26, fontWeight: 700, lineHeight: 1.15, color: "var(--text)" }}>{value}</span>
-        <span style={{ fontSize: 12, color: "var(--text-dim)", fontWeight: 600 }}>{unit}</span>
+        <span className="mono" style={{ fontSize: 26, fontWeight: 600, lineHeight: 1.15, color: "var(--text)" }}>{value}</span>
+        <span style={{ fontSize: 12, color: "var(--text-dim)", fontWeight: 500 }}>{unit}</span>
       </div>
       <div style={{ fontSize: 12, color: "var(--text-dimmer)", marginBottom: 10 }}>{sub}</div>
       <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ width: "100%", height: 36, display: "block" }}>
-        <polygon points={area} fill={color} opacity={0.12} />
-        <polyline points={line} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={`${fromPoints(line)}L${pts[pts.length - 1].x},${h}L${pts[0].x},${h}Z`} fill={color} opacity={0.12} />
+        <path d={fromPoints(line)} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
         <circle cx={pts[pts.length - 1].x} cy={pts[pts.length - 1].y} r={3} fill={color} />
       </svg>
       <div style={{ display: "flex", gap: 8, marginTop: 10, fontSize: 12 }}>
-        <div style={{ flex: 1, padding: "5px 8px", borderRadius: 6, background: "var(--surface-soft)", border: "1px solid var(--border-soft)" }}>
+        <div style={{ flex: 1, padding: "5px 8px", borderRadius: 8, background: "var(--surface-soft)", border: "1px solid var(--border-soft)" }}>
           <span style={{ color: "var(--text-dim)" }}>H1 </span>
-          <span className="mono" style={{ fontWeight: 700, color: "var(--text)" }}>{h1}</span>
+          <span className="mono" style={{ fontWeight: 600, color: "var(--text)" }}>{h1}</span>
         </div>
-        <div style={{ flex: 1, padding: "5px 8px", borderRadius: 6, background: "var(--surface-soft)", border: "1px solid var(--border-soft)" }}>
+        <div style={{ flex: 1, padding: "5px 8px", borderRadius: 8, background: "var(--surface-soft)", border: "1px solid var(--border-soft)" }}>
           <span style={{ color: "var(--text-dim)" }}>H2 </span>
-          <span className="mono" style={{ fontWeight: 700, color: "var(--text)" }}>{h2}</span>
+          <span className="mono" style={{ fontWeight: 600, color: "var(--text)" }}>{h2}</span>
         </div>
       </div>
     </div>
@@ -405,7 +407,7 @@ function RevenueChart() {
   const pw = W - ml - mr, ph = H - mt - mb;
   const yMax = 40, yTicks = [0, 10, 20, 30, 40];
   const gw = pw / 12, bw = gw * 0.56, bo = (gw - bw) / 2;
-  const ys = ph / yMax, gap = 1.5;
+  const ys = ph / yMax, gap = 2.5;
   const els = [];
 
   for (const t of yTicks) {
@@ -417,14 +419,14 @@ function RevenueChart() {
   for (let q = 0; q < 4; q++) {
     const x = ml + q * 3 * gw;
     if (q > 0) els.push(<line key={`qs${q}`} x1={x} y1={mt} x2={x} y2={mt + ph} stroke="var(--border)" strokeWidth={1} strokeDasharray="4,4" opacity={0.4} />);
-    els.push(<text key={`ql${q}`} x={x + 1.5 * gw} y={mt - 2} fill="var(--text-dim)" textAnchor="middle" fontSize="11.5" fontWeight="700" fontFamily="inherit" opacity={0.5}>Q{q + 1}</text>);
+    els.push(<text key={`ql${q}`} x={x + 1.5 * gw} y={mt - 2} fill="var(--text-dim)" textAnchor="middle" fontSize="11.5" fontWeight="600" fontFamily="inherit" opacity={0.5}>Q{q + 1}</text>);
   }
 
   for (let i = 0; i < 12; i++) {
     const x = ml + i * gw + bo;
     let baseY = mt + ph;
     const vals = [REV.upc[i], REV.ewallet[i], REV.other[i]];
-    const colors = SERIES.map((s) => s.color);
+    const colors = SERIES.map((s) => fillOf(s.color));
 
     for (let s = 0; s < 3; s++) {
       const h = vals[s] * ys;
@@ -432,15 +434,15 @@ function RevenueChart() {
       const y = baseY - h;
       const g = s > 0 ? gap : 0;
       if (s === 2) {
-        els.push(<path key={`b${i}-${s}`} d={roundedTop(x, y + g, bw, h - g, 3)} fill={colors[s]} opacity={0.88} />);
+        els.push(<path key={`b${i}-${s}`} d={roundedTop(x, y + g, bw, h - g, 8)} fill={colors[s]} />);
       } else {
-        els.push(<rect key={`b${i}-${s}`} x={x} y={y + g} width={bw} height={h - g} fill={colors[s]} opacity={0.88} />);
+        els.push(<rect key={`b${i}-${s}`} x={x} y={y + g} width={bw} height={h - g} rx={Math.min(8, (h - g) / 2)} fill={colors[s]} />);
       }
       baseY = y;
     }
 
     els.push(<text key={`x${i}`} x={x + bw / 2} y={mt + ph + 22} fill="var(--text-dim)" textAnchor="middle" fontSize="11.5" fontFamily="inherit">{M[i]}</text>);
-    els.push(<text key={`v${i}`} x={x + bw / 2} y={baseY - 5} fill="var(--text-dimmer)" textAnchor="middle" fontSize="11" fontWeight="600" fontFamily="inherit">{fv(REV_TOTAL[i])}</text>);
+    els.push(<text key={`v${i}`} x={x + bw / 2} y={baseY - 5} fill="var(--text-dimmer)" textAnchor="middle" fontSize="11" fontWeight="500" fontFamily="inherit">{fv(REV_TOTAL[i])}</text>);
   }
 
   return <svg ref={ref} viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", display: "block" }}>{els}</svg>;
@@ -465,7 +467,7 @@ function GPChart() {
 
   const avgY = mt + ph - avgVal * ys;
   els.push(<line key="avg" x1={ml} y1={avgY} x2={ml + pw} y2={avgY} stroke="var(--green)" strokeWidth={1.5} strokeDasharray="6,4" opacity={0.6} />);
-  els.push(<text key="avgl" x={ml + pw + 2} y={avgY + 4} fill="var(--green)" fontSize="11" fontWeight="600" fontFamily="inherit">TB</text>);
+  els.push(<text key="avgl" x={ml + pw + 2} y={avgY + 4} fill="var(--green)" fontSize="11" fontWeight="500" fontFamily="inherit">TB</text>);
 
   for (let i = 0; i < 12; i++) {
     const v = GP_TOTAL[i];
@@ -473,9 +475,9 @@ function GPChart() {
     const h = v * ys;
     const y = mt + ph - h;
     const above = v >= avgVal;
-    els.push(<path key={`b${i}`} d={roundedTop(x, y, bw, h, 2.5)} fill={above ? "var(--green)" : "var(--accent)"} opacity={0.85} />);
+    els.push(<path key={`b${i}`} d={roundedTop(x, y, bw, h, 8)} fill={above ? "var(--chart-green)" : "var(--data-soft)"} />);
     els.push(<text key={`x${i}`} x={x + bw / 2} y={mt + ph + 20} fill="var(--text-dim)" textAnchor="middle" fontSize="11.5" fontFamily="inherit">{M[i]}</text>);
-    els.push(<text key={`v${i}`} x={x + bw / 2} y={y - 4} fill="var(--text-dimmer)" textAnchor="middle" fontSize="11" fontWeight="600" fontFamily="inherit">{fv(v)}</text>);
+    els.push(<text key={`v${i}`} x={x + bw / 2} y={y - 4} fill="var(--text-dimmer)" textAnchor="middle" fontSize="11" fontWeight="500" fontFamily="inherit">{fv(v)}</text>);
   }
 
   return <svg ref={ref} viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", display: "block" }}>{els}</svg>;
@@ -514,11 +516,11 @@ function MarginChart() {
 
   const areaPath = `M${pts[0].x},${mt + ph} ${pts.map((p) => `L${p.x},${p.y}`).join(" ")} L${pts[11].x},${mt + ph}Z`;
   els.push(<path key="area" d={areaPath} fill={`url(#${grad})`} />);
-  els.push(<polyline key="line" points={pts.map((p) => `${p.x},${p.y}`).join(" ")} fill="none" stroke="var(--amber)" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />);
+  els.push(<path key="line" d={fromPoints(pts.map((p) => `${p.x},${p.y}`).join(" "))} fill="none" stroke="var(--amber)" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />);
 
   pts.forEach((p, i) => {
     els.push(<circle key={`c${i}`} cx={p.x} cy={p.y} r={4} fill="var(--bg, var(--card-bg))" stroke="var(--amber)" strokeWidth={2.5} />);
-    els.push(<text key={`v${i}`} x={p.x} y={p.y - 8} fill="var(--text-dimmer)" textAnchor="middle" fontSize="11" fontWeight="600" fontFamily="inherit">{fv(p.v)}%</text>);
+    els.push(<text key={`v${i}`} x={p.x} y={p.y - 8} fill="var(--text-dimmer)" textAnchor="middle" fontSize="11" fontWeight="500" fontFamily="inherit">{fv(p.v)}%</text>);
     els.push(<text key={`x${i}`} x={p.x} y={mt + ph + 20} fill="var(--text-dim)" textAnchor="middle" fontSize="11.5" fontFamily="inherit">{M[i]}</text>);
   });
 
@@ -535,7 +537,7 @@ function ProductTable() {
   const totalRev = sum(REV_TOTAL), totalGP = sum(GP_TOTAL);
 
   return (
-    <div className="table-wrap" style={{ border: "1px solid var(--border)", borderRadius: 12 }}>
+    <div className="table-wrap" style={{ border: "1px solid var(--border)", borderRadius: 20 }}>
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, minWidth: 560 }}>
         <thead>
           <tr style={{ textAlign: "left", color: "var(--text-dim)", fontSize: 12, background: "var(--surface-hover)" }}>
@@ -551,13 +553,13 @@ function ProductTable() {
           {products.map((p) => (
             <tr key={p.name} style={{ borderTop: "1px solid var(--border-soft)" }}>
               <td style={TD}>
-                <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 600, color: "var(--text)" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 500, color: "var(--text)" }}>
                   <span style={{ width: 10, height: 10, borderRadius: 3, background: p.color, flexShrink: 0 }} />
                   {p.name}
                 </div>
               </td>
-              <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(p.rev)}</td>
-              <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600, color: "var(--green)" }}>{fv(p.gp)}</td>
+              <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 500 }}>{fv(p.rev)}</td>
+              <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 500, color: "var(--green)" }}>{fv(p.gp)}</td>
               <td className="mono" style={{ ...TD, textAlign: "right" }}>{fv(p.gp / p.rev * 100)}%</td>
               <td style={{ ...TD, textAlign: "right" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "flex-end" }}>
@@ -580,12 +582,12 @@ function ProductTable() {
         </tbody>
         <tfoot>
           <tr style={{ borderTop: "2px solid var(--border)" }}>
-            <td style={{ ...TD, fontWeight: 700, color: "var(--text)" }}>Tổng cộng</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>{fv(totalRev)}</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700, color: "var(--green)" }}>{fv(totalGP)}</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>{fv(totalGP / totalRev * 100)}%</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>100%</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>100%</td>
+            <td style={{ ...TD, fontWeight: 600, color: "var(--text)" }}>Tổng cộng</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(totalRev)}</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600, color: "var(--green)" }}>{fv(totalGP)}</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(totalGP / totalRev * 100)}%</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>100%</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>100%</td>
           </tr>
         </tfoot>
       </table>
@@ -614,7 +616,7 @@ function PnLStructure() {
           <div key={g.label} style={{ padding: "14px 0", borderTop: "1px solid var(--border-soft)" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
               <div style={{ width: 100, flexShrink: 0 }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text)" }}>{g.label}</div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{g.label}</div>
                 <div className="mono" style={{ fontSize: 12, color: "var(--text-dimmer)", marginTop: 2 }}>{fv(g.rev)} tỷ</div>
               </div>
               <div style={{ flex: 1 }}>
@@ -622,7 +624,7 @@ function PnLStructure() {
                   <div style={{ display: "flex", width: `${wTotal.toFixed(1)}%`, minWidth: 60, borderRadius: 4, overflow: "hidden" }}>
                     <div style={{
                       height: 32, display: "flex", alignItems: "center", justifyContent: "center",
-                      fontSize: 12, fontWeight: 600, color: "#fff",
+                      fontSize: 12, fontWeight: 500, color: "#fff",
                       background: "var(--text-faint)",
                       width: `${costPct.toFixed(1)}%`,
                     }}>
@@ -630,14 +632,14 @@ function PnLStructure() {
                     </div>
                     <div style={{
                       height: 32, display: "flex", alignItems: "center", justifyContent: "center",
-                      fontSize: 12, fontWeight: 600, color: "#fff",
+                      fontSize: 12, fontWeight: 500, color: "#fff",
                       background: g.color,
                       width: `${gpPct.toFixed(1)}%`,
                     }}>
                       {gpPct > 15 && wTotal > 20 ? `${fv(g.gp)}` : ""}
                     </div>
                   </div>
-                  <span style={{ fontSize: 12, fontWeight: 700, color: g.color, marginLeft: 10, whiteSpace: "nowrap" }}>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: g.color, marginLeft: 10, whiteSpace: "nowrap" }}>
                     Biên LN {fv(g.margin)}%
                   </span>
                 </div>
@@ -666,7 +668,7 @@ function MonthlyDetailTable() {
   const totalTxn = sum(TXN);
 
   return (
-    <div className="table-wrap" style={{ marginTop: 14, border: "1px solid var(--border)", borderRadius: 12 }}>
+    <div className="table-wrap" style={{ marginTop: 14, border: "1px solid var(--border)", borderRadius: 20 }}>
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12, minWidth: 780 }}>
         <thead>
           <tr style={{ textAlign: "left", color: "var(--text-dim)", fontSize: 11.5, background: "var(--surface-hover)" }}>
@@ -688,13 +690,13 @@ function MonthlyDetailTable() {
                 borderTop: "1px solid var(--border-soft)",
                 background: isQEnd ? "color-mix(in srgb, var(--accent) 4%, transparent)" : undefined,
               }}>
-                <td style={{ ...TD, fontWeight: 600, color: "var(--text)" }}>
+                <td style={{ ...TD, fontWeight: 500, color: "var(--text)" }}>
                   {MF[i]}
-                  {isQEnd && <span style={{ fontSize: 11, color: "var(--accent)", marginLeft: 6, fontWeight: 700 }}>Q{Math.floor(i / 3) + 1}</span>}
+                  {isQEnd && <span style={{ fontSize: 11, color: "var(--accent)", marginLeft: 6, fontWeight: 600 }}>Q{Math.floor(i / 3) + 1}</span>}
                 </td>
-                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(REV_TOTAL[i])}</td>
+                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 500 }}>{fv(REV_TOTAL[i])}</td>
                 <td className="mono" style={{ ...TD, textAlign: "right" }}>{fv(COST_TOTAL[i])}</td>
-                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600, color: "var(--green)" }}>{fv(GP_TOTAL[i])}</td>
+                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 500, color: "var(--green)" }}>{fv(GP_TOTAL[i])}</td>
                 <td className="mono" style={{ ...TD, textAlign: "right", color: MARGIN[i] >= 22 ? "var(--green)" : MARGIN[i] >= 19 ? "var(--amber)" : "var(--text-dimmer)" }}>{fv(MARGIN[i])}%</td>
                 <td className="mono" style={{ ...TD, textAlign: "right" }}>{fv(TXN[i], 0)}</td>
                 <td className="mono" style={{ ...TD, textAlign: "right" }}>{fv(REV_TOTAL[i] / TXN[i] * 1000, 0)}</td>
@@ -712,14 +714,14 @@ function MonthlyDetailTable() {
         </tbody>
         <tfoot>
           <tr style={{ borderTop: "2px solid var(--border)" }}>
-            <td style={{ ...TD, fontWeight: 700, color: "var(--text)" }}>Tổng FY 2026</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>{fv(totalRev)}</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>{fv(totalCost)}</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700, color: "var(--green)" }}>{fv(totalGP)}</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>{fv(totalGP / totalRev * 100)}%</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>{fv(totalTxn, 0)}</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>{fv(totalRev / totalTxn * 1000, 0)}</td>
-            <td className="mono" style={{ ...TD, textAlign: "center", fontWeight: 700 }}>100%</td>
+            <td style={{ ...TD, fontWeight: 600, color: "var(--text)" }}>Tổng FY 2026</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(totalRev)}</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(totalCost)}</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600, color: "var(--green)" }}>{fv(totalGP)}</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(totalGP / totalRev * 100)}%</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(totalTxn, 0)}</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(totalRev / totalTxn * 1000, 0)}</td>
+            <td className="mono" style={{ ...TD, textAlign: "center", fontWeight: 600 }}>100%</td>
           </tr>
         </tfoot>
       </table>
@@ -740,15 +742,15 @@ function GPMerchantChart() {
         const pct = (m.gp / totalGP) * 100;
         return (
           <div key={m.name} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 0", borderTop: idx > 0 ? "1px solid var(--border-soft)" : "none" }}>
-            <div style={{ width: 24, fontSize: 12, fontWeight: 700, color: "var(--text-dim)", textAlign: "right", flexShrink: 0 }}>#{idx + 1}</div>
+            <div style={{ width: 24, fontSize: 12, fontWeight: 600, color: "var(--text-dim)", textAlign: "right", flexShrink: 0 }}>#{idx + 1}</div>
             <div style={{ width: 110, flexShrink: 0, textAlign: "right", fontSize: 12.5, fontWeight: 500, color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{m.name}</div>
             <div style={{ flex: 1, height: 22, position: "relative", borderRadius: 4, overflow: "hidden", background: "var(--border-soft)" }}>
               <div style={{ height: "100%", borderRadius: 4, width: `${w.toFixed(1)}%`, background: m.c, transition: "width 0.3s" }} />
             </div>
-            <div className="mono" style={{ minWidth: 65, fontSize: 12, fontWeight: 700, color: "var(--text)", textAlign: "right" }}>
+            <div className="mono" style={{ minWidth: 65, fontSize: 12, fontWeight: 600, color: "var(--text)", textAlign: "right" }}>
               {m.gp >= 1 ? fv(m.gp) : fv(m.gp, 2)} tỷ
             </div>
-            <div className="mono" style={{ minWidth: 40, fontSize: 12, color: m.c, fontWeight: 600, textAlign: "right" }}>
+            <div className="mono" style={{ minWidth: 40, fontSize: 12, color: m.c, fontWeight: 500, textAlign: "right" }}>
               {fv(pct)}%
             </div>
           </div>
@@ -765,7 +767,7 @@ function MerchantTable() {
   const totalGP = sum(GP_TOTAL);
 
   return (
-    <div className="table-wrap" style={{ marginTop: 14, border: "1px solid var(--border)", borderRadius: 12 }}>
+    <div className="table-wrap" style={{ marginTop: 14, border: "1px solid var(--border)", borderRadius: 20 }}>
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5, minWidth: 700 }}>
         <thead>
           <tr style={{ textAlign: "left", color: "var(--text-dim)", fontSize: 12, background: "var(--surface-hover)" }}>
@@ -786,7 +788,7 @@ function MerchantTable() {
             const gGP = gRev - gCost;
             return [
               <tr key={`h-${g.key}`} style={{ background: "var(--surface-hover)" }}>
-                <td colSpan={7} style={{ padding: "8px 12px", fontWeight: 700, fontSize: 12, color: "var(--text-dim)", borderBottom: "1.5px solid var(--border)" }}>
+                <td colSpan={7} style={{ padding: "8px 12px", fontWeight: 600, fontSize: 12, color: "var(--text-dim)", borderBottom: "1.5px solid var(--border)" }}>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
                     <span style={{ width: 8, height: 8, borderRadius: 2, background: g.color }} />
                     {g.label}
@@ -808,9 +810,9 @@ function MerchantTable() {
                         {m.name}
                       </div>
                     </td>
-                    <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{revStr}</td>
+                    <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 500 }}>{revStr}</td>
                     <td className="mono" style={{ ...TD, textAlign: "right" }}>{m.cost >= 1 ? fv(m.cost) : fv(m.cost, 2)}</td>
-                    <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600, color: m.gp > 0 ? "var(--green)" : "var(--red)" }}>{gpStr}</td>
+                    <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 500, color: m.gp > 0 ? "var(--green)" : "var(--red)" }}>{gpStr}</td>
                     <td className="mono" style={{ ...TD, textAlign: "right" }}>{margin}</td>
                     <td className="mono" style={{ ...TD, textAlign: "right" }}>{share}</td>
                     <td className="mono" style={{ ...TD, textAlign: "right" }}>{gpShare}</td>
@@ -818,26 +820,26 @@ function MerchantTable() {
                 );
               }),
               <tr key={`s-${g.key}`} style={{ borderTop: "1.5px solid var(--border)", background: "var(--surface-hover)" }}>
-                <td style={{ ...TD, fontWeight: 700, color: g.color }}>Subtotal {g.label}</td>
-                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>{fv(gRev)}</td>
-                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>{fv(gCost)}</td>
-                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700, color: "var(--green)" }}>{fv(gGP)}</td>
-                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>{fv(gGP / gRev * 100)}%</td>
-                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>{fv(gRev / totalRev * 100)}%</td>
-                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>{fv(gGP / totalGP * 100)}%</td>
+                <td style={{ ...TD, fontWeight: 600, color: g.color }}>Subtotal {g.label}</td>
+                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(gRev)}</td>
+                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(gCost)}</td>
+                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600, color: "var(--green)" }}>{fv(gGP)}</td>
+                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(gGP / gRev * 100)}%</td>
+                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(gRev / totalRev * 100)}%</td>
+                <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(gGP / totalGP * 100)}%</td>
               </tr>,
             ];
           })}
         </tbody>
         <tfoot>
           <tr style={{ borderTop: "2px solid var(--border)" }}>
-            <td style={{ ...TD, fontWeight: 700, color: "var(--text)" }}>Tổng cộng</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>{fv(totalRev)}</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>{fv(totalCost)}</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700, color: "var(--green)" }}>{fv(totalGP)}</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>{fv(totalGP / totalRev * 100)}%</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>100%</td>
-            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 700 }}>100%</td>
+            <td style={{ ...TD, fontWeight: 600, color: "var(--text)" }}>Tổng cộng</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(totalRev)}</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(totalCost)}</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600, color: "var(--green)" }}>{fv(totalGP)}</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>{fv(totalGP / totalRev * 100)}%</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>100%</td>
+            <td className="mono" style={{ ...TD, textAlign: "right", fontWeight: 600 }}>100%</td>
           </tr>
         </tfoot>
       </table>

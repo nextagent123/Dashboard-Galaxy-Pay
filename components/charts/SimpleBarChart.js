@@ -1,5 +1,7 @@
 "use client";
 
+import { fillOf, peakIndex, softOf } from "@/components/charts/chartColors";
+
 import { useState } from "react";
 import ChartTooltip from "./ChartTooltip";
 import useChartWidth from "./useChartWidth";
@@ -37,23 +39,23 @@ export default function SimpleBarChart({ labels, values, color = "var(--red)", f
                 onMouseLeave={() => setHover(null)}
                 style={{ cursor: "pointer" }}
               />
-              <rect x={bx} y={by} width={barW} height={pT + iH - by} fill={color} opacity={isHover ? 1 : 0.85} rx={5} style={{ transition: "opacity 0.15s", pointerEvents: "none" }} />
-              <text x={bx + barW / 2} y={by - 10} fontSize={11.5} fontWeight={700} fill={color} textAnchor="middle" className="mono" style={{ pointerEvents: "none" }}>
+              <rect x={bx} y={by} width={barW} height={pT + iH - by} fill={i === peakIndex(values) ? fillOf(color) : softOf(color)} opacity={isHover ? 0.85 : 1} rx={10} style={{ transition: "opacity 0.15s", pointerEvents: "none" }} />
+              <text x={bx + barW / 2} y={by - 10} fontSize={11.5} fontWeight={500} fill="var(--text-dim)" textAnchor="middle" className="mono" style={{ pointerEvents: "none" }}>
                 {fmt(v)}
               </text>
             </g>
           );
         })}
         {labels.map((l, i) => (
-          <text key={"x" + i} x={pL + step * i + step / 2} y={cH - 12} fontSize={11.5} fill="var(--text-dim)" textAnchor="middle" fontWeight={600}>
+          <text key={"x" + i} x={pL + step * i + step / 2} y={cH - 12} fontSize={11.5} fill="var(--text-dim)" textAnchor="middle" fontWeight={500}>
             {l}
           </text>
         ))}
       </svg>
       {hover != null && (
         <ChartTooltip x={((pL + step * hover + step / 2) / cW) * 100} y={(y(values[hover]) / cH) * 100}>
-          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 12 }}>{labels[hover]}</div>
-          <div style={{ color, fontWeight: 700 }}>{fmt(values[hover])}</div>
+          <div style={{ fontWeight: 600, color: "var(--text-dim)", fontSize: 12 }}>{labels[hover]}</div>
+          <div style={{ color, fontWeight: 600 }}>{fmt(values[hover])}</div>
         </ChartTooltip>
       )}
     </div>

@@ -58,7 +58,7 @@ export default function SigningView({ merchants, loading, onRefresh }) {
             <div key={m.id} style={cardStyle}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                 <div>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text)" }}>{m.company_name}</div>
+                  <div style={{ fontSize: 14, fontWeight: 500, color: "var(--text)" }}>{m.company_name}</div>
                   <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 3 }}>
                     {m.tax_id || "—"} · {m.contact_name || "—"} · {m.contact_phone || "—"}
                   </div>
@@ -72,7 +72,7 @@ export default function SigningView({ merchants, loading, onRefresh }) {
                   onClick={() => markSigned(m)}
                   disabled={busy === m.id}
                   style={{
-                    padding: "8px 16px", borderRadius: 8, fontSize: 12, fontWeight: 600,
+                    padding: "8px 16px", borderRadius: 12, fontSize: 12, fontWeight: 500,
                     background: "var(--accent-solid)", color: "#fff",
                     border: "none", cursor: "pointer", whiteSpace: "nowrap",
                     opacity: busy === m.id ? 0.6 : 1,
@@ -96,7 +96,7 @@ export default function SigningView({ merchants, loading, onRefresh }) {
             <div key={m.id} style={cardStyle}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                 <div>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text)" }}>{m.company_name}</div>
+                  <div style={{ fontSize: 14, fontWeight: 500, color: "var(--text)" }}>{m.company_name}</div>
                   <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 3 }}>
                     {m.tax_id || "—"} · Sales: {m.sales_owner || "—"}
                   </div>
@@ -105,7 +105,7 @@ export default function SigningView({ merchants, loading, onRefresh }) {
                   onClick={() => activate(m)}
                   disabled={busy === m.id}
                   style={{
-                    padding: "8px 16px", borderRadius: 8, fontSize: 12, fontWeight: 600,
+                    padding: "8px 16px", borderRadius: 12, fontSize: 12, fontWeight: 500,
                     background: "var(--green)", color: "#fff",
                     border: "none", cursor: "pointer", whiteSpace: "nowrap",
                     opacity: busy === m.id ? 0.6 : 1,
@@ -126,8 +126,8 @@ export default function SigningView({ merchants, loading, onRefresh }) {
       ) : (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 8 }}>
           {active.map((m) => (
-            <div key={m.id} style={{ ...cardStyle, padding: "10px 14px", borderLeft: "3px solid var(--green)" }}>
-              <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{m.company_name}</div>
+            <div key={m.id} style={{ ...cardStyle, padding: "10px 14px" }}>
+              <div style={{ fontSize: 13, fontWeight: 500, color: "var(--text)" }}>{m.company_name}</div>
               <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>
                 {m.tax_id || "—"} · {m.sales_owner || "—"}
               </div>
@@ -143,9 +143,9 @@ function SectionTitle({ children, color, count }) {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10, marginTop: 4 }}>
       <span style={{ width: 8, height: 8, borderRadius: "50%", background: color }} />
-      <span style={{ fontSize: 13, fontWeight: 700, color }}>{children}</span>
+      <span style={{ fontSize: 13, fontWeight: 600, color }}>{children}</span>
       <span style={{
-        fontSize: 12, fontWeight: 600, padding: "1px 8px", borderRadius: 10,
+        fontSize: 12, fontWeight: 500, padding: "1px 8px", borderRadius: 14,
         background: `color-mix(in srgb, ${color} 8%, transparent)`, color,
       }}>
         {count}
@@ -158,7 +158,7 @@ function EmptyCard({ children }) {
   return (
     <div style={{
       background: "var(--card-bg)", border: "1px dashed var(--border-soft)",
-      borderRadius: 10, padding: "24px 16px", textAlign: "center",
+      borderRadius: 14, padding: "24px 16px", textAlign: "center",
       fontSize: 12.5, color: "var(--text-dim)", marginBottom: 20,
     }}>
       {children}
@@ -167,6 +167,6 @@ function EmptyCard({ children }) {
 }
 
 const cardStyle = {
-  background: "var(--card-bg)", border: "1px solid var(--border)",
-  borderRadius: 12, padding: "14px 18px",
+  background: "var(--card-bg)", border: "none",
+  borderRadius: 24, padding: "14px 18px",
 };

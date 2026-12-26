@@ -1,5 +1,6 @@
 "use client";
 
+import { fromPoints } from "@/components/charts/smoothPath";
 import { useState } from "react";
 import { vnInt } from "@/lib/format";
 import ChartTooltip from "./ChartTooltip";
@@ -41,8 +42,8 @@ export default function LoaComboTrend({ months, customers }) {
           return (
             <g key={mi}>
               {segs}
-              {!isEmpty && <text x={xb + barMW / 2} y={stackY - 6} fontSize={10.5} fill="var(--text-strong)" fontWeight={700} textAnchor="middle" className="mono">{monthTotalsGT[mi].toFixed(1)}</text>}
-              <text x={xb + barMW / 2} y={tH - 24} fontSize={11.5} fill={isEmpty ? "var(--text-faintest)" : "var(--text-dim)"} textAnchor="middle" fontWeight={600}>{m}</text>
+              {!isEmpty && <text x={xb + barMW / 2} y={stackY - 6} fontSize={10.5} fill="var(--text-strong)" fontWeight={600} textAnchor="middle" className="mono">{monthTotalsGT[mi].toFixed(1)}</text>}
+              <text x={xb + barMW / 2} y={tH - 24} fontSize={11.5} fill={isEmpty ? "var(--text-faintest)" : "var(--text-dim)"} textAnchor="middle" fontWeight={500}>{m}</text>
               <rect
                 x={tPL + mi * stepM}
                 y={tPT}
@@ -56,14 +57,14 @@ export default function LoaComboTrend({ months, customers }) {
             </g>
           );
         })}
-        <polyline fill="none" stroke="var(--amber)" strokeWidth={2.4} points={linePts} strokeLinejoin="round" strokeLinecap="round" />
+        <path fill="none" stroke="var(--amber)" strokeWidth={2.4} d={fromPoints(linePts)} strokeLinejoin="round" strokeLinecap="round" />
         {monthTotalsC.map((v, mi) => (v > 0 ? <circle key={mi} cx={lineX(mi)} cy={lineY(v)} r={hover === mi ? 5 : 3.5} fill="var(--amber)" style={{ transition: "r 0.15s" }} /> : null))}
       </svg>
       {hover != null && (
         <ChartTooltip x={(lineX(hover) / tW) * 100} y={(Math.min(tPT + tIH - (monthTotalsGT[hover] / monthMaxGT) * tIH, lineY(monthTotalsC[hover])) / tH) * 100}>
-          <div style={{ fontWeight: 700, color: "var(--text-dim)", fontSize: 12 }}>{months[hover]}</div>
-          <div style={{ color: "var(--text)", fontWeight: 700 }}>GTGD: {monthTotalsGT[hover].toFixed(1)} tỷ</div>
-          <div style={{ color: "var(--amber)", fontWeight: 700 }}>Số KH: {vnInt(monthTotalsC[hover])}</div>
+          <div style={{ fontWeight: 600, color: "var(--text-dim)", fontSize: 12 }}>{months[hover]}</div>
+          <div style={{ color: "var(--text)", fontWeight: 600 }}>GTGD: {monthTotalsGT[hover].toFixed(1)} tỷ</div>
+          <div style={{ color: "var(--amber)", fontWeight: 600 }}>Số KH: {vnInt(monthTotalsC[hover])}</div>
           {customers.map((c) => (
             <div key={c.name} style={{ color: c.color, fontSize: 12 }}>{c.name}: {c.gtgd[hover].toFixed(1)} tỷ</div>
           ))}

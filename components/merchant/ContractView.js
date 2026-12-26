@@ -117,7 +117,7 @@ export default function ContractView({ merchants, loading, onRefresh }) {
                     borderColor: selectedId === m.id ? "var(--accent-soft)" : "var(--border)",
                   }}
                 >
-                  <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{m.company_name}</div>
+                  <div style={{ fontSize: 13, fontWeight: 500, color: "var(--text)" }}>{m.company_name}</div>
                   <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>{m.tax_id || "—"}</div>
                 </div>
               ))}
@@ -151,7 +151,7 @@ export default function ContractView({ merchants, loading, onRefresh }) {
           ) : generated ? (
             <div style={{ ...cardStyle, padding: "24px 28px", textAlign: "center" }}>
               <div style={{ fontSize: 36, marginBottom: 10 }}>✓</div>
-              <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", marginBottom: 6 }}>Đã sinh hợp đồng</div>
+              <div style={{ fontSize: 16, fontWeight: 600, color: "var(--text)", marginBottom: 6 }}>Đã sinh hợp đồng</div>
               <div style={{ fontSize: 13, color: "var(--text-dim)", marginBottom: 16 }}>
                 HĐ số: {generated.contract_number || "(tự động)"}<br />
                 Merchant: {generated.merchant_name}
@@ -162,7 +162,7 @@ export default function ContractView({ merchants, loading, onRefresh }) {
             </div>
           ) : (
             <div style={{ ...cardStyle, padding: "18px 20px", maxHeight: "70vh", overflowY: "auto" }}>
-              <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 16 }}>
+              <div style={{ fontSize: 15, fontWeight: 600, color: "var(--text)", marginBottom: 16 }}>
                 HỢP ĐỒNG CUNG CẤP DỊCH VỤ TRUNG GIAN THANH TOÁN
               </div>
 
@@ -225,7 +225,7 @@ export default function ContractView({ merchants, loading, onRefresh }) {
                 <button
                   onClick={generateContract}
                   disabled={busy}
-                  style={{ ...actionBtn, flex: 1, background: "var(--accent-solid)", color: "#fff", border: "none", fontWeight: 700 }}
+                  style={{ ...actionBtn, flex: 1, background: "var(--accent-solid)", color: "#fff", border: "none", fontWeight: 600 }}
                 >
                   {busy ? "Đang xử lý..." : "Sinh hợp đồng & chuyển trạng thái"}
                 </button>
@@ -241,7 +241,7 @@ export default function ContractView({ merchants, loading, onRefresh }) {
 function FormInput({ label, value, onChange, type = "text", placeholder }) {
   return (
     <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-      <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-faint)", }}>{label}</span>
+      <span style={{ fontSize: 12, fontWeight: 500, color: "var(--text-faint)", }}>{label}</span>
       <input type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} style={inputStyle} />
     </label>
   );
@@ -249,7 +249,7 @@ function FormInput({ label, value, onChange, type = "text", placeholder }) {
 
 function SectionLabel({ children, style }) {
   return (
-    <div style={{ fontSize: 12, fontWeight: 700, color: "var(--accent-soft)", marginTop: 6, marginBottom: 2, ...style }}>
+    <div style={{ fontSize: 12, fontWeight: 600, color: "var(--accent-soft)", marginTop: 6, marginBottom: 2, ...style }}>
       {children}
     </div>
   );
@@ -260,19 +260,19 @@ function EmptyCard({ children }) {
 }
 
 const cardStyle = {
-  background: "var(--card-bg)", border: "1px solid var(--border)",
-  borderRadius: 12, padding: "14px 16px",
+  background: "var(--card-bg)", border: "none",
+  borderRadius: 24, padding: "14px 16px",
 };
 const inputStyle = {
   background: "var(--surface-soft)", border: "1px solid var(--border)",
-  borderRadius: 8, padding: "8px 12px", fontSize: 12.5,
+  borderRadius: 12, padding: "8px 12px", fontSize: 12.5,
   color: "var(--text)", outline: "none", width: "100%",
 };
 const actionBtn = {
-  padding: "11px 18px", borderRadius: 10, fontSize: 13, cursor: "pointer",
+  padding: "11px 18px", borderRadius: 14, fontSize: 13, cursor: "pointer",
 };
 const closeBtnStyle = {
-  padding: "8px 20px", borderRadius: 8, fontSize: 13, fontWeight: 600,
+  padding: "8px 20px", borderRadius: 12, fontSize: 13, fontWeight: 500,
   background: "var(--surface-soft)", color: "var(--text-dim)",
   border: "1px solid var(--border)", cursor: "pointer",
 };

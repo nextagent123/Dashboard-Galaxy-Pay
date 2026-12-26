@@ -44,7 +44,7 @@ export default function GroupDetail2027() {
   const results = Object.fromEntries(live.map((p) => [p.ma, projectResult(p, k.state, m, k.today)]));
   const pipeCount = live.filter((p) => p.pipeline).length;
   const topRows = rows.filter((r) => r.depth === 0 && !(r.p?.stopped));
-  const palette = ["#6B45F5", "#1F8A7E", "#E0A030", "#E06C9F", "#3E36B0", "#2E9BD6", "#9C95B5", "#C2410C"];
+  const palette = ["#2f5fd0", "#12b392", "#ff9838", "#d6489f", "#19a3e6", "#8fc23a", "#8d9bbd", "#e4574f"];
   const idx = GROUPS.findIndex((x) => x.no === no);
   const prev = GROUPS[idx - 1];
   const next = GROUPS[idx + 1];
