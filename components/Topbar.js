@@ -11,9 +11,9 @@ import logo from "../public/galaxy-pay-logo.webp";
 const THEME_KEY = "gpTheme";
 
 const THEME_OPTIONS = [
-  { value: "light", label: "Sáng", swatch: ["#eaf1fa", "#ffffff"] },
-  { value: "dark", label: "Tối", swatch: ["#0c1433", "#1f2c5c"] },
-  { value: "system", label: "Theo thiết bị", swatch: ["#eaf1fa", "#0c1433"] },
+  { value: "light", label: "Sáng", swatch: ["#f3f3f1", "#ffffff"] },
+  { value: "dark", label: "Tối", swatch: ["#17181b", "#33353b"] },
+  { value: "system", label: "Theo thiết bị", swatch: ["#f3f3f1", "#17181b"] },
 ];
 
 const systemDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;

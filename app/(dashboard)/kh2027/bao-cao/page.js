@@ -31,7 +31,7 @@ export default function Report2027() {
         </button>
       </div>
 
-      <OverviewBody k={k} kb={kb} m={m} printable />
+      <OverviewBody k={k} kb={kb} m={m} />
 
       <Card title="Pipeline go-live" cap={`${pipe.length} dự án mới · DT bị ảnh hưởng do lệch mốc ${f(affected)} tỷ · ${flagged.length} dự án có cờ cảnh báo`}>
         <div className="k7-tablewrap">
