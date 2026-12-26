@@ -4,16 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "./AuthProvider";
-import { useVisibleNav } from "./Sidebar";
+import { isOn, useVisibleNav } from "./Sidebar";
 import Icon from "./ui/Icon";
 import logo from "../public/galaxy-pay-logo.webp";
 
 const THEME_KEY = "gpTheme";
 
 const THEME_OPTIONS = [
-  { value: "light", label: "Sáng", swatch: ["#eaf1fa", "#ffffff"] },
-  { value: "dark", label: "Tối", swatch: ["#0c1433", "#1f2c5c"] },
-  { value: "system", label: "Theo thiết bị", swatch: ["#eaf1fa", "#0c1433"] },
+  { value: "light", label: "Sáng", swatch: ["#f3f3f1", "#ffffff"] },
+  { value: "dark", label: "Tối", swatch: ["#17181b", "#33353b"] },
+  { value: "system", label: "Theo thiết bị", swatch: ["#f3f3f1", "#17181b"] },
 ];
 
 const systemDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -241,7 +241,7 @@ export default function Topbar({ onMenu, sidebarHidden, onShowSidebar }) {
 
   let current = null;
   for (const s of sections) {
-    const item = s.items.find((it) => it.href === pathname);
+    const item = s.items.find((it) => isOn(pathname, it));
     if (item) {
       current = { section: s.header, label: item.label };
       break;

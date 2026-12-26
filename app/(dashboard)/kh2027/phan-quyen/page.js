@@ -7,12 +7,12 @@ import { ROLES } from "@/lib/kh2027/model";
 import { PLAN_BASE_ID } from "@/lib/kh2027/baseData";
 import { assignOf } from "@/lib/kh2027/perm";
 import { parseCsv, toCsv, downloadText } from "@/lib/kh2027/csv";
-import { Card, Head, Kh27Nav, Loading, Pill } from "@/components/kh2027/ui";
+import { Card, Head, Loading, Pill } from "@/components/kh2027/ui";
 
 export default function Permissions2027() {
   const k = useKh2027();
   const [msg, setMsg] = useState(null);
-  if (!k.state) return <div className="k7"><Kh27Nav /><Loading error={k.error} /></div>;
+  if (!k.state) return <div className="k7"><Loading error={k.error} /></div>;
 
   const run = async (action, payload, ok) => {
     setMsg(null);
@@ -29,7 +29,6 @@ export default function Permissions2027() {
 
   return (
     <div className="k7">
-      <Kh27Nav />
       <Head title="Phân quyền & kế hoạch 2027" sub="Gán vai trò, giao PIC / đầu mối Tech Hub cho từng dự án, nạp phiên bản kế hoạch">
         <Pill tone="violet">Vai trò của bạn: {isAdmin ? "Admin" : k.roles.map((r) => ROLES.find((x) => x.key === r)?.label).join(", ") || "Chỉ xem"}</Pill>
       </Head>

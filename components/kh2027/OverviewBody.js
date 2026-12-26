@@ -5,7 +5,7 @@ import { aggregate, f, fg, fgrowth, fpct, getProjects, inKb, margin, projectResu
 import { COMPANY_2026 } from "@/lib/kh2027/groupInfo";
 import { GROUPS, STATUSES, ISSUE_TIERS } from "@/lib/kh2027/model";
 import { assignOf } from "@/lib/kh2027/perm";
-import { Card, Head, Kh27Nav, KbToggle, Kpi, MonthSelect, PctPill, PlanActualChart, StatusPill } from "./ui";
+import { Card, Head, Kpi, PctPill, PlanActualChart, StatusPill } from "./ui";
 
 export function computeOverview(k, kb, m) {
   const projects = getProjects(k.state).filter((p) => inKb(p, kb));
@@ -24,20 +24,15 @@ export function computeOverview(k, kb, m) {
   return { projects, results, total, groups, counts, worst, kb2Live };
 }
 
-export default function OverviewBody({ k, kb, setKb, m, setM, printable = false }) {
+// Bản in Báo cáo 1 trang.
+export default function OverviewBody({ k, kb, m }) {
   const o = computeOverview(k, kb, m);
   const T = o.total;
   const anyActual = o.results.some((r) => r.DT.thCum > 0 || r.GMV.thCum > 0);
 
   return (
-    <div className={`k7 ${printable ? "k7-print" : ""}`}>
-      {!printable && <Kh27Nav />}
-      <Head title={printable ? `Báo cáo kết quả kinh doanh dự án 2027 · T${m}/2027` : "Tổng quan kết quả dự án 2027"} sub={`Kịch bản ${kb} · số lũy kế đến hết T${m}/2027 · đơn vị tỷ đồng`}>
-        {setKb && <KbToggle kb={kb} setKb={setKb} />}
-        {setM && <MonthSelect m={m} setM={setM} />}
-      </Head>
-
-      {!anyActual && !printable && <div className="k7-alert info">Chưa có số thực hiện năm 2027: trang đang hiển thị kế hoạch. PIC nhập số ở trang “Nhập số liệu” từ ngày 1–3 hằng tháng, số tháng khóa sau ngày 5 tháng kế tiếp.</div>}
+    <div className="k7 k7-print">
+      <Head title={`Báo cáo kết quả kinh doanh dự án 2027 · T${m}/2027`} sub={`Kịch bản ${kb} · số lũy kế đến hết T${m}/2027 · đơn vị tỷ đồng`} />
 
       {!anyActual && (
         <div className="k7-grid4">
@@ -69,7 +64,7 @@ export default function OverviewBody({ k, kb, setKb, m, setM, printable = false 
 
       <div className="k7-grid2">
         <Card title="Doanh thu cộng dồn: kế hoạch vs thực hiện" cap={`Kịch bản ${kb}`}>
-          <PlanActualChart plan={T.plan.DT} act={T.act.DT} cumulative height={printable ? 170 : 220} />
+          <PlanActualChart plan={T.plan.DT} act={T.act.DT} cumulative height={170} />
         </Card>
         <Card title="Số dự án theo trạng thái" cap={`Tháng ${m}/2027 · tính theo doanh thu (GMV nếu chưa có KH doanh thu)`}>
           <div className="k7-grid3" style={{ gap: 10 }}>

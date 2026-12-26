@@ -6,12 +6,12 @@ import { useKh2027 } from "@/lib/kh2027/useKh2027";
 import { defaultMonth, f, fg, getProjects, isLocked, metricDefs, userName } from "@/lib/kh2027/calc";
 import { assignOf } from "@/lib/kh2027/perm";
 import { parseCsv, toCsv, downloadText } from "@/lib/kh2027/csv";
-import { Card, Head, Kh27Nav, Loading, MonthSelect, Pill } from "@/components/kh2027/ui";
+import { Card, Head, Loading, MonthSelect, Pill } from "@/components/kh2027/ui";
 
 export default function DataEntry2027() {
   const k = useKh2027();
   const [m, setM] = useState(() => defaultMonth());
-  if (!k.state) return <div className="k7"><Kh27Nav /><Loading error={k.error} /></div>;
+  if (!k.state) return <div className="k7"><Loading error={k.error} /></div>;
   return <EntryBody key={m} k={k} m={m} setM={setM} />;
 }
 
@@ -93,7 +93,6 @@ function EntryBody({ k, m, setM }) {
 
   return (
     <div className="k7">
-      <Kh27Nav />
       <Head title="Nhập số liệu thực hiện" sub="PIC nhập ngày 1–3 · Kế toán đối chiếu ngày 4 · chốt và khóa số ngày 5 · đơn vị tỷ đồng">
         <MonthSelect m={m} setM={setM} />
         <Pill tone={locked ? "bad" : "good"} dot>

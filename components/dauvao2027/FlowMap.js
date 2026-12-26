@@ -1,8 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FLOWS, STATUS_BY_KEY, goliveLabel, goliveMonth } from "@/lib/dauvao2027/data";
+import { FLOWS, STATUSES, STATUS_BY_KEY, goliveLabel, goliveMonth } from "@/lib/dauvao2027/data";
 import { KbTag, MaLink, StatusDot } from "./ui";
+import { inputTip } from "./inputTip";
+import { tip } from "@/components/ui/HoverTip";
 
 // Sơ đồ tuyến: Galaxy Pay → ngân hàng → đối tác TGTT → dự án.
 // Vị trí tính sẵn theo số dòng (không cần đo DOM) nên đường nối luôn khớp.
@@ -71,18 +73,18 @@ function buildLayout(items) {
 function Row({ it, onEdit, dim, on, ...rest }) {
   const m = goliveMonth(it.golive);
   return (
-    <div className={`fm-item ${onEdit ? "edit" : ""} ${dim ? "dim" : ""} ${on ? "hot" : ""}`} {...rest}>
+    <div className={`fm-item ${onEdit ? "edit" : ""} ${dim ? "dim" : ""} ${on ? "hot" : ""}`} {...inputTip(it)} {...rest}>
       <StatusDot status={it.status} />
       <div className="fm-main">
         <div className="fm-name">
           {onEdit ? (
-            <button type="button" onClick={() => onEdit(it)} title={it.project} aria-label={`Cập nhật ${it.project}`}>{it.project}</button>
+            <button type="button" onClick={() => onEdit(it)} aria-label={`Cập nhật ${it.project}`}>{it.project}</button>
           ) : (
-            <b title={it.project}>{it.project}</b>
+            <b>{it.project}</b>
           )}
           <MaLink it={it} />
         </div>
-        <div className="fm-target" title={[it.target, it.note].filter(Boolean).join(". ") || undefined}>
+        <div className="fm-target">
           {it.target || it.note || "Chưa có mục tiêu"}
         </div>
       </div>
@@ -91,6 +93,11 @@ function Row({ it, onEdit, dim, on, ...rest }) {
       <span className="sr-only">{STATUS_BY_KEY[it.status]?.label}, {goliveLabel(it.golive)}</span>
     </div>
   );
+}
+
+function nodeTip(n, items) {
+  const list = items.filter((x) => n.ids.includes(x.id));
+  return tip({ t: n.label, rows: STATUSES.map((s) => [s.label, list.filter((x) => x.status === s.key).length]).filter((r) => r[1]), list: list.map((x) => x.project), s: n.star ? "Đối tác chiến lược" : "" });
 }
 
 export default function FlowMap({ items, onEdit }) {
@@ -133,7 +140,7 @@ export default function FlowMap({ items, onEdit }) {
             className={`fm-node ${n.kind} ${cls(n.ids)}`}
             style={{ top: n.y - NODE / 2, height: NODE, left: n.kind === "bank" ? X.bank : X.partner, width: n.kind === "bank" ? X.bankW : X.partnerW }}
             aria-pressed={pin === n.id}
-            title={n.star ? `${n.label}: đối tác chiến lược` : n.label}
+            {...nodeTip(n, items)}
             onClick={() => setPin(pin === n.id ? null : n.id)}
             {...track(n.ids)}
           >

@@ -13,10 +13,12 @@ export function useVisibleNav() {
   const { isAdmin, allowedRoutes } = useAuth();
   return NAV_SECTIONS.map((section) => ({
     ...section,
-    items: section.items.filter((item) => {
-      if (item.adminOnly && !isAdmin) return false;
-      if (allowedRoutes && !allowedRoutes.includes(item.href)) return false;
-      return true;
+    items: section.items.flatMap((item) => {
+      if (item.adminOnly && !isAdmin) return [];
+      if (!allowedRoutes || allowedRoutes.includes(item.href)) return [item];
+      // Người dùng chỉ được mở đường dẫn cũ đã gộp vào trang này.
+      const old = item.also?.find((h) => allowedRoutes.includes(h));
+      return old ? [{ ...item, href: old }] : [];
     }),
   })).filter((section) => section.items.length > 0);
 }
@@ -85,7 +87,7 @@ export default function Sidebar({ desktopHidden, onDesktopToggle, mobileOpen, on
 
         <nav className="sidebar__nav" ref={navRef}>
           {sections.map((section) => {
-            const hasActive = section.items.some((item) => isOn(pathname, item.href));
+            const hasActive = section.items.some((item) => isOn(pathname, item));
             const isOpen = toggled[section.header] ?? (hasActive || section === sections[0]);
             return (
               <div key={section.header} className="nav-section">
@@ -100,7 +102,7 @@ export default function Sidebar({ desktopHidden, onDesktopToggle, mobileOpen, on
                 {isOpen && (
                   <div className="nav-section__items">
                     {section.items.map((item) => {
-                      const active = isOn(pathname, item.href);
+                      const active = isOn(pathname, item);
                       return (
                         <Link
                           key={item.href}
@@ -126,8 +128,8 @@ export default function Sidebar({ desktopHidden, onDesktopToggle, mobileOpen, on
   );
 }
 
-function isOn(pathname, href) {
-  if (pathname === href) return true;
-  // Trang nhóm chi tiết (/kh2027/nhom/...) vẫn sáng mục "Kế hoạch theo nhóm".
-  return href === "/kh2027/nhom" && pathname.startsWith(href + "/");
+export function isOn(pathname, { href, also = [], under = [] }) {
+  if (pathname === href || also.includes(pathname)) return true;
+  // Trang chi tiết nhóm và chi tiết dự án vẫn sáng mục "Nhóm và dự án".
+  return href === "/kh2027/nhom" && [href, ...under].some((h) => pathname.startsWith(h + "/"));
 }

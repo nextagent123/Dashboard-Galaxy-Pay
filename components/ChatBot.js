@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { canListen, canSpeak, hasVietnameseVoice, missingVoiceHelp, primeSpeech, recognitionClass, recognitionErrorText, speak, stopSpeaking } from "@/lib/voice";
+import { canListen, canSpeak, hasVietnameseVoice, missingVoiceHelp, primeSpeech, isIOS, isTouch, recognitionClass, recognitionErrorText, speak, stopSpeaking } from "@/lib/voice";
 import { useAuth } from "./AuthProvider";
 
 const SUGGESTIONS = [
@@ -163,6 +163,10 @@ function CopyButton({ text }) {
   );
 }
 
+const QUIET_MS = 2000; // im lặng sau khi đã nói → coi như nói xong
+const NO_SPEECH_MS = 8000; // bật micro mà chưa nghe thấy gì
+const MAX_LISTEN_MS = 60000;
+
 export default function ChatBot() {
   const { allowedRoutes } = useAuth();
   const restricted = !!allowedRoutes;
@@ -207,11 +211,7 @@ export default function ChatBot() {
   }, []);
 
   const stopVoice = useCallback(() => {
-    try {
-      recRef.current?.abort();
-    } catch {}
-    recRef.current = null;
-    setListening(false);
+    recRef.current?.cancel();
     stopSpeaking();
     setSpeakingIdx(null);
   }, []);
@@ -227,7 +227,8 @@ export default function ChatBot() {
   }, [messages, scrollToBottom]);
 
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    // Điện thoại: không tự bật bàn phím che mất khung chat.
+    if (open && !isTouch()) inputRef.current?.focus();
   }, [open]);
 
   useEffect(() => {
@@ -343,7 +344,10 @@ export default function ChatBot() {
     if (!text || loading) return;
     stopSpeaking();
     setSpeakingIdx(null);
-    if (!viaVoice) voiceTurnRef.current = false;
+    if (!viaVoice) {
+      recRef.current?.cancel();
+      voiceTurnRef.current = false;
+    }
     if (autoSpeak) primeSpeech();
     setInput("");
     send([...messages, { role: "user", content: text }]);
@@ -353,22 +357,26 @@ export default function ChatBot() {
     if (loading) return;
     const lastUser = messages.map((m) => m.role).lastIndexOf("user");
     if (lastUser < 0) return;
+    recRef.current?.cancel();
     send(messages.slice(0, lastUser + 1));
   }
 
   // Bấm micro: nói tiếng Việt, chữ hiện dần trong ô nhập, nói xong tự gửi và đọc câu trả lời.
+  // iPhone có thể không báo "nghe xong", nên tự đếm khoảng lặng và tắt micro
+  // ngay khi bấm, không chờ trình duyệt.
   function toggleListen() {
-    if (listening) {
-      try {
-        recRef.current?.stop();
-      } catch {}
+    if (recRef.current) {
+      if (isIOS()) primeSpeech();
+      recRef.current.finish();
       return;
     }
     const Rec = recognitionClass();
     if (!Rec || loading) return;
     stopSpeaking();
     setSpeakingIdx(null);
-    primeSpeech();
+    // iPhone: phát tiếng ngay trước khi bật micro dễ làm micro không thu được.
+    if (!isIOS()) primeSpeech();
+    if (isTouch()) inputRef.current?.blur();
     setVoiceNote("");
     const base = input.trim();
     const rec = new Rec();
@@ -376,35 +384,74 @@ export default function ChatBot() {
     rec.interimResults = true;
     rec.continuous = false;
     rec.maxAlternatives = 1;
-    let finalText = "";
-    rec.onresult = (ev) => {
-      let interim = "";
-      finalText = "";
-      for (let i = 0; i < ev.results.length; i++) {
-        const t = ev.results[i][0].transcript;
-        if (ev.results[i].isFinal) finalText += t;
-        else interim += t;
+
+    let heard = "";
+    let done = false;
+    let failed = false;
+    let quietTimer = null;
+    let closeTimer = null;
+    const maxTimer = setTimeout(() => finish(), MAX_LISTEN_MS);
+
+    const close = () => {
+      done = true;
+      clearTimeout(quietTimer);
+      clearTimeout(closeTimer);
+      clearTimeout(maxTimer);
+      if (recRef.current === ctl) recRef.current = null;
+      setListening(false);
+      try {
+        rec.abort();
+      } catch {}
+    };
+    const settle = () => {
+      if (done) return;
+      close();
+      if (heard) {
+        voiceTurnRef.current = true;
+        handleSend(null, [base, heard].filter(Boolean).join(" "), true);
+      } else if (!failed) setVoiceNote(recognitionErrorText("no-speech"));
+    };
+    // Tắt micro ngay trên màn hình, chờ thêm một nhịp để nhận nốt chữ cuối rồi gửi.
+    function finish() {
+      if (done || closeTimer) return;
+      setListening(false);
+      closeTimer = setTimeout(settle, 700);
+      try {
+        rec.stop();
+      } catch {
+        settle();
       }
-      setInput([base, (finalText + interim).trim()].filter(Boolean).join(" "));
+    }
+    const waitQuiet = (ms) => {
+      clearTimeout(quietTimer);
+      quietTimer = setTimeout(finish, ms);
+    };
+    const ctl = { finish, cancel: close };
+
+    rec.onstart = () => {
+      if (!done && !heard) waitQuiet(NO_SPEECH_MS);
+    };
+    rec.onresult = (ev) => {
+      if (done) return;
+      let text = "";
+      for (let i = 0; i < ev.results.length; i++) text += ev.results[i][0].transcript;
+      heard = text.trim() || heard;
+      setInput([base, heard].filter(Boolean).join(" "));
+      if (heard) waitQuiet(QUIET_MS);
     };
     rec.onerror = (ev) => {
-      if (ev.error !== "aborted") setVoiceNote(recognitionErrorText(ev.error));
+      if (done || ev.error === "aborted") return;
+      failed = true;
+      setVoiceNote(recognitionErrorText(ev.error));
+      settle();
     };
-    rec.onend = () => {
-      recRef.current = null;
-      setListening(false);
-      const text = [base, finalText.trim()].filter(Boolean).join(" ");
-      if (finalText.trim()) {
-        voiceTurnRef.current = true;
-        handleSend(null, text, true);
-      }
-    };
-    recRef.current = rec;
+    rec.onend = settle;
+    recRef.current = ctl;
     try {
       rec.start();
       setListening(true);
     } catch {
-      recRef.current = null;
+      close();
       setVoiceNote("Không bật được micro, anh/chị thử lại nhé.");
     }
   }
@@ -436,7 +483,7 @@ export default function ChatBot() {
   return (
     <>
       {!open && (
-        <button className="cb-launcher" onClick={() => setOpen(true)} aria-label="Mở Trợ lý AI">
+        <button className="cb-launcher" onClick={() => { if (isIOS()) primeSpeech(); setOpen(true); }} aria-label="Mở Trợ lý AI">
           <span className="cb-launcher__avatar">
             <img src={AVATAR} alt="" width="40" height="40" />
           </span>
@@ -614,10 +661,14 @@ export default function ChatBot() {
                   className={`cb-mic-btn${listening ? " cb-mic-btn--on" : ""}`}
                   onClick={toggleListen}
                   aria-pressed={listening}
-                  aria-label={listening ? "Dừng nghe" : "Nói bằng giọng nói"}
-                  title={listening ? "Dừng nghe" : "Nói bằng giọng nói"}
+                  aria-label={listening ? "Nói xong, gửi câu hỏi" : "Nói bằng giọng nói"}
+                  title={listening ? "Nói xong, gửi câu hỏi" : "Nói bằng giọng nói"}
                 >
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8" /></svg>
+                  {listening ? (
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" /></svg>
+                  ) : (
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8" /></svg>
+                  )}
                 </button>
               )}
               {loading ? (
@@ -635,7 +686,7 @@ export default function ChatBot() {
                 {listening ? (
                   <>
                     <span className="cb-voice-wave" aria-hidden="true"><span /><span /><span /><span /></span>
-                    Đang nghe… nói xong em tự gửi câu hỏi
+                    Đang nghe… nói xong em tự gửi, hoặc bấm nút đỏ để gửi ngay
                   </>
                 ) : (
                   voiceNote

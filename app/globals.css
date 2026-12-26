@@ -1,26 +1,26 @@
 /* ============================================================
    DESIGN TOKENS — Galaxy Pay Salereport
    Màu lấy từ logo Galaxy Pay: xanh navy và xanh trời làm chủ, xanh ngọc, cam, đỏ báo trạng thái.
-   Light (default): thẻ trắng không viền trên nền xanh trời rất nhạt. Dark: nền navy đêm, opt-in via the theme toggle (data-theme="dark").
+   Màu logo chỉ dùng cho dữ liệu và nút. Light (default): thẻ trắng không viền trên nền xám ấm rất nhạt. Dark: nền than trung tính, opt-in via the theme toggle (data-theme="dark").
    ============================================================ */
 :root {
   --font-sans: var(--font-ui), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-sans);
 
-  --bg: #eaf1fa;
-  --bg-body: #eaf1fa;
-  --text: #17224a;
-  --text-strong: #17224a;
-  --text-dim: #505d84;
-  --text-dimmer: #37446e;
-  --text-faint: #626e93;
-  --text-faintest: #8792b1;
+  --bg: #f3f3f1;
+  --bg-body: #f3f3f1;
+  --text: #1d1f24;
+  --text-strong: #1d1f24;
+  --text-dim: #5a5d66;
+  --text-dimmer: #41444c;
+  --text-faint: #6b6e77;
+  --text-faintest: #90939b;
 
   --accent: #1f429f;
   --accent-2: #0a83c9;
   --accent-light: #1d3d98;
   --accent-soft: #1f429f;
-  --accent-soft-bg: #dfebfa;
+  --accent-soft-bg: #eceef3;
   --accent-solid: #1d3d98;
   --accent-grad: var(--accent-solid);
 
@@ -28,30 +28,30 @@
   --data-soft: #a5cff3;
   --data-soft-green: #97dcca;
   --data-soft-amber: #f8c998;
-  --data-plan: #e4ecf7;
+  --data-plan: #e9e9e6;
   --chart-green: #1fbd9b;
   --chart-amber: #ff9d47;
   --chart-red: #f0697a;
   --chart-sky: #2aa9ea;
 
-  --border: #e1e9f4;
-  --border-soft: #eaf0f8;
-  --border-faint: #f0f4fa;
-  --field-line: #c9d5e8;
+  --border: #e6e6e3;
+  --border-soft: #ededea;
+  --border-faint: #f1f1ef;
+  --field-line: #d3d3ce;
 
   --card-bg: #ffffff;
   --card-bg-soft: #ffffff;
   --surface: #ffffff;
-  --surface-hover: #f4f8fd;
-  --surface-soft: #f3f7fc;
-  --surface-raised: #e6eef8;
-  --sunken: #f1f6fc;
-  --sidebar-bg: #eaf1fa;
-  --topbar-bg: #eaf1fa;
+  --surface-hover: #f8f8f6;
+  --surface-soft: #f7f7f5;
+  --surface-raised: #ebebe8;
+  --sunken: #f5f5f3;
+  --sidebar-bg: #f3f3f1;
+  --topbar-bg: #f3f3f1;
   --badge-bg: #ffffff;
   --tooltip-bg: #ffffff;
   --glow-circle: transparent;
-  --scrollbar-thumb: rgba(29, 61, 152, 0.18);
+  --scrollbar-thumb: rgba(29, 31, 36, 0.16);
 
   --green: #007a5e;
   --green-bg: #dcf5ee;
@@ -62,12 +62,12 @@
   --cyan: #0077b6;
   --pink: #ad2479;
 
-  --hero: #1d3d98;
-  --hero-dim: #c5d6f7;
+  --hero: #24262c;
+  --hero-dim: #c3c5cc;
 
   --shadow-sm: none;
   --shadow-md: none;
-  --shadow-lg: 0 24px 56px -20px rgba(23, 44, 110, 0.32);
+  --shadow-lg: 0 24px 56px -20px rgba(20, 21, 26, 0.28);
   --ring: 0 0 0 4px color-mix(in srgb, var(--accent-2) 22%, transparent);
   --radius: 24px;
   --radius-sm: 16px;
@@ -75,64 +75,64 @@
   color-scheme: light;
 }
 
-/* Dark: navy đêm, thẻ sáng hơn nền một bậc, không viền. */
+/* Dark: than trung tính, thẻ sáng hơn nền một bậc, không viền. */
 [data-theme="dark"] {
-  --bg: #0c1433;
-  --bg-body: #0c1433;
-  --text: #edf2ff;
-  --text-strong: #f6f8ff;
-  --text-dim: #b4c1e4;
-  --text-dimmer: #d2dbf4;
-  --text-faint: #97a6cf;
-  --text-faintest: #7f8eb8;
+  --bg: #17181b;
+  --bg-body: #17181b;
+  --text: #f0f0ee;
+  --text-strong: #f8f8f6;
+  --text-dim: #b6b7bb;
+  --text-dimmer: #d4d5d8;
+  --text-faint: #9a9ba1;
+  --text-faintest: #7d7f86;
 
   --accent: #8fbcff;
   --accent-2: #5cc4ff;
   --accent-light: #b9d4ff;
   --accent-soft: #8fbcff;
-  --accent-soft-bg: #21346f;
+  --accent-soft-bg: #30333a;
   --accent-solid: #3a62d0;
 
-  --data-soft: #40609f;
-  --data-soft-green: #23796c;
-  --data-soft-amber: #8a5c37;
-  --data-plan: #223063;
+  --data-soft: #4c6391;
+  --data-soft-green: #2f7568;
+  --data-soft-amber: #86603d;
+  --data-plan: #33353a;
   --chart-green: #2fb898;
   --chart-amber: #f39a4e;
   --chart-red: #ec6f80;
   --chart-sky: #3fb0ee;
 
-  --border: #25325f;
-  --border-soft: #202c57;
-  --border-faint: #1c274e;
-  --field-line: #3a4a80;
+  --border: #34363b;
+  --border-soft: #2e3034;
+  --border-faint: #292b2f;
+  --field-line: #494c53;
 
-  --card-bg: #151f47;
-  --card-bg-soft: #151f47;
-  --surface: #151f47;
-  --surface-hover: #1a2551;
-  --surface-soft: #1b2653;
-  --surface-raised: #243264;
-  --sunken: #111a3d;
-  --sidebar-bg: #0c1433;
-  --topbar-bg: #0c1433;
-  --badge-bg: #151f47;
-  --tooltip-bg: #243264;
-  --scrollbar-thumb: rgba(160, 190, 255, 0.2);
+  --card-bg: #212327;
+  --card-bg-soft: #212327;
+  --surface: #212327;
+  --surface-hover: #282a2f;
+  --surface-soft: #292b30;
+  --surface-raised: #33353b;
+  --sunken: #1b1c1f;
+  --sidebar-bg: #17181b;
+  --topbar-bg: #17181b;
+  --badge-bg: #212327;
+  --tooltip-bg: #33353b;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.16);
 
   --green: #45d3ae;
-  --green-bg: #123f48;
+  --green-bg: #1f3a34;
   --amber: #ffb36b;
-  --amber-bg: #41303c;
+  --amber-bg: #423323;
   --red: #ff8b99;
-  --red-bg: #42244a;
+  --red-bg: #44282d;
   --cyan: #5cc4ff;
   --pink: #f48bc6;
 
-  --hero: #26449c;
-  --hero-dim: #c9d8fb;
+  --hero: #2c2e34;
+  --hero-dim: #c0c1c7;
 
-  --shadow-lg: 0 24px 60px -16px rgba(3, 7, 24, 0.75);
+  --shadow-lg: 0 24px 60px -16px rgba(0, 0, 0, 0.7);
   --ring: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent);
 
   color-scheme: dark;
@@ -1997,3 +1997,22 @@ h1, h2, h3 {
     padding: 16px;
   }
 }
+
+/* Khung thông số khi rê chuột (components/ui/HoverTip.js) */
+.tip { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; max-width: min(320px, calc(100vw - 16px)); transition: transform .09s ease-out; }
+.tip__in { padding: 13px 16px; border-radius: 18px; background: var(--tooltip-bg); color: var(--text); box-shadow: var(--shadow-lg); font-size: 13px; line-height: 1.45; animation: tip-in .14s ease-out; }
+@keyframes tip-in { from { opacity: 0; scale: .96; } }
+.tip__t { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
+.tip__t i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.tip dl { display: grid; gap: 4px; margin: 7px 0 0; }
+.tip dl div { display: flex; justify-content: space-between; gap: 22px; }
+.tip dt { color: var(--text-dim); }
+.tip dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.tip dd.good { color: var(--green); }
+.tip dd.warn { color: var(--amber); }
+.tip dd.bad { color: var(--red); }
+.tip ul { list-style: none; margin: 7px 0 0; padding: 0; display: grid; gap: 3px; }
+.tip p { margin: 7px 0 0; font-size: 12.5px; color: var(--text-dim); }
+.tip > .tip__in > :first-child { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; } .tip__in { animation: none; } }
+@media print { .tip { display: none; } }

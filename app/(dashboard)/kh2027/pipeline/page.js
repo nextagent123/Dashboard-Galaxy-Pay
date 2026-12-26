@@ -5,7 +5,11 @@ import Link from "next/link";
 import { useKh2027 } from "@/lib/kh2027/useKh2027";
 import { f, fg, goLive, groupSummaries, hasRevenue, margin, monthLabel, planVersions, planYear, getProjects } from "@/lib/kh2027/calc";
 import { GROUP_BY_NO, STAGES } from "@/lib/kh2027/model";
-import { Card, Head, Kh27Nav, KbToggle, Kpi, Loading, MarginPill, Pill, Seg } from "@/components/kh2027/ui";
+import { Card, Head, KbToggle, Kpi, Loading, MarginPill, Pill, Seg } from "@/components/kh2027/ui";
+import { milestoneGaps } from "@/lib/kh2027/crossCheck";
+import { useDauVao } from "@/lib/dauvao2027/useDauVao";
+import { useScope } from "@/components/kh2027/scope";
+import { tip } from "@/components/ui/HoverTip";
 import GoLiveModal from "@/components/kh2027/GoLiveModal";
 
 // LN gộp kế hoạch: dự án có doanh thu nhưng LN = 0 coi là "chờ số" (ví dụ 1.6 Payment Hub quốc tế).
@@ -14,16 +18,21 @@ const lnOf = (p) => {
   return ln === 0 && planYear(p, "DT") > 0 ? null : ln;
 };
 
+// Mốc gần nhất lên trước, cùng mốc thì doanh thu lớn lên trước.
+const byDate = (gl) => (a, b) => String(gl[a.ma].target).localeCompare(String(gl[b.ma].target)) || planYear(b, "DT") - planYear(a, "DT");
+
 export default function PipelineGoLive2027() {
   const k = useKh2027();
-  const [kb, setKb] = useState("KB2");
+  const inputs = useDauVao().items;
+  const { kb, setKb } = useScope();
+  const [view, setView] = useState("bang"); // "bang" = kéo thả theo giai đoạn, "ds" = danh sách theo nhóm
   const [open, setOpen] = useState(null);
   const [drag, setDrag] = useState(null); // { ma, over }
   const [toast, setToast] = useState(null);
   const [scope, setScope] = useState("moi"); // "moi" = dự án mới · "tat_ca" = toàn bộ dự án theo KB
   const toastTimer = useRef(null);
 
-  if (!k.state) return <div className="k7"><Kh27Nav /><Loading error={k.error} /></div>;
+  if (!k.state) return <div className="k7"><Loading error={k.error} /></div>;
 
   const projects = getProjects(k.state);
   const groups = groupSummaries(projects, kb);
@@ -73,32 +82,35 @@ export default function PipelineGoLive2027() {
 
   const byStage = Object.fromEntries(STAGES.map((s) => [s.key, []]));
   cards.forEach((p) => byStage[gl[p.ma].stage]?.push(p));
+  const gaps = milestoneGaps(all, inputs, k.state, k.today);
   const pipeGroups = groups.filter((g) => g.pipe.length);
 
   return (
     <div className="k7">
-      <Kh27Nav />
-      <Head title="Pipeline go-live 2027" sub={`${pipe.length} dự án mới cần go-live · ${version.label} · đơn vị tỷ đồng`}>
+      <Head title="Tiến độ go-live" sub={`${pipe.length} dự án mới phải chạy trong năm, ${live} đã go-live. ${version.label}, đơn vị tỷ đồng`}>
         <KbToggle kb={kb} setKb={setKb} />
       </Head>
 
       {k.error && <div className="k7-alert bad">Không đồng bộ được dữ liệu mới nhất: {k.error}</div>}
 
       <div className="k7-grid4">
-        <Kpi variant="dark" label={`Doanh thu pipeline · ${kb}`} value={f(P.dt)} sub={`LN gộp ${f(P.ln)} · biên ${fmtM(margin(P.ln, P.dt))} · ${live}/${pipe.length} đã go-live`} />
-        <Kpi variant={noCommit ? "amber" : ""} label="Chờ Tech Hub cam kết" value={`${noCommit}/${pipe.length}`} sub={`${flagged} dự án có cờ cảnh báo`} />
-        <Kpi variant={affected > 0 ? "amber" : ""} label="DT bị ảnh hưởng do lệch mốc" value={f(affected)} sub="Theo cam kết / go-live thực tế so mục tiêu" />
-        <Kpi variant="violet" label="DT mất nếu cả pipeline trễ 1 tháng" value={f(loss1)} sub="Doanh thu kế hoạch của tháng mục tiêu" />
+        <Kpi variant="dark" label={`Doanh thu ${pipe.length} dự án mới`} value={f(P.dt)} sub={`Lợi nhuận gộp ${f(P.ln)}, biên ${fmtM(margin(P.ln, P.dt))}`} />
+        <Kpi variant={noCommit ? "amber" : ""} label="Chờ Tech Hub cam kết ngày" value={`${noCommit}/${pipe.length}`} sub={`${flagged} dự án có cảnh báo gấp`} />
+        <Kpi label="Mất nếu tất cả trễ 1 tháng" value={f(loss1)} sub="Doanh thu kế hoạch của tháng mục tiêu" />
+        <Kpi variant={affected > 0 ? "amber" : ""} label="Đã mất do lệch mốc" value={f(affected)} sub="So cam kết hoặc go-live thật với mục tiêu" />
       </div>
 
       <Card
-        title="Bảng tiến độ go-live"
-        cap={canDrag ? "Kéo thẻ sang cột khác để đổi giai đoạn · bấm vào thẻ để cập nhật mốc" : "Bấm vào thẻ để xem và cập nhật mốc go-live"}
-        right={<Seg label="Dự án hiển thị" value={scope} onChange={setScope} options={[["moi", `Dự án mới · ${pipe.length}`], ["tat_ca", `Tất cả ${kb} · ${all.length}`]]} />}
+        title={view === "bang" ? "Dự án đang ở giai đoạn nào" : "Mốc và doanh thu của từng dự án mới"}
+        cap={view === "ds" ? "Mục tiêu của Kinh doanh, cam kết của Tech Hub và doanh thu chịu ảnh hưởng nếu trễ" : canDrag ? "Mốc gần nhất xếp trên cùng. Kéo thẻ sang cột khác để đổi giai đoạn, bấm vào thẻ để cập nhật mốc." : "Bấm vào thẻ để xem và cập nhật mốc go-live"}
+        right={<div className="k7-tools">
+          {view === "bang" && <Seg label="Dự án hiển thị" value={scope} onChange={setScope} options={[["moi", `Dự án mới (${pipe.length})`], ["tat_ca", `Tất cả ${kb} (${all.length})`]]} />}
+          <Seg label="Cách xem" value={view} onChange={setView} options={[["bang", "Theo giai đoạn"], ["ds", "Danh sách"]]} />
+        </div>}
       >
-        <ol className="k7-board" aria-label="Các giai đoạn go-live">
+        {view === "bang" && <ol className="k7-board" aria-label="Các giai đoạn go-live">
           {STAGES.map((s, si) => {
-            const list = [...byStage[s.key]].sort((a, b) => planYear(b, "DT") - planYear(a, "DT"));
+            const list = [...byStage[s.key]].sort((a, b) => byDate(gl)(a, b));
             const dt = list.reduce((a, p) => a + planYear(p, "DT"), 0);
             const hot = s.key === "cho_cam_ket" && list.some((p) => p.pipeline);
             return (
@@ -126,7 +138,7 @@ export default function PipelineGoLive2027() {
                     <b>{s.label}</b>
                     <span>
                       <span className={`k7-owner ${s.owner === "Kinh doanh" ? "kd" : "th"}`}>{s.owner}</span>
-                      {list.length > 0 && <em>DT {f(dt)}</em>}
+                      {list.length > 0 && <em>{f(dt)} tỷ</em>}
                     </span>
                   </div>
                   <span className="k7-lane-n">{list.length}</span>
@@ -150,16 +162,29 @@ export default function PipelineGoLive2027() {
                         }}
                         onDragEnd={() => setDrag(null)}
                         onClick={() => setOpen(p)}
-                        title={can ? "Kéo sang cột khác để đổi giai đoạn" : undefined}
+                        {...tip({
+                          t: `${p.ma} ${p.short}`,
+                          c: grp?.color,
+                          rows: [
+                            ["Doanh thu 2027", `${f(planYear(p, "DT"))} tỷ`],
+                            ["Lợi nhuận gộp", lnOf(p) == null ? "Chờ số" : `${f(lnOf(p))} tỷ`],
+                            planYear(p, "GMV") > 0 && ["GMV", `${fg(planYear(p, "GMV"))} tỷ`],
+                            p.pipeline && ["Mục tiêu go-live", monthLabel(g.target)],
+                            p.pipeline && ["Tech Hub cam kết", g.commit ? monthLabel(g.commit) : "Chưa có", g.commit ? "" : "warn"],
+                            p.pipeline && g.lag != null && ["Lệch mốc", `${g.lag > 0 ? "+" : ""}${g.lag} tháng`, g.lag > 0 ? "bad" : "good"],
+                            p.pipeline && !g.actual && ["Trễ 1 tháng mất", `${f(g.loss1)} tỷ`],
+                          ],
+                          s: g.blocker ? `Vướng mắc: ${g.blocker}` : "",
+                        })}
                       >
                         <span className="k7-kc-top">
-                          <span>{p.ma} · Nhóm {p.group}</span>
+                          <span>{p.ma}</span>
                           {p.level === "TN" && <span className="k7-tag">KB2</span>}
                         </span>
                         <span className="t">{p.short}</span>
                         <span className="m">
-                          <span>{planYear(p, "DT") > 0 ? `DT ${f(planYear(p, "DT"))}` : `GMV ${fg(planYear(p, "GMV"))}`}</span>
-                          {p.pipeline ? <span>MT {monthLabel(g.target)}</span> : <span>Đang vận hành</span>}
+                          <span>{planYear(p, "DT") > 0 ? `${f(planYear(p, "DT"))} tỷ` : `GMV ${fg(planYear(p, "GMV"))} tỷ`}</span>
+                          {p.pipeline ? <span>Mục tiêu {monthLabel(g.target)}</span> : <span>Đang vận hành</span>}
                         </span>
                         {p.pipeline && (
                           <span className="k7-kc-commit">
@@ -168,7 +193,7 @@ export default function PipelineGoLive2027() {
                             ) : g.commit ? (
                               <Pill tone={g.lag > 0 ? "bad" : "good"}>Cam kết {monthLabel(g.commit)}</Pill>
                             ) : (
-                              <Pill tone="warn" dot>Chờ cam kết</Pill>
+                              <Pill tone={g.flags.some((x) => x.key === "no_commit") ? "bad" : "warn"} dot>{g.flags.some((x) => x.key === "no_commit") ? "Gấp, chờ cam kết" : "Chờ cam kết"}</Pill>
                             )}
                             {g.flags
                               .filter((x) => x.key !== "no_commit")
@@ -185,19 +210,17 @@ export default function PipelineGoLive2027() {
               </li>
             );
           })}
-        </ol>
-      </Card>
+        </ol>}
 
-      <Card title="Dự án mới theo nhóm" cap="Mục tiêu KD, cam kết Tech Hub và doanh thu chịu ảnh hưởng nếu trễ">
-        <div className="k7-pgroups">
+        {view === "ds" && <div className="k7-pgroups">
           {pipeGroups.map((g) => (
             <section key={g.no} className="k7-pgroup">
               <div className="k7-pgroup-head">
                 <span className="k7-num sm" style={{ background: g.color }}>{g.no}</span>
                 <h3>{g.name}</h3>
                 <span className="k7-pgroup-stats">
-                  <span>DT pipeline <b>{f(g.pipeDT)}</b></span>
-                  <span>LN <b>{f(g.pipeLN)}</b></span>
+                  <span>Doanh thu <b>{f(g.pipeDT)}</b></span>
+                  <span>Lợi nhuận gộp <b>{f(g.pipeLN)}</b></span>
                   <span className="amber">Mất nếu trễ 1 tháng <b>{f(g.pipe.reduce((a, p) => a + gl[p.ma].loss1, 0))}</b></span>
                 </span>
                 <Link href={`/kh2027/nhom/${g.no}`} className="k7-btn sm">Chi tiết nhóm →</Link>
@@ -206,17 +229,33 @@ export default function PipelineGoLive2027() {
             </section>
           ))}
           {!pipeGroups.length && <div className="k7-empty">Không có dự án mới trong {kb}.</div>}
-        </div>
+        </div>}
       </Card>
 
-      <Card title="Cách đọc" cap="Quy ước tính trên trang này">
+      {gaps.length > 0 && (
+        <Card title={`${gaps.length} dự án có mốc chưa khớp với Quản lý đầu vào`} cap="Cùng một dự án nhưng hai nơi ghi khác nhau. Cần chốt lại một mốc.">
+          <ul className="k7-gaps">
+            {gaps.map((x) => (
+              <li key={x.p.ma}>
+                <Link href={`/kh2027/du-an/${x.p.ma}`}>{x.p.ma} {x.p.short}</Link>
+                <span>{x.p.pipeline ? "Mục tiêu go-live" : "Có doanh thu từ"} <b>{x.plan}</b></span>
+                <span>Đầu vào ghi <b>{x.input.toLowerCase().startsWith("chưa") ? "chưa có mốc" : x.input}</b></span>
+                <em>{x.noDate ? "Bổ sung mốc đầu vào" : x.later ? "Doanh thu tính sớm hơn đầu vào" : "Đầu vào sẵn sàng sớm hơn kế hoạch"}</em>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+
+      <details className="k7-card k7-more">
+        <summary>Các con số trên trang này được tính thế nào</summary>
         <ul className="k7-howto">
           <li><b>Mục tiêu KD</b>: mặc định là tháng đầu tiên có doanh thu trong kế hoạch 2027; Kinh doanh điều chỉnh khi cần.</li>
           <li><b>Lệch mốc</b> = tháng cam kết Tech Hub − tháng mục tiêu KD (≤ 0 là ổn).</li>
-          <li><b>DT mất nếu trễ 1 tháng</b> = doanh thu kế hoạch của tháng mục tiêu. <b>DT bị ảnh hưởng</b> = tổng KH doanh thu từ tháng mục tiêu đến trước tháng cam kết (sau go-live: trước tháng go-live thực tế).</li>
+          <li><b>Trễ 1 tháng mất</b> = doanh thu kế hoạch của tháng mục tiêu. <b>Đã mất do lệch mốc</b> = tổng KH doanh thu từ tháng mục tiêu đến trước tháng cam kết (sau go-live: trước tháng go-live thực tế).</li>
           <li><b>Cảnh báo</b> khi chưa có cam kết trong vòng 60 ngày trước mục tiêu, cam kết muộn hơn mục tiêu, hoặc đã qua ngày cam kết mà chưa go-live. Họp pipeline 2 tuần/lần, chỉ xem dự án có cờ.</li>
         </ul>
-      </Card>
+      </details>
 
       {toast && (
         <div className={`k7-toast ${toast.tone}`} role="status">
@@ -233,7 +272,7 @@ export default function PipelineGoLive2027() {
 const fmtM = (m) => (m == null ? "Chờ số" : (m * 100).toLocaleString("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%");
 
 function PipeTable({ rows, gl, onOpen }) {
-  const sorted = [...rows].sort((a, b) => planYear(b, "DT") - planYear(a, "DT"));
+  const sorted = [...rows].sort(byDate(gl));
   const maxLoss = Math.max(0.01, ...Object.entries(gl).filter(([, g]) => g.inPipe).map(([, g]) => g.loss1));
   return (
     <div className="k7-tablewrap">
@@ -254,15 +293,15 @@ function PipeTable({ rows, gl, onOpen }) {
         <thead>
           <tr>
             <th>Dự án</th>
-            <th className="r">DT 2027</th>
+            <th className="r">Doanh thu</th>
             <th className="r">LN gộp</th>
             <th className="c">Biên LN</th>
             <th className="r">GMV</th>
-            <th>Mục tiêu KD</th>
-            <th>Cam kết TH</th>
+            <th>Mục tiêu</th>
+            <th>Tech Hub cam kết</th>
             <th className="c">Lệch mốc</th>
-            <th className="r">DT ảnh hưởng</th>
-            <th>Mất nếu trễ 1 tháng</th>
+            <th className="r">Đã mất</th>
+            <th>Trễ 1 tháng mất</th>
             <th></th>
           </tr>
         </thead>
@@ -277,7 +316,7 @@ function PipeTable({ rows, gl, onOpen }) {
                   <span className="ma">{p.ma}</span>{" "}
                   <Link href={`/kh2027/du-an/${p.ma}`}>{p.short}</Link> {p.level === "TN" && <span className="k7-tag">KB2</span>}
                   <div className="k7-flags" style={{ marginTop: g.flags.length ? 4 : 0 }}>
-                    {g.flags.map((x) => (
+                    {g.flags.filter((x) => x.key !== "no_commit").map((x) => (
                       <Pill key={x.key} tone={x.tone}>
                         {x.label}
                       </Pill>
@@ -295,7 +334,7 @@ function PipeTable({ rows, gl, onOpen }) {
                   ) : g.commit ? (
                     <Pill tone={g.lag > 0 ? "bad" : "good"}>{monthLabel(g.commit)}</Pill>
                   ) : (
-                    <Pill tone="warn" dot>Chờ cam kết</Pill>
+                    <Pill tone={g.flags.length ? "bad" : "warn"} dot>{g.flags.length ? "Gấp, chưa có" : "Chưa có"}</Pill>
                   )}
                 </td>
                 <td className="c">{g.lag == null ? "–" : <b style={{ color: g.lag > 0 ? "var(--red)" : "var(--green)" }}>{g.lag > 0 ? `+${g.lag}` : g.lag}</b>}</td>
