@@ -162,10 +162,10 @@ export default function DauVaoFlow() {
                   </span>
                 </li>
               ))}
-              {items.filter((x) => x.note === "Chưa có trong Kế hoạch 2027").map((it) => (
+              {items.filter((x) => x.note === "Theo dõi riêng, không đưa vào Kế hoạch 2027").map((it) => (
                 <li key={it.id} className="warn">
-                  <b>Chưa có mã</b>
-                  <span>{it.project} ({it.target}) – chưa có trong Kế hoạch 2027</span>
+                  <b>Theo dõi riêng</b>
+                  <span>{it.project} ({it.target}) – không đưa vào Kế hoạch 2027</span>
                 </li>
               ))}
             </ul>
