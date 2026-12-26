@@ -8,6 +8,7 @@ import Sidebar from "@/components/Sidebar";
 import Topbar from "@/components/Topbar";
 import UserAdminModal from "@/components/UserAdminModal";
 import ChatBot from "@/components/ChatBot";
+import HoverTip from "@/components/ui/HoverTip";
 import { syncDashboardData } from "@/lib/syncData";
 
 function LoadingSpinner() {
@@ -80,6 +81,7 @@ function Gate({ children }) {
         {children}
       </main>
       <ChatBot />
+      <HoverTip />
     </div>
   );
 }

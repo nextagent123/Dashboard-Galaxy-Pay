@@ -4,11 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useKh2027 } from "@/lib/kh2027/useKh2027";
-import { aggregate, defaultMonth, f, fg, fgrowth, fpct, getProjects, goLive, margin, monthLabel, projectResult } from "@/lib/kh2027/calc";
+import { aggregate, f, fg, fgrowth, fpct, getProjects, goLive, margin, monthLabel, projectResult } from "@/lib/kh2027/calc";
 import { GROUPS, GROUP_BY_NO } from "@/lib/kh2027/model";
 import { BASIS, GROUP_INTRO, GROUP_KH2026, GROUP_TABLES } from "@/lib/kh2027/groupInfo";
 import { groupRows, quarterOf, yearOf } from "@/lib/kh2027/groups";
-import { Card, Donut, Head, Kh27Nav, KbToggle, Kpi, Loading, MarginPill, MonthSelect, PctPill, PlanActualChart, Pill, Seg, StatusPill } from "@/components/kh2027/ui";
+import { Card, Head, KbToggle, Kpi, Loading, MarginPill, MonthSelect, PctPill, PlanActualChart, Pill, Seg, ShareBar, StatusPill } from "@/components/kh2027/ui";
+import { useScope } from "@/components/kh2027/scope";
 
 const METRIC_NAME = { GMV: "GMV", DT: "Doanh thu", LN: "LN gộp" };
 const share = (v, tot) => (tot > 0 && v ? v / tot : null);
@@ -19,16 +20,14 @@ export default function GroupDetail2027() {
   const params = useParams();
   const no = String(params.no || "");
   const k = useKh2027();
-  const [kb, setKb] = useState("KB2");
-  const [m, setM] = useState(() => defaultMonth());
+  const { kb, setKb, m, setM } = useScope();
   const [metric, setMetric] = useState("DT");
   const [period, setPeriod] = useState("thang");
-  if (!k.state) return <div className="k7"><Kh27Nav /><Loading error={k.error} /></div>;
+  if (!k.state) return <div className="k7"><Loading error={k.error} /></div>;
   const g = GROUP_BY_NO[no];
   if (!g)
     return (
       <div className="k7">
-        <Kh27Nav />
         <div className="k7-empty">
           Không tìm thấy nhóm {no}. <Link href="/kh2027/nhom">Về danh sách nhóm</Link>
         </div>
@@ -42,6 +41,7 @@ export default function GroupDetail2027() {
   const agg = aggregate(live, k.state, m);
   const excluded = kb === "KB1" ? projects.filter((p) => p.group === no && p.level === "TN") : [];
   const results = Object.fromEntries(live.map((p) => [p.ma, projectResult(p, k.state, m, k.today)]));
+  const hasAct = agg.DT.hasAct || agg.GMV.hasAct;
   const pipeCount = live.filter((p) => p.pipeline).length;
   const topRows = rows.filter((r) => r.depth === 0 && !(r.p?.stopped));
   const palette = ["#2f5fd0", "#12b392", "#ff9838", "#d6489f", "#19a3e6", "#8fc23a", "#8d9bbd", "#e4574f"];
@@ -51,8 +51,7 @@ export default function GroupDetail2027() {
 
   return (
     <div className="k7">
-      <Kh27Nav />
-      <Head eyebrow={<Link href="/kh2027/nhom" style={{ color: "inherit" }}>← Kế hoạch theo nhóm</Link>} title={`Nhóm ${g.no} · ${g.name}`} sub={`${live.length} dự án · ${pipeCount} dự án mới cần go-live · kịch bản ${kb} · đơn vị tỷ đồng`}>
+      <Head eyebrow={<Link href="/kh2027/nhom" style={{ color: "inherit" }}>← Nhóm và dự án</Link>} title={g.name} sub={`Nhóm ${g.no}, ${live.length} dự án${pipeCount ? `, ${pipeCount} dự án mới cần go-live` : ""}. Đơn vị tỷ đồng`}>
         <KbToggle kb={kb} setKb={setKb} />
         <MonthSelect m={m} setM={setM} />
       </Head>
@@ -63,10 +62,19 @@ export default function GroupDetail2027() {
         <Kpi variant="dark" label={`Doanh thu ${kb}`} value={f(T.DT)} sub={before.DT ? `${fgrowth(T.DT / before.DT - 1)} so KH 2026 (${f(before.DT)})` : "Nhóm mới năm 2027"} />
         <Kpi label="GMV" value={fgz(T.GMV)} sub={before.GMV ? `KH 2026: ${fg(before.GMV)} · ${fgrowth(T.GMV / before.GMV - 1)}` : `Take rate ${fpct(share(T.DT, T.GMV), 2)}`} />
         <Kpi variant="violet" label="LN gộp" value={f(T.LN)} sub={`Biên ${fpct(margin(T.LN, T.DT))}${before.LN ? ` · KH 2026: ${f(before.LN)} (${fgrowth(T.LN / before.LN - 1)})` : ""}`} />
-        <Kpi variant="amber" label={`DT thực hiện lũy kế T${m}`} value={f(agg.DT.thCum)} sub={agg.DT.hasAct ? `${fpct(agg.DT.pctCum)} KH lũy kế ${f(agg.DT.khCum)}` : `Chưa nhập số · KH lũy kế ${f(agg.DT.khCum)}`} />
+        <Kpi label={`Doanh thu thực hiện đến T${m}`} value={agg.DT.hasAct ? f(agg.DT.thCum) : "Chưa có"} sub={agg.DT.hasAct ? `${fpct(agg.DT.pctCum)} KH lũy kế ${f(agg.DT.khCum)}` : `Kế hoạch đến T${m}: ${f(agg.DT.khCum)}`} />
       </div>
 
-      <Card title="Nguồn đóng góp GMV, doanh thu, lợi nhuận gộp" cap={`Kế hoạch 2027 ${kb} · tỷ trọng tính trên tổng nhóm`}>
+      <Card title="Dự án nào đóng góp bao nhiêu" cap={`Kế hoạch 2027 ${kb}, tỷ trọng tính trên tổng nhóm. Bấm vào tên dự án để xem chi tiết.`}>
+        <ShareBar
+          label="Cơ cấu doanh thu nhóm"
+          items={topRows.map((r, i) => ({
+            name: `${r.ma} ${r.kind === "sub" ? r.name : r.short || r.name}`,
+            value: yearOf(r, "DT"),
+            color: palette[i % palette.length],
+            rows: [["Lợi nhuận gộp", `${fz(yearOf(r, "LN"))} tỷ`], ["GMV", `${fgz(yearOf(r, "GMV"))} tỷ`]],
+          }))}
+        />
         <div className="k7-tablewrap">
           <table className="k7-table">
             <thead>
@@ -164,23 +172,9 @@ export default function GroupDetail2027() {
         )}
       </Card>
 
-      <div className="k7-grid2">
-        <Card title="Cơ cấu doanh thu nhóm" cap={`Theo nguồn đóng góp · ${kb}`}>
-          <Donut
-            label="Cơ cấu doanh thu nhóm"
-            items={topRows
-              .map((r, i) => ({ name: `${r.ma} ${r.kind === "sub" ? r.name : r.short || r.name}`, value: yearOf(r, "DT"), color: palette[i % palette.length] }))
-              .filter((x) => x.value > 0)}
-          />
-        </Card>
-        <Card title={`${METRIC_NAME[metric]} kế hoạch và thực hiện`} cap="Cột: kế hoạch từng tháng · đường: thực hiện" right={<Seg label="Chỉ tiêu" value={metric} onChange={setMetric} options={[["DT", "DT"], ["LN", "LN"], ["GMV", "GMV"]]} />}>
-          <PlanActualChart plan={agg.plan[metric]} act={agg.act[metric]} color={g.color} />
-        </Card>
-      </div>
-
       <Card
-        title={`${METRIC_NAME[metric]} kế hoạch ${period === "thang" ? "theo tháng" : "theo quý"}`}
-        cap={`Kế hoạch 2027 ${kb} · tỷ đồng`}
+        title={`${METRIC_NAME[metric]} từng tháng`}
+        cap={hasAct ? "Cột nhạt là kế hoạch, cột đậm là thực hiện, tỷ đồng" : `Kế hoạch 2027 ${kb}, tỷ đồng`}
         right={
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <Seg label="Chỉ tiêu" value={metric} onChange={setMetric} options={[["DT", "Doanh thu"], ["LN", "LN gộp"], ["GMV", "GMV"]]} />
@@ -188,6 +182,7 @@ export default function GroupDetail2027() {
           </div>
         }
       >
+        <PlanActualChart plan={agg.plan[metric]} act={agg.act[metric]} color={g.color} />
         <div className="k7-tablewrap">
           <table className="k7-table k7-months">
             <thead>
@@ -228,7 +223,7 @@ export default function GroupDetail2027() {
         </div>
       </Card>
 
-      <Card title={`Theo dõi thực hiện đến T${m}/2027`} cap="Doanh thu (dự án chưa có KH doanh thu theo dõi theo GMV) · Đạt = TH lũy kế ÷ KH lũy kế">
+      {hasAct && <Card title={`Theo dõi thực hiện đến T${m}/2027`} cap="Doanh thu (dự án chưa có KH doanh thu theo dõi theo GMV) · Đạt = TH lũy kế ÷ KH lũy kế">
         <div className="k7-tablewrap">
           <table className="k7-table">
             <thead>
@@ -284,7 +279,7 @@ export default function GroupDetail2027() {
             </tbody>
           </table>
         </div>
-      </Card>
+      </Card>}
 
       {(GROUP_TABLES[no] || []).length > 0 && (
         <div className="k7-grid2">

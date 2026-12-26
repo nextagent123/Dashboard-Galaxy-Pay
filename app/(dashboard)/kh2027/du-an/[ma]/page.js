@@ -4,25 +4,25 @@ import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useKh2027 } from "@/lib/kh2027/useKh2027";
-import { dateLabel, defaultMonth, f, fg, fnum, fpct, getProjects, margin, metricDefs, projectResult, userName } from "@/lib/kh2027/calc";
+import { dateLabel, f, fg, fnum, fpct, getProjects, margin, metricDefs, projectResult, userName } from "@/lib/kh2027/calc";
 import { GROUP_BY_NO, ISSUE_TIERS, METRIC_LABEL, STAGE_BY_KEY } from "@/lib/kh2027/model";
 import { assignOf } from "@/lib/kh2027/perm";
-import { Card, Head, Kh27Nav, Kpi, Loading, MarginPill, MonthSelect, PlanActualChart, Pill, Seg, StatusPill } from "@/components/kh2027/ui";
+import { Card, Head, Kpi, Loading, MarginPill, MonthSelect, PlanActualChart, Pill, Seg, StatusPill } from "@/components/kh2027/ui";
+import { useScope } from "@/components/kh2027/scope";
 import GoLiveModal from "@/components/kh2027/GoLiveModal";
 
 export default function ProjectDetail2027() {
   const params = useParams();
   const ma = decodeURIComponent(String(params.ma || ""));
   const k = useKh2027();
-  const [m, setM] = useState(() => defaultMonth());
+  const { m, setM } = useScope();
   const [metric, setMetric] = useState("DT");
   const [openGl, setOpenGl] = useState(false);
-  if (!k.state) return <div className="k7"><Kh27Nav /><Loading error={k.error} /></div>;
+  if (!k.state) return <div className="k7"><Loading error={k.error} /></div>;
   const p = getProjects(k.state).find((x) => x.ma === ma);
   if (!p)
     return (
       <div className="k7">
-        <Kh27Nav />
         <div className="k7-empty">
           Không tìm thấy dự án {ma}. <Link href="/kh2027/nhom">Về kế hoạch theo nhóm</Link>
         </div>
@@ -43,8 +43,7 @@ export default function ProjectDetail2027() {
 
   return (
     <div className="k7">
-      <Kh27Nav />
-      <Head eyebrow={`Nhóm ${p.group} · ${g?.name || ""}`} title={`${p.ma} · ${p.name}`} sub={`${p.level === "DTK" ? "DTK · KB1 cam kết" : "TN · KB2 tiềm năng"} · PIC ${userName(k.allUsers, a.pic) || "chưa giao"} · Tech Hub ${userName(k.allUsers, a.techhub) || "chưa giao"}`}>
+      <Head eyebrow={<Link href={`/kh2027/nhom/${p.group}`} style={{ color: "inherit" }}>← {g?.name || `Nhóm ${p.group}`}</Link>} title={`${p.ma} · ${p.name}`} sub={`${p.level === "DTK" ? "DTK · KB1 cam kết" : "TN · KB2 tiềm năng"} · PIC ${userName(k.allUsers, a.pic) || "chưa giao"} · Tech Hub ${userName(k.allUsers, a.techhub) || "chưa giao"}`}>
         <StatusPill info={r.statusInfo} />
         <MonthSelect m={m} setM={setM} />
       </Head>

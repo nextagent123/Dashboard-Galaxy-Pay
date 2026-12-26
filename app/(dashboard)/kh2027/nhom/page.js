@@ -3,20 +3,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useKh2027 } from "@/lib/kh2027/useKh2027";
-import { aggregate, defaultMonth, f, fg, fgrowth, fpct, getProjects, inKb, margin, marginText, marginTone } from "@/lib/kh2027/calc";
+import { aggregate, f, fg, fgrowth, fpct, getProjects, inKb, margin, marginText } from "@/lib/kh2027/calc";
 import { GROUPS } from "@/lib/kh2027/model";
 import { COMPANY_2026, GROUP_KH2026, SALES_COST } from "@/lib/kh2027/groupInfo";
 import { groupTotals } from "@/lib/kh2027/groups";
-import { Card, Head, Kh27Nav, KbToggle, Loading, MonthSelect, PctPill, Pill, Seg, toneColor } from "@/components/kh2027/ui";
+import { Card, Head, KbToggle, Loading, MonthSelect, PctPill, Pill, Seg } from "@/components/kh2027/ui";
+import { useScope } from "@/components/kh2027/scope";
+import { tip } from "@/components/ui/HoverTip";
 
 const growth = (now, before) => (before > 0 ? now / before - 1 : null);
 
 export default function Groups2027() {
   const k = useKh2027();
-  const [kb, setKb] = useState("KB2");
-  const [m, setM] = useState(() => defaultMonth());
+  const { kb, setKb, m, setM } = useScope();
   const [tab, setTab] = useState("kb");
-  if (!k.state) return <div className="k7"><Kh27Nav /><Loading error={k.error} /></div>;
+  if (!k.state) return <div className="k7"><Loading error={k.error} /></div>;
 
   const projects = getProjects(k.state);
   const G = GROUPS.map((g) => {
@@ -42,49 +43,19 @@ export default function Groups2027() {
 
   return (
     <div className="k7">
-      <Kh27Nav />
-      <Head title="Kế hoạch 2027 theo nhóm" sub={`6 nhóm, ${projects.length} dự án, đơn vị tỷ đồng`}>
+      <Head title="Nhóm và dự án" sub={`Nhóm nào mang về bao nhiêu trong ${f(T.DT)} tỷ doanh thu ${kb}. Bấm vào nhóm để xem từng dự án.`}>
         <KbToggle kb={kb} setKb={setKb} />
         <MonthSelect m={m} setM={setM} />
       </Head>
-
-      <section className="k7-card k7-total">
-        <div className="k7-total-top">
-          <div className="lead">
-            <h2>Doanh thu {kb}</h2>
-            <div className="big">{f(T.DT)}<small>tỷ</small></div>
-            <p><Delta v={growth(T.DT, COMPANY_2026.actual.DT)} /> so thực đạt 2026 ({f(COMPANY_2026.actual.DT, 0)})<br /><Delta v={growth(T.DT, COMPANY_2026.plan.DT)} /> so kế hoạch 2026</p>
-          </div>
-          <div>
-            <h2>GMV</h2>
-            <div className="mid">{fg(T.GMV)}</div>
-            <p><Delta v={growth(T.GMV, COMPANY_2026.actual.GMV)} /> so thực đạt 2026 ({fg(COMPANY_2026.actual.GMV)})<br /><Delta v={growth(T.GMV, COMPANY_2026.plan.GMV)} /> so kế hoạch 2026</p>
-          </div>
-          <div>
-            <h2>Lợi nhuận gộp</h2>
-            <div className="mid">{f(T.LN)}</div>
-            <p><Delta v={growth(T.LN, COMPANY_2026.actual.LN)} /> so thực đạt 2026 ({f(COMPANY_2026.actual.LN, 0)})<br />Biên {fpct(avg)}</p>
-          </div>
-          <div>
-            <h2>Chi phí bán hàng</h2>
-            <div className="mid">{f(costTotal)}</div>
-            <p>Hoa hồng đối tác, tiếp khách, quà tặng</p>
-          </div>
-        </div>
-        <div className="k7-share" role="img" aria-label={`Cơ cấu doanh thu: ${G.map((g) => `${g.name} ${fpct(share(g))}`).join(", ")}`}>
-          {G.filter((g) => g.t.DT > 0).map((g) => (
-            <span key={g.no} style={{ flexGrow: g.t.DT, background: g.color }} title={`${g.name}: ${f(g.t.DT)} tỷ, ${fpct(share(g))}`}>
-              {share(g) > 0.3 ? `${g.name}, ${fpct(share(g))}` : ""}
-            </span>
-          ))}
-        </div>
-      </section>
 
       <div className="k7-groupcards">
         {G.map((g) => {
           const before = GROUP_KH2026[g.no]?.DT || 0;
           const key = g.agg.DT.khCum > 0 ? "DT" : "GMV";
-          const maxQ = Math.max(0.0001, ...g.t.quarters.map((q) => q.DT));
+          const plan = g.agg.plan.DT;
+          const act = g.agg.act.DT;
+          const max = Math.max(0.0001, ...plan, ...act.map((v) => v || 0));
+          const h = (v) => `${Math.max(v > 0 ? 7 : 0, (v / max) * 100)}%`;
           return (
             <Link key={g.no} href={`/kh2027/nhom/${g.no}`} className="k7-gcard">
               <div className="top">
@@ -98,69 +69,70 @@ export default function Groups2027() {
               </div>
               <div className="mid">
                 <div>
-                  <div className="v">{f(g.t.DT)}<small>tỷ</small></div>
+                  <div className="v">{f(g.t.DT)}<small>tỷ, {fpct(share(g))} cả công ty</small></div>
                   <div className="k7-cap">
-                    {before ? <><Delta v={growth(g.t.DT, before)} />{GROUP_KH2026[g.no]?.note ? "*" : ""} so kế hoạch 2026</> : `Nhóm mới, ${fpct(share(g))} doanh thu`}
+                    {before ? <><Delta v={growth(g.t.DT, before)} />{GROUP_KH2026[g.no]?.note ? "*" : ""} so kế hoạch 2026</> : "Nhóm mới năm 2027"}
                   </div>
                 </div>
-                <div className="qs" role="img" aria-label={`Doanh thu theo quý: ${g.t.quarters.map((q, i) => `Q${i + 1} ${f(q.DT)}`).join(", ")}`}>
-                  {g.t.quarters.map((q, i) => (
-                    <span key={i} title={`Q${i + 1}: ${f(q.DT)} tỷ`}>
-                      <i style={{ height: `${Math.max(q.DT > 0 ? 8 : 0, (q.DT / maxQ) * 100)}%`, background: q.DT === maxQ ? g.color : `color-mix(in srgb, ${g.color} 48%, var(--card-bg))` }} />
-                      <em>Q{i + 1}</em>
-                    </span>
-                  ))}
-                </div>
+              </div>
+              <div className={act.some((v) => v != null) ? "k7-bars has" : "k7-bars"} role="img" aria-label={`Kế hoạch doanh thu 12 tháng: ${plan.map((v, i) => `T${i + 1} ${f(v)}`).join(", ")}`}>
+                {plan.map((v, i) => (
+                  <span key={i} className={i + 1 === m ? "now" : ""} {...tip({ t: `${g.name}, tháng ${i + 1}`, c: g.color, rows: [["Kế hoạch", `${f(v)} tỷ`], act[i] != null && ["Thực hiện", `${f(act[i])} tỷ`], act[i] != null && v > 0 && ["Đạt", fpct(act[i] / v), act[i] / v >= 0.95 ? "good" : act[i] / v >= 0.8 ? "warn" : "bad"], ["Lũy kế kế hoạch", `${f(plan.slice(0, i + 1).reduce((a, x) => a + x, 0))} tỷ`]] })}>
+                    <i style={{ height: h(v) }} />
+                    {act[i] != null && <i style={{ height: h(act[i]) }} />}
+                  </span>
+                ))}
               </div>
               <dl>
                 <div><dt>GMV</dt><dd>{g.t.GMV ? fg(g.t.GMV) : "–"}</dd></div>
                 <div><dt>LN gộp</dt><dd>{f(g.t.LN)}</dd></div>
-                <div><dt>Biên LN</dt><dd>{marginText(margin(g.t.LN, g.t.DT))}</dd></div>
                 {g.agg[key].pctCum != null && <div><dt>Đạt đến T{m}</dt><dd><PctPill v={g.agg[key].pctCum} /></dd></div>}
               </dl>
             </Link>
           );
         })}
       </div>
+      {/* Ghi chú cho dấu * ở nhóm 6 */}
       <p className="k7-note k7-foot">
         * Kế hoạch 2026 của nhóm 6 gồm ID Check (RAR) 10,99 tỷ, dự án này đã dừng năm 2027. Không tính RAR, kế hoạch 2026 của nhóm là 4,19 tỷ nên kế hoạch 2027 (4,37 tỷ) tăng {fgrowth(4.366 / 4.188 - 1)}.
       </p>
 
-      <div className="k7-grid2">
-        <Card title={`KB2 thêm ${f(T2.DT - T1.DT)} tỷ doanh thu so với KB1`} cap="KB1 là dự án đang triển khai, KB2 cộng thêm dự án tiềm năng">
-          <div className="k7-hbars">
+      <Card
+        title="So sánh các nhóm"
+        cap={{
+          kb: `KB2 thêm ${f(T2.DT - T1.DT)} tỷ doanh thu so với KB1. KB1 là dự án đang triển khai, KB2 cộng thêm dự án tiềm năng.`,
+          bien: `Lợi nhuận gộp trên doanh thu, ${kb}. Vạch đứng là bình quân ${fpct(avg)}.`,
+          quy: `Doanh thu (DT) và lợi nhuận gộp (LN) theo quý, ${kb}, tỷ đồng`,
+          cp: "Hoa hồng đối tác, tiếp khách, quà tặng năm 2027, tỷ đồng",
+        }[tab]}
+        right={<Seg label="Chọn bảng" value={tab} onChange={setTab} options={[["kb", "KB1 và KB2"], ["bien", "Biên lợi nhuận"], ["quy", "Theo quý"], ["cp", "Chi phí bán hàng"]]} />}
+      >
+        {tab === "kb" && (
+          <div className="k7-hbars two">
             {added.map((g) => (
-              <div key={g.no} className={g.add > 0.004 ? "" : "zero"}>
+              <div key={g.no} className={g.add > 0.004 ? "" : "zero"} {...tip({ t: g.name, c: g.color, rows: [["KB1 cam kết", `${f(g.t1.DT)} tỷ`], ["KB2 mở rộng", `${f(g.t2.DT)} tỷ`], ["Tăng thêm", g.add > 0.004 ? `+${f(g.add)} tỷ` : "Không đổi"], ["Dự án tiềm năng", g.t2.tn || 0]] })}>
                 <span className="nm">{g.name}</span>
                 <span className="trk"><i style={{ width: `${(g.add / maxAdd) * 100}%` }} /></span>
                 <b>{g.add > 0.004 ? `+${f(g.add)}` : "Không đổi"}</b>
-                <span className="det">{f(g.t1.DT)} → {f(g.t2.DT)}</span>
               </div>
             ))}
           </div>
-        </Card>
-        <Card title="Biên lợi nhuận gộp" cap={`Bình quân ${kb} là ${fpct(avg)}, vạch đứng trên từng thanh`}>
+        )}
+        {tab === "bien" && (
           <div className="k7-hbars">
             {margins.map((g) => (
-              <div key={g.no}>
+              <div key={g.no} {...tip({ t: g.name, c: g.color, rows: [["Doanh thu", `${f(g.t.DT)} tỷ`], ["Lợi nhuận gộp", `${f(g.t.LN)} tỷ`], ["Biên", marginText(g.mg)], ["Bình quân công ty", fpct(avg)]] })}>
                 <span className="nm">{g.name}</span>
                 <span className="trk">
                   <i style={{ width: `${((g.mg || 0) / maxMg) * 100}%` }} />
                   {avg != null && <em style={{ left: `${(avg / maxMg) * 100}%` }} />}
                 </span>
-                <b style={{ color: toneColor(marginTone(g.mg)) }}>{marginText(g.mg)}</b>
+                <b>{marginText(g.mg)}</b>
                 <span className="det">{f(g.t.LN)} / {f(g.t.DT)}</span>
               </div>
             ))}
           </div>
-        </Card>
-      </div>
-
-      <Card
-        title="Bảng số liệu"
-        cap={{ kb: "So sánh KB1 và KB2 theo nhóm, tỷ đồng", quy: `Doanh thu (DT) và lợi nhuận gộp (LN) theo quý, kế hoạch ${kb}, tỷ đồng`, cp: "Chi phí bán hàng 2027, tỷ đồng" }[tab]}
-        right={<Seg label="Chọn bảng" value={tab} onChange={setTab} options={[["kb", "KB1 và KB2"], ["quy", "Theo quý"], ["cp", "Chi phí bán hàng"]]} />}
-      >
+        )}
         {tab === "kb" && (
           <div className="k7-tablewrap">
             <table className="k7-table">

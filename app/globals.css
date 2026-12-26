@@ -1997,3 +1997,22 @@ h1, h2, h3 {
     padding: 16px;
   }
 }
+
+/* Khung thông số khi rê chuột (components/ui/HoverTip.js) */
+.tip { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; max-width: min(320px, calc(100vw - 16px)); transition: transform .09s ease-out; }
+.tip__in { padding: 13px 16px; border-radius: 18px; background: var(--tooltip-bg); color: var(--text); box-shadow: var(--shadow-lg); font-size: 13px; line-height: 1.45; animation: tip-in .14s ease-out; }
+@keyframes tip-in { from { opacity: 0; scale: .96; } }
+.tip__t { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
+.tip__t i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.tip dl { display: grid; gap: 4px; margin: 7px 0 0; }
+.tip dl div { display: flex; justify-content: space-between; gap: 22px; }
+.tip dt { color: var(--text-dim); }
+.tip dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.tip dd.good { color: var(--green); }
+.tip dd.warn { color: var(--amber); }
+.tip dd.bad { color: var(--red); }
+.tip ul { list-style: none; margin: 7px 0 0; padding: 0; display: grid; gap: 3px; }
+.tip p { margin: 7px 0 0; font-size: 12.5px; color: var(--text-dim); }
+.tip > .tip__in > :first-child { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; } .tip__in { animation: none; } }
+@media print { .tip { display: none; } }

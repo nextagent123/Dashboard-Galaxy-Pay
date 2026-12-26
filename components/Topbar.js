@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "./AuthProvider";
-import { useVisibleNav } from "./Sidebar";
+import { isOn, useVisibleNav } from "./Sidebar";
 import Icon from "./ui/Icon";
 import logo from "../public/galaxy-pay-logo.webp";
 
@@ -241,7 +241,7 @@ export default function Topbar({ onMenu, sidebarHidden, onShowSidebar }) {
 
   let current = null;
   for (const s of sections) {
-    const item = s.items.find((it) => it.href === pathname);
+    const item = s.items.find((it) => isOn(pathname, it));
     if (item) {
       current = { section: s.header, label: item.label };
       break;

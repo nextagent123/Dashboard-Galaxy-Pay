@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import smoothPath from "@/components/charts/smoothPath";
-import ChartTooltip from "@/components/charts/ChartTooltip";
+import { tip } from "@/components/ui/HoverTip";
 
 const cum = (a) => {
   let s = 0;
@@ -68,19 +68,28 @@ export default function PlanCurve({ plan, act, m, fmt, hasAct }) {
           </>
         )}
 
-        {hover != null && <circle cx={x(hover + 1)} cy={y(P[hover])} r={6} fill="var(--card-bg)" stroke="var(--accent)" strokeWidth={3} />}
+        {hover != null && (
+          <g pointerEvents="none">
+            <line x1={x(hover + 1)} x2={x(hover + 1)} y1={y(P[hover])} y2={y(0)} stroke="var(--accent)" strokeWidth={2} strokeDasharray="2 6" strokeLinecap="round" />
+            <circle cx={x(hover + 1)} cy={y(P[hover])} r={7} fill="var(--card-bg)" stroke={hasAct ? "var(--data-soft)" : "var(--accent)"} strokeWidth={4} />
+            {hasAct && hover < m && <circle cx={x(hover + 1)} cy={y(A[hover])} r={7} fill="var(--card-bg)" stroke="var(--accent)" strokeWidth={4} />}
+          </g>
+        )}
         {MONTH_IDX.map((i) => (
-          <rect key={i} x={x(i + 1) - colW / 2} y={0} width={colW} height={h} fill="transparent" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} />
+          <rect key={i} x={x(i + 1) - colW / 2} y={0} width={colW} height={h} fill="transparent" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}
+            {...tip({
+              t: `Tháng ${i + 1}/2027`,
+              rows: [
+                ["Kế hoạch tháng", fmt(plan[i])],
+                ["Kế hoạch lũy kế", fmt(P[i])],
+                !hasAct && ["Đã đi được", `${Math.round((P[i] / P[11]) * 100) || 0}% cả năm`],
+                hasAct && i < m && act[i] != null && ["Thực hiện tháng", fmt(act[i])],
+                hasAct && i < m && ["Thực hiện lũy kế", fmt(A[i]), A[i] >= P[i] * 0.95 ? "good" : A[i] >= P[i] * 0.8 ? "warn" : "bad"],
+              ],
+            })}
+          />
         ))}
       </svg>
-      {hover != null && (
-        <ChartTooltip x={(x(hover + 1) / w) * 100} y={(y(P[hover]) / h) * 100}>
-          <div style={{ fontWeight: 600, fontSize: 13 }}>Tháng {hover + 1}/2027</div>
-          <div>Kế hoạch tháng: <b>{fmt(plan[hover])}</b></div>
-          <div>Kế hoạch lũy kế: <b>{fmt(P[hover])}</b></div>
-          {hasAct && hover < m && <div>Thực hiện lũy kế: <b>{fmt(A[hover])}</b></div>}
-        </ChartTooltip>
-      )}
     </div>
   );
 }

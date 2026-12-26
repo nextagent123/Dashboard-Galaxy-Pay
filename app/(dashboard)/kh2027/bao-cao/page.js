@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { useKh2027 } from "@/lib/kh2027/useKh2027";
 import { dateLabel, defaultMonth, f, getProjects, goLive, inKb, monthLabel, planYear } from "@/lib/kh2027/calc";
-import { Card, Kh27Nav, KbToggle, Loading, MonthSelect, Pill } from "@/components/kh2027/ui";
+import { Card, KbToggle, Loading, MonthSelect, Pill } from "@/components/kh2027/ui";
 import OverviewBody from "@/components/kh2027/OverviewBody";
 
 export default function Report2027() {
   const k = useKh2027();
   const [kb, setKb] = useState("KB2");
   const [m, setM] = useState(() => defaultMonth());
-  if (!k.state) return <div className="k7"><Kh27Nav /><Loading error={k.error} /></div>;
+  if (!k.state) return <div className="k7"><Loading error={k.error} /></div>;
 
   const pipe = getProjects(k.state).filter((p) => p.pipeline && !p.stopped && inKb(p, kb));
   const gl = pipe.map((p) => ({ p, g: goLive(p, k.state, k.today) }));
@@ -19,7 +19,7 @@ export default function Report2027() {
 
   return (
     <div className="k7">
-      <Kh27Nav />
+      
       <div className="k7-card k7-noprint" style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
         <b style={{ color: "var(--text)" }}>Báo cáo 1 trang cho Ban lãnh đạo</b>
         <span className="k7-note">Chọn kịch bản, tháng rồi bấm In để lưu PDF (khổ A4 dọc).</span>

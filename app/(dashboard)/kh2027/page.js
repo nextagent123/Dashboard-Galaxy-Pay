@@ -3,11 +3,17 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useKh2027 } from "@/lib/kh2027/useKh2027";
-import { defaultMonth, f, fg, fgrowth, fpct, margin, userName } from "@/lib/kh2027/calc";
+import { useDauVao } from "@/lib/dauvao2027/useDauVao";
+import { STATUSES as INPUT_STATUSES } from "@/lib/dauvao2027/data";
+import { f, fg, fgrowth, fpct, getProjects, goLive, margin, monthIndex, planYear, userName } from "@/lib/kh2027/calc";
 import { COMPANY_2026 } from "@/lib/kh2027/groupInfo";
 import { ISSUE_TIERS, STATUSES } from "@/lib/kh2027/model";
 import { assignOf } from "@/lib/kh2027/perm";
-import { Card, Head, Kh27Nav, KbToggle, Loading, MonthSelect, PctPill } from "@/components/kh2027/ui";
+import { Card, Head, KbToggle, Loading, MonthSelect, PctPill, ShareBar } from "@/components/kh2027/ui";
+import { milestoneGaps } from "@/lib/kh2027/crossCheck";
+import { useScope } from "@/components/kh2027/scope";
+import { inputTip } from "@/components/dauvao2027/inputTip";
+import { tip } from "@/components/ui/HoverTip";
 import { computeOverview } from "@/components/kh2027/OverviewBody";
 import PlanCurve from "@/components/kh2027/PlanCurve";
 
@@ -27,26 +33,26 @@ const STATUS_NOTE = {
   dung: "không triển khai năm 2027",
 };
 
-// Trang đầu của Kế hoạch 2027: mục tiêu năm, nhịp từng nhóm, tình trạng dự án.
+// Trang đầu của Kế hoạch 2027: mục tiêu năm, rồi ba câu hỏi dẫn sang ba trang còn lại.
 export default function Overview2027() {
   const k = useKh2027();
-  const [kb, setKb] = useState("KB2");
-  const [m, setM] = useState(() => defaultMonth());
+  const inputs = useDauVao().items;
+  const { kb, setKb, m, setM } = useScope();
   const [focus, setFocus] = useState(0);
-  if (!k.state) return <div className="k7"><Kh27Nav /><Loading error={k.error} /></div>;
+  if (!k.state) return <div className="k7"><Loading error={k.error} /></div>;
 
   const o = computeOverview(k, kb, m);
   const T = o.total;
   const anyActual = o.results.some((r) => r.DT.thCum > 0 || r.GMV.thCum > 0);
   const live = o.projects.filter((p) => !p.stopped);
   const M = METRICS[focus];
+  const noLn = live.filter((p) => planYear(p, "DT") > 0 && planYear(p, "LN") === 0);
 
   return (
     <div className="k7">
-      <Kh27Nav />
       <Head
-        title="Tổng quan kế hoạch 2027"
-        sub={anyActual ? `Thực hiện lũy kế đến hết T${m}/2027, đơn vị tỷ đồng` : "Chưa có số thực hiện, trang đang hiển thị kế hoạch. Đơn vị tỷ đồng"}
+        title="Mục tiêu 2027"
+        sub={anyActual ? `Thực hiện lũy kế đến hết T${m}/2027, đơn vị tỷ đồng` : "Cả năm phải đạt bao nhiêu và đang đi đến đâu. Chưa có số thực hiện nên trang đang hiển thị kế hoạch, đơn vị tỷ đồng"}
       >
         <KbToggle kb={kb} setKb={setKb} />
         <MonthSelect m={m} setM={setM} />
@@ -71,7 +77,8 @@ export default function Overview2027() {
                 ) : (
                   <span className="goal__cap" style={{ marginTop: 0 }}>
                     <span><b className="k7-up">{fgrowth(b.khYear / COMPANY_2026.actual[x.key] - 1)}</b> so thực đạt 2026 ({x.prev(COMPANY_2026.actual[x.key])})</span>
-                    {x.key === "DT" && <span><b className="k7-up">{fgrowth(b.khYear / COMPANY_2026.plan.DT - 1)}</b> so kế hoạch 2026</span>}
+                    {x.key !== "LN" && <span><b className="k7-up">{fgrowth(b.khYear / COMPANY_2026.plan[x.key] - 1)}</b> so kế hoạch 2026</span>}
+                    {x.key === "LN" && noLn.length > 0 && <span>Chưa gồm {noLn.map((p) => `${p.ma} ${p.short}`).join(", ")} (chờ số)</span>}
                   </span>
                 )}
               </button>
@@ -85,35 +92,32 @@ export default function Overview2027() {
         </div>
       </section>
 
-      <Card title="Nhịp doanh thu của 6 nhóm" cap={`Mỗi cột là một tháng, ${anyActual ? "cột đậm là số thực hiện" : `cột đậm là T${m}`}. Bấm vào nhóm để xem dự án.`}>
-        <div className="k7-rhythm">
-          {o.groups.map((g) => (
-            <GroupRow key={g.no} g={g} m={m} total={T.DT.khYear} anyActual={anyActual} />
-          ))}
-        </div>
-      </Card>
+      <div className="k7-ask">
+        <AskGroups o={o} k={k} />
+        <AskGoLive o={o} k={k} />
+        <AskInputs items={inputs} o={o} k={k} />
+      </div>
 
-      <Card
-        title={`${live.length} dự án trong danh mục`}
+      {anyActual && <Card
+        title={`Tình trạng ${live.length} dự án`}
         cap={`${live.filter((p) => p.level === "DTK").length} đang triển khai, ${live.filter((p) => p.level === "TN").length} tiềm năng, ${live.filter((p) => p.pipeline).length} dự án mới cần go-live`}
       >
         <div className="k7-dots">
           {STATUS_ORDER.flatMap((s) =>
             o.results.filter((r) => r.status === s).map((r) => (
-              <Link key={r.p.ma} href={`/kh2027/du-an/${r.p.ma}`} className={`k7-pdot ${s}`} title={`${r.p.ma} ${r.p.short}: ${STATUSES[s].label}`} aria-label={`${r.p.ma} ${r.p.short}, ${STATUSES[s].label}`} />
+              <Link key={r.p.ma} href={`/kh2027/du-an/${r.p.ma}`} className={`k7-pdot ${s}`} {...projectTip(r, m)} aria-label={`${r.p.ma} ${r.p.short}, ${STATUSES[s].label}`} />
             ))
           )}
         </div>
         <ul className="k7-dotkey">
           {STATUS_ORDER.map((s) => (
-            <li key={s} className={o.counts[s] ? "" : "zero"} title={STATUS_NOTE[s]}>
+            <li key={s} className={o.counts[s] ? "" : "zero"} {...tip({ t: STATUSES[s].label, s: STATUS_NOTE[s] })}>
               <i className={`k7-pdot ${s}`} aria-hidden="true" />
               {STATUSES[s].label} <b>{o.counts[s]}</b>
             </li>
           ))}
         </ul>
-        <p className="k7-note">Xanh là đạt từ 95% kế hoạch lũy kế, vàng 80–95%, đỏ dưới 80% hoặc go-live trễ từ 1 tháng. Mỗi ô là một dự án, bấm vào để xem.</p>
-      </Card>
+      </Card>}
 
       {anyActual && (
         <div className="k7-grid2">
@@ -154,33 +158,101 @@ export default function Overview2027() {
   );
 }
 
-function GroupRow({ g, m, total, anyActual }) {
-  const plan = g.agg.plan.DT;
-  const act = g.agg.act.DT;
-  const b = g.agg.DT;
-  const max = Math.max(0.0001, ...plan, ...act.map((v) => v || 0));
-  const h = (v) => `${Math.max(v > 0 ? 7 : 0, (v / max) * 100)}%`;
+function projectTip(r, m) {
+  const b = r[r.key];
+  const v = r.key === "GMV" ? fg : f;
+  const tone = { xanh: "good", vang: "warn", do: "bad" }[r.status];
+  return tip({
+    t: `${r.p.ma} ${r.p.short}`,
+    rows: [
+      ["Tình trạng", STATUSES[r.status].label, tone],
+      [`Kế hoạch đến T${m}${r.key === "GMV" ? " (GMV)" : ""}`, `${v(b.khCum)} tỷ`],
+      b.hasAct && ["Thực hiện", `${v(b.thCum)} tỷ`],
+      b.pctCum != null && ["Đạt", fpct(b.pctCum), tone],
+      ["Kế hoạch năm", `${v(b.khYear)} tỷ`],
+    ],
+  });
+}
+
+// Mỗi khối: một câu hỏi, câu trả lời, một hình và điều cần chú ý. Bấm để sang trang chi tiết.
+function Ask({ href, q, a, children, note }) {
   return (
-    <Link href={`/kh2027/nhom/${g.no}`} className="k7-rrow">
-      <span className="k7-num sm" style={{ background: g.color }}>{g.no}</span>
-      <span className="nm">
-        <b>{g.name}</b>
-        <span>{g.list.filter((p) => !p.stopped).length} dự án, {fpct(total > 0 ? b.khYear / total : null)} doanh thu</span>
-      </span>
-      <span className={anyActual ? "bars has" : "bars"} role="img" aria-label={`Kế hoạch doanh thu 12 tháng: ${plan.map((v, i) => `T${i + 1} ${f(v)}`).join(", ")}`}>
-        {plan.map((v, i) => (
-          <span key={i} className={i + 1 === m ? "now" : ""} title={`T${i + 1}: kế hoạch ${f(v)} tỷ${act[i] != null ? `, thực hiện ${f(act[i])} tỷ` : ""}`}>
-            <i style={{ height: h(v) }} />
-            {act[i] != null && <i style={{ height: h(act[i]) }} />}
-          </span>
-        ))}
-      </span>
-      <span className="yr"><b>{f(b.khYear)}</b><span>kế hoạch năm</span></span>
-      <span className="yr">
-        <b>{f(anyActual ? b.thCum : b.khCum)}</b>
-        <span>{anyActual ? "thực hiện" : "kế hoạch"} đến T{m}</span>
-      </span>
-      {anyActual && <span className="yr"><PctPill v={b.pctCum} /><span>dự báo {f(b.forecast)}</span></span>}
+    <Link href={href} className="k7-askcard">
+      <h2>{q}</h2>
+      <p className="a">{a}</p>
+      <div className="viz">{children}</div>
+      <p className="n">{note}</p>
     </Link>
+  );
+}
+
+function AskGroups({ o, k }) {
+  const tot = o.total.DT.khYear;
+  const top = [...o.groups].sort((a, b) => b.agg.DT.khYear - a.agg.DT.khYear)[0];
+  const kb1 = getProjects(k.state).filter((p) => p.level === "DTK" && !p.stopped).reduce((a, p) => a + planYear(p, "DT"), 0);
+  const tn = getProjects(k.state).filter((p) => p.level === "TN" && !p.stopped);
+  return (
+    <Ask
+      href="/kh2027/nhom"
+      q="Doanh thu đến từ đâu?"
+      a={<><b>{fpct(top.agg.DT.khYear / tot, 0)}</b> từ {top.name}</>}
+      note={`KB1 cam kết ${f(kb1)} tỷ. KB2 cộng thêm ${f(tn.reduce((a, p) => a + planYear(p, "DT"), 0))} tỷ từ ${tn.length} dự án tiềm năng.`}
+    >
+      <ShareBar
+        label="Cơ cấu doanh thu theo nhóm"
+        items={o.groups.map((g) => ({ name: g.name, color: g.color, value: g.agg.DT.khYear, rows: [["Lợi nhuận gộp", `${f(g.agg.LN.khYear)} tỷ`], ["Số dự án", g.list.filter((p) => !p.stopped).length]] }))}
+      />
+    </Ask>
+  );
+}
+
+function AskGoLive({ o, k }) {
+  const pipe = o.projects.filter((p) => p.pipeline && !p.stopped).map((p) => ({ p, g: goLive(p, k.state, k.today) }));
+  const wait = pipe.filter((x) => !x.g.commit && !x.g.actual);
+  const urgent = wait.filter((x) => x.g.flags.some((y) => y.key === "no_commit"));
+  const dt = (list) => list.reduce((a, x) => a + planYear(x.p, "DT"), 0);
+  return (
+    <Ask
+      href="/kh2027/pipeline"
+      q="Dự án mới khi nào chạy?"
+      a={<><b>{pipe.length} dự án</b>, {f(dt(pipe))} tỷ doanh thu</>}
+      note={wait.length ? `${wait.length === pipe.length ? "Tất cả" : `${wait.length} dự án`} chưa có ngày cam kết của Tech Hub${urgent.length ? `, ${urgent.length} dự án (${f(dt(urgent))} tỷ) đến hạn trong 60 ngày` : ""}.` : "Tất cả dự án mới đã có ngày cam kết của Tech Hub."}
+    >
+      <div className="k7-cal">
+        {Array.from({ length: 12 }, (_, i) => {
+          const list = pipe.filter((x) => monthIndex(x.g.actual || x.g.commit || x.g.target) === i + 1);
+          return (
+            <span key={i} {...(list.length ? tip({ t: `Go-live tháng ${i + 1}/2027`, rows: [["Doanh thu năm", `${f(dt(list))} tỷ`]], list: list.map((x) => `${x.p.ma} ${x.p.short}${x.g.actual ? ", đã chạy" : x.g.commit ? ", đã cam kết" : ", chờ cam kết"}`) }) : {})}>
+              <span className="st">{list.map((x) => <i key={x.p.ma} className={x.g.actual ? "live" : x.g.commit ? "ok" : ""} />)}</span>
+              <em>T{i + 1}</em>
+            </span>
+          );
+        })}
+      </div>
+    </Ask>
+  );
+}
+
+function AskInputs({ items, o, k }) {
+  if (!items) return <Ask href="/kh2027/dau-vao" q="Tiền vào qua đâu?" a="Đang tải…" note="" />;
+  const live = items.filter((x) => x.status === "golive");
+  const gaps = milestoneGaps(o.projects, items, k.state, k.today).length;
+  const none = items.filter((x) => !x.golive);
+  return (
+    <Ask
+      href="/kh2027/dau-vao"
+      q="Tiền vào qua đâu?"
+      a={<><b>{items.length} đầu vào</b>, {live.length} đang chạy</>}
+      note={!none.length && !gaps ? "Tất cả đầu vào đã có mốc và khớp với kế hoạch." : [none.length && `${none.length} đầu vào chưa có mốc go-live`, gaps && `${gaps} dự án có mốc chưa khớp với kế hoạch`].filter(Boolean).join(", ") + "."}
+    >
+      <div className="k7-inputs">
+        {INPUT_STATUSES.flatMap((s) => {
+          const list = items.filter((x) => x.status === s.key);
+          return list.map((x) => (
+            <i key={x.id} className={`dv-dot ${s.key}`} {...inputTip(x)} />
+          ));
+        })}
+      </div>
+    </Ask>
   );
 }

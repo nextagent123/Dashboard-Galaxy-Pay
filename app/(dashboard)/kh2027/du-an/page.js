@@ -6,7 +6,7 @@ import { useKh2027 } from "@/lib/kh2027/useKh2027";
 import { defaultMonth, f, fpct, getProjects, monthLabel, projectResult, userName } from "@/lib/kh2027/calc";
 import { GROUPS, STATUSES } from "@/lib/kh2027/model";
 import { assignOf } from "@/lib/kh2027/perm";
-import { Card, Head, Kh27Nav, Loading, MonthSelect, PctPill, Pill, StatusPill } from "@/components/kh2027/ui";
+import { Card, Head, Loading, MonthSelect, PctPill, Pill, StatusPill } from "@/components/kh2027/ui";
 
 export default function ProjectList2027() {
   const k = useKh2027();
@@ -15,7 +15,7 @@ export default function ProjectList2027() {
   const [fLevel, setLevel] = useState("");
   const [fStatus, setStatus] = useState("");
   const [fPic, setPic] = useState("");
-  if (!k.state) return <div className="k7"><Kh27Nav /><Loading error={k.error} /></div>;
+  if (!k.state) return <div className="k7"><Loading error={k.error} /></div>;
 
   const rows = getProjects(k.state).map((p) => {
     const r = projectResult(p, k.state, m, k.today);
@@ -35,7 +35,6 @@ export default function ProjectList2027() {
 
   return (
     <div className="k7">
-      <Kh27Nav />
       <Head title="Danh sách dự án 2027" sub={`${rows.length} dự án · số tháng ${m}/2027 · đơn vị tỷ đồng`}>
         <MonthSelect m={m} setM={setM} />
       </Head>
