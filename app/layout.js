@@ -1,4 +1,4 @@
-import { Google_Sans_Flex } from "next/font/google";
+import { Be_Vietnam_Pro, Google_Sans_Flex } from "next/font/google";
 import "./globals.css";
 
 const sansFlex = Google_Sans_Flex({
@@ -7,6 +7,15 @@ const sansFlex = Google_Sans_Flex({
   axes: ["ROND"],
   fallback: ["system-ui", "Segoe UI", "sans-serif"],
   display: "swap",
+});
+
+// Chỉ dùng cho màn hình đăng nhập.
+const beVietnam = Be_Vietnam_Pro({
+  variable: "--font-be-vietnam",
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  preload: false,
 });
 
 export const metadata = {
@@ -31,7 +40,7 @@ const THEME_BOOT = `try{var t=localStorage.getItem("gpTheme");var d=t==="dark"||
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="vi" className={sansFlex.variable} data-theme="light" suppressHydrationWarning>
+    <html lang="vi" className={`${sansFlex.variable} ${beVietnam.variable}`} data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
       </head>
