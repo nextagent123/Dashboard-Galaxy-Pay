@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback, useTransition } from "react";
+import { useState, useRef, useEffect, useCallback, useEffectEvent, useTransition } from "react";
 import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 import { canListen, canSpeak, hasVietnameseVoice, missingVoiceHelp, primeSpeech, isIOS, isTouch, recognitionClass, recognitionErrorText, speak, stopSpeaking } from "@/lib/voice";
-import { EMMA, EMMA_ROLE, callOf } from "@/lib/emma";
+import { findNav } from "@/lib/chatNav";
+import { EMMA, EMMA_ROLE, callOf, topPages } from "@/lib/emma";
 import { useAuth } from "./AuthProvider";
 import { useVisibleNav } from "./Sidebar";
 import EmmaHome, { PathIcon } from "./chat/EmmaHome";
@@ -160,20 +161,23 @@ const NO_SPEECH_MS = 8000; // bật micro mà chưa nghe thấy gì
 const MAX_LISTEN_MS = 60000;
 
 export default function ChatBot() {
-  const { user, allowedRoutes } = useAuth();
+  const { user, allowedRoutes, justLoggedIn, greeted } = useAuth();
   const call = callOf(user);
   const sections = useVisibleNav();
   const router = useRouter();
   const [opening, startOpening] = useTransition();
   const restricted = !!allowedRoutes;
   // closed: chỉ còn nút ở góc; center: khung chào giữa màn hình; corner: khung chat ở góc.
-  const [view, setView] = useState("closed");
+  const [view, setView] = useState(justLoggedIn ? "center" : "closed");
+  useEffect(() => greeted(), [greeted]);
   const open = view !== "closed";
   const center = view === "center";
+  const [messages, setMessages] = useState([]);
+  const isEmpty = messages.length === 0;
+  const welcome = center && isEmpty;
   const panelRef = useRef(null);
   const launcherRef = useRef(null);
   const [expanded, setExpanded] = useState(false);
-  const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const bottomRef = useRef(null);
@@ -232,7 +236,8 @@ export default function ChatBot() {
     if (!open) return;
     if (isTouch()) panelRef.current?.focus({ preventScroll: true });
     else inputRef.current?.focus();
-  }, [open]);
+    // Ô nhập đổi chỗ khi khung chào chuyển sang hội thoại nên phải đặt lại focus.
+  }, [open, welcome]);
 
   useEffect(() => {
     const el = inputRef.current;
@@ -240,8 +245,6 @@ export default function ChatBot() {
     el.style.height = "auto";
     el.style.height = Math.min(el.scrollHeight, 160) + "px";
   }, [input]);
-
-  const isEmpty = messages.length === 0;
 
   function newChat() {
     stopVoice();
@@ -272,6 +275,7 @@ export default function ChatBot() {
         body: JSON.stringify({
           messages: history.map(({ role, content }) => ({ role, content })),
           restricted,
+          you: call.you,
         }),
         signal: controller.signal,
       });
@@ -334,7 +338,7 @@ export default function ChatBot() {
       } else {
         setMessages((prev) => [
           ...prev.filter((m, i) => !(i === prev.length - 1 && m.role === "assistant" && !m.content)),
-          { role: "assistant", content: `Xin lỗi, đã có lỗi xảy ra: ${err.message}` },
+          { role: "assistant", content: `Dạ, em xin lỗi, đã có lỗi xảy ra: ${err.message}` },
         ]);
       }
     } finally {
@@ -357,6 +361,19 @@ export default function ChatBot() {
     if (autoSpeak) primeSpeech();
     setInput("");
     setVoiceNote("");
+    const nav = findNav(text, sections, messages[messages.length - 1]?.options);
+    if (nav) {
+      voiceTurnRef.current = false;
+      if (nav.kind === "open") return openPage(nav.item, text, viaVoice);
+      const blocked = nav.kind === "blocked";
+      const options = nav.items.length ? nav.items : topPages(sections);
+      const content = blocked
+        ? `Dạ, tài khoản của ${call.you} không mở được trang này ạ. ${call.You} có thể xem các trang dưới đây.`
+        : `Dạ, ${call.you} muốn em mở trang nào ạ?`;
+      setMessages([...messages, { role: "user", content: text }, { role: "assistant", content, options }]);
+      if (viaVoice || autoSpeak) speakMsg(messages.length + 1, content);
+      return;
+    }
     send([...messages, { role: "user", content: text }]);
   }
 
@@ -499,35 +516,42 @@ export default function ChatBot() {
     }
   }
 
-  function openPage(item) {
+  function openPage(item, asked, viaVoice = false) {
     if (loading) return;
     stopVoice();
     setVoiceNote("");
     setInput("");
-    setMessages((prev) => [
-      ...prev,
-      { role: "user", content: `Mở ${item.label}` },
-      { role: "assistant", content: `Dạ, em mở ${item.label} cho ${call.you} ngay ạ.`, nav: { label: item.label, icon: item.icon } },
+    const content = `Dạ, em mở ${item.label} cho ${call.you} ngay ạ.`;
+    setMessages([
+      ...messages,
+      { role: "user", content: asked || `Mở ${item.label}` },
+      { role: "assistant", content, nav: { label: item.label, icon: item.icon } },
     ]);
+    if (viaVoice || (asked && autoSpeak)) speakMsg(messages.length + 1, content);
     startOpening(() => router.push(item.href));
     if (center) leaveCenter(true);
   }
 
   // Khung ở giữa màn hình: Esc để đóng, Tab chạy vòng bên trong khung.
-  function onPanelKey(e) {
-    if (!center) return;
+  const onCenterKey = useEffectEvent((e) => {
     if (e.key === "Escape") {
       e.preventDefault();
       closePanel();
     } else if (e.key === "Tab") {
       const list = [...panelRef.current.querySelectorAll("button:not(:disabled), textarea")].filter((x) => x.offsetParent);
       const edge = e.shiftKey ? list[0] : list[list.length - 1];
-      if (document.activeElement === edge || document.activeElement === panelRef.current) {
+      if (document.activeElement === edge || !list.includes(document.activeElement)) {
         e.preventDefault();
         (e.shiftKey ? list[list.length - 1] : list[0])?.focus();
       }
     }
-  }
+  });
+  useEffect(() => {
+    if (!center) return;
+    const onKey = (e) => onCenterKey(e);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [center]);
 
   function toggleAutoSpeak() {
     const next = !autoSpeak;
@@ -552,7 +576,6 @@ export default function ChatBot() {
   const waitingFirstToken = loading && messages[messages.length - 1]?.role !== "assistant";
 
   const lastAssistant = messages.map((m) => m.role).lastIndexOf("assistant");
-  const welcome = center && isEmpty;
   const state = listening ? "listening" : loading ? "thinking" : speakingIdx != null ? "speaking" : "ready";
 
   const composer = (
@@ -630,7 +653,6 @@ export default function ChatBot() {
           aria-modal={center || undefined}
           aria-label={`${EMMA}, ${EMMA_ROLE}`}
           tabIndex={-1}
-          onKeyDown={onPanelKey}
         >
           <div className="cb-header">
             {!welcome && (
@@ -718,7 +740,17 @@ export default function ChatBot() {
                           {msg.content ? renderMarkdown(msg.content) : <Thinking />}
                         </div>
                         {msg.nav && <NavLine nav={msg.nav} busy={opening && i === messages.length - 1} You={call.You} />}
-                        {msg.content && !msg.nav && !(loading && i === messages.length - 1) && (
+                        {msg.options && (
+                          <div className="em-options">
+                            {msg.options.map((it) => (
+                              <button key={it.href} type="button" onClick={() => openPage(it)}>
+                                <PathIcon paths={it.icon} size={16} />
+                                {it.label}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                        {msg.content && !msg.nav && !msg.options && !(loading && i === messages.length - 1) && (
                           <div className="cb-actions">
                             <CopyButton text={msg.content} />
                             {canSpeak() && (
