@@ -100,9 +100,7 @@ export default function CtvReportPage() {
 
       {/* ===== Bục vinh danh Top 3 ===== */}
       <section>
-        <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-strong)", marginBottom: 14, display: "flex", alignItems: "center", gap: 8 }}>
-          Ba cộng tác viên dẫn đầu
-        </div>
+        <h2 className="sec__title">Ba cộng tác viên dẫn đầu</h2>
         <div style={{ alignItems: "end" }} className="grid-3 podium">
           {PODIUM_ORDER.map((idx) => {
             const c = top3[idx];

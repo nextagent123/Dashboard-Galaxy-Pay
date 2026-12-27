@@ -1,5 +1,6 @@
 "use client";
 
+import PageTitle from "@/components/ui/PageTitle";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { MERCHANT_STATUSES } from "@/lib/merchantSchema";
@@ -76,7 +77,7 @@ export default function MerchantOnboardingPage() {
       {/* Header */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 18, flexWrap: "wrap", gap: 12 }}>
         <div>
-          <h1 style={{ fontSize: 22, fontWeight: 600, color: "var(--text)", margin: 0 }}>Merchant Onboarding</h1>
+          <PageTitle>Merchant Onboarding</PageTitle>
           <p style={{ fontSize: 13, color: "var(--text-dim)", margin: "4px 0 0" }}>Quản lý tiếp nhận & kích hoạt Merchant</p>
         </div>
         {tab === "leads" && (

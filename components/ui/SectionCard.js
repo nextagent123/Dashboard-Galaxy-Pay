@@ -1,21 +1,19 @@
+// Tiêu đề đứng ngoài, nội dung nằm trong thẻ trắng bên dưới.
 export default function SectionCard({ title, subtitle, icon, right, children, style, dark = false }) {
   return (
-    <section className="card" style={{ background: dark ? "var(--surface-hover)" : undefined, borderColor: dark ? "var(--border-soft)" : undefined, ...style }}>
+    <section className="sec">
       {(title || right) && (
-        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginBottom: title ? 20 : 0 }}>
+        <div className="sec__head">
           {title && (
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              {icon && <span style={{ fontSize: 18 }}>{icon}</span>}
-              <div>
-                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 500, letterSpacing: -0.2 }}>{title}</h2>
-                {subtitle && <div style={{ fontSize: 13, color: "var(--text-dim)", marginTop: 3 }}>{subtitle}</div>}
-              </div>
+            <div className="sec__text">
+              <h2>{icon && <span aria-hidden="true">{icon} </span>}{title}</h2>
+              {subtitle && <p>{subtitle}</p>}
             </div>
           )}
           {right}
         </div>
       )}
-      {children}
+      <div className="card" style={{ background: dark ? "var(--surface-hover)" : undefined, ...style }}>{children}</div>
     </section>
   );
 }

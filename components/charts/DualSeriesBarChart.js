@@ -13,8 +13,8 @@ export default function DualSeriesBarChart({ data, seriesA, seriesB, colorA, col
   const iW = cW - pL - pR, iH = cH - pT - pB;
   const n = data.length;
   const groupW = iW / Math.max(n, 1);
-  const barW = Math.min(26, groupW * 0.32);
-  const barGap = 6;
+  const barW = Math.min(14, groupW * 0.24);
+  const barGap = 7;
   const maxV = Math.max(...data.map((d) => Math.max(d[seriesA], d[seriesB])), 1) * 1.15;
   const y = (v) => pT + iH - (v / maxV) * iH;
   const fmt = formatValue || ((v) => v.toLocaleString("vi-VN"));
@@ -32,8 +32,8 @@ export default function DualSeriesBarChart({ data, seriesA, seriesB, colorA, col
           const keyB = `${i}-b`;
           return (
             <g key={i}>
-              <rect x={gx} y={ay} width={barW} height={Math.max(pT + iH - ay, 1)} fill={fillOf(colorA)} rx={8} opacity={hover === keyA ? 0.8 : 1} style={{ transition: "opacity 0.15s" }} />
-              <rect x={gx + barW + barGap} y={by} width={barW} height={Math.max(pT + iH - by, 1)} fill={fillOf(colorB)} rx={8} opacity={hover === keyB ? 0.8 : 1} style={{ transition: "opacity 0.15s" }} />
+              <rect x={gx} y={ay} width={barW} height={Math.max(pT + iH - ay, 1)} fill={fillOf(colorA)} rx={Math.min(barW, pT + iH - ay) / 2} opacity={hover === keyA ? 0.8 : 1} style={{ transition: "opacity 0.15s" }} />
+              <rect x={gx + barW + barGap} y={by} width={barW} height={Math.max(pT + iH - by, 1)} fill={fillOf(colorB)} rx={Math.min(barW, pT + iH - by) / 2} opacity={hover === keyB ? 0.8 : 1} style={{ transition: "opacity 0.15s" }} />
               <rect x={gx - 2} y={pT} width={barW + 4} height={iH} fill="transparent" onMouseEnter={() => setHover(keyA)} onMouseLeave={() => setHover(null)} style={{ cursor: "pointer" }} />
               <rect x={gx + barW + barGap - 2} y={pT} width={barW + 4} height={iH} fill="transparent" onMouseEnter={() => setHover(keyB)} onMouseLeave={() => setHover(null)} style={{ cursor: "pointer" }} />
               <text x={pL + i * groupW + groupW / 2} y={cH - 14} fontSize={11.5} fill="var(--text-dim)" textAnchor="middle" fontWeight={500}>

@@ -42,10 +42,16 @@ export default function PlanCurve({ plan, act, m, fmt, hasAct }) {
   return (
     <div className="goal__plot" ref={ref}>
       <svg width={w} height={h} role="img" aria-label={`Kế hoạch lũy kế đến T${m}: ${fmt(P[m - 1])}, cả năm ${fmt(P[11])}${hasAct ? `, thực hiện lũy kế ${fmt(A[m - 1])}` : ""}`}>
-        <path d={area(P)} fill={hasAct ? "var(--surface-soft)" : "var(--data-soft)"} opacity={hasAct ? 1 : 0.32} />
-        {hasAct && <path d={area(main)} fill="var(--data-soft)" opacity={0.45} />}
+        <defs>
+          <linearGradient id="curve-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="var(--accent)" stopOpacity="0.28" />
+            <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d={area(P)} fill={hasAct ? "var(--surface-soft)" : "url(#curve-fill)"} />
+        {hasAct && <path d={area(main)} fill="url(#curve-fill)" />}
         {hasAct && <path d={smoothPath(pts(P))} fill="none" stroke="var(--data-soft)" strokeWidth={3} strokeLinecap="round" strokeDasharray="1 9" />}
-        <path d={smoothPath(pts(main))} fill="none" stroke="var(--accent)" strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={smoothPath(pts(main))} fill="none" stroke="var(--accent)" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
 
         {MONTH_IDX.map((i) => (
           <text key={i} x={x(i + 1)} y={h - 8} fontSize={12.5} textAnchor="middle" fontWeight={i === m - 1 ? 600 : 400} fill={i === m - 1 ? "var(--text)" : "var(--text-faint)"}>

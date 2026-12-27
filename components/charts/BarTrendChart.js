@@ -5,7 +5,7 @@ import ChartTooltip from "./ChartTooltip";
 
 // Simple flex/div bar chart (no SVG) — ported from the home/company monthly
 // trend markup: value label above, bar, month label below.
-export default function BarTrendChart({ data, heightPx = 220, gap = "10px", maxBarWidth = 46, labelPrefix = "", valueFontSize = 10.5, labelFontSize = 11 }) {
+export default function BarTrendChart({ data, heightPx = 220, gap = "10px", maxBarWidth = 18, labelPrefix = "", valueFontSize = 10.5, labelFontSize = 11 }) {
   const [hover, setHover] = useState(null);
   return (
     <div style={{ position: "relative" }}>
@@ -24,7 +24,7 @@ export default function BarTrendChart({ data, heightPx = 220, gap = "10px", maxB
                 width: "100%",
                 maxWidth: maxBarWidth,
                 height: b.height,
-                borderRadius: 14,
+                borderRadius: 999,
                 background: b.bar,
                 transition: "height 0.5s cubic-bezier(.4,0,.2,1), filter 0.15s",
                 filter: hover === i ? "brightness(1.06)" : "none",

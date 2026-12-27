@@ -1,5 +1,6 @@
 "use client";
 
+import PageTitle from "@/components/ui/PageTitle";
 import { useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { NAV_SECTIONS } from "@/lib/nav";
@@ -197,9 +198,7 @@ export default function QuanTriPage() {
 
   return (
     <>
-      <h1 style={{ fontSize: 26, fontWeight: 600, letterSpacing: -0.4, marginBottom: -16 }}>
-        Quản lý tài khoản
-      </h1>
+      <PageTitle>Quản lý tài khoản</PageTitle>
       <p style={{ fontSize: 14, color: "var(--text-dim)" }}>
         Tạo mới, phân quyền, đổi mật khẩu và quản lý người dùng hệ thống
       </p>

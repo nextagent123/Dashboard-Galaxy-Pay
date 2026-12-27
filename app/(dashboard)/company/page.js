@@ -90,7 +90,7 @@ export default function CompanyPage() {
         subtitle="Chọn chỉ số để xem chi tiết. Đơn vị: tỷ VND · Cột nổi bật = tháng cao nhất trong năm."
         right={<SegmentedTabs options={TABS} value={metric} onChange={setMetric} />}
       >
-        <BarTrendChart data={bars} heightPx={240} gap="10px" maxBarWidth={46} labelPrefix="T" />
+        <BarTrendChart data={bars} heightPx={240} gap="10px" maxBarWidth={18} labelPrefix="T" />
       </SectionCard>
 
       <SectionCard title="Bảng KPI toàn công ty theo tháng" right={<div style={{ fontSize: 12, color: "var(--text-dim)" }}>Đơn vị: tỷ VND</div>}>

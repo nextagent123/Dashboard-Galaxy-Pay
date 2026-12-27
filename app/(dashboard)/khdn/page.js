@@ -191,7 +191,7 @@ function MonthlyBarChart({ data, color }) {
   const max = Math.max(...data.map((d) => d.revenue), 1);
   const h = 200, pad = { t: 26, b: 30, l: 0, r: 0 };
   const plotW = w - pad.l - pad.r, plotH = h - pad.t - pad.b;
-  const barW = Math.min(44, (plotW / data.length) * 0.6);
+  const barW = Math.min(18, (plotW / data.length) * 0.4);
   const gap = plotW / data.length;
 
   return (
@@ -203,7 +203,7 @@ function MonthlyBarChart({ data, color }) {
         const fmt = d.revenue >= 1e6 ? (d.revenue / 1e6).toFixed(1) + "tr" : Math.round(d.revenue / 1e3) + "k";
         return (
           <g key={i}>
-            <rect x={x} y={y} width={barW} height={bh} rx={10} fill={i === peakIndex(data.map((r) => r.revenue)) ? fillOf(color) : softOf(color)} />
+            <rect x={x} y={y} width={barW} height={bh} rx={Math.min(barW, bh) / 2} fill={i === peakIndex(data.map((r) => r.revenue)) ? fillOf(color) : softOf(color)} />
             <text x={x + barW / 2} y={y - 7} textAnchor="middle" fontSize="12" fontWeight="500" fill="var(--text-dim)">{fmt}</text>
             <text x={x + barW / 2} y={h - 8} textAnchor="middle" fontSize="11.5" fill="var(--text-dim)">{d.label}</text>
           </g>

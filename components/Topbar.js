@@ -268,14 +268,13 @@ export default function Topbar({ onMenu, sidebarHidden, onShowSidebar }) {
             </svg>
           </button>
         )}
-        <div className="topbar__crumbs">
-          <span>{sectionLabel}</span>
-          {current && (
-            <>
-              <span className="sep" aria-hidden="true">/</span>
-              <strong>{current.label}</strong>
-            </>
-          )}
+        <div className="topbar__head">
+          <div className="topbar__crumbs">
+            <span>{sectionLabel}</span>
+          </div>
+          <div id="topbar-title" />
+          {/* Trang tự vẽ phần đầu riêng thì dùng tên trong menu. */}
+          {current && <strong className="topbar__name">{current.label}</strong>}
         </div>
 
         <div className="topbar__spacer" />
