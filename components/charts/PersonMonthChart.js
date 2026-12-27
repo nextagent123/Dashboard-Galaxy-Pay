@@ -15,8 +15,8 @@ export default function PersonMonthChart({ months, kpi, actual, color, fmt }) {
   const iH = cH - pT - pB;
   const N = months.length;
   const step = cW / N;
-  const barW = Math.min(16, step * 0.32);
-  const gap = 3;
+  const barW = Math.min(11, step * 0.26);
+  const gap = 5;
   const maxVal = Math.max(...kpi.filter((v) => v != null), ...actual.filter((v) => v != null), 1);
   const y = (v) => pT + iH - (v / maxVal) * iH;
   const format = fmt || ((v) => v.toLocaleString("vi-VN"));
@@ -35,7 +35,7 @@ export default function PersonMonthChart({ months, kpi, actual, color, fmt }) {
             <g key={i}>
               {kv != null && kv > 0 && (
                 <>
-                  <rect x={gx} y={y(kv)} width={barW} height={pT + iH - y(kv)} fill="var(--data-plan)" opacity={isHover ? 0.8 : 1} rx={6} style={{ transition: "opacity 0.15s" }} />
+                  <rect x={gx} y={y(kv)} width={barW} height={pT + iH - y(kv)} fill="var(--data-plan)" opacity={isHover ? 0.8 : 1} rx={barW / 2} style={{ transition: "opacity 0.15s" }} />
                   <text x={gx + barW / 2} y={y(kv) - 4} fontSize={8.5} fill={color} opacity={0.75} textAnchor="middle" fontWeight={500} className="mono">
                     {format(kv)}
                   </text>
@@ -43,7 +43,7 @@ export default function PersonMonthChart({ months, kpi, actual, color, fmt }) {
               )}
               {av != null && av > 0 && (
                 <>
-                  <rect x={gx + barW + gap} y={y(av)} width={barW} height={pT + iH - y(av)} fill={fillOf(color)} opacity={isHover ? 0.8 : 1} rx={6} style={{ transition: "opacity 0.15s" }} />
+                  <rect x={gx + barW + gap} y={y(av)} width={barW} height={pT + iH - y(av)} fill={fillOf(color)} opacity={isHover ? 0.8 : 1} rx={barW / 2} style={{ transition: "opacity 0.15s" }} />
                   <text x={gx + barW + gap + barW / 2} y={y(av) - 4} fontSize={8.5} fill={color} textAnchor="middle" fontWeight={600} className="mono">
                     {format(av)}
                   </text>

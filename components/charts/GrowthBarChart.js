@@ -33,6 +33,9 @@ function polyFit(ys, degree) {
   return (x) => coeffs.reduce((sum, c, p) => sum + c * Math.pow(x, p), 0);
 }
 
+// Viền nền quanh chữ để đường xu hướng không cắt qua số.
+const HALO = { stroke: "var(--card-bg)", strokeWidth: 4, paintOrder: "stroke" };
+
 export default function GrowthBarChart({ title, unit, years, h1, fullYear, forecastYear, heightPx = 260 }) {
   const [hover, setHover] = useState(null);
 
@@ -51,8 +54,8 @@ export default function GrowthBarChart({ title, unit, years, h1, fullYear, forec
   const ceiling = max * 1.18;
 
   const groupW = chartW / years.length;
-  const barW = groupW * 0.28;
-  const barGap = groupW * 0.06;
+  const barW = groupW * 0.16;
+  const barGap = groupW * 0.2;
 
   const toH = (v) => (v / ceiling) * chartH;
   const toY = (v) => padT + chartH - toH(v);
@@ -83,12 +86,15 @@ export default function GrowthBarChart({ title, unit, years, h1, fullYear, forec
           );
         })}
 
+        <polyline points={trendPoints} fill="none" stroke="var(--chart-amber)" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 8" />
         {years.map((yr, i) => {
           const cx = padL + i * groupW + groupW / 2;
           const h1Val = h1[i];
           const fyVal = fullYear[i];
           const isForecast = yr === forecastYear;
           const isHovered = hover === i;
+          // Hai nhãn gần như ngang nhau thì đẩy nhãn cả năm lên một dòng.
+          const lift = h1Val > 0 && Math.abs(toY(h1Val) - toY(fyVal)) < 16 ? 16 : 0;
 
           return (
             <g key={yr} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} style={{ cursor: "pointer" }}>
@@ -99,10 +105,10 @@ export default function GrowthBarChart({ title, unit, years, h1, fullYear, forec
                     y={toY(h1Val)}
                     width={barW}
                     height={toH(h1Val)}
-                    rx={8}
+                    rx={Math.min(barW, toH(h1Val)) / 2}
                     fill="var(--data-soft)"
                   />
-                  <text x={cx - barW / 2 - barGap / 2} y={toY(h1Val) - 6} textAnchor="middle" fill="var(--text-dim)" fontSize="11" fontWeight="500">
+                  <text x={cx - barW / 2 - barGap / 2} y={toY(h1Val) - 6} {...HALO} textAnchor="middle" fill="var(--text-dim)" fontSize="11" fontWeight="500">
                     {fmt(h1Val)} {suffix}
                   </text>
                 </>
@@ -113,11 +119,11 @@ export default function GrowthBarChart({ title, unit, years, h1, fullYear, forec
                 y={toY(fyVal)}
                 width={barW}
                 height={toH(fyVal)}
-                rx={8}
+                rx={Math.min(barW, toH(fyVal)) / 2}
                 fill="var(--accent)" opacity={isForecast ? 0.55 : 1}
                 style={isHovered ? { filter: "brightness(1.2)" } : undefined}
               />
-              <text x={cx + barW / 2 + barGap / 2} y={toY(fyVal) - 6} textAnchor="middle" fill={isForecast ? "var(--accent)" : "var(--text)"} fontSize="11" fontWeight="600">
+              <text x={cx + barW / 2 + barGap / 2} y={toY(fyVal) - 6 - lift} {...HALO} textAnchor="middle" fill={isForecast ? "var(--accent)" : "var(--text)"} fontSize="11" fontWeight="600">
                 {fmt(fyVal)} {suffix}
               </text>
 
@@ -126,7 +132,6 @@ export default function GrowthBarChart({ title, unit, years, h1, fullYear, forec
           );
         })}
 
-        <polyline points={trendPoints} fill="none" stroke="var(--chart-amber)" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 8" />
       </svg>
 
       <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 8, fontSize: 12, color: "var(--text-dim)" }}>

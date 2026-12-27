@@ -1,5 +1,6 @@
 "use client";
 
+import PageTitle from "@/components/ui/PageTitle";
 import { fromPoints } from "@/components/charts/smoothPath";import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 
 const STOCK_META = {
@@ -807,12 +808,7 @@ export default function StockPage() {
           background: "var(--card-bg)",
         }}/>
         <div style={{ position: "relative" }}>
-          <h1 style={{
-            fontSize: 26, fontWeight: 600, margin: 0, lineHeight: 1.25,
-            color: "var(--text)",
-          }}>
-            Báo cáo Thị trường Chứng khoán Việt Nam
-          </h1>
+          <PageTitle>Báo cáo Thị trường Chứng khoán</PageTitle>
           <p style={{ fontSize: 13, color: "var(--text-faint)", margin: "8px 0 0", maxWidth: 600, lineHeight: 1.5 }}>
             Theo dõi chỉ số VN-Index, HNX, UPCOM và biến động cổ phiếu trên sàn HOSE.
             Dữ liệu tự động cập nhật mỗi 5 phút.

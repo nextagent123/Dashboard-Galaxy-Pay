@@ -36,10 +36,16 @@ export default function GoalCurve({ actual, plan }) {
   return (
     <div className="goal__plot" ref={ref}>
       <svg width={w} height={h} role="img" aria-label={`Lũy kế thực đạt ${vnTy(actual[n - 1])} tỷ, kế hoạch cùng kỳ ${vnTy(plan[n - 1])} tỷ, mục tiêu năm ${vnTy(plan[11])} tỷ`}>
+        <defs>
+          <linearGradient id="curve-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="var(--accent)" stopOpacity="0.28" />
+            <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
         <path d={`${smoothPath(pts(plan))}L${x(12)},${y(0)}L${x(0)},${y(0)}Z`} fill="var(--surface-soft)" />
-        <path d={`${line}L${now[0]},${y(0)}L${x(0)},${y(0)}Z`} fill="var(--data-soft)" opacity={0.5} />
+        <path d={`${line}L${now[0]},${y(0)}L${x(0)},${y(0)}Z`} fill="url(#curve-fill)" />
         <path d={smoothPath(pts(plan))} fill="none" stroke="var(--data-soft)" strokeWidth={3} strokeLinecap="round" strokeDasharray="1 9" />
-        <path d={line} fill="none" stroke="var(--accent)" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={line} fill="none" stroke="var(--accent)" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
 
         {plan.map((_, i) => (
           <text key={i} x={x(i + 1)} y={h - 8} fontSize={12.5} textAnchor="middle" fontWeight={i === n - 1 ? 600 : 400} fill={i === n - 1 ? "var(--text)" : "var(--text-faint)"}>

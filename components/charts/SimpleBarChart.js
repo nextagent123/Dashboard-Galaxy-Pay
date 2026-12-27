@@ -14,7 +14,7 @@ export default function SimpleBarChart({ labels, values, color = "var(--red)", f
   const maxV = Math.max(...values, 1) * 1.2;
   const n = labels.length;
   const step = iW / n;
-  const barW = Math.min(step * 0.55, 56);
+  const barW = Math.min(step * 0.4, 18);
   const y = (v) => pT + iH - (v / maxV) * iH;
   const fmt = formatValue || ((v) => v.toLocaleString("vi-VN"));
   const [hover, setHover] = useState(null);
@@ -39,7 +39,7 @@ export default function SimpleBarChart({ labels, values, color = "var(--red)", f
                 onMouseLeave={() => setHover(null)}
                 style={{ cursor: "pointer" }}
               />
-              <rect x={bx} y={by} width={barW} height={pT + iH - by} fill={i === peakIndex(values) ? fillOf(color) : softOf(color)} opacity={isHover ? 0.85 : 1} rx={10} style={{ transition: "opacity 0.15s", pointerEvents: "none" }} />
+              <rect x={bx} y={by} width={barW} height={pT + iH - by} fill={i === peakIndex(values) ? fillOf(color) : softOf(color)} opacity={isHover ? 0.85 : 1} rx={Math.min(barW, pT + iH - by) / 2} style={{ transition: "opacity 0.15s", pointerEvents: "none" }} />
               <text x={bx + barW / 2} y={by - 10} fontSize={11.5} fontWeight={500} fill="var(--text-dim)" textAnchor="middle" className="mono" style={{ pointerEvents: "none" }}>
                 {fmt(v)}
               </text>

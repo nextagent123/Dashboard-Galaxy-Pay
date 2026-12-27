@@ -1,8 +1,10 @@
+import PageTitle from "./PageTitle";
+
 export function PageHeader({ title, subtitle, right }) {
   return (
     <header className="page-header">
       <div className="page-header__text">
-        <h1 className="page-title">{title}</h1>
+        <PageTitle>{title}</PageTitle>
         {subtitle && <div className="page-sub">{subtitle}</div>}
       </div>
       {right}

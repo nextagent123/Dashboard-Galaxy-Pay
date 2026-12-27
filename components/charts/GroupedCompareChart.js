@@ -13,8 +13,8 @@ export default function GroupedCompareChart({ people }) {
   const cH = 320, pL = 44, pR = 24, pT = 40, pB = 62;
   const iW = cW - pL - pR, iH = cH - pT - pB;
   const groupW = iW / people.length;
-  const barGap = 8;
-  const barW = Math.min(44, Math.max(14, (groupW - 24 - 2 * barGap) / 3));
+  const barGap = Math.min(40, (groupW - 60) / 3);
+  const barW = Math.min(18, Math.max(12, (groupW - 24 - 2 * barGap) / 3));
   const groupInnerW = 3 * barW + 2 * barGap;
   const yMax = 120;
   const yBar = (v) => pT + iH - (Math.min(v, yMax) / yMax) * iH;
@@ -49,7 +49,7 @@ export default function GroupedCompareChart({ people }) {
                     {isEmpty ? (
                       <rect x={bx} y={pT + iH - 8} width={barW} height={8} fill="none" stroke={m.color} strokeWidth={1.2} strokeDasharray="3,3" opacity={0.4} rx={3} />
                     ) : (
-                      <rect x={bx} y={by} width={barW} height={Math.max(bh, 2)} fill={fillOf(m.color)} rx={8} opacity={isHover ? 0.8 : 1} style={{ transition: "opacity 0.15s" }} />
+                      <rect x={bx} y={by} width={barW} height={Math.max(bh, 2)} fill={fillOf(m.color)} rx={barW / 2} opacity={isHover ? 0.8 : 1} style={{ transition: "opacity 0.15s" }} />
                     )}
                     {!isEmpty && <text x={bx + barW / 2} y={by - 8} fontSize={12} fill={m.color} fontWeight={600} textAnchor="middle" className="mono">{m.pctStr}</text>}
                     {isEmpty && <text x={bx + barW / 2} y={pT + iH - 14} fontSize={11} fill="var(--text-faintest)" textAnchor="middle">—</text>}

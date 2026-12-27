@@ -26,7 +26,7 @@ export default function ComboBarLineChart({ labels, gtgd, slgd, accent, header =
   const lineMax = lineMaxRaw * (header ? 1.2 : 1.2);
   const n = labels.length;
   const step = iW / Math.max(n, 1);
-  const barW = Math.min(step * (header ? 0.55 : 0.6), 64);
+  const barW = Math.min(step * (header ? 0.55 : 0.6), 34);
   const barX = (i) => pL + step * i + (step - barW) / 2;
   const barY = (v) => pT + iH - (v / barMax) * iH;
   const lineX = (i) => pL + step * i + step / 2;
@@ -57,7 +57,7 @@ export default function ComboBarLineChart({ labels, gtgd, slgd, accent, header =
           const lc = labelInside ? "var(--text)" : "var(--text-dim)";
           return (
             <g key={"b" + i}>
-              <rect x={barX(i)} y={barY(v)} width={barW} height={bh} fill={softOf(accent)} opacity={hover === i ? 0.8 : 1} rx={10} style={{ transition: "opacity 0.15s" }} />
+              <rect x={barX(i)} y={barY(v)} width={barW} height={bh} fill={softOf(accent)} opacity={hover === i ? 0.8 : 1} rx={barW / 2} style={{ transition: "opacity 0.15s" }} />
               {v > 0 && (
                 <text x={barX(i) + barW / 2} y={ly} fontSize={11.5 * fontScale} fontWeight={600} fill={lc} textAnchor="middle" className="mono">
                   {v >= 1 ? v.toFixed(1) : (v * 1000).toFixed(0) + "tr"}

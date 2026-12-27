@@ -1,6 +1,8 @@
 "use client";
 
 import { tip } from "@/components/ui/HoverTip";
+import PageTitle from "@/components/ui/PageTitle";
+import StatIcon from "@/components/ui/StatIcon";
 import { f, fpct, marginText, marginTone } from "@/lib/kh2027/calc";
 import { MONTHS } from "@/lib/kh2027/model";
 
@@ -9,7 +11,7 @@ export function Head({ eyebrow, title, sub, children }) {
     <div className="k7-head">
       <div>
         {eyebrow && <div className="k7-eyebrow">{eyebrow}</div>}
-        <h1>{title}</h1>
+        <PageTitle>{title}</PageTitle>
         {sub && <div className="k7-sub">{sub}</div>}
       </div>
       {children && <div className="k7-tools">{children}</div>}
@@ -79,6 +81,7 @@ export function PctPill({ v }) {
 export function Kpi({ variant = "", label, value, sub }) {
   return (
     <div className={`k7-kpi ${variant}`}>
+      <StatIcon label={label} />
       <div className="l">{label}</div>
       <div className="v">{value}</div>
       {sub && <div className="s">{sub}</div>}
@@ -88,17 +91,17 @@ export function Kpi({ variant = "", label, value, sub }) {
 
 export function Card({ title, cap, right, children, className = "", style }) {
   return (
-    <section className={`k7-card ${className}`} style={style}>
+    <section className="sec">
       {(title || right) && (
-        <div className="k7-card-head">
-          <div>
-            {title && <h3>{title}</h3>}
-            {cap && <div className="k7-cap">{cap}</div>}
+        <div className="sec__head">
+          <div className="sec__text">
+            {title && <h2>{title}</h2>}
+            {cap && <p>{cap}</p>}
           </div>
           {right}
         </div>
       )}
-      {children}
+      <div className={`k7-card ${className}`} style={style}>{children}</div>
     </section>
   );
 }
@@ -167,10 +170,10 @@ export function PlanActualChart({ plan, act, height = 220, color = "var(--accent
           return (
             <g key={i} className="k7-mcol" {...tip({ t: `Tháng ${i + 1}/2027`, rows: [["Kế hoạch", `${f(v)} ${unit}`], a != null && ["Thực hiện", `${f(a)} ${unit}`], a != null && v > 0 && ["Đạt", fpct(a / v), a / v >= 0.95 ? "good" : a / v >= 0.8 ? "warn" : "bad"]] })}>
               <rect className="hit" x={x + 2} width={bw - 4} y={0} height={H} rx="10" />
-              <rect x={x + bw * (any ? 0.18 : 0.26)} width={bw * (any ? 0.3 : 0.48)} y={y(v)} height={Math.max(0, y(0) - y(v))} rx="7" fill={color} opacity={any ? 0.25 : 0.55}>
+              <rect x={x + bw / 2 - (any ? 15 : 7)} width={any ? 13 : 14} y={y(v)} height={Math.max(0, y(0) - y(v))} rx="7" fill={color} opacity={any ? 0.25 : 0.55}>
               </rect>
               {a != null && (
-                <rect x={x + bw * 0.52} width={bw * 0.3} y={y(a)} height={Math.max(0, y(0) - y(a))} rx="7" fill={color}>
+                <rect x={x + bw / 2 + 2} width={13} y={y(a)} height={Math.max(0, y(0) - y(a))} rx="7" fill={color}>
                 </rect>
               )}
               <text x={x + bw / 2} y={H - 8} textAnchor="middle" fontSize="11" fill="var(--text-faint)">

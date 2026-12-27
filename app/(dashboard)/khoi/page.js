@@ -60,7 +60,7 @@ export default function KhoiPage() {
       </section>
 
       <SectionCard title="Thực đạt vs Kế hoạch theo tháng" right={<SegmentedTabs options={TABS} value={metric} onChange={setMetric} size="sm" />}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 12, color: "var(--text-dim)", marginTop: -14, marginBottom: 6 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 12, color: "var(--text-dim)", marginBottom: 6 }}>
           <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
             <span style={{ width: 10, height: 10, borderRadius: "50%", background: "var(--data-soft)" }} />Thực đạt (T1–T10)
           </span>
@@ -73,8 +73,8 @@ export default function KhoiPage() {
 
       <section>
         <div style={{ marginBottom: 14 }}>
-          <h2 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>Runrate — Ước tính cả năm theo tốc độ hiện tại</h2>
-          <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 4 }}>Trung bình/tháng (T1–T10) × 12 = dự báo cả năm · so với KPI năm và KH trung bình tháng.</div>
+          <h2 className="sec__title" style={{ margin: 0 }}>Runrate — Ước tính cả năm theo tốc độ hiện tại</h2>
+          <div style={{ fontSize: 13.5, color: "var(--text-dim)", marginTop: 2 }}>Trung bình/tháng (T1–T10) × 12 = dự báo cả năm · so với KPI năm và KH trung bình tháng.</div>
         </div>
         <div className="grid-2">
           {runrate.map((r) => (

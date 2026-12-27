@@ -406,7 +406,7 @@ function RevenueChart() {
   const H = 320, ml = 52, mr = 14, mt = 14, mb = 38;
   const pw = W - ml - mr, ph = H - mt - mb;
   const yMax = 40, yTicks = [0, 10, 20, 30, 40];
-  const gw = pw / 12, bw = gw * 0.56, bo = (gw - bw) / 2;
+  const gw = pw / 12, bw = Math.min(gw * 0.4, 18), bo = (gw - bw) / 2;
   const ys = ph / yMax, gap = 2.5;
   const els = [];
 
@@ -434,9 +434,9 @@ function RevenueChart() {
       const y = baseY - h;
       const g = s > 0 ? gap : 0;
       if (s === 2) {
-        els.push(<path key={`b${i}-${s}`} d={roundedTop(x, y + g, bw, h - g, 8)} fill={colors[s]} />);
+        els.push(<path key={`b${i}-${s}`} d={roundedTop(x, y + g, bw, h - g, bw / 2)} fill={colors[s]} />);
       } else {
-        els.push(<rect key={`b${i}-${s}`} x={x} y={y + g} width={bw} height={h - g} rx={Math.min(8, (h - g) / 2)} fill={colors[s]} />);
+        els.push(<rect key={`b${i}-${s}`} x={x} y={y + g} width={bw} height={h - g} rx={Math.min(bw, h - g) / 2} fill={colors[s]} />);
       }
       baseY = y;
     }
@@ -454,7 +454,7 @@ function GPChart() {
   const H = 260, ml = 44, mr = 12, mt = 12, mb = 38;
   const pw = W - ml - mr, ph = H - mt - mb;
   const yMax = 8, yTicks = [0, 2, 4, 6, 8];
-  const gw = pw / 12, bw = gw * 0.52, bo = (gw - bw) / 2;
+  const gw = pw / 12, bw = Math.min(gw * 0.4, 14), bo = (gw - bw) / 2;
   const ys = ph / yMax;
   const avgVal = avg(GP_TOTAL);
   const els = [];
@@ -475,7 +475,7 @@ function GPChart() {
     const h = v * ys;
     const y = mt + ph - h;
     const above = v >= avgVal;
-    els.push(<path key={`b${i}`} d={roundedTop(x, y, bw, h, 8)} fill={above ? "var(--chart-green)" : "var(--data-soft)"} />);
+    els.push(<path key={`b${i}`} d={roundedTop(x, y, bw, h, bw / 2)} fill={above ? "var(--chart-green)" : "var(--data-soft)"} />);
     els.push(<text key={`x${i}`} x={x + bw / 2} y={mt + ph + 20} fill="var(--text-dim)" textAnchor="middle" fontSize="11.5" fontFamily="inherit">{M[i]}</text>);
     els.push(<text key={`v${i}`} x={x + bw / 2} y={y - 4} fill="var(--text-dimmer)" textAnchor="middle" fontSize="11" fontWeight="500" fontFamily="inherit">{fv(v)}</text>);
   }

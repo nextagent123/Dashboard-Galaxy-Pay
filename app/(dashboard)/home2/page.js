@@ -1,5 +1,6 @@
 "use client";
 
+import PageTitle from "@/components/ui/PageTitle";
 import { useMemo } from "react";
 import {
   FALLBACK_ACT,
@@ -211,7 +212,7 @@ export default function Home2Page() {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16, flexWrap: "wrap", gap: 10 }}>
         <div>
           <div style={{ fontSize: 11.5, fontWeight: 600, color: "var(--accent)", }}>GALAXY PAY · DASHBOARD V2</div>
-          <h1 style={{ margin: "3px 0 0", fontSize: 20, fontWeight: 600, letterSpacing: -0.3, color: "var(--text-strong)" }}>Tổng quan dữ liệu kinh doanh</h1>
+          <PageTitle>Tổng quan dữ liệu kinh doanh</PageTitle>
         </div>
         <div style={{ fontSize: 12, color: "var(--text-dim)", display: "flex", alignItems: "center", gap: 6, padding: "5px 12px", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "none" }}>
           Cập nhật <span className="mono" style={{ fontWeight: 600, color: "var(--accent-light)" }}>12/11/2026</span>

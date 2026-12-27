@@ -44,7 +44,7 @@ export default function GroupDetail2027() {
   const hasAct = agg.DT.hasAct || agg.GMV.hasAct;
   const pipeCount = live.filter((p) => p.pipeline).length;
   const topRows = rows.filter((r) => r.depth === 0 && !(r.p?.stopped));
-  const palette = ["#2f5fd0", "#12b392", "#ff9838", "#d6489f", "#19a3e6", "#8fc23a", "#8d9bbd", "#e4574f"];
+  const palette = ["#2d60ff", "#12b392", "#ff9838", "#d6489f", "#19a3e6", "#8fc23a", "#8d9bbd", "#e4574f"];
   const idx = GROUPS.findIndex((x) => x.no === no);
   const prev = GROUPS[idx - 1];
   const next = GROUPS[idx + 1];

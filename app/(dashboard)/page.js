@@ -126,7 +126,7 @@ export default function HomePage() {
           }
         >
           <Legend n={data.monthsN} />
-          <BarTrendChart data={data.trendDT} heightPx={180} gap="6px" maxBarWidth={34} valueFontSize={11} labelFontSize={11.5} />
+          <BarTrendChart data={data.trendDT} heightPx={180} gap="6px" maxBarWidth={14} valueFontSize={11} labelFontSize={11.5} />
         </SectionCard>
 
         <SectionCard
@@ -139,12 +139,12 @@ export default function HomePage() {
           }
         >
           <Legend n={data.monthsN} />
-          <BarTrendChart data={data.trendLN} heightPx={180} gap="6px" maxBarWidth={34} valueFontSize={11} labelFontSize={11.5} />
+          <BarTrendChart data={data.trendLN} heightPx={180} gap="6px" maxBarWidth={14} valueFontSize={11} labelFontSize={11.5} />
         </SectionCard>
       </section>
 
       <section>
-        <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 12 }}>Mở nhanh báo cáo</h2>
+        <h2 className="sec__title">Mở nhanh báo cáo</h2>
         <div className="home-links">
           {FEATURES.filter((f) => {
             if (f.href === "/") return false;

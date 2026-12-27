@@ -63,7 +63,7 @@ function MiniBar({ data, labels, color, height = 120 }) {
   const max = Math.max(...data.map(Math.abs), 0.001);
   const [ref, W] = useChartWidth(320, 240);
   const step = W / data.length;
-  const barW = Math.min(step * 0.62, 44);
+  const barW = Math.min(step * 0.4, 18);
   const hasNeg = data.some((v) => v < 0);
   const zeroY = hasNeg ? height * 0.6 : height;
   return (
@@ -75,7 +75,7 @@ function MiniBar({ data, labels, color, height = 120 }) {
         const y = v >= 0 ? zeroY - barH : zeroY;
         return (
           <g key={i}>
-            <rect x={x} y={y} width={barW} height={Math.max(barH, 2)} fill={v < 0 ? "var(--chart-red)" : softOf(color)} rx={8} />
+            <rect x={x} y={y} width={barW} height={Math.max(barH, 2)} fill={v < 0 ? "var(--chart-red)" : softOf(color)} rx={Math.min(barW, Math.max(barH, 2)) / 2} />
             <text x={x + barW / 2} y={y - 4} fontSize="11" fill="var(--text-dim)" textAnchor="middle" fontWeight="500" className="mono">
               {pFmt(v)}
             </text>
@@ -158,7 +158,7 @@ function ConsolidatedTrend({ rows }) {
   const H = 240, top = 26, base = 206;
   const max = Math.max(...rows.map((m) => m.revenue), 0.001);
   const step = W / rows.length;
-  const barW = Math.min(step * 0.5, 64);
+  const barW = Math.min(step * 0.4, 20);
   const y = (v) => base - (v / max) * (base - top);
   const cx = (i) => i * step + step / 2;
   return (
@@ -166,7 +166,7 @@ function ConsolidatedTrend({ rows }) {
       <line x1={0} x2={W} y1={base} y2={base} stroke="var(--border)" />
       {rows.map((m, i) => (
         <g key={m.label}>
-          <rect x={cx(i) - barW / 2} y={y(m.revenue)} width={barW} height={base - y(m.revenue)} fill="var(--data-soft)" rx={14} />
+          <rect x={cx(i) - barW / 2} y={y(m.revenue)} width={barW} height={base - y(m.revenue)} fill="var(--data-soft)" rx={barW / 2} />
           <text x={cx(i)} y={y(m.revenue) - 8} fontSize="12.5" fill="var(--text)" textAnchor="middle" fontWeight="600" className="mono">{pFmt(m.revenue)}</text>
           <text x={cx(i)} y={H - 12} fontSize="12" fill="var(--text-dim)" textAnchor="middle">{m.label}</text>
         </g>

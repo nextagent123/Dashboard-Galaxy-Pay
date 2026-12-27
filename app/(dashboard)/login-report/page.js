@@ -1,5 +1,6 @@
 "use client";
 
+import PageTitle from "@/components/ui/PageTitle";
 import { useEffect, useState, useMemo } from "react";
 
 /* ─── helpers ─── */
@@ -154,7 +155,7 @@ export default function LoginReportPage() {
         display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 16,
       }}>
         <div>
-          <h1 style={{ fontSize: 26, fontWeight: 600, color: "var(--text)", margin: 0 }}>Báo cáo đăng nhập</h1>
+          <PageTitle>Báo cáo đăng nhập</PageTitle>
           <p style={{ fontSize: 13, color: "var(--text-dim)", margin: "6px 0 0" }}>
             Tần suất đăng nhập của các user — {months.map(monthLabel).join(" & ")}
           </p>
