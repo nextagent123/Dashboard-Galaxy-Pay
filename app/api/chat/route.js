@@ -1,10 +1,11 @@
 import { getLocalAnswer } from "@/lib/localChat";
+import { aboutEmma } from "@/lib/emma";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import {
   getKnowledge,
   fetchLiveContext,
   buildSystemPrompt,
-  RESTRICTED_SYSTEM_PROMPT,
+  buildRestrictedPrompt,
   getEnv,
   GROQ_FALLBACK_MODELS,
   GROQ_DEPRECATED,
@@ -193,23 +194,27 @@ function workersAIStreamResponse(aiStream) {
 
 export async function POST(request) {
   try {
-    const { messages, restricted } = await request.json();
+    const { messages, restricted, you: asked } = await request.json();
+    const you = ["anh", "chị"].includes(asked) ? asked : "anh/chị";
     const sanitized = (Array.isArray(messages) ? messages : [])
       .filter((m) => m && typeof m.content === "string" && m.content.trim())
       .map((m) => ({ role: m.role === "assistant" ? "assistant" : "user", content: m.content.slice(0, 4000) }));
     const recent = sanitized.slice(-10);
     const lastMsg = recent[recent.length - 1]?.content || "";
 
+    const about = aboutEmma(lastMsg, you);
+    if (about) return localResponse(about);
+
     let systemPrompt;
     if (restricted) {
-      systemPrompt = RESTRICTED_SYSTEM_PROMPT;
+      systemPrompt = buildRestrictedPrompt(you);
     } else {
       const baseUrl = new URL(request.url).origin;
       const [knowledge, liveData] = await Promise.all([
         getKnowledge(),
         fetchLiveContext(lastMsg, baseUrl),
       ]);
-      systemPrompt = buildSystemPrompt(knowledge, liveData);
+      systemPrompt = buildSystemPrompt(knowledge, liveData, you);
     }
 
     const [groqResult, aiStream] = await Promise.all([
@@ -224,7 +229,7 @@ export async function POST(request) {
       return workersAIStreamResponse(aiStream);
     }
 
-    const answer = getLocalAnswer(lastMsg);
+    const answer = getLocalAnswer(lastMsg, { you, restricted });
     return localResponse(answer);
   } catch {
     return Response.json(
