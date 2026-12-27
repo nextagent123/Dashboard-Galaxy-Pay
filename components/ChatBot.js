@@ -1,25 +1,26 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, useTransition } from "react";
+import { flushSync } from "react-dom";
+import { useRouter } from "next/navigation";
 import { canListen, canSpeak, hasVietnameseVoice, missingVoiceHelp, primeSpeech, isIOS, isTouch, recognitionClass, recognitionErrorText, speak, stopSpeaking } from "@/lib/voice";
+import { EMMA, EMMA_ROLE, callOf } from "@/lib/emma";
 import { useAuth } from "./AuthProvider";
+import { useVisibleNav } from "./Sidebar";
+import EmmaHome, { PathIcon } from "./chat/EmmaHome";
+import EmmaRing, { EMMA_STATES } from "./chat/EmmaRing";
+import "./chat/chat.css";
 
 const SUGGESTIONS = [
-  { title: "Tổng quan kinh doanh", sub: "Lũy kế năm nay đến đâu?", prompt: "Tổng quan kinh doanh", icon: ["M3 3v18h18", "M7 15l4-4 3 3 5-6"] },
-  { title: "Tiến độ KPI", sub: "GMV, doanh thu, lợi nhuận", prompt: "Tiến độ KPI", icon: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z", "M12 12h.01"] },
-  { title: "Biểu phí dịch vụ", sub: "Các dịch vụ của Galaxy Pay", prompt: "Biểu phí dịch vụ", icon: ["M6 3h12v18l-3-2-3 2-3-2-3 2V3Z", "M9 8h6M9 12h6"] },
-  { title: "SoftPOS là gì?", sub: "Khác POS truyền thống ra sao", prompt: "SoftPOS là gì?", icon: ["M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z", "M11 18h2"] },
+  { title: "Tổng quan kinh doanh", sub: "Lũy kế năm nay đến đâu?", prompt: "Tổng quan kinh doanh" },
+  { title: "Tiến độ KPI", sub: "GMV, doanh thu, lợi nhuận", prompt: "Tiến độ KPI" },
+  { title: "Biểu phí dịch vụ", sub: "Các dịch vụ của Galaxy Pay", prompt: "Biểu phí dịch vụ" },
+  { title: "SoftPOS là gì?", sub: "Khác POS truyền thống ra sao", prompt: "SoftPOS là gì?" },
 ];
 
-const AVATAR = "/chatbot-ai.jpg";
-
-function PathIcon({ paths, size = 17 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {paths.map((d) => <path key={d} d={d} />)}
-    </svg>
-  );
-}
+// Khung chat thu về góc: chỉ dùng transform và opacity.
+const MOVE = { duration: 400, easing: "cubic-bezier(0.22, 0.8, 0.24, 1)" };
+const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function renderMarkdown(text) {
   if (!text) return null;
@@ -133,15 +134,6 @@ function inlineFormat(text) {
   return parts;
 }
 
-function SparkleIcon({ size = 14, className }) {
-  return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2z" />
-      <path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z" opacity="0.7" />
-    </svg>
-  );
-}
-
 function CopyButton({ text }) {
   const [copied, setCopied] = useState(false);
   async function copy() {
@@ -168,9 +160,18 @@ const NO_SPEECH_MS = 8000; // bật micro mà chưa nghe thấy gì
 const MAX_LISTEN_MS = 60000;
 
 export default function ChatBot() {
-  const { allowedRoutes } = useAuth();
+  const { user, allowedRoutes } = useAuth();
+  const call = callOf(user);
+  const sections = useVisibleNav();
+  const router = useRouter();
+  const [opening, startOpening] = useTransition();
   const restricted = !!allowedRoutes;
-  const [open, setOpen] = useState(false);
+  // closed: chỉ còn nút ở góc; center: khung chào giữa màn hình; corner: khung chat ở góc.
+  const [view, setView] = useState("closed");
+  const open = view !== "closed";
+  const center = view === "center";
+  const panelRef = useRef(null);
+  const launcherRef = useRef(null);
   const [expanded, setExpanded] = useState(false);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
@@ -228,7 +229,9 @@ export default function ChatBot() {
 
   useEffect(() => {
     // Điện thoại: không tự bật bàn phím che mất khung chat.
-    if (open && !isTouch()) inputRef.current?.focus();
+    if (!open) return;
+    if (isTouch()) panelRef.current?.focus({ preventScroll: true });
+    else inputRef.current?.focus();
   }, [open]);
 
   useEffect(() => {
@@ -266,7 +269,10 @@ export default function ChatBot() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history, restricted }),
+        body: JSON.stringify({
+          messages: history.map(({ role, content }) => ({ role, content })),
+          restricted,
+        }),
         signal: controller.signal,
       });
 
@@ -350,6 +356,7 @@ export default function ChatBot() {
     }
     if (autoSpeak) primeSpeech();
     setInput("");
+    setVoiceNote("");
     send([...messages, { role: "user", content: text }]);
   }
 
@@ -456,6 +463,72 @@ export default function ChatBot() {
     }
   }
 
+  // Khung chào thu nhỏ về góc (toCorner) hoặc về hẳn nút Emma.
+  function leaveCenter(toCorner) {
+    const el = panelRef.current;
+    const from = el?.getBoundingClientRect();
+    if (toCorner) {
+      flushSync(() => setView("corner"));
+      if (!from || calm() || innerWidth <= 640) return;
+      const to = el.getBoundingClientRect();
+      el.animate(
+        [
+          { transformOrigin: "0 0", transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})` },
+          { transformOrigin: "0 0", transform: "none" },
+        ],
+        MOVE
+      );
+      return;
+    }
+    const done = () => {
+      flushSync(() => setView("closed"));
+      launcherRef.current?.focus({ preventScroll: true });
+    };
+    if (!from || calm()) return done();
+    const dx = innerWidth - 50 - (from.left + from.width / 2);
+    const dy = innerHeight - 50 - (from.top + from.height / 2);
+    el.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${dx}px, ${dy}px) scale(0.08)`, opacity: 0 }], { ...MOVE, fill: "forwards" }).onfinish = done;
+  }
+
+  function closePanel() {
+    stopVoice();
+    if (center) leaveCenter(false);
+    else {
+      flushSync(() => setView("closed"));
+      launcherRef.current?.focus({ preventScroll: true });
+    }
+  }
+
+  function openPage(item) {
+    if (loading) return;
+    stopVoice();
+    setVoiceNote("");
+    setInput("");
+    setMessages((prev) => [
+      ...prev,
+      { role: "user", content: `Mở ${item.label}` },
+      { role: "assistant", content: `Dạ, em mở ${item.label} cho ${call.you} ngay ạ.`, nav: { label: item.label, icon: item.icon } },
+    ]);
+    startOpening(() => router.push(item.href));
+    if (center) leaveCenter(true);
+  }
+
+  // Khung ở giữa màn hình: Esc để đóng, Tab chạy vòng bên trong khung.
+  function onPanelKey(e) {
+    if (!center) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closePanel();
+    } else if (e.key === "Tab") {
+      const list = [...panelRef.current.querySelectorAll("button:not(:disabled), textarea")].filter((x) => x.offsetParent);
+      const edge = e.shiftKey ? list[0] : list[list.length - 1];
+      if (document.activeElement === edge || document.activeElement === panelRef.current) {
+        e.preventDefault();
+        (e.shiftKey ? list[list.length - 1] : list[0])?.focus();
+      }
+    }
+  }
+
   function toggleAutoSpeak() {
     const next = !autoSpeak;
     setAutoSpeak(next);
@@ -479,37 +552,101 @@ export default function ChatBot() {
   const waitingFirstToken = loading && messages[messages.length - 1]?.role !== "assistant";
 
   const lastAssistant = messages.map((m) => m.role).lastIndexOf("assistant");
+  const welcome = center && isEmpty;
+  const state = listening ? "listening" : loading ? "thinking" : speakingIdx != null ? "speaking" : "ready";
+
+  const composer = (
+    <div className="cb-composer-wrap">
+      <form className="cb-composer" onSubmit={handleSend}>
+        <textarea
+          ref={inputRef}
+          rows={1}
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={onKeyDown}
+          placeholder={listening ? "Em đang nghe ạ…" : center ? "Gõ hoặc nói với Emma…" : "Nhắn cho Emma…"}
+          className="cb-textarea"
+          aria-label="Nội dung tin nhắn"
+        />
+        {canListen() && !loading && (
+          <button
+            type="button"
+            className={`cb-mic-btn${listening ? " cb-mic-btn--on" : ""}`}
+            onClick={toggleListen}
+            aria-pressed={listening}
+            aria-label={listening ? "Nói xong, gửi câu hỏi" : "Nói bằng giọng nói"}
+            title={listening ? "Nói xong, gửi câu hỏi" : "Nói bằng giọng nói"}
+          >
+            {listening ? (
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" /></svg>
+            ) : (
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8" /></svg>
+            )}
+          </button>
+        )}
+        {loading ? (
+          <button type="button" className="cb-send-btn cb-send-btn--stop" onClick={stop} aria-label="Dừng trả lời" title="Dừng">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" /></svg>
+          </button>
+        ) : (
+          <button type="submit" className="cb-send-btn" disabled={!input.trim()} aria-label="Gửi" title="Gửi">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+          </button>
+        )}
+      </form>
+      {(listening || voiceNote) && (
+        <div className={`cb-voice-note${voiceNote ? " cb-voice-note--err" : ""}`} role="status">
+          {listening ? (
+            <>
+              Đang nghe… nói xong em tự gửi, hoặc bấm nút đỏ để gửi ngay
+            </>
+          ) : (
+            voiceNote
+          )}
+        </div>
+      )}
+      <div className="cb-disclaimer">AI có thể nhầm lẫn, hãy đối chiếu số liệu quan trọng trên báo cáo.</div>
+    </div>
+  );
 
   return (
     <>
       {!open && (
-        <button className="cb-launcher" onClick={() => { if (isIOS()) primeSpeech(); setOpen(true); }} aria-label="Mở Trợ lý AI">
-          <span className="cb-launcher__avatar">
-            <img src={AVATAR} alt="" width="40" height="40" />
-          </span>
+        <button ref={launcherRef} className="cb-launcher" onClick={() => { if (isIOS()) primeSpeech(); setView("corner"); }} aria-label={`Mở ${EMMA}, ${EMMA_ROLE}`}>
+          <EmmaRing size={48} />
           <span className="cb-launcher__text">
-            <span className="cb-launcher__title">
-              Trợ lý AI
-            </span>
-            <span className="cb-launcher__sub">Hỏi số liệu & kiến thức</span>
+            <span className="cb-launcher__title">{EMMA}</span>
+            <span className="cb-launcher__sub">{EMMA_ROLE}</span>
           </span>
         </button>
       )}
 
+      {center && <div className="cb-backdrop" onClick={closePanel} />}
       {open && (
-        <div className={`cb-panel${expanded ? " cb-panel--expanded" : ""}`} role="dialog" aria-label="Trợ lý Khối Kinh doanh">
+        <div
+          ref={panelRef}
+          className={`cb-panel${center ? " cb-panel--center" : expanded ? " cb-panel--expanded" : ""}${welcome ? " cb-panel--welcome" : ""}`}
+          role="dialog"
+          aria-modal={center || undefined}
+          aria-label={`${EMMA}, ${EMMA_ROLE}`}
+          tabIndex={-1}
+          onKeyDown={onPanelKey}
+        >
           <div className="cb-header">
-            <span className="cb-avatar">
-              <img src={AVATAR} alt="" width="36" height="36" />
-            </span>
-            <div className="cb-header__text">
-              <div className="cb-header__title">Trợ lý Khối Kinh doanh</div>
-              <div className="cb-header__status">
-                <span className="live-dot" /> {loading ? "Đang trả lời…" : "Trực tuyến · AI"}
-              </div>
-            </div>
+            {!welcome && (
+              <>
+                <EmmaRing state={state} size={52} />
+                <div className="cb-header__text">
+                  <div className="cb-header__title">{EMMA}</div>
+                  <div className="cb-header__status">
+                    {EMMA_ROLE}
+                    <span className="em-state" role="status">{EMMA_STATES[state]}</span>
+                  </div>
+                </div>
+              </>
+            )}
             <div className="cb-header__actions">
-              {canSpeak() && (
+              {!welcome && canSpeak() && (
                 <button
                   type="button"
                   className={`cb-icon-btn${autoSpeak ? " cb-icon-btn--on" : ""}`}
@@ -525,25 +662,29 @@ export default function ChatBot() {
                   )}
                 </button>
               )}
-              <button type="button" className="cb-icon-btn" onClick={newChat} aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                className="cb-icon-btn cb-expand-btn"
-                onClick={() => setExpanded((v) => !v)}
-                aria-label={expanded ? "Thu nhỏ" : "Phóng to"}
-                title={expanded ? "Thu nhỏ" : "Phóng to"}
-              >
-                {expanded ? (
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" /></svg>
-                ) : (
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
-                )}
-              </button>
-              <button type="button" className="cb-icon-btn" onClick={() => { stopVoice(); setOpen(false); }} aria-label="Đóng" title="Đóng">
+              {!welcome && (
+                <button type="button" className="cb-icon-btn" onClick={newChat} aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                  </svg>
+                </button>
+              )}
+              {!center && (
+                <button
+                  type="button"
+                  className="cb-icon-btn cb-expand-btn"
+                  onClick={() => setExpanded((v) => !v)}
+                  aria-label={expanded ? "Thu nhỏ" : "Phóng to"}
+                  title={expanded ? "Thu nhỏ" : "Phóng to"}
+                >
+                  {expanded ? (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" /></svg>
+                  ) : (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                  )}
+                </button>
+              )}
+              <button type="button" className="cb-icon-btn" onClick={closePanel} aria-label="Đóng" title="Đóng">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </div>
@@ -551,34 +692,17 @@ export default function ChatBot() {
 
           <div className="cb-body">
             {isEmpty ? (
-              <div>
-                <div className="cb-hero">
-                  <span className="cb-hero__avatar">
-                    <img src={AVATAR} alt="" width="46" height="46" />
-                  </span>
-                  <div className="cb-hero__title">
-                    Xin chào anh/chị!<br />
-                    <span>Em có thể giúp gì hôm nay?</span>
-                  </div>
-                  <div className="cb-hero__sub">
-                    Hỏi em về số liệu kinh doanh, KPI, sản phẩm Galaxy Pay hay bất kỳ chủ đề nào anh/chị cần.
-                  </div>
-                </div>
-                {!restricted && (
-                  <div className="cb-suggestions">
-                    {SUGGESTIONS.map((s) => (
-                      <button key={s.title} type="button" className="cb-suggestion" onClick={() => handleSend(null, s.prompt)}>
-                        <span className="cb-suggestion__icon"><PathIcon paths={s.icon} /></span>
-                        <span className="cb-suggestion__text">
-                          <span className="cb-suggestion__title">{s.title}</span>
-                          <span className="cb-suggestion__sub">{s.sub}</span>
-                        </span>
-                        <svg className="cb-suggestion__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <EmmaHome
+                user={user}
+                sections={sections}
+                questions={restricted ? [] : SUGGESTIONS}
+                state={state}
+                center={center}
+                composer={center ? composer : null}
+                onOpenPage={openPage}
+                onAsk={(q) => handleSend(null, q)}
+                onClose={closePanel}
+              />
             ) : (
               <div className="cb-thread" aria-live="polite">
                 {messages.map((msg, i) =>
@@ -588,13 +712,13 @@ export default function ChatBot() {
                     </div>
                   ) : (
                     <div key={i} className="cb-row">
-                      <span className="cb-avatar cb-avatar--sm"><img src={AVATAR} alt="" width="28" height="28" /></span>
                       <div className="cb-assistant">
-                        <div className="cb-assistant__name">Trợ lý AI</div>
+                        <div className="cb-assistant__name">{EMMA}</div>
                         <div className="cb-assistant__body">
-                          {msg.content ? renderMarkdown(msg.content) : <TypingDots />}
+                          {msg.content ? renderMarkdown(msg.content) : <Thinking />}
                         </div>
-                        {msg.content && !(loading && i === messages.length - 1) && (
+                        {msg.nav && <NavLine nav={msg.nav} busy={opening && i === messages.length - 1} You={call.You} />}
+                        {msg.content && !msg.nav && !(loading && i === messages.length - 1) && (
                           <div className="cb-actions">
                             <CopyButton text={msg.content} />
                             {canSpeak() && (
@@ -631,10 +755,9 @@ export default function ChatBot() {
                 )}
                 {waitingFirstToken && (
                   <div className="cb-row">
-                    <span className="cb-avatar cb-avatar--sm"><img src={AVATAR} alt="" width="28" height="28" /></span>
                     <div className="cb-assistant">
-                      <div className="cb-assistant__name">Trợ lý AI</div>
-                      <TypingDots />
+                      <div className="cb-assistant__name">{EMMA}</div>
+                      <Thinking />
                     </div>
                   </div>
                 )}
@@ -643,68 +766,28 @@ export default function ChatBot() {
             <div ref={bottomRef} />
           </div>
 
-          <div className="cb-composer-wrap">
-            <form className="cb-composer" onSubmit={handleSend}>
-              <textarea
-                ref={inputRef}
-                rows={1}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={onKeyDown}
-                placeholder={listening ? "Em đang nghe, anh/chị nói đi ạ…" : "Hỏi trợ lý AI…"}
-                className="cb-textarea"
-                aria-label="Nội dung tin nhắn"
-              />
-              {canListen() && !loading && (
-                <button
-                  type="button"
-                  className={`cb-mic-btn${listening ? " cb-mic-btn--on" : ""}`}
-                  onClick={toggleListen}
-                  aria-pressed={listening}
-                  aria-label={listening ? "Nói xong, gửi câu hỏi" : "Nói bằng giọng nói"}
-                  title={listening ? "Nói xong, gửi câu hỏi" : "Nói bằng giọng nói"}
-                >
-                  {listening ? (
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" /></svg>
-                  ) : (
-                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8" /></svg>
-                  )}
-                </button>
-              )}
-              {loading ? (
-                <button type="button" className="cb-send-btn cb-send-btn--stop" onClick={stop} aria-label="Dừng trả lời" title="Dừng">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" /></svg>
-                </button>
-              ) : (
-                <button type="submit" className="cb-send-btn" disabled={!input.trim()} aria-label="Gửi" title="Gửi">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
-                </button>
-              )}
-            </form>
-            {(listening || voiceNote) && (
-              <div className={`cb-voice-note${voiceNote ? " cb-voice-note--err" : ""}`} role="status">
-                {listening ? (
-                  <>
-                    <span className="cb-voice-wave" aria-hidden="true"><span /><span /><span /><span /></span>
-                    Đang nghe… nói xong em tự gửi, hoặc bấm nút đỏ để gửi ngay
-                  </>
-                ) : (
-                  voiceNote
-                )}
-              </div>
-            )}
-            <div className="cb-disclaimer">AI có thể nhầm lẫn, hãy đối chiếu số liệu quan trọng trên báo cáo.</div>
-          </div>
+          {!welcome && composer}
         </div>
       )}
     </>
   );
 }
 
-function TypingDots() {
+// Vòng sáng ở đầu khung đã chuyển động nên ở đây chỉ cần chữ.
+function Thinking() {
+  return <span className="cb-thinking">Em đang xử lý ạ…</span>;
+}
+
+// Dòng thao tác mở trang: "Đang mở KPI Khối" rồi "Đã mở KPI Khối".
+function NavLine({ nav, busy, You }) {
   return (
-    <span className="cb-typing" role="status" aria-label="Đang trả lời">
-      <span /><span /><span />
-    </span>
+    <>
+      <div className={`em-nav${busy ? "" : " em-nav--done"}`} role="status">
+        <PathIcon paths={nav.icon} />
+        {busy ? "Đang mở" : "Đã mở"} {nav.label}
+        {!busy && <PathIcon paths={["M20 6 9 17l-5-5"]} size={15} />}
+      </div>
+      {!busy && <div className="cb-assistant__body">{You} cần em xem giúp số liệu nào ở trang này không ạ?</div>}
+    </>
   );
 }
