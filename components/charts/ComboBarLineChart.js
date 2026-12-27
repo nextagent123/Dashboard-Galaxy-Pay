@@ -4,7 +4,7 @@ import { softOf } from "@/components/charts/chartColors";
 
 import { fromPoints } from "@/components/charts/smoothPath";
 import { useState } from "react";
-import { vnInt, vnTy } from "@/lib/format";
+import { vn, vnInt, vnTy } from "@/lib/format";
 import ChartTooltip from "./ChartTooltip";
 import useChartWidth from "./useChartWidth";
 
@@ -60,7 +60,7 @@ export default function ComboBarLineChart({ labels, gtgd, slgd, accent, header =
               <rect x={barX(i)} y={barY(v)} width={barW} height={bh} fill={softOf(accent)} opacity={hover === i ? 0.8 : 1} rx={barW / 2} style={{ transition: "opacity 0.15s" }} />
               {v > 0 && (
                 <text x={barX(i) + barW / 2} y={ly} fontSize={11.5 * fontScale} fontWeight={600} fill={lc} textAnchor="middle" className="mono">
-                  {v >= 1 ? v.toFixed(1) : (v * 1000).toFixed(0) + "tr"}
+                  {v >= 1 ? vn(v, 1) : (v * 1000).toFixed(0) + "tr"}
                 </text>
               )}
             </g>

@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "./AuthProvider";
 import { isOn, useVisibleNav } from "./Sidebar";
 import Icon from "./ui/Icon";
+import PageShow, { canShow } from "./show/PageShow";
 import logo from "../public/galaxy-pay-logo.webp";
 
 const THEME_KEY = "gpTheme";
@@ -227,6 +228,7 @@ export default function Topbar({ onMenu, sidebarHidden, onShowSidebar }) {
   const { user, isAdmin, openUserAdmin, logout } = useAuth();
   const sections = useVisibleNav();
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [showOn, setShowOn] = useState(""); // đường dẫn trang đang trình chiếu
 
   useEffect(() => {
     const onKey = (e) => {
@@ -288,6 +290,14 @@ export default function Topbar({ onMenu, sidebarHidden, onShowSidebar }) {
         </button>
 
         <div className="topbar__actions">
+          {canShow(pathname) && (
+            <button className="topbar__show" onClick={() => setShowOn(pathname)} aria-label="Trình chiếu báo cáo này" title="Trình chiếu báo cáo này">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 4h18M4.5 4v11.5h15V4M12 15.5v4M8.5 20h7" /><path d="M10.5 7.5V12l3.7-2.25z" />
+              </svg>
+              <span>Trình chiếu</span>
+            </button>
+          )}
           {isAdmin && (
             <button className="icon-btn topbar__admin" onClick={openUserAdmin} aria-label="Quản lý tài khoản" title="Quản lý tài khoản">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -311,6 +321,7 @@ export default function Topbar({ onMenu, sidebarHidden, onShowSidebar }) {
           </button>
         </div>
       </header>
+      {showOn && showOn === pathname && <PageShow name={current?.label || "Báo cáo"} section={sectionLabel} onClose={() => setShowOn("")} />}
       {paletteOpen && <CommandPalette sections={sections} onClose={() => setPaletteOpen(false)} />}
     </>
   );

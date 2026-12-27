@@ -78,7 +78,7 @@ export default function ProductPage() {
       )}
 
       {groups.map((p) => (
-        <section key={p.key} style={{ background: "var(--card-bg)", border: "none", borderRadius: 24, padding: "26px 28px", display: "flex", flexDirection: "column", gap: 22 }}>
+        <section key={p.key} data-show={p.name} style={{ background: "var(--card-bg)", border: "none", borderRadius: 24, padding: "26px 28px", display: "flex", flexDirection: "column", gap: 22 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             <div style={{ width: 44, height: 44, borderRadius: 20, background: p.accent, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, color: "#fff", fontSize: 14, }}>{p.code}</div>
             <div>

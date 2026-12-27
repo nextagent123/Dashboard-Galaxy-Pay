@@ -143,7 +143,7 @@ export default function HomePage() {
         </SectionCard>
       </section>
 
-      <section>
+      <section data-show="off">
         <h2 className="sec__title">Mở nhanh báo cáo</h2>
         <div className="home-links">
           {FEATURES.filter((f) => {

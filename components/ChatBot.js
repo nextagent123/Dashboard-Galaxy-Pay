@@ -3,8 +3,9 @@
 import { useState, useRef, useEffect, useCallback, useEffectEvent, useTransition } from "react";
 import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
-import { canListen, canSpeak, hasVietnameseVoice, missingVoiceHelp, primeSpeech, isIOS, isTouch, recognitionClass, recognitionErrorText, speak, stopSpeaking } from "@/lib/voice";
+import { VOICE_LANG, canListen, canSpeak, hasVoice, missingVoiceHelp, primeSpeech, isIOS, isTouch, recognitionClass, recognitionErrorText, speak, stopSpeaking } from "@/lib/voice";
 import { findNav } from "@/lib/chatNav";
+import { EN_TEXT, enName, findNavEn, isEnglish } from "@/lib/chatEn";
 import { EMMA, EMMA_ROLE, callOf, topPages } from "@/lib/emma";
 import { useAuth } from "./AuthProvider";
 import { useVisibleNav } from "./Sidebar";
@@ -156,20 +157,24 @@ function CopyButton({ text }) {
   );
 }
 
+const VOICE_EN = VOICE_LANG.startsWith("en");
+const EN_NOTE = VOICE_EN ? " tiếng Anh" : "";
+// Chỉ đọc thành tiếng những câu đúng ngôn ngữ của giọng đọc.
+const speakable = (lang) => (VOICE_EN ? lang === "en" : lang !== "en");
 const QUIET_MS = 2000; // im lặng sau khi đã nói → coi như nói xong
 const NO_SPEECH_MS = 8000; // bật micro mà chưa nghe thấy gì
 const MAX_LISTEN_MS = 60000;
 
 export default function ChatBot() {
-  const { user, allowedRoutes, justLoggedIn, greeted } = useAuth();
+  const { user, allowedRoutes } = useAuth();
   const call = callOf(user);
   const sections = useVisibleNav();
   const router = useRouter();
   const [opening, startOpening] = useTransition();
   const restricted = !!allowedRoutes;
   // closed: chỉ còn nút ở góc; center: khung chào giữa màn hình; corner: khung chat ở góc.
-  const [view, setView] = useState(justLoggedIn ? "center" : "closed");
-  useEffect(() => greeted(), [greeted]);
+  // Khung chào hiện mỗi lần đăng nhập hoặc tải lại trang; chuyển giữa các báo cáo thì không.
+  const [view, setView] = useState("center");
   const open = view !== "closed";
   const center = view === "center";
   const [messages, setMessages] = useState([]);
@@ -190,7 +195,7 @@ export default function ChatBot() {
   const [speakingIdx, setSpeakingIdx] = useState(null);
   const [autoSpeak, setAutoSpeak] = useState(() => {
     try {
-      return localStorage.getItem("gpChatAutoSpeak") === "1";
+      return canSpeak() && localStorage.getItem("gpChatAutoSpeak") === "1";
     } catch {
       return false;
     }
@@ -207,7 +212,7 @@ export default function ChatBot() {
     setSpeakingIdx(idx);
     if (!voiceWarnedRef.current) {
       voiceWarnedRef.current = true;
-      hasVietnameseVoice().then((ok) => {
+      hasVoice().then((ok) => {
         if (!ok) setVoiceNote(missingVoiceHelp());
       });
     }
@@ -261,6 +266,7 @@ export default function ChatBot() {
   }
 
   async function send(history) {
+    const lang = history[history.length - 1].lang;
     setMessages(history);
     setLoading(true);
 
@@ -276,6 +282,7 @@ export default function ChatBot() {
           messages: history.map(({ role, content }) => ({ role, content })),
           restricted,
           you: call.you,
+          lang,
         }),
         signal: controller.signal,
       });
@@ -296,12 +303,12 @@ export default function ChatBot() {
         const snapshot = assistantText;
         setMessages((prev) => {
           const next = [...prev];
-          next[next.length - 1] = { role: "assistant", content: snapshot };
+          next[next.length - 1] = { role: "assistant", content: snapshot, lang };
           return next;
         });
       };
 
-      setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
+      setMessages((prev) => [...prev, { role: "assistant", content: "", lang }]);
 
       while (true) {
         const { done, value } = await reader.read();
@@ -329,7 +336,7 @@ export default function ChatBot() {
       }
       if (rafId) cancelAnimationFrame(rafId);
       flushUpdate();
-      if (assistantText && (voiceTurnRef.current || autoSpeakRef.current)) speakMsg(history.length, assistantText);
+      if (assistantText && speakable(lang) && (voiceTurnRef.current || autoSpeakRef.current)) speakMsg(history.length, assistantText);
     } catch (err) {
       if (err.name === "AbortError") {
         if (!assistantText) {
@@ -358,23 +365,25 @@ export default function ChatBot() {
       recRef.current?.cancel();
       voiceTurnRef.current = false;
     }
-    if (autoSpeak) primeSpeech();
+    // Nói bằng micro hoặc gõ tiếng Anh thì cả lượt đó dùng tiếng Anh.
+    const lang = (viaVoice && VOICE_EN) || isEnglish(text) ? "en" : undefined;
+    if (autoSpeak && speakable(lang)) primeSpeech();
     setInput("");
     setVoiceNote("");
-    const nav = findNav(text, sections, messages[messages.length - 1]?.options);
+    const nav = (lang && findNavEn(text, sections)) || findNav(text, sections, messages[messages.length - 1]?.options);
     if (nav) {
       voiceTurnRef.current = false;
-      if (nav.kind === "open") return openPage(nav.item, text, viaVoice);
+      if (nav.kind === "open") return openPage(nav.item, text, viaVoice, lang);
       const blocked = nav.kind === "blocked";
       const options = nav.items.length ? nav.items : topPages(sections);
-      const content = blocked
+      const content = lang ? EN_TEXT[nav.kind] : blocked
         ? `Dạ, tài khoản của ${call.you} không mở được trang này ạ. ${call.You} có thể xem các trang dưới đây.`
         : `Dạ, ${call.you} muốn em mở trang nào ạ?`;
-      setMessages([...messages, { role: "user", content: text }, { role: "assistant", content, options }]);
-      if (viaVoice || autoSpeak) speakMsg(messages.length + 1, content);
+      setMessages([...messages, { role: "user", content: text, lang }, { role: "assistant", content, options, lang }]);
+      if (speakable(lang) && (viaVoice || autoSpeak)) speakMsg(messages.length + 1, content);
       return;
     }
-    send([...messages, { role: "user", content: text }]);
+    send([...messages, { role: "user", content: text, lang }]);
   }
 
   function regenerate() {
@@ -385,7 +394,7 @@ export default function ChatBot() {
     send(messages.slice(0, lastUser + 1));
   }
 
-  // Bấm micro: nói tiếng Việt, chữ hiện dần trong ô nhập, nói xong tự gửi và đọc câu trả lời.
+  // Bấm micro: nói tiếng Anh (VOICE_LANG), chữ hiện dần trong ô nhập, nói xong tự gửi và đọc câu trả lời.
   // iPhone có thể không báo "nghe xong", nên tự đếm khoảng lặng và tắt micro
   // ngay khi bấm, không chờ trình duyệt.
   function toggleListen() {
@@ -404,7 +413,7 @@ export default function ChatBot() {
     setVoiceNote("");
     const base = input.trim();
     const rec = new Rec();
-    rec.lang = "vi-VN";
+    rec.lang = VOICE_LANG;
     rec.interimResults = true;
     rec.continuous = false;
     rec.maxAlternatives = 1;
@@ -516,18 +525,18 @@ export default function ChatBot() {
     }
   }
 
-  function openPage(item, asked, viaVoice = false) {
+  function openPage(item, asked, viaVoice = false, lang) {
     if (loading) return;
     stopVoice();
     setVoiceNote("");
     setInput("");
-    const content = `Dạ, em mở ${item.label} cho ${call.you} ngay ạ.`;
+    const content = lang ? EN_TEXT.open(item) : `Dạ, em mở ${item.label} cho ${call.you} ngay ạ.`;
     setMessages([
       ...messages,
-      { role: "user", content: asked || `Mở ${item.label}` },
-      { role: "assistant", content, nav: { label: item.label, icon: item.icon } },
+      { role: "user", content: asked || `Mở ${item.label}`, lang },
+      { role: "assistant", content, lang, nav: { label: lang ? enName(item).replace(/^the /, "") : item.label, icon: item.icon, lang } },
     ]);
-    if (viaVoice || (asked && autoSpeak)) speakMsg(messages.length + 1, content);
+    if (speakable(lang) && (viaVoice || (asked && autoSpeak))) speakMsg(messages.length + 1, content);
     startOpening(() => router.push(item.href));
     if (center) leaveCenter(true);
   }
@@ -587,7 +596,7 @@ export default function ChatBot() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={onKeyDown}
-          placeholder={listening ? "Em đang nghe ạ…" : center ? "Gõ hoặc nói với Emma…" : "Nhắn cho Emma…"}
+          placeholder={listening ? VOICE_EN ? "Em đang nghe tiếng Anh…" : "Em đang nghe ạ…" : center && canListen() ? (VOICE_EN ? "Gõ chữ, hoặc nói tiếng Anh…" : "Gõ hoặc nói với Emma…") : "Nhắn cho Emma…"}
           className="cb-textarea"
           aria-label="Nội dung tin nhắn"
         />
@@ -597,8 +606,8 @@ export default function ChatBot() {
             className={`cb-mic-btn${listening ? " cb-mic-btn--on" : ""}`}
             onClick={toggleListen}
             aria-pressed={listening}
-            aria-label={listening ? "Nói xong, gửi câu hỏi" : "Nói bằng giọng nói"}
-            title={listening ? "Nói xong, gửi câu hỏi" : "Nói bằng giọng nói"}
+            aria-label={listening ? "Nói xong, gửi câu hỏi" : VOICE_EN ? "Nói tiếng Anh với Emma" : "Nói bằng giọng nói"}
+            title={listening ? "Nói xong, gửi câu hỏi" : VOICE_EN ? "Nói tiếng Anh với Emma" : "Nói bằng giọng nói"}
           >
             {listening ? (
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" /></svg>
@@ -621,7 +630,7 @@ export default function ChatBot() {
         <div className={`cb-voice-note${voiceNote ? " cb-voice-note--err" : ""}`} role="status">
           {listening ? (
             <>
-              Đang nghe… nói xong em tự gửi, hoặc bấm nút đỏ để gửi ngay
+              {VOICE_EN ? "Đang nghe tiếng Anh" : "Đang nghe"}… nói xong em tự gửi, hoặc bấm nút đỏ để gửi ngay
             </>
           ) : (
             voiceNote
@@ -674,8 +683,8 @@ export default function ChatBot() {
                   className={`cb-icon-btn${autoSpeak ? " cb-icon-btn--on" : ""}`}
                   onClick={toggleAutoSpeak}
                   aria-pressed={autoSpeak}
-                  aria-label={autoSpeak ? "Tắt tự đọc câu trả lời" : "Bật tự đọc câu trả lời"}
-                  title={autoSpeak ? "Đang tự đọc câu trả lời · bấm để tắt" : "Tự đọc câu trả lời"}
+                  aria-label={autoSpeak ? `Tắt tự đọc câu trả lời${EN_NOTE}` : `Bật tự đọc câu trả lời${EN_NOTE}`}
+                  title={autoSpeak ? `Đang tự đọc câu trả lời${EN_NOTE}, bấm để tắt` : `Tự đọc câu trả lời${EN_NOTE}`}
                 >
                   {autoSpeak ? (
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /></svg>
@@ -753,7 +762,7 @@ export default function ChatBot() {
                         {msg.content && !msg.nav && !msg.options && !(loading && i === messages.length - 1) && (
                           <div className="cb-actions">
                             <CopyButton text={msg.content} />
-                            {canSpeak() && (
+                            {canSpeak() && speakable(msg.lang) && (
                               <button
                                 type="button"
                                 className={`cb-action-btn${speakingIdx === i ? " cb-action-btn--on" : ""}`}
@@ -816,10 +825,10 @@ function NavLine({ nav, busy, You }) {
     <>
       <div className={`em-nav${busy ? "" : " em-nav--done"}`} role="status">
         <PathIcon paths={nav.icon} />
-        {busy ? "Đang mở" : "Đã mở"} {nav.label}
+        {nav.lang ? (busy ? "Opening" : "Opened") : busy ? "Đang mở" : "Đã mở"} {nav.label}
         {!busy && <PathIcon paths={["M20 6 9 17l-5-5"]} size={15} />}
       </div>
-      {!busy && <div className="cb-assistant__body">{You} cần em xem giúp số liệu nào ở trang này không ạ?</div>}
+      {!busy && <div className="cb-assistant__body">{nav.lang ? "Would you like me to look up any figures on this page?" : `${You} cần em xem giúp số liệu nào ở trang này không ạ?`}</div>}
     </>
   );
 }

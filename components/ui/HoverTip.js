@@ -16,11 +16,13 @@ export default function HoverTip() {
   useEffect(() => {
     let el = null;
     let block = false;
+    let byFocus = false; // khung mở bằng phím Tab thì rời focus mới đóng
     const hide = () => {
       el = null;
       setNow(null);
     };
-    const show = (node, x, y) => {
+    const show = (node, x, y, focused = false) => {
+      byFocus = focused;
       if (node !== el) {
         el = node;
         try {
@@ -57,10 +59,10 @@ export default function HoverTip() {
       const n = find(e);
       if (!n || !n.matches(":focus-visible")) return;
       const r = n.getBoundingClientRect();
-      show(n, r.left + r.width / 2, r.top);
+      show(n, r.left + r.width / 2, r.top, true);
     };
     const key = (e) => e.key === "Escape" && hide();
-    const on = [["pointermove", move], ["pointerdown", down], ["click", click], ["focusin", focus], ["focusout", hide], ["scroll", hide], ["dragstart", hide], ["keydown", key]];
+    const on = [["pointermove", move], ["pointerdown", down], ["click", click], ["focusin", focus], ["focusout", () => byFocus && hide()], ["scroll", hide], ["dragstart", hide], ["keydown", key]];
     on.forEach(([k, f]) => document.addEventListener(k, f, true));
     document.documentElement.addEventListener("mouseleave", hide);
     return () => {

@@ -3,6 +3,7 @@
 import { fillOf } from "@/components/charts/chartColors";
 
 import { fromPoints } from "@/components/charts/smoothPath";
+import { tip } from "@/components/ui/HoverTip";
 import useChartWidth from "@/components/charts/useChartWidth";
 import { useAuth } from "@/components/AuthProvider";
 import { ReportHeader, DateBadge } from "@/components/ui/PageHeader";
@@ -443,6 +444,7 @@ function RevenueChart() {
 
     els.push(<text key={`x${i}`} x={x + bw / 2} y={mt + ph + 22} fill="var(--text-dim)" textAnchor="middle" fontSize="11.5" fontFamily="inherit">{M[i]}</text>);
     els.push(<text key={`v${i}`} x={x + bw / 2} y={baseY - 5} fill="var(--text-dimmer)" textAnchor="middle" fontSize="11" fontWeight="500" fontFamily="inherit">{fv(REV_TOTAL[i])}</text>);
+    els.push(<rect key={`h${i}`} x={ml + i * gw} y={mt} width={gw} height={ph + mb} fill="transparent" {...tip({ t: MF[i], rows: [["Doanh thu", `${fv(REV_TOTAL[i])} tỷ`], ...SERIES.map((s, n) => [s.name, `${fv(vals[n])} tỷ`])] })} />);
   }
 
   return <svg ref={ref} viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", display: "block" }}>{els}</svg>;
@@ -478,6 +480,7 @@ function GPChart() {
     els.push(<path key={`b${i}`} d={roundedTop(x, y, bw, h, bw / 2)} fill={above ? "var(--chart-green)" : "var(--data-soft)"} />);
     els.push(<text key={`x${i}`} x={x + bw / 2} y={mt + ph + 20} fill="var(--text-dim)" textAnchor="middle" fontSize="11.5" fontFamily="inherit">{M[i]}</text>);
     els.push(<text key={`v${i}`} x={x + bw / 2} y={y - 4} fill="var(--text-dimmer)" textAnchor="middle" fontSize="11" fontWeight="500" fontFamily="inherit">{fv(v)}</text>);
+    els.push(<rect key={`h${i}`} x={ml + i * gw} y={mt} width={gw} height={ph + mb} fill="transparent" {...tip({ t: MF[i], rows: [["Lợi nhuận gộp", `${fv(v)} tỷ`], ["Trung bình tháng", `${fv(avgVal)} tỷ`]] })} />);
   }
 
   return <svg ref={ref} viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", display: "block" }}>{els}</svg>;
@@ -522,6 +525,7 @@ function MarginChart() {
     els.push(<circle key={`c${i}`} cx={p.x} cy={p.y} r={4} fill="var(--bg, var(--card-bg))" stroke="var(--amber)" strokeWidth={2.5} />);
     els.push(<text key={`v${i}`} x={p.x} y={p.y - 8} fill="var(--text-dimmer)" textAnchor="middle" fontSize="11" fontWeight="500" fontFamily="inherit">{fv(p.v)}%</text>);
     els.push(<text key={`x${i}`} x={p.x} y={mt + ph + 20} fill="var(--text-dim)" textAnchor="middle" fontSize="11.5" fontFamily="inherit">{M[i]}</text>);
+    els.push(<rect key={`h${i}`} x={p.x - pw / 22} y={mt} width={pw / 11} height={ph + mb} fill="transparent" {...tip({ t: MF[i], rows: [["Biên lợi nhuận gộp", `${fv(p.v)}%`], ["Lợi nhuận gộp", `${fv(GP_TOTAL[i])} tỷ`], ["Doanh thu", `${fv(REV_TOTAL[i])} tỷ`]] })} />);
   });
 
   return <svg ref={ref} viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", display: "block" }}>{els}</svg>;

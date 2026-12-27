@@ -41,9 +41,9 @@ const APIS = [
     parse: (data) => {
       if (!data.rates) throw new Error("No rates");
       const vndPerUsd = 25900;
-      const vndRates = { VND: 1, USD: vndPerUsd };
+      const vndRates = { VND: 1, USD: 1 / vndPerUsd };
       for (const [code, ratePerUsd] of Object.entries(data.rates)) {
-        vndRates[code] = vndPerUsd / ratePerUsd;
+        vndRates[code] = ratePerUsd / vndPerUsd;
       }
       return {
         base: "VND",
@@ -123,13 +123,15 @@ export async function GET() {
   }
   console.error("[forex] All APIs failed:", errors);
 
+  // Giá tham khảo: số đồng cho 1 đơn vị ngoại tệ. Trang báo cáo cần chiều ngược lại (1 đồng đổi được bao nhiêu).
+  const vndPer = {
+    USD: 25920, EUR: 28950, GBP: 33100, JPY: 178.5,
+    CNY: 3580, SGD: 19450, THB: 740, KRW: 19.2,
+    AUD: 16800, CAD: 18900, CHF: 29800, HKD: 3320,
+  };
   const fallback = {
     base: "VND",
-    rates: {
-      VND: 1, USD: 25920, EUR: 28950, GBP: 33100, JPY: 178.5,
-      CNY: 3580, SGD: 19450, THB: 740, KRW: 19.2,
-      AUD: 16800, CAD: 18900, CHF: 29800, HKD: 3320,
-    },
+    rates: { VND: 1, ...Object.fromEntries(Object.entries(vndPer).map(([c, v]) => [c, 1 / v])) },
     updated: new Date().toISOString(),
     source: "Dữ liệu tham khảo",
   };
