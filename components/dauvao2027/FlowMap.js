@@ -8,7 +8,7 @@ import { tip } from "@/components/ui/HoverTip";
 
 // Sơ đồ tuyến: Galaxy Pay → ngân hàng → đối tác TGTT → dự án.
 // Vị trí tính sẵn theo số dòng (không cần đo DOM) nên đường nối luôn khớp.
-const ROW = 46;
+const ROW_H = 46;
 const HEAD = 46;
 const GAP = 14;
 const TOP = 62;
@@ -33,14 +33,16 @@ const curve = (x1, y1, x2, y2) => {
 // Nhánh rẽ ra từ trục chính, bo góc.
 const branch = (y, x2) => `M${X.trunk} ${y - 14}Q${X.trunk} ${y} ${X.trunk + 14} ${y}H${x2}`;
 
-function buildLayout(items) {
+function buildLayout(items, { row: ROW = ROW_H, heads: showHeads = true } = {}) {
   const heads = [], nodes = [], links = [], rows = [];
   let y = TOP;
   for (const f of FLOWS) {
     const list = items.filter((x) => x.flow === f.key);
     if (!list.length) continue;
-    heads.push({ flow: f, y, n: list.length });
-    y += HEAD;
+    if (showHeads) {
+      heads.push({ flow: f, y, n: list.length });
+      y += HEAD;
+    }
     const placed = list.map((it, i) => ({ it, y: y + i * ROW + ROW / 2 }));
     rows.push(...placed);
     const at = new Map(placed.map((p) => [p.it.id, p]));
@@ -69,6 +71,9 @@ function buildLayout(items) {
   const ends = links.filter((l) => l.d.startsWith(`M${X.trunk} `)).map((l) => Number(l.d.split(" ")[1].split("Q")[0]));
   return { heads, nodes, links, rows, height: y, trunkEnd: Math.max(TOP, ...ends) };
 }
+
+// Chiều cao sơ đồ, để khung trình bày tính tỉ lệ phóng.
+export const mapHeight = (items, opt) => buildLayout(items, opt).height;
 
 function Row({ it, onEdit, dim, on, ...rest }) {
   const m = goliveMonth(it.golive);
@@ -100,8 +105,8 @@ function nodeTip(n, items) {
   return tip({ t: n.label, rows: STATUSES.map((s) => [s.label, list.filter((x) => x.status === s.key).length]).filter((r) => r[1]), list: list.map((x) => x.project), s: n.star ? "Đối tác chiến lược" : "" });
 }
 
-export default function FlowMap({ items, onEdit }) {
-  const L = useMemo(() => buildLayout(items), [items]);
+export default function FlowMap({ items, onEdit, row = ROW_H, heads = true }) {
+  const L = useMemo(() => buildLayout(items, { row, heads }), [items, row, heads]);
   const [hover, setHover] = useState(null);
   const [pin, setPin] = useState(null);
   const pinned = pin ? L.nodes.find((n) => n.id === pin) : null;
@@ -149,7 +154,7 @@ export default function FlowMap({ items, onEdit }) {
           </button>
         ))}
         {L.rows.map(({ it, y }) => (
-          <div key={it.id} className="fm-slot" style={{ top: y - ROW / 2, height: ROW, left: X.item }}>
+          <div key={it.id} className="fm-slot" style={{ top: y - row / 2, height: row, left: X.item }}>
             <Row it={it} onEdit={onEdit} dim={!!active && !isOn([it.id])} on={isOn([it.id])} {...track([it.id])} />
           </div>
         ))}

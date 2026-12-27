@@ -7,6 +7,7 @@ import { Card, Head, Loading, Seg } from "@/components/kh2027/ui";
 import { tip } from "@/components/ui/HoverTip";
 import { EditModal, FlowBadge, KbTag, MaLink, StatusDot, StatusPill } from "./ui";
 import FlowMap from "./FlowMap";
+import FlowShow from "./FlowShow";
 import { inputTip } from "./inputTip";
 
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
@@ -23,6 +24,7 @@ export default function InputPage({ start = "so-do" }) {
   const d = useDauVao();
   const [view, setView] = useState(start);
   const [edit, setEdit] = useState(null);
+  const [show, setShow] = useState(null); // trang mở đầu của khung trình bày
   const [filter, setFilter] = useState(null); // { kind: "status" | "month" | "missing", v }
   const items = d.items;
   const shown = useMemo(() => {
@@ -89,7 +91,13 @@ export default function InputPage({ start = "so-do" }) {
       <Card
         title={{ "so-do": "Đường đi của dòng tiền", "danh-sach": "Danh sách đầu vào", lich: "Lịch go-live 2027" }[view]}
         cap={`${view === "so-do" ? "Rê chuột vào ngân hàng, đối tác hoặc dự án để thấy đường đi." : view === "lich" ? "Mỗi dòng là một dự án đầu vào." : "Mục tiêu, kịch bản, mốc và tiến độ của từng dự án."}${!d.isAdmin ? "" : view === "danh-sach" ? " Bấm Sửa để cập nhật." : " Bấm vào dự án để cập nhật."}`}
-        right={<Seg label="Cách xem" value={view} onChange={setView} options={VIEWS} />}
+        right={
+          <div className="dv-views">
+            <button type="button" className="k7-btn" onClick={() => setShow(view === "lich" ? "lich" : "nh")}>Trình chiếu</button>
+            {/* Bấm Sơ đồ là mở luôn khung trình bày, đóng lại thì về sơ đồ để cập nhật. */}
+            <Seg label="Cách xem" value={view} onChange={(v) => { setView(v); if (v === "so-do") setShow("nh"); }} options={VIEWS} />
+          </div>
+        }
       >
         {view === "so-do" && <FlowMap items={shown} onEdit={onEdit} />}
         {view === "danh-sach" && <InputList items={shown} onEdit={onEdit} missing={filter?.kind === "missing"} />}
@@ -97,6 +105,7 @@ export default function InputPage({ start = "so-do" }) {
       </Card>
 
       {view === "danh-sach" && d.store?.hist?.length > 0 && <History hist={d.store.hist} />}
+      {show && <FlowShow items={shown} note={filterLabel} start={show} onClose={() => setShow(null)} />}
       {edit && <EditModal it={edit} onClose={() => setEdit(null)} onSave={d.update} />}
     </div>
   );
