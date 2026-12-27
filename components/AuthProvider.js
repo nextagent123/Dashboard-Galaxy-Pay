@@ -32,8 +32,6 @@ function hardcodedFallback() {
 export function AuthProvider({ children }) {
   const [ready, setReady] = useState(false);
   const [user, setUser] = useState(null);
-  // Chỉ bật khi vừa đăng nhập mới, để Emma chào một lần; khôi phục phiên thì không.
-  const [justLoggedIn, setJustLoggedIn] = useState(false);
   const [allUsers, setAllUsers] = useState([]);
   const [showUserAdmin, setShowUserAdmin] = useState(false);
 
@@ -86,7 +84,6 @@ export function AuthProvider({ children }) {
     const found = list.find((x) => x.u === u && x.h === hash);
     if (!found) return { ok: false, error: "Tài khoản hoặc mật khẩu không đúng." };
     saveSession(found.u, found.h);
-    setJustLoggedIn(true);
     setUser(found);
     // Fire-and-forget login log
     try {
@@ -101,7 +98,6 @@ export function AuthProvider({ children }) {
 
   function logout() {
     clearSession();
-    setJustLoggedIn(false);
     setUser(null);
   }
 
@@ -194,11 +190,7 @@ export function AuthProvider({ children }) {
     }
   }
 
-  const greeted = useCallback(() => setJustLoggedIn(false), []);
-
   const value = {
-    justLoggedIn,
-    greeted,
     ready,
     user,
     isAdmin,

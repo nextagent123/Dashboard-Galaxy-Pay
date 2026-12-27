@@ -383,6 +383,7 @@ function ConverterCard({ rates, toVND }) {
   return (
     <SectionCard
       title="Quy đổi ngoại tệ"
+      show="off"
       subtitle={`${meta.flag || ""} ${fromCcy} → VND \u{1F1FB}\u{1F1F3}`}
     >
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-end" }}>

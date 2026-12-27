@@ -93,7 +93,7 @@ export default function PersonalKpiPage() {
 
       {people.map((person) => (
         <ErrorBoundary key={person.name}>
-        <section style={{ background: "var(--card-bg)", border: "none", borderRadius: 24, overflow: "hidden", position: "relative" }}>
+        <section data-show={person.name} style={{ background: "var(--card-bg)", border: "none", borderRadius: 24, overflow: "hidden", position: "relative" }}>
           <div style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: 0, borderBottom: "1px solid var(--border-soft)" }} className="player-identity">
             <div style={{ padding: "26px 28px", display: "flex", flexDirection: "column", gap: 16, position: "relative", overflow: "hidden" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 16, position: "relative" }}>

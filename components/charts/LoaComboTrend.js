@@ -2,7 +2,7 @@
 
 import { fromPoints } from "@/components/charts/smoothPath";
 import { useState } from "react";
-import { vnInt } from "@/lib/format";
+import { vn, vnInt } from "@/lib/format";
 import ChartTooltip from "./ChartTooltip";
 import useChartWidth from "./useChartWidth";
 
@@ -42,7 +42,7 @@ export default function LoaComboTrend({ months, customers }) {
           return (
             <g key={mi}>
               {segs}
-              {!isEmpty && <text x={xb + barMW / 2} y={stackY - 6} fontSize={10.5} fill="var(--text-strong)" fontWeight={600} textAnchor="middle" className="mono">{monthTotalsGT[mi].toFixed(1)}</text>}
+              {!isEmpty && <text x={xb + barMW / 2} y={stackY - 6} fontSize={10.5} fill="var(--text-strong)" fontWeight={600} textAnchor="middle" className="mono">{vn(monthTotalsGT[mi], 1)}</text>}
               <text x={xb + barMW / 2} y={tH - 24} fontSize={11.5} fill={isEmpty ? "var(--text-faintest)" : "var(--text-dim)"} textAnchor="middle" fontWeight={500}>{m}</text>
               <rect
                 x={tPL + mi * stepM}
@@ -63,10 +63,10 @@ export default function LoaComboTrend({ months, customers }) {
       {hover != null && (
         <ChartTooltip x={(lineX(hover) / tW) * 100} y={(Math.min(tPT + tIH - (monthTotalsGT[hover] / monthMaxGT) * tIH, lineY(monthTotalsC[hover])) / tH) * 100}>
           <div style={{ fontWeight: 600, color: "var(--text-dim)", fontSize: 12 }}>{months[hover]}</div>
-          <div style={{ color: "var(--text)", fontWeight: 600 }}>GTGD: {monthTotalsGT[hover].toFixed(1)} tỷ</div>
+          <div style={{ color: "var(--text)", fontWeight: 600 }}>GTGD: {vn(monthTotalsGT[hover], 1)} tỷ</div>
           <div style={{ color: "var(--amber)", fontWeight: 600 }}>Số KH: {vnInt(monthTotalsC[hover])}</div>
           {customers.map((c) => (
-            <div key={c.name} style={{ color: c.color, fontSize: 12 }}>{c.name}: {c.gtgd[hover].toFixed(1)} tỷ</div>
+            <div key={c.name} style={{ color: c.color, fontSize: 12 }}>{c.name}: {vn(c.gtgd[hover], 1)} tỷ</div>
           ))}
         </ChartTooltip>
       )}

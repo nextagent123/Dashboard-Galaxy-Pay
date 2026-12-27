@@ -9,6 +9,7 @@ import { getSingleChannelReport, getChannelDetail } from "@/lib/metrics";
 import { ReportHeader, DateBadge } from "@/components/ui/PageHeader";
 import SectionCard from "@/components/ui/SectionCard";
 import Icon from "@/components/ui/Icon";
+import { vn } from "@/lib/format";
 import ContributionRing from "@/components/charts/ContributionRing";
 
 const ICON = ["M17 20a4 4 0 0 0-10 0", "M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"];
@@ -130,7 +131,7 @@ export default function KhcnPage() {
                       <div style={{ width: 50, height: 5, borderRadius: 3, background: "var(--border)", overflow: "hidden" }}>
                         <div style={{ width: `${Math.min(c.sharePct, 100)}%`, height: "100%", borderRadius: 3, background: rpt.color }} />
                       </div>
-                      <span className="mono" style={{ fontSize: 12 }}>{c.sharePct.toFixed(1)}%</span>
+                      <span className="mono" style={{ fontSize: 12 }}>{vn(c.sharePct, 1)}%</span>
                     </div>
                   </td>
                   <td className="mono" style={{ ...TD, textAlign: "right" }}>{c.months}</td>
@@ -200,7 +201,7 @@ function MonthlyBarChart({ data, color }) {
         const bh = (d.revenue / max) * plotH;
         const x = pad.l + i * gap + (gap - barW) / 2;
         const y = pad.t + plotH - bh;
-        const fmt = d.revenue >= 1e6 ? (d.revenue / 1e6).toFixed(1) + "tr" : Math.round(d.revenue / 1e3) + "k";
+        const fmt = d.revenue >= 1e6 ? vn(d.revenue / 1e6, 1) + "tr" : Math.round(d.revenue / 1e3) + "k";
         return (
           <g key={i}>
             <rect x={x} y={y} width={barW} height={bh} rx={Math.min(barW, bh) / 2} fill={i === peakIndex(data.map((r) => r.revenue)) ? fillOf(color) : softOf(color)} />

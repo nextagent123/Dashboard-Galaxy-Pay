@@ -46,6 +46,7 @@ export default function PipelinePage() {
       {groups.map((g) => (
         <ErrorBoundary key={g.key}>
         <section
+          data-show={`Chỉ tiêu ${g.label}`}
           style={{
             background: "var(--card-bg)",
             border: "none",

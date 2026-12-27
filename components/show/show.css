@@ -1,0 +1,60 @@
+/* Khung trình chiếu toàn màn hình, dùng chung cho mọi báo cáo */
+.fs-bg { position: fixed; inset: 0; z-index: 1100; padding: 18px; background: rgba(12, 13, 17, .62); animation: fs-fade .2s ease-out; }
+.fs-bg.full { padding: 0; }
+.fs { height: 100%; display: flex; flex-direction: column; gap: clamp(10px, 2vh, 22px); padding: clamp(16px, 2.6vh, 32px) clamp(18px, 2.4vw, 44px); border-radius: 28px; background: var(--card-bg); color: var(--text); outline: none; overflow: hidden; animation: fs-open .28s cubic-bezier(.2, .8, .2, 1); }
+.fs * { box-sizing: border-box; }
+.fs-bg.full .fs { border-radius: 0; }
+@keyframes fs-fade { from { opacity: 0; } }
+@keyframes fs-open { from { opacity: 0; transform: scale(.97); } }
+.fs-head { display: flex; align-items: center; gap: 16px 28px; }
+.fs-head > div { flex: 1; min-width: 0; }
+.fs-head h2 { margin: 0; font-size: clamp(20px, 1.9vw, 34px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+.fs-head p { margin: 4px 0 0; font-size: clamp(13px, .95vw, 17px); color: var(--text-dim); }
+.fs-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; font-size: clamp(13px, .95vw, 17px); color: var(--text-dim); }
+.fs-legend li { display: flex; align-items: center; gap: 7px; }
+.fs-legend b { color: var(--text); font-weight: 600; }
+.fs-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--sunken); color: var(--text); cursor: pointer; }
+.fs-x:hover { background: var(--surface-raised); }
+.fs-area { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.fs-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.fs-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; }
+.fs-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.fs-tabs button { min-height: 36px; padding: 6px 14px; border: 0; border-radius: 999px; background: none; color: var(--text-dim); font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; }
+.fs-tabs button:hover { color: var(--text); }
+.fs-tabs button[aria-pressed="true"] { background: var(--accent-soft-bg); color: var(--accent); }
+.fs-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 1080px) {
+  .fs-bg { padding: 0; }
+  .fs { padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(14px, env(safe-area-inset-bottom, 0px)); border-radius: 0; }
+  .fs-head { flex-wrap: wrap; align-items: flex-start; }
+  .fs-legend { order: 3; width: 100%; }
+  .fs-area { overflow-y: auto; }
+  .fs-stage { position: static; }
+  .fs-nav { flex: 1; justify-content: flex-end; }
+  .fs-fullbtn { display: none; }
+  .fs-tabs { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; }
+  .fs-tabs button { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fs-bg, .fs, .fs-stage { animation: none; } }
+@media print { .fs-bg { display: none; } }
+
+/* Nút trong khung: có mặt ở mọi trang nên không dựa vào CSS riêng của Kế hoạch 2027 */
+.fs-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--card-bg); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.fs-btn:hover { border-color: var(--accent); color: var(--accent); }
+.fs-btn.primary { border-color: transparent; background: var(--accent-solid); color: #fff; }
+.fs-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.fs-count { align-self: center; margin-right: 6px; font-size: 13.5px; color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Trình chiếu một báo cáo: nền xám nhạt để các thẻ trắng nổi lên như trên trang */
+.fs.page { background: var(--bg); }
+.fs.page .fs-foot { flex-wrap: nowrap; }
+.fs.page .fs-tabs { flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.fs.page .fs-tabs button { flex: none; }
+.fs.page .fs-nav { flex: none; }
+.fs.page .fs-area { overflow: hidden auto; scrollbar-gutter: auto; }
+.fs-page { position: relative; transform-origin: 0 0; }
+.main-content.fs-copy { height: auto; margin: 0; padding: 0; overflow: visible; gap: 22px; }
+.fs-copy, .fs-copy * { animation: none !important; transition: none !important; }
+.fs-copy :is(a, button, select, input, textarea, label) { cursor: default; }
+.fs-copy.lone .sec__head .sec__text h2 { display: none; }
+.fs-empty { display: grid; place-items: center; height: 100%; color: var(--text-dim); }

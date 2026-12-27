@@ -3,6 +3,7 @@
 import { fillOf, softOf } from "@/components/charts/chartColors";
 
 import { fromPoints } from "@/components/charts/smoothPath";
+import { tip } from "@/components/ui/HoverTip";
 import useChartWidth from "@/components/charts/useChartWidth";
 import { useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
@@ -84,6 +85,7 @@ function MiniBar({ data, labels, color, height = 120 }) {
                 {labels[i]}
               </text>
             )}
+            <rect x={i * step} y={-14} width={step} height={height + 36} fill="transparent" {...tip({ t: labels?.[i], rows: [["Giá trị", `${pFmt(v)} tỷ`]] })} />
           </g>
         );
       })}
@@ -175,6 +177,9 @@ function ConsolidatedTrend({ rows }) {
       <path d={fromPoints(rows.map((m, i) => `${cx(i)},${y(m.netProfit)}`).join(" "))} fill="none" stroke="var(--accent)" strokeWidth="4" strokeLinejoin="round" />
       {rows.map((m, i) => (
         <circle key={m.label} cx={cx(i)} cy={y(m.netProfit)} r="6" fill="var(--accent)" stroke="var(--card-bg)" strokeWidth="2" />
+      ))}
+      {rows.map((m, i) => (
+        <rect key={m.label} x={i * step} y={0} width={step} height={H} fill="transparent" {...tip({ t: m.label, rows: [["Doanh thu", `${pFmt(m.revenue)} tỷ`], ["Lợi nhuận ròng", `${pFmt(m.netProfit)} tỷ`]] })} />
       ))}
     </svg>
   );

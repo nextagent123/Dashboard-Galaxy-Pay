@@ -1,5 +1,6 @@
 "use client";
 
+import { vn } from "@/lib/format";
 import StatCard from "@/components/ui/StatCard";
 import { useState } from "react";
 import { getNvkdSummary, getNvkdList, getNvkdMonthlyTrend, getNvkdDetail } from "@/lib/metrics";
@@ -74,7 +75,7 @@ export default function CtvReportPage() {
                   background: momentum >= 0 ? "color-mix(in srgb, var(--green) 14%, transparent)" : "color-mix(in srgb, var(--red) 14%, transparent)",
                 }}
               >
-                {momentum >= 0 ? "▲" : "▼"} {(momentum >= 0 ? "+" : "") + momentum.toFixed(1)}% kỳ gần nhất
+                {momentum >= 0 ? "▲" : "▼"} {(momentum >= 0 ? "+" : "") + vn(momentum, 1)}% kỳ gần nhất
               </span>
             )}
           </div>

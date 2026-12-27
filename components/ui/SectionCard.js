@@ -1,7 +1,7 @@
 // Tiêu đề đứng ngoài, nội dung nằm trong thẻ trắng bên dưới.
-export default function SectionCard({ title, subtitle, icon, right, children, style, dark = false }) {
+export default function SectionCard({ title, subtitle, icon, right, children, style, dark = false, show }) {
   return (
-    <section className="sec">
+    <section className="sec" data-show={show}>
       {(title || right) && (
         <div className="sec__head">
           {title && (

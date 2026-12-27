@@ -1,5 +1,6 @@
 import { getLocalAnswer } from "@/lib/localChat";
 import { aboutEmma } from "@/lib/emma";
+import { EN_PROMPT, EN_SORRY, aboutEmmaEn } from "@/lib/chatEn";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import {
   getKnowledge,
@@ -192,9 +193,14 @@ function workersAIStreamResponse(aiStream) {
   return new Response(stream, { headers: sseHeaders() });
 }
 
+// Phần lấy tỷ giá, chứng khoán nhận diện bằng từ tiếng Việt nên thêm từ tương ứng cho câu tiếng Anh.
+const liveHint = (q) =>
+  q + (/exchange|currency|forex|dollar/i.test(q) ? " tỷ giá" : "") + (/stock|share|index|market/i.test(q) ? " chứng khoán" : "");
+
 export async function POST(request) {
   try {
-    const { messages, restricted, you: asked } = await request.json();
+    const { messages, restricted, you: asked, lang } = await request.json();
+    const en = lang === "en";
     const you = ["anh", "chị"].includes(asked) ? asked : "anh/chị";
     const sanitized = (Array.isArray(messages) ? messages : [])
       .filter((m) => m && typeof m.content === "string" && m.content.trim())
@@ -202,7 +208,7 @@ export async function POST(request) {
     const recent = sanitized.slice(-10);
     const lastMsg = recent[recent.length - 1]?.content || "";
 
-    const about = aboutEmma(lastMsg, you);
+    const about = en ? aboutEmmaEn(lastMsg) : aboutEmma(lastMsg, you);
     if (about) return localResponse(about);
 
     let systemPrompt;
@@ -212,10 +218,12 @@ export async function POST(request) {
       const baseUrl = new URL(request.url).origin;
       const [knowledge, liveData] = await Promise.all([
         getKnowledge(),
-        fetchLiveContext(lastMsg, baseUrl),
+        fetchLiveContext(en ? liveHint(lastMsg) : lastMsg, baseUrl),
       ]);
       systemPrompt = buildSystemPrompt(knowledge, liveData, you);
     }
+
+    if (en) systemPrompt += EN_PROMPT;
 
     const [groqResult, aiStream] = await Promise.all([
       tryGroq(recent, systemPrompt),
@@ -229,6 +237,7 @@ export async function POST(request) {
       return workersAIStreamResponse(aiStream);
     }
 
+    if (en) return localResponse(EN_SORRY);
     const answer = getLocalAnswer(lastMsg, { you, restricted });
     return localResponse(answer);
   } catch {
