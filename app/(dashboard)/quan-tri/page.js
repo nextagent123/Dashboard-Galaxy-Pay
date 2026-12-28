@@ -249,7 +249,7 @@ export default function QuanTriPage() {
           </div>
           <div>
             <div style={{ fontSize: 14, fontWeight: 600 }}>Bảo mật</div>
-            <div style={{ fontSize: 12, color: "var(--text-dim)" }}>Mật khẩu SHA-256</div>
+            <div style={{ fontSize: 12, color: "var(--text-dim)" }}>Mật khẩu kiểm tra ở máy chủ</div>
           </div>
         </div>
       </div>

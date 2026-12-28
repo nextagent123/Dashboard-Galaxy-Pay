@@ -54,7 +54,7 @@ export async function GET() {
 export async function POST(request) {
   try {
     const body = await request.json();
-    const user = await verifyUser(body.auth);
+    const user = await verifyUser(request);
     if (!user) throw new HttpError(401, "Phiên đăng nhập không hợp lệ, vui lòng đăng nhập lại.");
     const state = await loadAll();
     const now = new Date().toISOString();

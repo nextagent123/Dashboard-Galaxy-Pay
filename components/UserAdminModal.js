@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useAuth } from "./AuthProvider";
-import { USERS } from "@/lib/auth";
 
 export default function UserAdminModal() {
   const { showUserAdmin, closeUserAdmin, allUsers, deleteUser, resetPassword, signup } = useAuth();
@@ -38,14 +37,16 @@ export default function UserAdminModal() {
     e.preventDefault();
     if (resetPw.length < 6) { setResetErr("Mật khẩu phải tối thiểu 6 ký tự."); return; }
     if (resetPw !== resetPw2) { setResetErr("Mật khẩu nhập lại không khớp."); return; }
-    await resetPassword(resetTarget, resetPw);
+    const err = await resetPassword(resetTarget, resetPw);
+    if (err) { setResetErr(err); return; }
     setResetTarget(null); setResetPw(""); setResetPw2(""); setResetErr("");
     setSuccess("Đã đổi mật khẩu cho @" + resetTarget);
   }
 
   async function handleDelete(u) {
     if (!confirm("Xóa tài khoản @" + u + "?")) return;
-    await deleteUser(u);
+    const err = await deleteUser(u);
+    if (err) setError(err);
   }
 
   return (
@@ -134,7 +135,7 @@ export default function UserAdminModal() {
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 220, overflowY: "auto" }}>
               {allUsers.map((u) => {
-                const isDefault = USERS.some((x) => x.u === u.u);
+                const isDefault = u.isDefault;
                 return (
                   <div
                     key={u.u}

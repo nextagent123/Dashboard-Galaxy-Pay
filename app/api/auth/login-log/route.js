@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import { friendlyDbError, supabaseWriter } from "@/lib/supabaseAdmin";
+import { verifyUser } from "@/lib/userStore";
 
 // Login logs are stored per-month in dashboard_data: key = "login_logs_YYYY_MM"
 // Each entry: { user, name, role, ts, ua }
@@ -14,7 +15,7 @@ function monthKey(date) {
 async function getLogs(key) {
   if (!supabase) return [];
   try {
-    const { data } = await supabase
+    const { data } = await supabaseWriter()
       .from("dashboard_data")
       .select("data")
       .eq("key", key)
@@ -35,15 +36,16 @@ async function appendLog(key, entry) {
   if (error) throw new Error(friendlyDbError(error.message));
 }
 
-// POST — record a login event
+// POST — record a login event (người đăng nhập lấy từ phiên, không tin dữ liệu gửi lên)
 export async function POST(request) {
   try {
-    const { user, name, role, type } = await request.json();
-    if (!user) return Response.json({ error: "Missing user" }, { status: 400 });
+    const { type } = await request.json();
+    const me = await verifyUser(request);
+    if (!me) return Response.json({ error: "Vui lòng đăng nhập." }, { status: 401 });
 
     const now = new Date().toISOString();
     const ua = request.headers.get("user-agent") || "";
-    const entry = { user, name: name || "", role: role || "", ts: now, ua, type: type || "login" };
+    const entry = { user: me.u, name: me.name || "", role: me.role || "", ts: now, ua, type: type === "session" ? "session" : "login" };
     const key = monthKey(now);
 
     await appendLog(key, entry);
@@ -58,6 +60,8 @@ export async function POST(request) {
 // ?months=2026-07,2026-08  or  ?from=2026-07&to=2026-08
 export async function GET(request) {
   try {
+    const me = await verifyUser(request);
+    if (!me?.isAdmin) return Response.json({ error: "Chỉ admin được xem báo cáo đăng nhập." }, { status: me ? 403 : 401 });
     const { searchParams } = new URL(request.url);
 
     let keys = [];

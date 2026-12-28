@@ -1,16 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import {
-  USERS,
-  ADMIN_USERS,
-  RESTRICTED_USERS,
-  clearSession,
-  initialsFromName,
-  loadSession,
-  saveSession,
-  sha256,
-} from "@/lib/auth";
+import { clearOldSession, initialsFromName } from "@/lib/auth";
 
 const AuthContext = createContext(null);
 
@@ -20,14 +11,23 @@ export function useAuth() {
   return ctx;
 }
 
-function hardcodedFallback() {
-  return USERS.map((u) => ({
-    ...u,
-    isDefault: true,
-    isAdmin: ADMIN_USERS.includes(u.u),
-    allowedRoutes: RESTRICTED_USERS[u.u] || null,
-  }));
+// Gọi API tài khoản; trả về { ok, data, error }.
+async function call(url, method, body) {
+  try {
+    const res = await fetch(url, {
+      method,
+      cache: "no-store",
+      headers: body ? { "Content-Type": "application/json" } : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const data = await res.json();
+    return { ok: res.ok, data, error: data.error || (res.ok ? null : "Có lỗi, vui lòng thử lại.") };
+  } catch (e) {
+    return { ok: false, data: {}, error: "Lỗi kết nối: " + e.message };
+  }
 }
+
+const logLogin = (type) => call("/api/auth/login-log", "POST", { type });
 
 export function AuthProvider({ children }) {
   const [ready, setReady] = useState(false);
@@ -36,36 +36,18 @@ export function AuthProvider({ children }) {
   const [showUserAdmin, setShowUserAdmin] = useState(false);
 
   const fetchUsers = useCallback(async () => {
-    try {
-      const res = await fetch("/api/users");
-      const data = await res.json();
-      const list = data.users || hardcodedFallback();
-      setAllUsers(list);
-      return list;
-    } catch {
-      const list = hardcodedFallback();
-      setAllUsers(list);
-      return list;
-    }
+    const { ok, data } = await call("/api/users", "GET");
+    if (ok) setAllUsers(data.users);
   }, []);
 
   useEffect(() => {
     async function init() {
-      const list = await fetchUsers();
-      const saved = loadSession();
-      if (saved) {
-        const match = list.find((x) => x.u === saved.u && x.h === saved.h);
-        if (match) {
-          setUser(match);
-          // Fire-and-forget login log for session restore
-          try {
-            fetch("/api/auth/login-log", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ user: match.u, name: match.name, role: match.role, type: "session" }),
-            }).catch(() => {});
-          } catch {}
-        }
+      clearOldSession();
+      const { data } = await call("/api/auth/session", "GET");
+      if (data.user) {
+        setUser(data.user);
+        fetchUsers();
+        logLogin("session");
       }
       setReady(true);
     }
@@ -79,26 +61,18 @@ export function AuthProvider({ children }) {
     const u = (username || "").trim().toLowerCase();
     const p = password || "";
     if (!u || !p) return { ok: false, error: "Vui lòng nhập tài khoản và mật khẩu." };
-    const hash = await sha256(p);
-    const list = await fetchUsers();
-    const found = list.find((x) => x.u === u && x.h === hash);
-    if (!found) return { ok: false, error: "Tài khoản hoặc mật khẩu không đúng." };
-    saveSession(found.u, found.h);
-    setUser(found);
-    // Fire-and-forget login log
-    try {
-      fetch("/api/auth/login-log", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user: found.u, name: found.name, role: found.role }),
-      }).catch(() => {});
-    } catch {}
+    const { ok, data, error } = await call("/api/auth/login", "POST", { username: u, password: p });
+    if (!ok) return { ok: false, error };
+    setUser(data.user);
+    fetchUsers();
+    logLogin("login");
     return { ok: true };
   }
 
-  function logout() {
-    clearSession();
+  async function logout() {
+    await call("/api/auth/logout", "POST");
     setUser(null);
+    setAllUsers([]);
   }
 
   async function signup({ name, role, username, password, password2, isAdmin: adm, allowedRoutes: routes }) {
@@ -113,82 +87,30 @@ export function AuthProvider({ children }) {
     if (p.length < 6) return { ok: false, error: "Mật khẩu tối thiểu 6 ký tự." };
     if (p !== p2) return { ok: false, error: "Mật khẩu nhập lại không khớp." };
 
-    const h = await sha256(p);
-    try {
-      const res = await fetch("/api/users", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          username: u,
-          passwordHash: h,
-          name: n,
-          role: r,
-          initials: initialsFromName(n),
-          isAdmin: !!adm,
-          allowedRoutes: routes || null,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) return { ok: false, error: data.error || "Lỗi tạo tài khoản" };
-      await fetchUsers();
-      return { ok: true, message: "Đã tạo tài khoản @" + u };
-    } catch (e) {
-      return { ok: false, error: "Lỗi kết nối: " + e.message };
-    }
+    const { ok, error } = await call("/api/users", "POST", {
+      username: u,
+      password: p,
+      name: n,
+      role: r,
+      initials: initialsFromName(n),
+      isAdmin: !!adm,
+      allowedRoutes: routes || null,
+    });
+    if (!ok) return { ok: false, error };
+    await fetchUsers();
+    return { ok: true, message: "Đã tạo tài khoản @" + u };
   }
 
-  async function deleteUser(username) {
-    try {
-      const res = await fetch("/api/users", {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username }),
-      });
-      const data = await res.json();
-      if (!res.ok) return data.error;
-      await fetchUsers();
-      return null;
-    } catch (e) {
-      return "Lỗi kết nối: " + e.message;
-    }
+  // Ba hàm dưới trả về null khi xong, hoặc câu báo lỗi.
+  async function change(method, body) {
+    const { ok, error } = await call("/api/users", method, body);
+    if (!ok) return error;
+    await fetchUsers();
+    return null;
   }
-
-  async function resetPassword(username, newPassword) {
-    const h = await sha256(newPassword);
-    try {
-      const res = await fetch("/api/users", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, passwordHash: h }),
-      });
-      const data = await res.json();
-      if (!res.ok) return data.error;
-      if (user && user.u === username) {
-        saveSession(username, h);
-        setUser({ ...user, h });
-      }
-      await fetchUsers();
-      return null;
-    } catch (e) {
-      return "Lỗi kết nối: " + e.message;
-    }
-  }
-
-  async function updateUser(username, updates) {
-    try {
-      const res = await fetch("/api/users", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, ...updates }),
-      });
-      const data = await res.json();
-      if (!res.ok) return data.error;
-      await fetchUsers();
-      return null;
-    } catch (e) {
-      return "Lỗi kết nối: " + e.message;
-    }
-  }
+  const deleteUser = (username) => change("DELETE", { username });
+  const resetPassword = (username, password) => change("PATCH", { username, password });
+  const updateUser = (username, updates) => change("PATCH", { username, ...updates });
 
   const value = {
     ready,

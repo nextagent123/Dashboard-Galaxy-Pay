@@ -1,171 +1,86 @@
-import { supabase } from "@/lib/supabase";
-import { friendlyDbError, supabaseWriter } from "@/lib/supabaseAdmin";
-import { USERS, ADMIN_USERS, RESTRICTED_USERS } from "@/lib/auth";
+import { hashPassword, makeToken, sessionCookie } from "@/lib/session";
+import {
+  isDefaultUser, loadAllUsers, loadDynamic, loadOverrides, publicUser, saveDynamic, saveOverrides, verifyUser,
+} from "@/lib/userStore";
 
-const USERS_KEY = "users_dynamic";
-const OVERRIDES_KEY = "user_overrides";
+export const dynamic = "force-dynamic";
 
-async function getDynamic() {
-  if (!supabase) return [];
+const fail = (error, status = 400) => Response.json({ error }, { status });
+const MIN_PASSWORD = 6;
+
+// Chỉ admin đang đăng nhập được thêm, sửa, xóa tài khoản.
+const adminOnly = (handler) => async (request) => {
   try {
-    const { data } = await supabase
-      .from("dashboard_data")
-      .select("data")
-      .eq("key", USERS_KEY)
-      .single();
-    return Array.isArray(data?.data) ? data.data : [];
-  } catch {
-    return [];
-  }
-}
-
-async function saveDynamic(users) {
-  if (!supabase) throw new Error("Supabase chưa được cấu hình");
-  const { error } = await supabaseWriter()
-    .from("dashboard_data")
-    .upsert({ key: USERS_KEY, data: users });
-  if (error) throw new Error(friendlyDbError(error.message));
-}
-
-async function getOverrides() {
-  if (!supabase) return {};
-  try {
-    const { data } = await supabase
-      .from("dashboard_data")
-      .select("data")
-      .eq("key", OVERRIDES_KEY)
-      .single();
-    return data?.data && typeof data.data === "object" ? data.data : {};
-  } catch {
-    return {};
-  }
-}
-
-async function saveOverrides(ov) {
-  if (!supabase) throw new Error("Supabase chưa được cấu hình");
-  const { error } = await supabaseWriter()
-    .from("dashboard_data")
-    .upsert({ key: OVERRIDES_KEY, data: ov });
-  if (error) throw new Error(friendlyDbError(error.message));
-}
-
-function buildAllUsers(dynamic, overrides) {
-  const defaults = USERS.map((u) => ({
-    ...u,
-    h: overrides[u.u] || u.h,
-    isDefault: true,
-    isAdmin: ADMIN_USERS.includes(u.u),
-    allowedRoutes: RESTRICTED_USERS[u.u] || null,
-  }));
-  const dyn = dynamic.map((u) => ({ ...u, isDefault: false }));
-  return [...defaults, ...dyn];
-}
-
-export async function GET() {
-  try {
-    const [dynamic, overrides] = await Promise.all([getDynamic(), getOverrides()]);
-    return Response.json({ users: buildAllUsers(dynamic, overrides) });
+    const me = await verifyUser(request);
+    if (!me) return fail("Phiên đăng nhập đã hết, vui lòng đăng nhập lại.", 401);
+    if (!me.isAdmin) return fail("Chỉ admin được quản lý tài khoản.", 403);
+    return await handler(request, await request.json(), me);
   } catch (e) {
-    const fallback = USERS.map((u) => ({
-      ...u,
-      isDefault: true,
-      isAdmin: ADMIN_USERS.includes(u.u),
-      allowedRoutes: RESTRICTED_USERS[u.u] || null,
-    }));
-    return Response.json({ users: fallback });
+    return fail(e.message, 500);
   }
-}
+};
 
-export async function POST(request) {
+export async function GET(request) {
   try {
-    const body = await request.json();
-    const { username, passwordHash, name, role, initials, isAdmin, allowedRoutes } = body;
-
-    if (!username || !passwordHash || !name) {
-      return Response.json({ error: "Thiếu thông tin bắt buộc" }, { status: 400 });
-    }
-    if (USERS.find((u) => u.u === username)) {
-      return Response.json({ error: "Username đã tồn tại trong hệ thống mặc định" }, { status: 400 });
-    }
-
-    const dynamic = await getDynamic();
-    if (dynamic.find((u) => u.u === username)) {
-      return Response.json({ error: "Username đã tồn tại" }, { status: 400 });
-    }
-
-    const ini = initials ||
-      name.split(/\s+/).map((w) => w[0]).join("").toUpperCase().slice(0, 2) || "U";
-
-    const newUser = {
-      u: username,
-      h: passwordHash,
-      name,
-      role: role || "",
-      ini,
-      isAdmin: !!isAdmin,
-      allowedRoutes: allowedRoutes || null,
-    };
-
-    dynamic.push(newUser);
-    await saveDynamic(dynamic);
-    return Response.json({ ok: true, user: { ...newUser, isDefault: false } });
+    if (!(await verifyUser(request))) return fail("Vui lòng đăng nhập.", 401);
+    return Response.json({ users: (await loadAllUsers()).map(publicUser) });
   } catch (e) {
-    return Response.json({ error: e.message }, { status: 500 });
+    return fail(e.message, 503);
   }
 }
 
-export async function DELETE(request) {
-  try {
-    const { username } = await request.json();
-    if (USERS.find((u) => u.u === username)) {
-      return Response.json({ error: "Không thể xóa tài khoản mặc định" }, { status: 400 });
-    }
-    const dynamic = await getDynamic();
-    const filtered = dynamic.filter((u) => u.u !== username);
-    if (filtered.length === dynamic.length) {
-      return Response.json({ error: "Không tìm thấy tài khoản" }, { status: 404 });
-    }
-    await saveDynamic(filtered);
-    return Response.json({ ok: true });
-  } catch (e) {
-    return Response.json({ error: e.message }, { status: 500 });
+export const POST = adminOnly(async (request, body) => {
+  const { username, password, name, role, initials, isAdmin, allowedRoutes } = body;
+  if (!username || !password || !name) return fail("Thiếu thông tin bắt buộc");
+  if (!/^[a-z0-9_.-]{3,}$/.test(username)) return fail("Tên đăng nhập tối thiểu 3 ký tự, chỉ chữ thường/số/._-");
+  if (String(password).length < MIN_PASSWORD) return fail("Mật khẩu tối thiểu 6 ký tự.");
+  if (isDefaultUser(username)) return fail("Username đã tồn tại trong hệ thống mặc định");
+
+  const list = await loadDynamic();
+  if (list.find((u) => u.u === username)) return fail("Username đã tồn tại");
+  const ini = initials || name.split(/\s+/).map((w) => w[0]).join("").toUpperCase().slice(0, 2) || "U";
+  const user = {
+    u: username,
+    h: hashPassword(String(password)),
+    name,
+    role: role || "",
+    ini,
+    isAdmin: !!isAdmin,
+    allowedRoutes: allowedRoutes || null,
+  };
+  await saveDynamic([...list, user]);
+  return Response.json({ ok: true, user: publicUser(user) });
+});
+
+export const DELETE = adminOnly(async (request, { username }) => {
+  if (isDefaultUser(username)) return fail("Không thể xóa tài khoản mặc định");
+  const list = await loadDynamic();
+  const rest = list.filter((u) => u.u !== username);
+  if (rest.length === list.length) return fail("Không tìm thấy tài khoản", 404);
+  await saveDynamic(rest);
+  return Response.json({ ok: true });
+});
+
+export const PATCH = adminOnly(async (request, body, me) => {
+  const { username, password, name, role, isAdmin, allowedRoutes } = body;
+  if (!username) return fail("Thiếu username");
+  if (password !== undefined && String(password).length < MIN_PASSWORD) return fail("Mật khẩu tối thiểu 6 ký tự.");
+  const h = password !== undefined ? hashPassword(String(password)) : null;
+
+  if (isDefaultUser(username)) {
+    if (h) await saveOverrides({ ...(await loadOverrides()), [username]: h });
+  } else {
+    const list = await loadDynamic();
+    const user = list.find((u) => u.u === username);
+    if (!user) return fail("Không tìm thấy tài khoản", 404);
+    if (h) user.h = h;
+    if (name !== undefined) user.name = name;
+    if (role !== undefined) user.role = role;
+    if (isAdmin !== undefined) user.isAdmin = !!isAdmin;
+    if (allowedRoutes !== undefined) user.allowedRoutes = allowedRoutes;
+    await saveDynamic(list);
   }
-}
-
-export async function PATCH(request) {
-  try {
-    const body = await request.json();
-    const { username, passwordHash, name, role, isAdmin, allowedRoutes } = body;
-
-    if (!username) {
-      return Response.json({ error: "Thiếu username" }, { status: 400 });
-    }
-
-    const isDefaultUser = USERS.find((u) => u.u === username);
-    if (isDefaultUser) {
-      if (passwordHash) {
-        const ov = await getOverrides();
-        ov[username] = passwordHash;
-        await saveOverrides(ov);
-      }
-      return Response.json({ ok: true });
-    }
-
-    const dynamic = await getDynamic();
-    const idx = dynamic.findIndex((u) => u.u === username);
-    if (idx === -1) {
-      return Response.json({ error: "Không tìm thấy tài khoản" }, { status: 404 });
-    }
-
-    if (passwordHash) dynamic[idx].h = passwordHash;
-    if (name !== undefined) dynamic[idx].name = name;
-    if (role !== undefined) dynamic[idx].role = role;
-    if (isAdmin !== undefined) dynamic[idx].isAdmin = !!isAdmin;
-    if (allowedRoutes !== undefined) dynamic[idx].allowedRoutes = allowedRoutes;
-
-    await saveDynamic(dynamic);
-    return Response.json({ ok: true, user: { ...dynamic[idx], isDefault: false } });
-  } catch (e) {
-    return Response.json({ error: e.message }, { status: 500 });
-  }
-}
+  // Admin đổi mật khẩu của chính mình: cấp phiên mới để không bị đẩy ra ngoài.
+  const headers = h && me.u === username ? { "Set-Cookie": sessionCookie(request, makeToken({ u: me.u, h })) } : {};
+  return Response.json({ ok: true }, { headers });
+});
