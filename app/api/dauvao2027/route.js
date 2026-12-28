@@ -40,7 +40,7 @@ export async function GET() {
 export async function POST(request) {
   try {
     const body = await request.json();
-    const user = await verifyUser(body.auth);
+    const user = await verifyUser(request);
     if (!user) return Response.json({ error: "Phiên đăng nhập không hợp lệ, vui lòng đăng nhập lại." }, { status: 401 });
     if (!user.isAdmin) return Response.json({ error: "Chỉ admin được cập nhật mục Quản lý đầu vào." }, { status: 403 });
     const base = BASE_ITEMS.find((x) => x.id === body.id);
