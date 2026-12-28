@@ -1,5 +1,5 @@
-import { sessionCookie } from "@/lib/session";
+import { sessionHeaders } from "@/lib/session";
 
 export async function POST(request) {
-  return Response.json({ ok: true }, { headers: { "Set-Cookie": sessionCookie(request, "") } });
+  return Response.json({ ok: true }, { headers: sessionHeaders(request, null) });
 }

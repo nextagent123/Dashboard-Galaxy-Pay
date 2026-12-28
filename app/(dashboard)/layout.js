@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AuthProvider, useAuth } from "@/components/AuthProvider";
-import LoginScreen from "@/components/LoginScreen";
 import Sidebar from "@/components/Sidebar";
 import Topbar from "@/components/Topbar";
 import UserAdminModal from "@/components/UserAdminModal";
@@ -37,13 +36,21 @@ function Gate({ children }) {
   const router = useRouter();
 
   useEffect(() => {
+    if (!user) return;
     syncDashboardData()
       .then(() => setDataReady(true))
       .catch(() => {
         setSyncError(true);
         setDataReady(true);
       });
-  }, []);
+  }, [user]);
+
+  // Chưa đăng nhập hoặc vừa đăng xuất: sang trang đăng nhập, xong quay lại đúng trang.
+  useEffect(() => {
+    if (!ready || user) return;
+    const here = window.location.pathname + window.location.search;
+    window.location.replace(here === "/" ? "/login" : `/login?next=${encodeURIComponent(here)}`);
+  }, [ready, user]);
 
   useEffect(() => {
     if (ready && user && allowedRoutes && !allowedRoutes.some((r) => pathname === r || (r !== "/" && pathname.startsWith(r + "/")))) {
@@ -51,8 +58,7 @@ function Gate({ children }) {
     }
   }, [ready, user, allowedRoutes, pathname, router]);
 
-  if (!ready || !dataReady) return <LoadingSpinner />;
-  if (!user) return <LoginScreen />;
+  if (!ready || !user || !dataReady) return <LoadingSpinner />;
   if (allowedRoutes && !allowedRoutes.some((r) => pathname === r || (r !== "/" && pathname.startsWith(r + "/")))) return <LoadingSpinner />;
   return (
     <div className="app-shell">

@@ -1,12 +1,25 @@
 import {
   getMerchants,
   getMerchantById,
+  getMerchantByToken,
   createMerchant,
   updateMerchant,
   updateMerchantStatus,
   getStatusHistory,
-  canTransition,
-} from "@/lib/merchantSchema";
+} from "@/lib/merchantStore";
+import { canTransition } from "@/lib/merchantSchema";
+import { verifyUser } from "@/lib/userStore";
+
+// Chỉ admin xem và sửa hồ sơ. Merchant bên ngoài chỉ dùng được link riêng của mình.
+async function refuse(request) {
+  const me = await verifyUser(request);
+  if (!me) return Response.json({ error: "Phiên đăng nhập đã hết, vui lòng đăng nhập lại." }, { status: 401 });
+  if (!me.isAdmin) return Response.json({ error: "Chỉ admin được xem và sửa hồ sơ merchant." }, { status: 403 });
+  return null;
+}
+
+// Phần hồ sơ mà merchant được thấy qua link: không có ghi chú, thẩm định, hợp đồng.
+const forMerchant = ({ company_name, tax_id, status, declaration_data }) => ({ company_name, tax_id, status, declaration_data });
 
 export async function GET(request) {
   try {
@@ -16,11 +29,13 @@ export async function GET(request) {
     const token = searchParams.get("token");
 
     if (token) {
-      const { getMerchantByToken } = await import("@/lib/merchantSchema");
       const merchant = await getMerchantByToken(token);
       if (!merchant) return Response.json({ error: "Link không hợp lệ hoặc đã hết hạn" }, { status: 404 });
-      return Response.json({ merchant });
+      return Response.json({ merchant: forMerchant(merchant) });
     }
+
+    const no = await refuse(request);
+    if (no) return no;
 
     if (id && history) {
       const data = await getStatusHistory(id);
@@ -52,6 +67,11 @@ export async function POST(request) {
   try {
     const body = await request.json();
     const { action } = body;
+
+    if (action !== "submit_declaration") {
+      const no = await refuse(request);
+      if (no) return no;
+    }
 
     if (action === "create") {
       const { company_name, tax_id, contact_name, contact_phone, contact_email, sales_owner, notes } = body;
@@ -101,16 +121,15 @@ export async function POST(request) {
       const { token, declaration_data } = body;
       if (!token) return Response.json({ error: "Thiếu token" }, { status: 400 });
 
-      const { getMerchantByToken } = await import("@/lib/merchantSchema");
       const merchant = await getMerchantByToken(token);
       if (!merchant) return Response.json({ error: "Link không hợp lệ" }, { status: 404 });
       if (merchant.status !== "moi_tao" && merchant.status !== "can_bo_sung") {
         return Response.json({ error: "Merchant đã hoàn tất khai báo" }, { status: 400 });
       }
 
-      const updated = await updateMerchant(merchant.id, { declaration_data });
+      await updateMerchant(merchant.id, { declaration_data });
       await updateMerchantStatus(merchant.id, "da_khai_bao", "merchant", "Merchant đã khai báo thông tin");
-      return Response.json({ ok: true, merchant: updated });
+      return Response.json({ ok: true });
     }
 
     return Response.json({ error: "Action không hợp lệ" }, { status: 400 });

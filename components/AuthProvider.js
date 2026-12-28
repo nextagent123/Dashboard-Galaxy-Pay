@@ -28,8 +28,20 @@ async function call(url, method, body) {
 }
 
 const logLogin = (type) => call("/api/auth/login-log", "POST", { type });
+const JUST_IN = "gpJustIn"; // vừa đăng nhập ở /login: đã ghi nhật ký, trang sau không ghi thêm
 
-export function AuthProvider({ children }) {
+function takeJustIn() {
+  try {
+    const v = sessionStorage.getItem(JUST_IN);
+    sessionStorage.removeItem(JUST_IN);
+    return !!v;
+  } catch {
+    return false;
+  }
+}
+
+// door: dùng ở trang đăng nhập, chỉ nhận người rồi chuyển vào trong.
+export function AuthProvider({ children, door = false }) {
   const [ready, setReady] = useState(false);
   const [user, setUser] = useState(null);
   const [allUsers, setAllUsers] = useState([]);
@@ -46,13 +58,15 @@ export function AuthProvider({ children }) {
       const { data } = await call("/api/auth/session", "GET");
       if (data.user) {
         setUser(data.user);
-        fetchUsers();
-        logLogin("session");
+        if (!door) {
+          fetchUsers();
+          if (!takeJustIn()) logLogin("session");
+        }
       }
       setReady(true);
     }
     init();
-  }, [fetchUsers]);
+  }, [fetchUsers, door]);
 
   const isAdmin = !!(user && user.isAdmin);
   const allowedRoutes = user?.allowedRoutes || null;
@@ -63,9 +77,11 @@ export function AuthProvider({ children }) {
     if (!u || !p) return { ok: false, error: "Vui lòng nhập tài khoản và mật khẩu." };
     const { ok, data, error } = await call("/api/auth/login", "POST", { username: u, password: p });
     if (!ok) return { ok: false, error };
+    await logLogin("login");
+    try {
+      sessionStorage.setItem(JUST_IN, "1");
+    } catch {}
     setUser(data.user);
-    fetchUsers();
-    logLogin("login");
     return { ok: true };
   }
 

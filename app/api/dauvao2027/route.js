@@ -13,7 +13,7 @@ const GOLIVE_OK = new Set(GOLIVE_OPTIONS.map(([v]) => v));
 
 async function load() {
   if (!supabase) return mem.value || { items: {}, hist: [] };
-  const { data, error } = await supabase.from("dashboard_data").select("data").eq("key", KEY).maybeSingle();
+  const { data, error } = await supabaseWriter().from("dashboard_data").select("data").eq("key", KEY).maybeSingle();
   if (error) throw new Error(error.message);
   return data?.data || { items: {}, hist: [] };
 }
@@ -29,8 +29,9 @@ async function save(value) {
 
 const text = (v) => String(v ?? "").trim().slice(0, 200);
 
-export async function GET() {
+export async function GET(request) {
   try {
+    if (!(await verifyUser(request))) return Response.json({ error: "Vui lòng đăng nhập." }, { status: 401 });
     return Response.json({ store: await load() });
   } catch (e) {
     return Response.json({ error: e.message }, { status: 500 });

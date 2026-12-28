@@ -280,7 +280,6 @@ export default function ChatBot() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages: history.map(({ role, content }) => ({ role, content })),
-          restricted,
           you: call.you,
           lang,
         }),
