@@ -1,4 +1,4 @@
-import { hashPassword, makeToken, sessionCookie } from "@/lib/session";
+import { hashPassword, sessionHeaders } from "@/lib/session";
 import {
   isDefaultUser, loadAllUsers, loadDynamic, loadOverrides, publicUser, saveDynamic, saveOverrides, verifyUser,
 } from "@/lib/userStore";
@@ -81,6 +81,6 @@ export const PATCH = adminOnly(async (request, body, me) => {
     await saveDynamic(list);
   }
   // Admin đổi mật khẩu của chính mình: cấp phiên mới để không bị đẩy ra ngoài.
-  const headers = h && me.u === username ? { "Set-Cookie": sessionCookie(request, makeToken({ u: me.u, h })) } : {};
+  const headers = h && me.u === username ? sessionHeaders(request, { u: me.u, h }) : {};
   return Response.json({ ok: true }, { headers });
 });

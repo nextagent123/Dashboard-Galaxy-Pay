@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import { supabaseWriter } from "@/lib/supabaseAdmin";
 
 async function tryFetch(url, timeout = 8000, extraHeaders = {}) {
   const controller = new AbortController();
@@ -151,7 +152,7 @@ async function fetchFromTCBS(ticker) {
 // ── Supabase (from stored live data updated by GitHub Actions) ──
 async function fetchFromSupabase(ticker) {
   if (!supabase) throw new Error("No Supabase client");
-  const { data, error } = await supabase
+  const { data, error } = await supabaseWriter()
     .from("dashboard_data")
     .select("data")
     .eq("key", "stock_live")

@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import { supabaseWriter } from "@/lib/supabaseAdmin";
 
 const APIS = [
   {
@@ -58,7 +59,7 @@ const APIS = [
 async function fetchFromSupabase() {
   if (!supabase) return null;
   try {
-    const { data, error } = await supabase
+    const { data, error } = await supabaseWriter()
       .from("dashboard_data")
       .select("data")
       .eq("key", "forex_live")

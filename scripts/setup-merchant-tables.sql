@@ -46,9 +46,4 @@ CREATE INDEX IF NOT EXISTS idx_history_merchant ON merchant_status_history(merch
 ALTER TABLE merchant_onboarding ENABLE ROW LEVEL SECURITY;
 ALTER TABLE merchant_status_history ENABLE ROW LEVEL SECURITY;
 
--- Allow all operations for anon key (dashboard handles auth)
-CREATE POLICY "Allow all for anon" ON merchant_onboarding
-  FOR ALL USING (true) WITH CHECK (true);
-
-CREATE POLICY "Allow all for anon" ON merchant_status_history
-  FOR ALL USING (true) WITH CHECK (true);
+-- Không tạo policy: chỉ máy chủ (service role) đọc và ghi được.

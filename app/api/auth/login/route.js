@@ -1,4 +1,4 @@
-import { checkPassword, makeToken, sessionCookie } from "@/lib/session";
+import { checkPassword, sessionHeaders } from "@/lib/session";
 import { loadAllUsers, publicUser } from "@/lib/userStore";
 
 export async function POST(request) {
@@ -9,7 +9,7 @@ export async function POST(request) {
     const found = (await loadAllUsers()).find((x) => x.u === u);
     if (!found || !checkPassword(String(password), found.h))
       return Response.json({ error: "Tài khoản hoặc mật khẩu không đúng." }, { status: 401 });
-    return Response.json({ user: publicUser(found) }, { headers: { "Set-Cookie": sessionCookie(request, makeToken(found)) } });
+    return Response.json({ user: publicUser(found) }, { headers: sessionHeaders(request, found) });
   } catch (e) {
     return Response.json({ error: e.message }, { status: 503 });
   }

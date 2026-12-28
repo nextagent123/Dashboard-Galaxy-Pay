@@ -42,12 +42,13 @@ function projectExists(state, ma) {
   return getProjects(state).some((p) => p.ma === ma);
 }
 
-export async function GET() {
+export async function GET(request) {
   try {
+    if (!(await verifyUser(request))) throw new HttpError(401, "Vui lòng đăng nhập.");
     const state = await loadAll();
     return Response.json({ state, today: todayISO() });
   } catch (e) {
-    return Response.json({ error: e.message }, { status: 500 });
+    return Response.json({ error: e.message }, { status: e.status || 500 });
   }
 }
 

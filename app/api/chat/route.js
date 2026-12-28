@@ -1,3 +1,4 @@
+import { verifyUser } from "@/lib/userStore";
 import { getLocalAnswer } from "@/lib/localChat";
 import { aboutEmma } from "@/lib/emma";
 import { EN_PROMPT, EN_SORRY, aboutEmmaEn } from "@/lib/chatEn";
@@ -199,7 +200,10 @@ const liveHint = (q) =>
 
 export async function POST(request) {
   try {
-    const { messages, restricted, you: asked, lang } = await request.json();
+    const me = await verifyUser(request);
+    if (!me) return Response.json({ error: "Phiên đăng nhập đã hết, vui lòng tải lại trang và đăng nhập." }, { status: 401 });
+    const restricted = !!me.allowedRoutes;
+    const { messages, you: asked, lang } = await request.json();
     const en = lang === "en";
     const you = ["anh", "chị"].includes(asked) ? asked : "anh/chị";
     const sanitized = (Array.isArray(messages) ? messages : [])

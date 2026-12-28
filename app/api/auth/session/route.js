@@ -1,4 +1,4 @@
-import { makeToken, sessionCookie } from "@/lib/session";
+import { sessionHeaders } from "@/lib/session";
 import { publicUser, verifyUser } from "@/lib/userStore";
 
 export const dynamic = "force-dynamic";
@@ -8,7 +8,7 @@ export async function GET(request) {
   try {
     const user = await verifyUser(request);
     if (!user) return Response.json({ user: null });
-    return Response.json({ user: publicUser(user) }, { headers: { "Set-Cookie": sessionCookie(request, makeToken(user)) } });
+    return Response.json({ user: publicUser(user) }, { headers: sessionHeaders(request, user) });
   } catch (e) {
     return Response.json({ user: null, error: e.message }, { status: 503 });
   }
