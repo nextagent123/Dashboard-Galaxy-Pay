@@ -3,6 +3,8 @@ import { getEnv, getKnowledge, fetchLiveContext, buildGeneralPrompt, generateAns
 import { zaloCall, sendText, envList, safeEqual } from "@/lib/zalo";
 import { formatZaloAnswer } from "@/lib/zaloFormat";
 import { memoryCommand, memoryPrompt } from "@/lib/emmaMemory";
+import { ASK, calendarCommand, encodeEvent, whenText } from "@/lib/lich";
+import { signLink } from "@/lib/session";
 import { forgetAll, loadContext, saveContext, zaloMemoryReply, zaloNotes } from "@/lib/zaloMemory";
 
 const AI_BUSY_REPLY = "Dạ, em đang gặp chút trục trặc khi xử lý câu hỏi, anh/chị hỏi lại giúp em sau ít phút nhé.";
@@ -88,6 +90,8 @@ Em nhớ được mấy câu hỏi gần nhất của từng người trong 24 g
 • Nhớ giúp anh: họp giao ban thứ Hai 9h
 • Em nhớ gì về anh?
 • Quên chuyện họp giao ban
+• Đặt lịch họp giao ban 9h thứ Hai hàng tuần
+• Nhắc anh 3h chiều mai gọi khách A
 Điều dặn trong nhóm thì cả nhóm cùng thấy. /quenhet để xóa hết.
 
 Số liệu kinh doanh chi tiết: xem trên salereport.vn
@@ -128,12 +132,21 @@ function stripMention(text, name) {
   return cmd ? cmd[1].trim() : text.trim();
 }
 
-async function answerQuestion(question, origin, chatId, userId) {
-  // Đọc trí nhớ bị lỗi thì vẫn trả lời, chỉ là không có ngữ cảnh.
-  const [knowledge, live, history, notes] = await Promise.all([
+// Soạn lịch kèm đường dẫn để người hỏi tự bấm thêm vào điện thoại.
+function calendarReply(plan, origin) {
+  if (plan.kind === "ask") return ASK[plan.need]("anh/chị");
+  if (plan.kind === "past") return "Dạ, thời điểm này đã qua rồi ạ. Anh/chị nhắn lại giúp em với ngày giờ khác nhé.";
+  if (plan.kind === "bad") return "Dạ, em không thấy ngày này trên lịch ạ. Anh/chị kiểm tra lại ngày giúp em nhé.";
+  if (plan.kind === "change") return "Dạ, em chưa sửa hay xóa được lịch đã có trên điện thoại ạ. Anh/chị sửa trong ứng dụng lịch, hoặc nhờ em soạn lịch mới nhé.";
+  const code = encodeEvent(plan.ev);
+  const guess = plan.guess ? "\nEm hiểu là buổi chiều, nếu là buổi sáng thì anh/chị nhắn lại kèm chữ “sáng” giúp em." : "";
+  return `Dạ, em soạn lịch xong rồi ạ:\n▸ ${plan.ev.t}\n▸ ${whenText(plan.ev)}${guess}\n\nBấm vào đây để thêm vào lịch điện thoại:\n${origin}/api/lich?d=${code}&s=${signLink(code)}`;
+}
+
+async function answerQuestion(question, origin, history, chatId) {
+  const [knowledge, live, notes] = await Promise.all([
     getKnowledge(),
     fetchLiveContext(question, origin),
-    loadContext(chatId, userId).catch(() => []),
     zaloNotes(chatId).catch(() => []),
   ]);
   const systemPrompt = buildGeneralPrompt(knowledge) + ZALO_STYLE;
@@ -141,9 +154,7 @@ async function answerQuestion(question, origin, chatId, userId) {
     liveContext: live + memoryPrompt(notes),
     claude: true,
   });
-  if (!ai) return { text: AI_BUSY_REPLY };
-  const save = () => saveContext(chatId, userId, history, question, ai).catch((e) => console.error("Zalo nhớ ngữ cảnh:", e.message));
-  return { text: formatZaloAnswer(ai), save };
+  return ai ? { text: formatZaloAnswer(ai), keep: ai } : { text: AI_BUSY_REPLY };
 }
 
 async function handleUpdate(raw, token, origin) {
@@ -182,6 +193,15 @@ async function handleUpdate(raw, token, origin) {
     const done = await forgetAll(chatId, userId).then(() => true, () => false);
     return reply(done ? "Dạ, em đã quên hết những điều đã dặn ở đây rồi ạ." : "Dạ, em chưa xóa được, anh/chị thử lại giúp em sau ít phút nhé.");
   }
+  // Đọc trí nhớ bị lỗi thì vẫn trả lời, chỉ là không có ngữ cảnh.
+  const history = await loadContext(chatId, userId).catch(() => []);
+  const keep = (answer) => saveContext(chatId, userId, history, clean, answer).catch((e) => console.error("Zalo nhớ ngữ cảnh:", e.message));
+  const plan = calendarCommand(clean, history);
+  if (plan) {
+    const body = calendarReply(plan, origin);
+    await reply(body);
+    return keep(body.split("\n\nBấm vào đây")[0]);
+  }
   const memo = memoryCommand(clean);
   if (memo) {
     const body = await zaloMemoryReply(memo, { chatId, by: group ? askerName : "", group });
@@ -191,9 +211,9 @@ async function handleUpdate(raw, token, origin) {
   if (isAnhTaiQuestion(clean)) return reply(ANH_TAI_REPLY);
 
   await zaloCall(token, "sendChatAction", { chat_id: chatId, action: "typing" }).catch(() => {});
-  const answer = await answerQuestion(clean, origin, chatId, userId);
+  const answer = await answerQuestion(clean, origin, history, chatId);
   await reply(answer.text);
-  await answer.save?.();
+  if (answer.keep) await keep(answer.keep);
 }
 
 export async function GET() {

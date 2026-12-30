@@ -16,7 +16,7 @@ async function api(method, body) {
 }
 
 const pack = (messages) =>
-  messages.slice(-CHAT_MAX).map((m) => ({ role: m.role, content: m.content.slice(0, CHAT_LEN), lang: m.lang, quiet: !!(m.quiet || m.nav || m.options) }));
+  messages.slice(-CHAT_MAX).map((m) => ({ role: m.role, content: m.content.slice(0, CHAT_LEN), lang: m.lang, cal: m.cal, quiet: !!(m.quiet || m.nav || m.options) }));
 
 // Nạp trí nhớ khi mở trang và tự lưu cuộc trò chuyện sau mỗi lượt.
 export default function useMemory({ messages, setMessages, busy }) {

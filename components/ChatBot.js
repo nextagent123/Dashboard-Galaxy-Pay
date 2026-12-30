@@ -13,10 +13,13 @@ import EmmaHome, { PathIcon } from "./chat/EmmaHome";
 import EmmaMemory from "./chat/EmmaMemory";
 import useMemory from "./chat/useMemory";
 import { matchNotes, memoryCommand } from "@/lib/emmaMemory";
+import { ASK, ASK_EN, calendarCommand, decodeEvent, encodeEvent, googleLink, whenText } from "@/lib/lich";
 import EmmaRing, { EMMA_STATES } from "./chat/EmmaRing";
 import "./chat/chat.css";
 
+const BOOK = { title: "Đặt lịch", sub: "Thêm lịch vào điện thoại", prompt: "Đặt lịch" };
 const SUGGESTIONS = [
+  BOOK,
   { title: "Tổng quan kinh doanh", sub: "Lũy kế năm nay đến đâu?", prompt: "Tổng quan kinh doanh" },
   { title: "Tiến độ KPI", sub: "GMV, doanh thu, lợi nhuận", prompt: "Tiến độ KPI" },
   { title: "Biểu phí dịch vụ", sub: "Các dịch vụ của Galaxy Pay", prompt: "Biểu phí dịch vụ" },
@@ -374,12 +377,14 @@ export default function ChatBot() {
       voiceTurnRef.current = false;
     }
     // Nói bằng micro hoặc gõ tiếng Anh thì cả lượt đó dùng tiếng Anh.
-    const memo = memoryCommand(text);
-    const lang = (viaVoice && VOICE_EN) || memo?.en || isEnglish(text) ? "en" : undefined;
+    const plan = calendarCommand(text, messages);
+    const memo = plan ? null : memoryCommand(text);
+    const lang = (viaVoice && VOICE_EN) || memo?.en || plan?.en || isEnglish(text) ? "en" : undefined;
     if (autoSpeak && speakable(lang)) primeSpeech();
     setInput("");
     setVoiceNote("");
     setShowNotes(false);
+    if (plan) return book(plan, text, viaVoice, lang);
     if (memo && (memo.kind !== "forget" || memo.sure || matchNotes(memory.notes, memo.query).length)) return remember(memo, text, viaVoice, lang);
     const nav = (lang && findNavEn(text, sections)) || findNav(text, sections, messages[messages.length - 1]?.options);
     if (nav) {
@@ -396,6 +401,28 @@ export default function ChatBot() {
       return;
     }
     send([...messages, { role: "user", content: text, lang }]);
+  }
+
+  // Soạn lịch: người dùng bấm nút thì lịch mới vào điện thoại, nên không nói là đã đặt.
+  function book(plan, text, viaVoice, lang) {
+    const { you } = call;
+    let content;
+    let cal;
+    if (plan.kind === "event") {
+      cal = encodeEvent(plan.ev);
+      const when = whenText(plan.ev, !!lang);
+      content = lang
+        ? EN_TEXT.event(when, plan.ev.t) + (plan.guess ? EN_TEXT.guess : "")
+        : `Dạ, em soạn lịch xong rồi ạ:\n**${plan.ev.t}**\n${when}\n${plan.guess ? `Em hiểu là buổi chiều, nếu là buổi sáng thì ${you} nhắn lại kèm chữ “sáng” giúp em.\n` : ""}${call.You} bấm nút bên dưới để thêm vào lịch nhé.`;
+    } else if (plan.kind === "ask") content = lang ? ASK_EN[plan.need] : ASK[plan.need](you);
+    else if (lang) content = EN_TEXT[plan.kind];
+    else if (plan.kind === "past") content = `Dạ, thời điểm này đã qua rồi ạ. ${call.You} nhắn lại giúp em với ngày giờ khác nhé.`;
+    else if (plan.kind === "bad") content = `Dạ, em không thấy ngày này trên lịch ạ. ${call.You} kiểm tra lại ngày giúp em nhé.`;
+    else content = `Dạ, em chưa sửa hay xóa được lịch đã có trên điện thoại ạ. ${call.You} sửa trong ứng dụng lịch, hoặc nhờ em soạn lịch mới nhé.`;
+    voiceTurnRef.current = false;
+    setFresh(false);
+    setMessages([...messages, { role: "user", content: text, lang }, { role: "assistant", content, lang, cal, quiet: true }]);
+    if (speakable(lang) && (viaVoice || autoSpeak)) speakMsg(messages.length + 1, content);
   }
 
   // Ghi nhớ, xem lại, quên: chỉ báo xong khi máy chủ đã lưu.
@@ -798,7 +825,7 @@ export default function ChatBot() {
               <EmmaHome
                 user={user}
                 sections={sections}
-                questions={restricted ? [] : SUGGESTIONS}
+                questions={restricted ? [BOOK] : SUGGESTIONS}
                 state={state}
                 center={center}
                 composer={center ? composer : null}
@@ -823,6 +850,7 @@ export default function ChatBot() {
                           {msg.content ? renderMarkdown(msg.content) : <Thinking />}
                         </div>
                         {msg.nav && <NavLine nav={msg.nav} busy={opening && i === messages.length - 1} You={call.You} />}
+                        {msg.cal && <CalendarButtons code={msg.cal} en={msg.lang === "en"} />}
                         {msg.list && (
                           <div className="em-options">
                             <button type="button" onClick={() => setShowNotes(true)}>Xem và xóa điều đã nhớ</button>
@@ -891,6 +919,14 @@ export default function ChatBot() {
       )}
     </>
   );
+}
+
+function CalendarButtons({ code, en }) {
+  const ev = decodeEvent(code);
+  if (!ev) return null;
+  const google = <a key="g" href={googleLink(ev)} target="_blank" rel="noreferrer">{en ? "Add to Google Calendar" : "Thêm vào Google Calendar"}</a>;
+  const apple = <a key="a" href={`/api/lich?d=${code}&ics=1`}>{en ? "Add to iPhone or Outlook" : "Thêm vào lịch iPhone, Outlook"}</a>;
+  return <div className="em-options">{isIOS() ? [apple, google] : [google, apple]}</div>;
 }
 
 // Vòng sáng ở đầu khung đã chuyển động nên ở đây chỉ cần chữ.
