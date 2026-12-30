@@ -46,6 +46,7 @@ export default function PipelineGoLive2027() {
   const affected = pipe.reduce((a, p) => a + gl[p.ma].affected.DT, 0);
   const noCommit = pipe.filter((p) => !gl[p.ma].commit && !gl[p.ma].actual).length;
   const flagged = pipe.filter((p) => gl[p.ma].flags.length).length;
+  const overdue = pipe.filter((p) => gl[p.ma].late).length;
   const live = pipe.filter((p) => gl[p.ma].actual || gl[p.ma].stage === "co_doanh_thu").length;
   const version = planVersions(k.state).find((v) => v.id === (k.state.plans?.active || planVersions(k.state)[0].id)) || planVersions(k.state)[0];
   const canDrag = cards.some((p) => k.can("golive.tech", p.ma));
@@ -97,7 +98,7 @@ export default function PipelineGoLive2027() {
         <Kpi variant="dark" label={`Doanh thu ${pipe.length} dự án mới`} value={f(P.dt)} sub={`Lợi nhuận gộp ${f(P.ln)}, biên ${fmtM(margin(P.ln, P.dt))}`} />
         <Kpi variant={noCommit ? "amber" : ""} label="Chờ Tech Hub cam kết ngày" value={`${noCommit}/${pipe.length}`} sub={`${flagged} dự án có cảnh báo gấp`} />
         <Kpi label="Mất nếu tất cả trễ 1 tháng" value={f(loss1)} sub="Doanh thu kế hoạch của tháng mục tiêu" />
-        <Kpi variant={affected > 0 ? "amber" : ""} label="Đã mất do lệch mốc" value={f(affected)} sub="So cam kết hoặc go-live thật với mục tiêu" />
+        <Kpi variant={affected > 0 ? "amber" : ""} label="Đã mất do lệch mốc" value={f(affected)} sub={overdue ? `${overdue} dự án đang quá hạn, tự tính đến hết tháng trước` : "Quá tháng mục tiêu mà chưa go-live sẽ tự tính"} />
       </div>
 
       <Card
@@ -172,6 +173,7 @@ export default function PipelineGoLive2027() {
                             p.pipeline && ["Mục tiêu go-live", monthLabel(g.target)],
                             p.pipeline && ["Tech Hub cam kết", g.commit ? monthLabel(g.commit) : "Chưa có", g.commit ? "" : "warn"],
                             p.pipeline && g.lag != null && ["Lệch mốc", `${g.lag > 0 ? "+" : ""}${g.lag} tháng`, g.lag > 0 ? "bad" : "good"],
+                            g.affected.DT > 0 && ["Đã mất do lệch mốc", `${f(g.affected.DT)} tỷ`, "bad"],
                             p.pipeline && !g.actual && ["Trễ 1 tháng mất", `${f(g.loss1)} tỷ`],
                           ],
                           s: g.blocker ? `Vướng mắc: ${g.blocker}` : "",
@@ -251,9 +253,9 @@ export default function PipelineGoLive2027() {
         <summary>Các con số trên trang này được tính thế nào</summary>
         <ul className="k7-howto">
           <li><b>Mục tiêu KD</b>: mặc định là tháng đầu tiên có doanh thu trong kế hoạch 2027; Kinh doanh điều chỉnh khi cần.</li>
-          <li><b>Lệch mốc</b> = tháng cam kết Tech Hub − tháng mục tiêu KD (≤ 0 là ổn).</li>
-          <li><b>Trễ 1 tháng mất</b> = doanh thu kế hoạch của tháng mục tiêu. <b>Đã mất do lệch mốc</b> = tổng KH doanh thu từ tháng mục tiêu đến trước tháng cam kết (sau go-live: trước tháng go-live thực tế).</li>
-          <li><b>Cảnh báo</b> khi chưa có cam kết trong vòng 60 ngày trước mục tiêu, cam kết muộn hơn mục tiêu, hoặc đã qua ngày cam kết mà chưa go-live. Họp pipeline 2 tuần/lần, chỉ xem dự án có cờ.</li>
+          <li><b>Lệch mốc</b> = tháng cam kết Tech Hub − tháng mục tiêu KD (≤ 0 là ổn). Đã qua tháng mục tiêu và tháng cam kết mà chưa go-live thì tự tính đến tháng hiện tại.</li>
+          <li><b>Trễ 1 tháng mất</b> = doanh thu kế hoạch của tháng mục tiêu. <b>Đã mất do lệch mốc</b> = tổng KH doanh thu từ tháng mục tiêu đến trước tháng cam kết (sau go-live: trước tháng go-live thực tế; đang quá hạn: trước tháng hiện tại). Khi nhập cam kết mới hoặc ngày go-live thật thì tính lại theo ngày đó.</li>
+          <li><b>Cảnh báo</b> khi chưa có cam kết trong vòng 60 ngày trước mục tiêu, cam kết muộn hơn mục tiêu, hoặc đã qua ngày cam kết mà chưa go-live. Đến tháng mục tiêu thì báo “Đến hạn tháng này”. Họp pipeline 2 tuần/lần, chỉ xem dự án có cờ.</li>
         </ul>
       </details>
 
@@ -334,7 +336,7 @@ function PipeTable({ rows, gl, onOpen }) {
                   ) : g.commit ? (
                     <Pill tone={g.lag > 0 ? "bad" : "good"}>{monthLabel(g.commit)}</Pill>
                   ) : (
-                    <Pill tone={g.flags.length ? "bad" : "warn"} dot>{g.flags.length ? "Gấp, chưa có" : "Chưa có"}</Pill>
+                    <Pill tone={g.flags.some((x) => x.key === "no_commit") ? "bad" : "warn"} dot>{g.flags.some((x) => x.key === "no_commit") ? "Gấp, chưa có" : "Chưa có"}</Pill>
                   )}
                 </td>
                 <td className="c">{g.lag == null ? "–" : <b style={{ color: g.lag > 0 ? "var(--red)" : "var(--green)" }}>{g.lag > 0 ? `+${g.lag}` : g.lag}</b>}</td>
