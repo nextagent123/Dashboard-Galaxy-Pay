@@ -10,6 +10,9 @@ import { EMMA, EMMA_ROLE, callOf, topPages } from "@/lib/emma";
 import { useAuth } from "./AuthProvider";
 import { useVisibleNav } from "./Sidebar";
 import EmmaHome, { PathIcon } from "./chat/EmmaHome";
+import EmmaMemory from "./chat/EmmaMemory";
+import useMemory from "./chat/useMemory";
+import { matchNotes, memoryCommand } from "@/lib/emmaMemory";
 import EmmaRing, { EMMA_STATES } from "./chat/EmmaRing";
 import "./chat/chat.css";
 
@@ -178,13 +181,17 @@ export default function ChatBot() {
   const open = view !== "closed";
   const center = view === "center";
   const [messages, setMessages] = useState([]);
-  const isEmpty = messages.length === 0;
+  // Khung chào luôn mở đầu bằng lời chào, dù còn cuộc trò chuyện trước.
+  const [fresh, setFresh] = useState(true);
+  const [showNotes, setShowNotes] = useState(false);
+  const isEmpty = !showNotes && (messages.length === 0 || (center && fresh));
   const welcome = center && isEmpty;
   const panelRef = useRef(null);
   const launcherRef = useRef(null);
   const [expanded, setExpanded] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const memory = useMemory({ messages, setMessages, busy: loading });
   const bottomRef = useRef(null);
   const inputRef = useRef(null);
   const abortRef = useRef(null);
@@ -252,6 +259,7 @@ export default function ChatBot() {
   }, [input]);
 
   function newChat() {
+    setShowNotes(false);
     stopVoice();
     setVoiceNote("");
     abortRef.current?.abort();
@@ -268,6 +276,7 @@ export default function ChatBot() {
   async function send(history) {
     const lang = history[history.length - 1].lang;
     setMessages(history);
+    setFresh(false);
     setLoading(true);
 
     const controller = new AbortController();
@@ -279,7 +288,7 @@ export default function ChatBot() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: history.map(({ role, content }) => ({ role, content })),
+          messages: history.slice(-12).map(({ role, content }) => ({ role, content })),
           you: call.you,
           lang,
         }),
@@ -365,10 +374,13 @@ export default function ChatBot() {
       voiceTurnRef.current = false;
     }
     // Nói bằng micro hoặc gõ tiếng Anh thì cả lượt đó dùng tiếng Anh.
-    const lang = (viaVoice && VOICE_EN) || isEnglish(text) ? "en" : undefined;
+    const memo = memoryCommand(text);
+    const lang = (viaVoice && VOICE_EN) || memo?.en || isEnglish(text) ? "en" : undefined;
     if (autoSpeak && speakable(lang)) primeSpeech();
     setInput("");
     setVoiceNote("");
+    setShowNotes(false);
+    if (memo && (memo.kind !== "forget" || memo.sure || matchNotes(memory.notes, memo.query).length)) return remember(memo, text, viaVoice, lang);
     const nav = (lang && findNavEn(text, sections)) || findNav(text, sections, messages[messages.length - 1]?.options);
     if (nav) {
       voiceTurnRef.current = false;
@@ -378,11 +390,56 @@ export default function ChatBot() {
       const content = lang ? EN_TEXT[nav.kind] : blocked
         ? `Dạ, tài khoản của ${call.you} không mở được trang này ạ. ${call.You} có thể xem các trang dưới đây.`
         : `Dạ, ${call.you} muốn em mở trang nào ạ?`;
+      setFresh(false);
       setMessages([...messages, { role: "user", content: text, lang }, { role: "assistant", content, options, lang }]);
       if (speakable(lang) && (viaVoice || autoSpeak)) speakMsg(messages.length + 1, content);
       return;
     }
     send([...messages, { role: "user", content: text, lang }]);
+  }
+
+  // Ghi nhớ, xem lại, quên: chỉ báo xong khi máy chủ đã lưu.
+  async function remember(memo, text, viaVoice, lang) {
+    const { you, You } = call;
+    const short = you.split("/")[0];
+    voiceTurnRef.current = false;
+    setFresh(false);
+    setLoading(true);
+    setMessages((prev) => [...prev, { role: "user", content: text, lang }]);
+    let content;
+    let list = false;
+    try {
+      if (memo.kind === "save") {
+        await memory.addNote(memo.text);
+        content = lang ? EN_TEXT.saved(memo.text) : `Dạ, em nhớ rồi ạ: **${memo.text}**`;
+      } else if (memo.kind === "what") {
+        content = lang ? EN_TEXT.what : `Dạ, ${you} muốn em nhớ điều gì ạ? Ví dụ: “Nhớ giúp ${short}: họp giao ban thứ Hai 9h”.`;
+      } else if (memo.kind === "secret") {
+        content = lang ? EN_TEXT.secret : `Dạ, em xin phép không lưu mật khẩu hay mã bí mật để giữ an toàn cho ${you} ạ.`;
+      } else if (memo.kind === "list") {
+        const notes = await memory.readNotes();
+        list = notes.length > 0;
+        content = lang
+          ? EN_TEXT.notes(notes)
+          : list
+            ? `Dạ, em đang nhớ giúp ${you}:\n${notes.map((n) => `- ${n.text}`).join("\n")}`
+            : `Dạ, ${you} chưa dặn em nhớ điều gì ạ. ${You} nhắn “Nhớ giúp ${short}: …” là em ghi lại.`;
+      } else {
+        const found = memo.kind === "forget" ? matchNotes(memory.notes, memo.query) : [];
+        if (found.length === 1) {
+          await memory.removeNote(found[0].id);
+          content = lang ? EN_TEXT.forgot(found[0].text) : `Dạ, em đã quên điều này rồi ạ: ${found[0].text}`;
+        } else {
+          list = true;
+          content = lang ? EN_TEXT.noMatch : `Dạ, ${you} chọn điều muốn em quên trong danh sách giúp em nhé.`;
+        }
+      }
+    } catch (e) {
+      content = lang ? "Sorry, I couldn't save that. Please try again." : `Dạ, em chưa làm được ạ. ${e.message}`;
+    }
+    setMessages((prev) => [...prev, { role: "assistant", content, lang, quiet: true, list }]);
+    setLoading(false);
+    if (speakable(lang) && (viaVoice || autoSpeak)) speakMsg(messages.length + 1, content);
   }
 
   function regenerate() {
@@ -530,6 +587,8 @@ export default function ChatBot() {
     setVoiceNote("");
     setInput("");
     const content = lang ? EN_TEXT.open(item) : `Dạ, em mở ${item.label} cho ${call.you} ngay ạ.`;
+    setFresh(false);
+    setShowNotes(false);
     setMessages([
       ...messages,
       { role: "user", content: asked || `Mở ${item.label}`, lang },
@@ -669,7 +728,7 @@ export default function ChatBot() {
                 <div className="cb-header__text">
                   <div className="cb-header__title">{EMMA}</div>
                   <div className="cb-header__status">
-                    {EMMA_ROLE}
+                    <span className="cb-header__role">{EMMA_ROLE}</span>
                     <span className="em-state" role="status">{EMMA_STATES[state]}</span>
                   </div>
                 </div>
@@ -693,7 +752,12 @@ export default function ChatBot() {
                 </button>
               )}
               {!welcome && (
-                <button type="button" className="cb-icon-btn" onClick={newChat} aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới">
+                <button type="button" className={`cb-icon-btn${showNotes ? " cb-icon-btn--on" : ""}`} onClick={() => setShowNotes((v) => !v)} aria-pressed={showNotes} aria-label="Điều em đang nhớ" title="Điều em đang nhớ">
+                  <PathIcon paths={["M6 3h12v18l-6-4-6 4z"]} />
+                </button>
+              )}
+              {!welcome && (
+                <button type="button" className="cb-icon-btn" onClick={newChat} aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới, xóa cuộc cũ">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
                   </svg>
@@ -721,7 +785,16 @@ export default function ChatBot() {
           </div>
 
           <div className="cb-body">
-            {isEmpty ? (
+            {showNotes ? (
+              <EmmaMemory
+                notes={memory.notes}
+                call={call}
+                hasChat={messages.length > 0}
+                onRemove={memory.removeNote}
+                onClearChat={newChat}
+                onBack={() => setShowNotes(false)}
+              />
+            ) : isEmpty ? (
               <EmmaHome
                 user={user}
                 sections={sections}
@@ -732,6 +805,8 @@ export default function ChatBot() {
                 onOpenPage={openPage}
                 onAsk={(q) => handleSend(null, q)}
                 onClose={closePanel}
+                onResume={messages.length > 0 ? () => setFresh(false) : null}
+                onNotes={memory.notes.length > 0 ? () => setShowNotes(true) : null}
               />
             ) : (
               <div className="cb-thread" aria-live="polite">
@@ -748,6 +823,11 @@ export default function ChatBot() {
                           {msg.content ? renderMarkdown(msg.content) : <Thinking />}
                         </div>
                         {msg.nav && <NavLine nav={msg.nav} busy={opening && i === messages.length - 1} You={call.You} />}
+                        {msg.list && (
+                          <div className="em-options">
+                            <button type="button" onClick={() => setShowNotes(true)}>Xem và xóa điều đã nhớ</button>
+                          </div>
+                        )}
                         {msg.options && (
                           <div className="em-options">
                             {msg.options.map((it) => (
@@ -758,7 +838,7 @@ export default function ChatBot() {
                             ))}
                           </div>
                         )}
-                        {msg.content && !msg.nav && !msg.options && !(loading && i === messages.length - 1) && (
+                        {msg.content && !msg.quiet && !msg.nav && !msg.options && !(loading && i === messages.length - 1) && (
                           <div className="cb-actions">
                             <CopyButton text={msg.content} />
                             {canSpeak() && speakable(msg.lang) && (

@@ -1,4 +1,5 @@
 import { hashPassword, sessionHeaders } from "@/lib/session";
+import { forgetUser } from "@/lib/emmaStore";
 import {
   isDefaultUser, loadAllUsers, loadDynamic, loadOverrides, publicUser, saveDynamic, saveOverrides, verifyUser,
 } from "@/lib/userStore";
@@ -58,6 +59,7 @@ export const DELETE = adminOnly(async (request, { username }) => {
   const rest = list.filter((u) => u.u !== username);
   if (rest.length === list.length) return fail("Không tìm thấy tài khoản", 404);
   await saveDynamic(rest);
+  await forgetUser(username); // người dùng lại tên này sau đó không thấy trí nhớ cũ
   return Response.json({ ok: true });
 });
 
