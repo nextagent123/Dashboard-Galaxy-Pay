@@ -11,7 +11,10 @@ const KEYS = [
 
 export async function GET(request) {
   try {
-    if (!(await verifyUser(request))) return Response.json({ error: "Vui lòng đăng nhập." }, { status: 401 });
+    const me = await verifyUser(request);
+    if (!me) return Response.json({ error: "Vui lòng đăng nhập." }, { status: 401 });
+    // Tài khoản chỉ xem Kế hoạch 2027 thì không nhận số liệu các báo cáo khác.
+    if (me.allowedRoutes?.every((r) => r === "/kh2027" || r.startsWith("/kh2027/"))) return Response.json({ rows: [] });
     const db = supabaseWriter();
     if (!db) return Response.json({ rows: [] });
     const { data, error } = await db.from("dashboard_data").select("key, data").in("key", KEYS);
