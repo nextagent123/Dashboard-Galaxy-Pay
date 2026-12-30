@@ -13,7 +13,7 @@ export function PathIcon({ paths, size = 17 }) {
 }
 
 // Màn hình mở đầu của Emma: dùng cho cả khung chào giữa màn hình và khung chat còn trống.
-export default function EmmaHome({ user, sections, questions, state, center, composer, onOpenPage, onAsk, onClose }) {
+export default function EmmaHome({ user, sections, questions, state, center, composer, onOpenPage, onAsk, onClose, onResume, onNotes }) {
   const [all, setAll] = useState(false);
   const { you, You, name } = callOf(user);
 
@@ -66,6 +66,13 @@ export default function EmmaHome({ user, sections, questions, state, center, com
             </div>
           )}
         </>
+      )}
+
+      {(onResume || onNotes) && (
+        <div className="em-asks">
+          {onResume && <button type="button" onClick={onResume}>Xem cuộc trò chuyện trước</button>}
+          {onNotes && <button type="button" onClick={onNotes}>Điều em đang nhớ</button>}
+        </div>
       )}
 
       <div className="em-foot">

@@ -1,4 +1,6 @@
 import { verifyUser } from "@/lib/userStore";
+import { loadNotes } from "@/lib/emmaStore";
+import { memoryPrompt } from "@/lib/emmaMemory";
 import { getLocalAnswer } from "@/lib/localChat";
 import { aboutEmma } from "@/lib/emma";
 import { EN_PROMPT, EN_SORRY, aboutEmmaEn } from "@/lib/chatEn";
@@ -228,6 +230,7 @@ export async function POST(request) {
       systemPrompt = buildSystemPrompt(knowledge, liveData, you);
     }
 
+    systemPrompt += memoryPrompt(await loadNotes(me.u).catch(() => []), you);
     if (en) systemPrompt += EN_PROMPT;
 
     const [groqResult, aiStream] = await Promise.all([
