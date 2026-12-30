@@ -14,6 +14,7 @@ import EmmaMemory from "./chat/EmmaMemory";
 import useMemory from "./chat/useMemory";
 import { matchNotes, memoryCommand } from "@/lib/emmaMemory";
 import { ASK, ASK_EN, calendarCommand, decodeEvent, encodeEvent, googleLink, whenText } from "@/lib/lich";
+import { ASK_MAP, ASK_MAP_EN, mapCommand, mapLink } from "@/lib/banDo";
 import EmmaRing, { EMMA_STATES } from "./chat/EmmaRing";
 import "./chat/chat.css";
 
@@ -379,12 +380,14 @@ export default function ChatBot() {
     // Nói bằng micro hoặc gõ tiếng Anh thì cả lượt đó dùng tiếng Anh.
     const plan = calendarCommand(text, messages);
     const memo = plan ? null : memoryCommand(text);
-    const lang = (viaVoice && VOICE_EN) || memo?.en || plan?.en || isEnglish(text) ? "en" : undefined;
+    const place = plan || memo ? null : mapCommand(text, messages);
+    const lang = (viaVoice && VOICE_EN) || memo?.en || plan?.en || place?.en || isEnglish(text) ? "en" : undefined;
     if (autoSpeak && speakable(lang)) primeSpeech();
     setInput("");
     setVoiceNote("");
     setShowNotes(false);
     if (plan) return book(plan, text, viaVoice, lang);
+    if (place) return guide(place, text, viaVoice, lang);
     if (memo && (memo.kind !== "forget" || memo.sure || matchNotes(memory.notes, memo.query).length)) return remember(memo, text, viaVoice, lang);
     const nav = (lang && findNavEn(text, sections)) || findNav(text, sections, messages[messages.length - 1]?.options);
     if (nav) {
@@ -419,10 +422,26 @@ export default function ChatBot() {
     else if (plan.kind === "past") content = `Dạ, thời điểm này đã qua rồi ạ. ${call.You} nhắn lại giúp em với ngày giờ khác nhé.`;
     else if (plan.kind === "bad") content = `Dạ, em không thấy ngày này trên lịch ạ. ${call.You} kiểm tra lại ngày giúp em nhé.`;
     else content = `Dạ, em chưa sửa hay xóa được lịch đã có trên điện thoại ạ. ${call.You} sửa trong ứng dụng lịch, hoặc nhờ em soạn lịch mới nhé.`;
+    answer(text, { content, cal }, viaVoice, lang);
+  }
+
+  // Chỉ đường, tìm quán: mở Google Maps, Emma không tự đưa địa chỉ.
+  function guide({ kind, map }, text, viaVoice, lang) {
+    const { you, You } = call;
+    let content;
+    if (kind === "ask") content = lang ? ASK_MAP_EN : ASK_MAP(you);
+    else if (lang) content = EN_TEXT[kind](map);
+    else if (kind === "go") content = `Dạ, em có đường đến **${map.to}** từ ${map.from ? `**${map.from}**` : `vị trí hiện tại của ${you}`} rồi ạ. ${You} bấm nút bên dưới nhé.`;
+    else content = `Dạ, ${you} bấm nút bên dưới để xem **${map.q}** trên Google Maps nhé. Trong đó có địa chỉ, số điện thoại, điểm đánh giá và nút chỉ đường ạ.`;
+    answer(text, { content, map }, viaVoice, lang);
+  }
+
+  // Câu trả lời soạn sẵn, không qua AI.
+  function answer(text, reply, viaVoice, lang) {
     voiceTurnRef.current = false;
     setFresh(false);
-    setMessages([...messages, { role: "user", content: text, lang }, { role: "assistant", content, lang, cal, quiet: true }]);
-    if (speakable(lang) && (viaVoice || autoSpeak)) speakMsg(messages.length + 1, content);
+    setMessages([...messages, { role: "user", content: text, lang }, { role: "assistant", lang, quiet: true, ...reply }]);
+    if (speakable(lang) && (viaVoice || autoSpeak)) speakMsg(messages.length + 1, reply.content);
   }
 
   // Ghi nhớ, xem lại, quên: chỉ báo xong khi máy chủ đã lưu.
@@ -851,6 +870,14 @@ export default function ChatBot() {
                         </div>
                         {msg.nav && <NavLine nav={msg.nav} busy={opening && i === messages.length - 1} You={call.You} />}
                         {msg.cal && <CalendarButtons code={msg.cal} en={msg.lang === "en"} />}
+                        {msg.map && (
+                          <div className="em-options">
+                            <a href={mapLink(msg.map)} target="_blank" rel="noreferrer">
+                              <PathIcon paths={["M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z", "M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"]} size={16} />
+                              {msg.lang === "en" ? "Open Google Maps" : msg.map.q ? "Xem trên Google Maps" : "Mở chỉ đường"}
+                            </a>
+                          </div>
+                        )}
                         {msg.list && (
                           <div className="em-options">
                             <button type="button" onClick={() => setShowNotes(true)}>Xem và xóa điều đã nhớ</button>

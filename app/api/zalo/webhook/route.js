@@ -4,6 +4,7 @@ import { zaloCall, sendText, envList, safeEqual } from "@/lib/zalo";
 import { formatZaloAnswer } from "@/lib/zaloFormat";
 import { memoryCommand, memoryPrompt } from "@/lib/emmaMemory";
 import { ASK, calendarCommand, encodeEvent, whenText } from "@/lib/lich";
+import { ASK_MAP, mapCommand, mapLink } from "@/lib/banDo";
 import { signLink } from "@/lib/session";
 import { forgetAll, loadContext, saveContext, zaloMemoryReply, zaloNotes } from "@/lib/zaloMemory";
 
@@ -92,6 +93,8 @@ Em nhớ được mấy câu hỏi gần nhất của từng người trong 24 g
 • Quên chuyện họp giao ban
 • Đặt lịch họp giao ban 9h thứ Hai hàng tuần
 • Nhắc anh 3h chiều mai gọi khách A
+• Chỉ đường đến chợ Bến Thành
+• Tìm quán hải sản gần Quận 1
 Điều dặn trong nhóm thì cả nhóm cùng thấy. /quenhet để xóa hết.
 
 Số liệu kinh doanh chi tiết: xem trên salereport.vn
@@ -141,6 +144,12 @@ function calendarReply(plan, origin) {
   const code = encodeEvent(plan.ev);
   const guess = plan.guess ? "\nEm hiểu là buổi chiều, nếu là buổi sáng thì anh/chị nhắn lại kèm chữ “sáng” giúp em." : "";
   return `Dạ, em soạn lịch xong rồi ạ:\n▸ ${plan.ev.t}\n▸ ${whenText(plan.ev)}${guess}\n\nBấm vào đây để thêm vào lịch điện thoại:\n${origin}/api/lich?d=${code}&s=${signLink(code)}`;
+}
+
+function mapReply({ kind, map }) {
+  if (kind === "ask") return ASK_MAP("anh/chị");
+  if (kind === "go") return `Dạ, đường đến ${map.to} từ ${map.from || "vị trí hiện tại của anh/chị"} đây ạ:\n${mapLink(map)}`;
+  return `Dạ, em mở sẵn “${map.q}” trên Google Maps rồi ạ. Anh/chị bấm vào để xem địa chỉ, số điện thoại, điểm đánh giá và chỉ đường nhé:\n${mapLink(map)}`;
 }
 
 async function answerQuestion(question, origin, history, chatId) {
@@ -206,6 +215,12 @@ async function handleUpdate(raw, token, origin) {
   if (memo) {
     const body = await zaloMemoryReply(memo, { chatId, by: group ? askerName : "", group });
     if (body) return reply(body);
+  }
+  const place = memo ? null : mapCommand(clean, history);
+  if (place) {
+    const body = mapReply(place);
+    await reply(body);
+    return keep(body.split("\nhttps://")[0]);
   }
   if (isHelloBonusQuestion(clean)) return reply(HELLO_BONUS_REPLY);
   if (isAnhTaiQuestion(clean)) return reply(ANH_TAI_REPLY);
