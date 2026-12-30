@@ -6,6 +6,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import {
   getKnowledge,
   fetchLiveContext,
+  fetchPlan2027,
   buildSystemPrompt,
   buildRestrictedPrompt,
   getEnv,
@@ -217,7 +218,7 @@ export async function POST(request) {
 
     let systemPrompt;
     if (restricted) {
-      systemPrompt = buildRestrictedPrompt(you);
+      systemPrompt = buildRestrictedPrompt(you, me.allowedRoutes.includes("/kh2027") ? await fetchPlan2027() : "");
     } else {
       const baseUrl = new URL(request.url).origin;
       const [knowledge, liveData] = await Promise.all([
