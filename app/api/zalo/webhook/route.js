@@ -2,6 +2,8 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getEnv, getKnowledge, fetchLiveContext, buildGeneralPrompt, generateAnswer } from "@/lib/assistant";
 import { zaloCall, sendText, envList, safeEqual } from "@/lib/zalo";
 import { formatZaloAnswer } from "@/lib/zaloFormat";
+import { memoryCommand, memoryPrompt } from "@/lib/emmaMemory";
+import { forgetAll, loadContext, saveContext, zaloMemoryReply, zaloNotes } from "@/lib/zaloMemory";
 
 const AI_BUSY_REPLY = "Dạ, em đang gặp chút trục trặc khi xử lý câu hỏi, anh/chị hỏi lại giúp em sau ít phút nhé.";
 
@@ -82,6 +84,12 @@ Ví dụ:
 • Gợi ý kịch bản chào bán SoftPOS cho quán cà phê
 • Biểu phí SoftPOS của Galaxy Pay?
 
+Em nhớ được mấy câu hỏi gần nhất của từng người trong 24 giờ, nên cứ hỏi tiếp tự nhiên ạ.
+• Nhớ giúp anh: họp giao ban thứ Hai 9h
+• Em nhớ gì về anh?
+• Quên chuyện họp giao ban
+Điều dặn trong nhóm thì cả nhóm cùng thấy. /quenhet để xóa hết.
+
 Số liệu kinh doanh chi tiết: xem trên salereport.vn
 /id — xem Chat ID / User ID`;
 
@@ -120,14 +128,22 @@ function stripMention(text, name) {
   return cmd ? cmd[1].trim() : text.trim();
 }
 
-async function answerQuestion(question, origin) {
-  const [knowledge, live] = await Promise.all([getKnowledge(), fetchLiveContext(question, origin)]);
+async function answerQuestion(question, origin, chatId, userId) {
+  // Đọc trí nhớ bị lỗi thì vẫn trả lời, chỉ là không có ngữ cảnh.
+  const [knowledge, live, history, notes] = await Promise.all([
+    getKnowledge(),
+    fetchLiveContext(question, origin),
+    loadContext(chatId, userId).catch(() => []),
+    zaloNotes(chatId).catch(() => []),
+  ]);
   const systemPrompt = buildGeneralPrompt(knowledge) + ZALO_STYLE;
-  const ai = await generateAnswer([{ role: "user", content: question.slice(0, 4000) }], systemPrompt, {
-    liveContext: live,
+  const ai = await generateAnswer([...history, { role: "user", content: question.slice(0, 4000) }], systemPrompt, {
+    liveContext: live + memoryPrompt(notes),
     claude: true,
   });
-  return ai ? formatZaloAnswer(ai) : AI_BUSY_REPLY;
+  if (!ai) return { text: AI_BUSY_REPLY };
+  const save = () => saveContext(chatId, userId, history, question, ai).catch((e) => console.error("Zalo nhớ ngữ cảnh:", e.message));
+  return { text: formatZaloAnswer(ai), save };
 }
 
 async function handleUpdate(raw, token, origin) {
@@ -161,11 +177,23 @@ async function handleUpdate(raw, token, origin) {
   }
   if (!clean || ["help", "start", "trogiup"].includes(cmd)) return reply(HELP);
   if (isOffensive(clean)) return reply(refusal());
+  const group = chatId !== userId;
+  if (cmd === "quenhet") {
+    const done = await forgetAll(chatId, userId).then(() => true, () => false);
+    return reply(done ? "Dạ, em đã quên hết những điều đã dặn ở đây rồi ạ." : "Dạ, em chưa xóa được, anh/chị thử lại giúp em sau ít phút nhé.");
+  }
+  const memo = memoryCommand(clean);
+  if (memo) {
+    const body = await zaloMemoryReply(memo, { chatId, by: group ? askerName : "", group });
+    if (body) return reply(body);
+  }
   if (isHelloBonusQuestion(clean)) return reply(HELLO_BONUS_REPLY);
   if (isAnhTaiQuestion(clean)) return reply(ANH_TAI_REPLY);
 
   await zaloCall(token, "sendChatAction", { chat_id: chatId, action: "typing" }).catch(() => {});
-  await reply(await answerQuestion(clean, origin));
+  const answer = await answerQuestion(clean, origin, chatId, userId);
+  await reply(answer.text);
+  await answer.save?.();
 }
 
 export async function GET() {
