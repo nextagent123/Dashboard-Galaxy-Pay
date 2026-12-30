@@ -209,20 +209,22 @@ function AskGroups({ o, k }) {
 function AskGoLive({ o, k }) {
   const pipe = o.projects.filter((p) => p.pipeline && !p.stopped).map((p) => ({ p, g: goLive(p, k.state, k.today) }));
   const wait = pipe.filter((x) => !x.g.commit && !x.g.actual);
-  const urgent = wait.filter((x) => x.g.flags.some((y) => y.key === "no_commit"));
+  const late = pipe.filter((x) => x.g.late);
+  const lost = late.reduce((a, x) => a + x.g.affected.DT, 0);
+  const urgent = wait.filter((x) => !x.g.late && x.g.flags.some((y) => y.key === "no_commit"));
   const dt = (list) => list.reduce((a, x) => a + planYear(x.p, "DT"), 0);
   return (
     <Ask
       href="/kh2027/pipeline"
       q="Dự án mới khi nào chạy?"
       a={<><b>{pipe.length} dự án</b>, {f(dt(pipe))} tỷ doanh thu</>}
-      note={wait.length ? `${wait.length === pipe.length ? "Tất cả" : `${wait.length} dự án`} chưa có ngày cam kết của Tech Hub${urgent.length ? `, ${urgent.length} dự án (${f(dt(urgent))} tỷ) đến hạn trong 60 ngày` : ""}.` : "Tất cả dự án mới đã có ngày cam kết của Tech Hub."}
+      note={(late.length ? `${late.length} dự án đang quá hạn, đã mất ${f(lost)} tỷ doanh thu kế hoạch. ` : "") + (wait.length ? `${wait.length === pipe.length ? "Tất cả" : `${wait.length} dự án`} chưa có ngày cam kết của Tech Hub${urgent.length ? `, ${urgent.length} dự án (${f(dt(urgent))} tỷ) đến hạn trong 60 ngày` : ""}.` : "Tất cả dự án mới đã có ngày cam kết của Tech Hub.")}
     >
       <div className="k7-cal">
         {Array.from({ length: 12 }, (_, i) => {
           const list = pipe.filter((x) => monthIndex(x.g.actual || x.g.commit || x.g.target) === i + 1);
           return (
-            <span key={i} {...(list.length ? tip({ t: `Go-live tháng ${i + 1}/2027`, rows: [["Doanh thu năm", `${f(dt(list))} tỷ`]], list: list.map((x) => `${x.p.ma} ${x.p.short}${x.g.actual ? ", đã chạy" : x.g.commit ? ", đã cam kết" : ", chờ cam kết"}`) }) : {})}>
+            <span key={i} {...(list.length ? tip({ t: `Go-live tháng ${i + 1}/2027`, rows: [["Doanh thu năm", `${f(dt(list))} tỷ`]], list: list.map((x) => `${x.p.ma} ${x.p.short}${x.g.actual ? ", đã chạy" : x.g.commit ? ", đã cam kết" : ", chờ cam kết"}${x.g.late ? `, trễ ${x.g.lag} tháng` : ""}`) }) : {})}>
               <span className="st">{list.map((x) => <i key={x.p.ma} className={x.g.actual ? "live" : x.g.commit ? "ok" : ""} />)}</span>
               <em>T{i + 1}</em>
             </span>

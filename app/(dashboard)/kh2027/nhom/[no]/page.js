@@ -262,7 +262,7 @@ export default function GroupDetail2027() {
                       </td>
                       <td style={{ whiteSpace: "nowrap" }}>
                         {gl ? (
-                          gl.actual ? <Pill tone="good">Go-live {monthLabel(gl.actual)}</Pill> : <span>MT {monthLabel(gl.target)} · {gl.commit ? `cam kết ${monthLabel(gl.commit)}` : <span style={{ color: "var(--amber)" }}>chờ cam kết</span>}</span>
+                          gl.actual ? <Pill tone="good">Go-live {monthLabel(gl.actual)}</Pill> : <span>MT {monthLabel(gl.target)} · {gl.commit ? `cam kết ${monthLabel(gl.commit)}` : <span style={{ color: "var(--amber)" }}>chờ cam kết</span>}{gl.late && <> <Pill tone="bad">Đã trễ {gl.lag} tháng</Pill></>}</span>
                         ) : (
                           <span className="k7-dim">Đang vận hành</span>
                         )}
